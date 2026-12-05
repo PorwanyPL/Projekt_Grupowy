@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['quit_5fon_5fclose_5f_0',['quit_on_close_',['../class_win32_window.html#adf57544ffda313ff6b4ac02611f84971',1,'Win32Window']]]
+  ['level_0',['Level',['../classwil_1_1_activity_base.html#aba699725c062685a38edfefb2701414a',1,'wil::ActivityBase']]],
+  ['location_5f_1',['location_',['../classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b',1,'flutter::ByteBufferStreamReader']]]
 ];

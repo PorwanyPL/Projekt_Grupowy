@@ -23,7 +23,7 @@ Diagram współpracy dla Social\+Content.\+Api.\+Data.\+App\+Db\+Context:
 \doxysubsubsection*{Metody chronione}
 \begin{DoxyCompactItemize}
 \item 
-override void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a1b6c2be7145fcd91b7daa175d815ed3c}{On\+Model\+Creating}} (Model\+Builder b)
+override \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a1b6c2be7145fcd91b7daa175d815ed3c}{On\+Model\+Creating}} (Model\+Builder b)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Właściwości}
 \begin{DoxyCompactItemize}
@@ -31,6 +31,8 @@ override void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app
 Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a632b9a9d5f2777f404264dd1ef3f4ac5}{Company\+Users}}\hspace{0.3cm}{\ttfamily  \+[get]}
 \item 
 Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_ac8558cdd2094b2ac9bfe4a2da3fd5de1}{Client\+Users}}\hspace{0.3cm}{\ttfamily  \+[get]}
+\item 
+Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client}{Company\+Client}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a657dc25053e8afd194a74ed18577228a}{Company\+Clients}}\hspace{0.3cm}{\ttfamily  \+[get]}
 \item 
 Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a54f8e09ce2b04c8dfd19b7a3ecfc78f4}{Manager\+Users}}\hspace{0.3cm}{\ttfamily  \+[get]}
 \item 
@@ -45,6 +47,14 @@ Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_enti
 Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock}{Post\+Edit\+Lock}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a02b83c030ce6e7c4e29ab7ba644a28b4}{Post\+Edit\+Locks}}\hspace{0.3cm}{\ttfamily  \+[get]}
 \item 
 Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification}{Notification}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a12caa128bbd066d2d9a906195da46c74}{Notifications}}\hspace{0.3cm}{\ttfamily  \+[get]}
+\item 
+Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation}{Conversation}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a6e90d5c4ef8d30c311ca1974ed221f21}{Conversations}}\hspace{0.3cm}{\ttfamily  \+[get]}
+\item 
+Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant}{Conversation\+Participant}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a4f3cd74a665beed7b7cebb52b6652492}{Conversation\+Participants}}\hspace{0.3cm}{\ttfamily  \+[get]}
+\item 
+Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message}{Chat\+Message}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a63e404ea268e2f973394d6c8c8b53d55}{Chat\+Messages}}\hspace{0.3cm}{\ttfamily  \+[get]}
+\item 
+Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge}{Two\+Factor\+Challenge}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a92a16379cd3c6a7fa00f826c2565cd92}{Two\+Factor\+Challenges}}\hspace{0.3cm}{\ttfamily  \+[get]}
 \end{DoxyCompactItemize}
 
 
@@ -55,24 +65,48 @@ Db\+Set$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_enti
 \index{OnModelCreating@{OnModelCreating}!SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}}
 \doxysubsubsection{\texorpdfstring{OnModelCreating()}{OnModelCreating()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a1b6c2be7145fcd91b7daa175d815ed3c} 
-override void Social\+Content.\+Api.\+Data.\+App\+Db\+Context.\+On\+Model\+Creating (\begin{DoxyParamCaption}\item[{Model\+Builder}]{b}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+override \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Data.\+App\+Db\+Context.\+On\+Model\+Creating (\begin{DoxyParamCaption}\item[{Model\+Builder}]{b}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
 
 
 
 \label{class_social_content_1_1_api_1_1_data_1_1_app_db_context_doc-property-members}
 \Hypertarget{class_social_content_1_1_api_1_1_data_1_1_app_db_context_doc-property-members}
 \doxysubsection{Dokumentacja właściwości}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a63e404ea268e2f973394d6c8c8b53d55}\index{SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}!ChatMessages@{ChatMessages}}
+\index{ChatMessages@{ChatMessages}!SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}}
+\doxysubsubsection{\texorpdfstring{ChatMessages}{ChatMessages}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a63e404ea268e2f973394d6c8c8b53d55} 
+Db\+Set$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message}{Chat\+Message}}$>$ Social\+Content.\+Api.\+Data.\+App\+Db\+Context.\+Chat\+Messages\hspace{0.3cm}{\ttfamily [get]}}
+
 \Hypertarget{class_social_content_1_1_api_1_1_data_1_1_app_db_context_ac8558cdd2094b2ac9bfe4a2da3fd5de1}\index{SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}!ClientUsers@{ClientUsers}}
 \index{ClientUsers@{ClientUsers}!SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}}
 \doxysubsubsection{\texorpdfstring{ClientUsers}{ClientUsers}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_app_db_context_ac8558cdd2094b2ac9bfe4a2da3fd5de1} 
 Db\+Set$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User}}$>$ Social\+Content.\+Api.\+Data.\+App\+Db\+Context.\+Client\+Users\hspace{0.3cm}{\ttfamily [get]}}
 
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a657dc25053e8afd194a74ed18577228a}\index{SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}!CompanyClients@{CompanyClients}}
+\index{CompanyClients@{CompanyClients}!SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}}
+\doxysubsubsection{\texorpdfstring{CompanyClients}{CompanyClients}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a657dc25053e8afd194a74ed18577228a} 
+Db\+Set$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client}{Company\+Client}}$>$ Social\+Content.\+Api.\+Data.\+App\+Db\+Context.\+Company\+Clients\hspace{0.3cm}{\ttfamily [get]}}
+
 \Hypertarget{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a632b9a9d5f2777f404264dd1ef3f4ac5}\index{SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}!CompanyUsers@{CompanyUsers}}
 \index{CompanyUsers@{CompanyUsers}!SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}}
 \doxysubsubsection{\texorpdfstring{CompanyUsers}{CompanyUsers}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a632b9a9d5f2777f404264dd1ef3f4ac5} 
 Db\+Set$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}}$>$ Social\+Content.\+Api.\+Data.\+App\+Db\+Context.\+Company\+Users\hspace{0.3cm}{\ttfamily [get]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a4f3cd74a665beed7b7cebb52b6652492}\index{SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}!ConversationParticipants@{ConversationParticipants}}
+\index{ConversationParticipants@{ConversationParticipants}!SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}}
+\doxysubsubsection{\texorpdfstring{ConversationParticipants}{ConversationParticipants}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a4f3cd74a665beed7b7cebb52b6652492} 
+Db\+Set$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant}{Conversation\+Participant}}$>$ Social\+Content.\+Api.\+Data.\+App\+Db\+Context.\+Conversation\+Participants\hspace{0.3cm}{\ttfamily [get]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a6e90d5c4ef8d30c311ca1974ed221f21}\index{SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}!Conversations@{Conversations}}
+\index{Conversations@{Conversations}!SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}}
+\doxysubsubsection{\texorpdfstring{Conversations}{Conversations}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a6e90d5c4ef8d30c311ca1974ed221f21} 
+Db\+Set$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation}{Conversation}}$>$ Social\+Content.\+Api.\+Data.\+App\+Db\+Context.\+Conversations\hspace{0.3cm}{\ttfamily [get]}}
 
 \Hypertarget{class_social_content_1_1_api_1_1_data_1_1_app_db_context_aab75f9bdae71112f8796405f7773e01f}\index{SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}!FileTypes@{FileTypes}}
 \index{FileTypes@{FileTypes}!SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}}
@@ -115,6 +149,12 @@ Db\+Set$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entit
 \doxysubsubsection{\texorpdfstring{SocialAccounts}{SocialAccounts}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a6b367156b92bb385c654f52214f802c4} 
 Db\+Set$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}$>$ Social\+Content.\+Api.\+Data.\+App\+Db\+Context.\+Social\+Accounts\hspace{0.3cm}{\ttfamily [get]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a92a16379cd3c6a7fa00f826c2565cd92}\index{SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}!TwoFactorChallenges@{TwoFactorChallenges}}
+\index{TwoFactorChallenges@{TwoFactorChallenges}!SocialContent.Api.Data.AppDbContext@{SocialContent.Api.Data.AppDbContext}}
+\doxysubsubsection{\texorpdfstring{TwoFactorChallenges}{TwoFactorChallenges}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_app_db_context_a92a16379cd3c6a7fa00f826c2565cd92} 
+Db\+Set$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge}{Two\+Factor\+Challenge}}$>$ Social\+Content.\+Api.\+Data.\+App\+Db\+Context.\+Two\+Factor\+Challenges\hspace{0.3cm}{\ttfamily [get]}}
 
 
 

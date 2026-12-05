@@ -1,0 +1,278 @@
+\doxysection{registry.\+h}
+\hypertarget{registry_8h_source}{}\label{registry_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/registry.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/registry.h}}
+\doxymbox{\hyperlink{registry_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_REGISTRY\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_REGISTRY\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#ifdef\ \_KERNEL\_MODE}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#error\ This\ header\ is\ not\ supported\ in\ kernel-\/mode.}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <winreg.h>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <new.h>}\ \textcolor{comment}{//\ new(std::nothrow)}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.h}}"{}}\ \textcolor{comment}{//\ unique\_hkey}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00023\ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_ae5f676db31ec12abcbf4da8f0f05971f}{max\_registry\_key\_name\_length}}\ =\ 255;}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_ae086c7f39e2feb13fc37cd3bb7d8f0af}{max\_registry\_value\_name\_length}}\ =\ 16383;}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//\ unique\_registry\_watcher/unique\_registry\_watcher\_nothrow/unique\_registry\_watcher\_failfast}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ These\ classes\ make\ it\ easy\ to\ execute\ a\ provided\ function\ when\ a}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ registry\ key\ changes\ (optionally\ recursively).\ Specify\ the\ key}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//\ either\ as\ a\ root\ key\ +\ path,\ or\ an\ open\ registry\ handle\ as\ wil::unique\_hkey}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{comment}{//\ or\ a\ raw\ HKEY\ value\ (that\ will\ be\ duplicated).}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ Example\ use\ with\ exceptions\ base\ error\ handling:}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ auto\ watcher\ =\ wil::make\_registry\_watcher(HKEY\_CURRENT\_USER,\ L"{}Software\(\backslash\)\(\backslash\)MyApp"{},\ true,\ wil::RegistryChangeKind\ changeKind[]}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ if\ (changeKind\ ==\ RegistryChangeKind::Delete)}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \{}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ watcher.reset();}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ //\ invalidate\ cached\ registry\ data\ here}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \});}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ Example\ use\ with\ error\ code\ base\ error\ handling:}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ auto\ watcher\ =\ wil::make\_registry\_watcher\_nothrow(HKEY\_CURRENT\_USER,\ L"{}Software\(\backslash\)\(\backslash\)MyApp"{},\ true,\ wil::RegistryChangeKind[]}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ //\ invalidate\ cached\ registry\ data\ here}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \});}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ RETURN\_IF\_NULL\_ALLOC(watcher);}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}}}
+\DoxyCodeLine{00055\ \ \ \ \ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203da7f090bbab1cc7f9c08bf4e54d932d3c0}{Modify}}\ =\ 0,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203daf2a6c498fb90ee345d997f888fce3b18}{Delete}}\ =\ 1,}
+\DoxyCodeLine{00058\ \ \ \ \ \};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00062\ \ \ \ \ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }registry\_watcher\_state}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ registry\_watcher\_state(unique\_hkey\ \&\&keyToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(RegistryChangeKind)>\ \&\&callback)}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ m\_callback(wistd::move(callback)),\ m\_keyToWatch(wistd::move(keyToWatch)),\ m\_isRecursive(isRecursive)}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::function<\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(RegistryChangeKind)>\ m\_callback;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ unique\_hkey\ m\_keyToWatch;}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ unique\_event\_nothrow\ m\_eventHandle;}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ While\ not\ strictly\ needed\ since\ this\ is\ ref\ counted\ the\ thread\ pool\ wait}}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ should\ be\ last\ to\ ensure\ that\ the\ other\ members\ are\ valid}}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ when\ it\ is\ destructed\ as\ it\ will\ reference\ them.}}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ unique\_threadpool\_wait\ m\_threadPoolWait;}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_isRecursive;}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{long}\ m\_refCount\ =\ 1;}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ srwlock\ m\_lock;}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Returns\ true\ if\ the\ refcount\ can\ be\ increased\ from\ a\ non\ zero\ value,}}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ false\ it\ was\ zero\ impling\ that\ the\ object\ is\ in\ or\ on\ the\ way\ to\ the\ destructor.}}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ In\ this\ case\ ReleaseFromCallback()\ should\ not\ be\ called.}}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ TryAddRef()}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ return\ ::InterlockedIncrement(\&m\_refCount)\ >\ 1;}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ Release()}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ m\_lock.lock\_exclusive();}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (0\ ==\ ::InterlockedDecrement(\&m\_refCount))}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lock.reset();\ \textcolor{comment}{//\ leave\ the\ lock\ before\ deleting\ it.}}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ \textcolor{keyword}{this};}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ ReleaseFromCallback(\textcolor{keywordtype}{bool}\ rearm)}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ m\_lock.lock\_exclusive();}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (0\ ==\ ::InterlockedDecrement(\&m\_refCount))}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Destroy\ the\ thread\ pool\ wait\ now\ to\ avoid\ the\ wait\ that\ would\ occur\ in\ the}}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ destructor.\ That\ wait\ would\ cause\ a\ deadlock\ since\ we\ are\ doing\ this\ from\ the\ callback.}}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::CloseThreadpoolWait(m\_threadPoolWait.release());}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lock.reset();\ \textcolor{comment}{//\ leave\ the\ lock\ before\ deleting\ it.}}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ \textcolor{keyword}{this};}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Sleep(1);\ //\ Enable\ for\ testing\ to\ find\ use\ after\ free\ bugs.}}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (rearm)}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::SetThreadpoolWait(m\_threadPoolWait.get(),\ m\_eventHandle.get(),\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ delete\_registry\_watcher\_state(\_In\_opt\_\ registry\_watcher\_state\ *watcherStorage)\ \{\ watcherStorage-\/>Release();\ \}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ resource\_policy<registry\_watcher\_state\ *,\ \textcolor{keyword}{decltype}(\&details::delete\_registry\_watcher\_state),}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ details::delete\_registry\_watcher\_state,\ details::pointer\_access\_none>\ registry\_watcher\_state\_resource\_policy;}
+\DoxyCodeLine{00123\ \ \ \ \ \}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ storage\_t,\ \textcolor{keyword}{typename}\ err\_policy\ =\ err\_exception\_policy>}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a55e62678a8da3b4020671ab647fdd761}{registry\_watcher\_t}}\ :\ \textcolor{keyword}{public}\ storage\_t}
+\DoxyCodeLine{00128\ \ \ \ \ \{}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ forward\ all\ base\ class\ constructors...}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}...\ args\_t>}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a55e62678a8da3b4020671ab647fdd761}{registry\_watcher\_t}}(args\_t\&\&...\ args)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :\ storage\_t(wistd::forward<args\_t>(args)...)\ \{\}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ HRESULT\ or\ void\ error\ handling...}}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ err\_policy::result\ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a6cae0cd0098af9726e2e1b5f2978df08}{result}};}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Exception-\/based\ constructors}}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a343c649a115678fb7e198120e5381352}{registry\_watcher\_t}}(HKEY\ rootKey,\ \_In\_\ PCWSTR\ subKey,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \&\&\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}})}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(wistd::is\_same<void,\ result>::value,\ \textcolor{stringliteral}{"{}this\ constructor\ requires\ exceptions;\ use\ the\ create\ method"{}});}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a932c277262382d778314cda0e6ddc2cf}{create}}(rootKey,\ subKey,\ isRecursive,\ wistd::move(\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}}));}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_ad0f40776c2d154a49b8a2667bf389f28}{registry\_watcher\_t}}(unique\_hkey\ \&\&keyToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \&\&\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}})}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(wistd::is\_same<void,\ result>::value,\ \textcolor{stringliteral}{"{}this\ constructor\ requires\ exceptions;\ use\ the\ create\ method"{}});}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a932c277262382d778314cda0e6ddc2cf}{create}}(wistd::move(keyToWatch),\ isRecursive,\ wistd::move(\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}}));}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Pass\ a\ root\ key,\ sub\ key\ pair\ or\ use\ an\ empty\ string\ to\ use\ rootKey\ as\ the\ key\ to\ watch.}}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a6cae0cd0098af9726e2e1b5f2978df08}{result}}\ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a932c277262382d778314cda0e6ddc2cf}{create}}(HKEY\ rootKey,\ \_In\_\ PCWSTR\ subKey,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \&\&\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}})}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Most\ use\ will\ want\ to\ create\ the\ key,\ consider\ adding\ an\ option\ for\ open\ as\ a\ future\ design\ change.}}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ unique\_hkey\ keyToWatch;}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ hr\ =\ HRESULT\_FROM\_WIN32(RegCreateKeyExW(rootKey,\ subKey,\ 0,\ \textcolor{keyword}{nullptr},\ 0,\ KEY\_NOTIFY,\ \textcolor{keyword}{nullptr},\ \&keyToWatch,\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (FAILED(hr))}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ err\_policy::HResult(hr);}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ err\_policy::HResult(\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a939f472262f1358804ebd94d431a17c2}{create\_common}}(wistd::move(keyToWatch),\ isRecursive,\ wistd::move(\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}})));}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a6cae0cd0098af9726e2e1b5f2978df08}{result}}\ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_acb2f77c00512e54d10de4fa8bbb7545b}{create}}(unique\_hkey\ \&\&keyToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \&\&\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}})}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ err\_policy::HResult(\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a939f472262f1358804ebd94d431a17c2}{create\_common}}(wistd::move(keyToWatch),\ isRecursive,\ wistd::move(\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}})));}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Factored\ into\ a\ standalone\ function\ to\ support\ Clang\ which\ does\ not\ support\ conversion\ of\ stateless\ lambdas}}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ \_\_stdcall}}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \_\_stdcall\ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}}(PTP\_CALLBACK\_INSTANCE,\ \textcolor{keywordtype}{void}\ *context,\ TP\_WAIT\ *,\ TP\_WAIT\_RESULT)}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_REGISTRY\_CHANGE\_CALLBACK\_TEST}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#define\ \_\_WIL\_REGISTRY\_CHANGE\_CALLBACK\_TEST}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{registry_8h_aed1ea290b85471592ec11618ced66abf}{\_\_WIL\_REGISTRY\_CHANGE\_CALLBACK\_TEST}}}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ watcherState\ =\ \textcolor{keyword}{static\_cast<}details::registry\_watcher\_state\ *\textcolor{keyword}{>}(context);}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (watcherState-\/>TryAddRef())}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ using\ auto\ reset\ event\ so\ don't\ need\ to\ manually\ reset.}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ failure\ here\ is\ a\ programming\ error.}}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ LSTATUS\ error\ =\ RegNotifyChangeKeyValue(watcherState-\/>m\_keyToWatch.get(),\ watcherState-\/>m\_isRecursive,}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ REG\_NOTIFY\_CHANGE\_LAST\_SET\ |\ REG\_NOTIFY\_CHANGE\_NAME\ |\ REG\_NOTIFY\_THREAD\_AGNOSTIC,}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>m\_eventHandle.get(),\ TRUE);}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Call\ the\ client\ before\ re-\/arming\ to\ ensure\ that\ multiple\ callbacks\ don't}}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ run\ concurrently.}}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (error)}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ ERROR\_SUCCESS:}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ ERROR\_ACCESS\_DENIED:}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Normal\ modification:\ send\ RegistryChangeKind::Modify\ and\ re-\/arm.}}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>m\_callback(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203da7f090bbab1cc7f9c08bf4e54d932d3c0}{RegistryChangeKind::Modify}});}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>ReleaseFromCallback(\textcolor{keyword}{true});}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ ERROR\_KEY\_DELETED:}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Key\ deleted,\ send\ RegistryChangeKind::Delete,\ do\ not\ re-\/arm.}}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>m\_callback(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203daf2a6c498fb90ee345d997f888fce3b18}{RegistryChangeKind::Delete}});}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>ReleaseFromCallback(\textcolor{keyword}{false});}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ ERROR\_HANDLE\_REVOKED:}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Handle\ revoked.\ \ This\ can\ occur\ if\ the\ user\ session\ ends\ before}}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ watcher\ shuts-\/down.\ \ Disarm\ silently\ since\ there\ is\ generally\ no\ way\ to\ respond.}}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>ReleaseFromCallback(\textcolor{keyword}{false});}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FAIL\_FAST\_HR(HRESULT\_FROM\_WIN32(error));}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ function\ exists\ to\ avoid\ template\ expansion\ of\ this\ code\ based\ on\ err\_policy.}}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a939f472262f1358804ebd94d431a17c2}{create\_common}}(unique\_hkey\ \&\&keyToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \&\&\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}})}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::unique\_ptr<details::registry\_watcher\_state>\ watcherState(\textcolor{keyword}{new}(std::nothrow)\ details::registry\_watcher\_state(}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wistd::move(keyToWatch),\ isRecursive,\ wistd::move(\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}})));}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_NULL\_ALLOC(watcherState);}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(watcherState-\/>m\_eventHandle.create());}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_ERROR(RegNotifyChangeKeyValue(watcherState-\/>m\_keyToWatch.get(),}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>m\_isRecursive,\ REG\_NOTIFY\_CHANGE\_LAST\_SET\ |\ REG\_NOTIFY\_CHANGE\_NAME\ |\ REG\_NOTIFY\_THREAD\_AGNOSTIC,}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>m\_eventHandle.get(),\ TRUE));}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>m\_threadPoolWait.reset(CreateThreadpoolWait(\&\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{registry\_watcher\_t::callback}},\ watcherState.get(),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(!watcherState-\/>m\_threadPoolWait);}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ storage\_t::reset(watcherState.release());\ \textcolor{comment}{//\ no\ more\ failures\ after\ this,\ pass\ ownership}}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ SetThreadpoolWait(storage\_t::get()-\/>m\_threadPoolWait.get(),\ storage\_t::get()-\/>m\_eventHandle.get(),\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00233\ \ \ \ \ \};}
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keyword}{typedef}\ \doxymbox{\hyperlink{classwil_1_1unique__any__t}{unique\_any\_t<registry\_watcher\_t<details::unique\_storage<details::registry\_watcher\_state\_resource\_policy>}},\ err\_returncode\_policy>>\ \doxymbox{\hyperlink{namespacewil_af0a747696b83af6b2ae4843793b03cd2}{unique\_registry\_watcher\_nothrow}};}
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{keyword}{typedef}\ \doxymbox{\hyperlink{classwil_1_1unique__any__t}{unique\_any\_t<registry\_watcher\_t<details::unique\_storage<details::registry\_watcher\_state\_resource\_policy>}},\ err\_failfast\_policy>>\ \doxymbox{\hyperlink{namespacewil_a0a79402fd34296fbe43d0880a4215de2}{unique\_registry\_watcher\_failfast}};}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{namespacewil_af0a747696b83af6b2ae4843793b03cd2}{unique\_registry\_watcher\_nothrow}}\ \doxymbox{\hyperlink{namespacewil_ac306821229c09f1f266338e4db023d60}{make\_registry\_watcher\_nothrow}}(HKEY\ rootKey,\ \_In\_\ PCWSTR\ subKey,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \ \&\&callback)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00239\ \ \ \ \ \{}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_af0a747696b83af6b2ae4843793b03cd2}{unique\_registry\_watcher\_nothrow}}\ watcher;}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ watcher.\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a932c277262382d778314cda0e6ddc2cf}{create}}(rootKey,\ subKey,\ isRecursive,\ wistd::move(callback));}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ watcher;\ \textcolor{comment}{//\ caller\ must\ test\ for\ success\ using\ if\ (watcher)}}
+\DoxyCodeLine{00243\ \ \ \ \ \}}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{namespacewil_af0a747696b83af6b2ae4843793b03cd2}{unique\_registry\_watcher\_nothrow}}\ \doxymbox{\hyperlink{namespacewil_ac306821229c09f1f266338e4db023d60}{make\_registry\_watcher\_nothrow}}(unique\_hkey\ \&\&keyToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \ \&\&callback)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00246\ \ \ \ \ \{}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_af0a747696b83af6b2ae4843793b03cd2}{unique\_registry\_watcher\_nothrow}}\ watcher;}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ watcher.\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a932c277262382d778314cda0e6ddc2cf}{create}}(wistd::move(keyToWatch),\ isRecursive,\ wistd::move(callback));}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ watcher;\ \textcolor{comment}{//\ caller\ must\ test\ for\ success\ using\ if\ (watcher)}}
+\DoxyCodeLine{00250\ \ \ \ \ \}}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{namespacewil_a0a79402fd34296fbe43d0880a4215de2}{unique\_registry\_watcher\_failfast}}\ \doxymbox{\hyperlink{namespacewil_aa690a4a2248f22328da53099815a1457}{make\_registry\_watcher\_failfast}}(HKEY\ rootKey,\ \_In\_\ PCWSTR\ subKey,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \ \&\&callback)}
+\DoxyCodeLine{00253\ \ \ \ \ \{}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a0a79402fd34296fbe43d0880a4215de2}{unique\_registry\_watcher\_failfast}}(rootKey,\ subKey,\ isRecursive,\ wistd::move(callback));}
+\DoxyCodeLine{00255\ \ \ \ \ \}}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{namespacewil_a0a79402fd34296fbe43d0880a4215de2}{unique\_registry\_watcher\_failfast}}\ \doxymbox{\hyperlink{namespacewil_aa690a4a2248f22328da53099815a1457}{make\_registry\_watcher\_failfast}}(unique\_hkey\ \&\&keyToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \ \&\&callback)}
+\DoxyCodeLine{00258\ \ \ \ \ \{}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a0a79402fd34296fbe43d0880a4215de2}{unique\_registry\_watcher\_failfast}}(wistd::move(keyToWatch),\ isRecursive,\ wistd::move(callback));}
+\DoxyCodeLine{00260\ \ \ \ \ \}}
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{keyword}{typedef}\ unique\_any\_t<registry\_watcher\_t<details::unique\_storage<details::registry\_watcher\_state\_resource\_policy>,\ err\_exception\_policy\ >>\ unique\_registry\_watcher;}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \ \ \ \ \textcolor{keyword}{inline}\ unique\_registry\_watcher\ make\_registry\_watcher(HKEY\ rootKey,\ \_In\_\ PCWSTR\ subKey,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \ \&\&callback)}
+\DoxyCodeLine{00266\ \ \ \ \ \{}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ unique\_registry\_watcher(rootKey,\ subKey,\ isRecursive,\ wistd::move(callback));}
+\DoxyCodeLine{00268\ \ \ \ \ \}}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keyword}{inline}\ unique\_registry\_watcher\ make\_registry\_watcher(unique\_hkey\ \&\&keyToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ wistd::function<\textcolor{keywordtype}{void}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{RegistryChangeKind}})>\ \&\&callback)}
+\DoxyCodeLine{00271\ \ \ \ \ \{}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ unique\_registry\_watcher(wistd::move(keyToWatch),\ isRecursive,\ wistd::move(callback));}
+\DoxyCodeLine{00273\ \ \ \ \ \}}
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00275\ \}\ \textcolor{comment}{//\ namespace\ wil}}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

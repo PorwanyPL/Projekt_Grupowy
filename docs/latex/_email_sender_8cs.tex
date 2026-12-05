@@ -1,0 +1,18 @@
+\doxysection{Dokumentacja pliku backend/\+\+Social\+Content.Api/\+\+Services/\+\+Email\+Sender.cs}
+\hypertarget{_email_sender_8cs}{}\label{_email_sender_8cs}\index{backend/SocialContent.Api/Services/EmailSender.cs@{backend/SocialContent.Api/Services/EmailSender.cs}}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+interface \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_email_sender}{Social\+Content.\+Api.\+Services.\+IEmail\+Sender}}
+\begin{DoxyCompactList}\small\item\em Wysyłka wiadomości e-\/mail (np. kodu weryfikacji dwuetapowej). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_logging_email_sender}{Social\+Content.\+Api.\+Services.\+Logging\+Email\+Sender}}
+\begin{DoxyCompactList}\small\item\em Implementacja deweloperska: nie wysyła nic, tylko zapisuje treść wiadomości w logu serwera. Na produkcji należy ją zastąpić implementacją SMTP / dostawcy poczty (rejestracja w \doxylink{_program_8cs}{Program.\+cs}) -\/ kody w logach to ryzyko. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content}{Social\+Content}}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content_1_1_api}{Social\+Content.\+Api}}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services}{Social\+Content.\+Api.\+Services}}
+\end{DoxyCompactItemize}

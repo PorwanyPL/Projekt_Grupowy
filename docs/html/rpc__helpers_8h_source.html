@@ -1,0 +1,263 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/rpc_helpers.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('rpc__helpers_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">rpc_helpers.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="rpc__helpers_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//*********************************************************</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">//</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">//    Copyright (c) Microsoft. All rights reserved.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">//    This code is licensed under the MIT License.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">//    THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//    ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//    TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//    PARTICULAR PURPOSE AND NONINFRINGEMENT.</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">//</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">//*********************************************************</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#ifndef __WIL_RPC_HELPERS_INCLUDED</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define __WIL_RPC_HELPERS_INCLUDED</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="result_8h.html">result.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h.html">resource.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="wistd__functional_8h.html">wistd_functional.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="wistd__type__traits_8h.html">wistd_type_traits.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacewil.html">wil</a></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">namespace </span><a class="code hl_namespace" href="namespacewil_1_1details.html">details</a></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="comment">// This call-adapter template converts a void-returning &#39;wistd::invoke&#39; into</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="comment">// an HRESULT-returning &#39;wistd::invoke&#39; that emits S_OK. It can be eliminated</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="comment">// with &#39;if constexpr&#39; when C++17 is in wide use.</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <span class="keyword">template</span>&lt;<span class="keyword">typename</span> TReturnType&gt; <span class="keyword">struct </span>call_adapter</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>            <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... TArgs&gt; <span class="keyword">static</span> HRESULT call(TArgs&amp;&amp; ... args)</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>            {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>                <span class="keywordflow">return</span> wistd::invoke(wistd::forward&lt;TArgs&gt;(args)...);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            }</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        };</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keyword">template</span>&lt;&gt; <span class="keyword">struct </span>call_adapter&lt;<a class="code hl_function" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&gt;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... TArgs&gt; <span class="keyword">static</span> HRESULT call(TArgs&amp;&amp; ... args)</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                wistd::invoke(wistd::forward&lt;TArgs&gt;(args)...);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                <span class="keywordflow">return</span> S_OK;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        };</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="comment">// Some RPC exceptions are already HRESULTs. Others are in the regular Win32</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="comment">// error space. If the incoming exception code isn&#39;t an HRESULT, wrap it.</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keyword">constexpr</span> HRESULT map_rpc_exception(DWORD code)</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            <span class="keywordflow">return</span> IS_ERROR(code) ? code : __HRESULT_FROM_WIN32(code);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
+<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="namespacewil.html#a664adf37d2f320b1b31fe467b54ddb38">   80</a></span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... TCall&gt; HRESULT <a class="code hl_function" href="namespacewil.html#a664adf37d2f320b1b31fe467b54ddb38">invoke_rpc_nothrow</a>(TCall&amp;&amp;... args) <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        RpcTryExcept</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            <span class="comment">// Note: this helper type can be removed with C++17 enabled via</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <span class="comment">// &#39;if constexpr(wistd::is_same_v&lt;void, result_t&gt;)&#39;</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            <span class="keyword">using </span>result_t = <span class="keyword">typename</span> wistd::__invoke_of&lt;TCall...&gt;::type;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            RETURN_IF_FAILED(details::call_adapter&lt;result_t&gt;::call(wistd::forward&lt;TCall&gt;(args)...));</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">return</span> S_OK;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        RpcExcept(RpcExceptionFilter(RpcExceptionCode()))</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            RETURN_HR(details::map_rpc_exception(RpcExceptionCode()));</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        }</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        RpcEndExcept</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="foldopen" id="foldopen00120" data-start="{" data-end="}">
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="namespacewil.html#af40b8cfa7855d6630d4b9721cf9e4449">  120</a></span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> TResult, <span class="keyword">typename</span>... TCall&gt; HRESULT <a class="code hl_function" href="namespacewil.html#af40b8cfa7855d6630d4b9721cf9e4449">invoke_rpc_result_nothrow</a>(TResult&amp; result, TCall&amp;&amp;... args) <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        RpcTryExcept</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            result = wistd::invoke(wistd::forward&lt;TCall&gt;(args)...);</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            <span class="keywordflow">return</span> S_OK;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        }</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        RpcExcept(RpcExceptionFilter(RpcExceptionCode()))</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        {</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            RETURN_HR(details::map_rpc_exception(RpcExceptionCode()));</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        }</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        RpcEndExcept</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    }</div>
+</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keyword">namespace </span>details</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    {</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="comment">// Provides an adapter around calling the context-handle-close method on an</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="comment">// RPC interface, which itself is an RPC call.</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        <span class="keyword">template</span>&lt;<span class="keyword">typename</span> TStorage, <span class="keyword">typename</span> close_fn_t, close_fn_t close_fn&gt;</div>
+<div class="foldopen" id="foldopen00139" data-start="{" data-end="};">
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="structwil_1_1details_1_1rpc__closer__t.html">  139</a></span>        <span class="keyword">struct </span><a class="code hl_struct" href="structwil_1_1details_1_1rpc__closer__t.html">rpc_closer_t</a></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        {</div>
+<div class="foldopen" id="foldopen00141" data-start="{" data-end="}">
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="structwil_1_1details_1_1rpc__closer__t.html#aa062633df5710bfb572e0cbdd2ac9c8c">  141</a></span>            <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structwil_1_1details_1_1rpc__closer__t.html#aa062633df5710bfb572e0cbdd2ac9c8c">Close</a>(TStorage arg) <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            {</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>                LOG_IF_FAILED(<a class="code hl_function" href="namespacewil.html#a664adf37d2f320b1b31fe467b54ddb38">invoke_rpc_nothrow</a>(close_fn, &amp;arg));</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>            }</div>
+</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        };</div>
+</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    }</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> TContext, <span class="keyword">typename</span> close_fn_t, close_fn_t close_fn&gt;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="namespacewil.html#a153c5a7e7cce048d767a0f12d5238193">  169</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="namespacewil.html#a153c5a7e7cce048d767a0f12d5238193">unique_rpc_context_handle</a> = <a class="code hl_typedef" href="namespacewil.html#abb98ea4ebdb876c95c842ea58e7b4429">unique_any</a>&lt;TContext, <span class="keyword">decltype</span>(&amp;<a class="code hl_function" href="structwil_1_1details_1_1rpc__closer__t.html#aa062633df5710bfb572e0cbdd2ac9c8c">details::rpc_closer_t&lt;TContext, close_fn_t, close_fn&gt;::Close</a>), <a class="code hl_function" href="structwil_1_1details_1_1rpc__closer__t.html#aa062633df5710bfb572e0cbdd2ac9c8c">details::rpc_closer_t&lt;TContext, close_fn_t, close_fn&gt;::Close</a>&gt;;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="preprocessor">#ifdef WIL_ENABLE_EXCEPTIONS</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... TCall&gt; <span class="keywordtype">void</span> invoke_rpc(TCall&amp;&amp; ... args)</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    {</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        THROW_IF_FAILED(<a class="code hl_function" href="namespacewil.html#a664adf37d2f320b1b31fe467b54ddb38">invoke_rpc_nothrow</a>(wistd::forward&lt;TCall&gt;(args)...));</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    }</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span></div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... TCall&gt; <span class="keyword">auto</span> invoke_rpc_result(TCall&amp;&amp; ... args)</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    {</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <span class="keyword">using </span>result_t = <span class="keyword">typename</span> wistd::__invoke_of&lt;TCall...&gt;::type;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        result_t result{};</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        THROW_IF_FAILED(<a class="code hl_function" href="namespacewil.html#af40b8cfa7855d6630d4b9721cf9e4449">invoke_rpc_result_nothrow</a>(result, wistd::forward&lt;TCall&gt;(args)...));</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    }</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>}</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="abuild_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h_html"><div class="ttname"><a href="build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h.html">resource.h</a></div></div>
+<div class="ttc" id="acommon_8h_html_ae3101ed4913f71a2b7c4cea446d778bc"><div class="ttname"><a href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div><div class="ttdeci">#define WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> common.h:246</div></div>
+<div class="ttc" id="acppwinrt_8h_html_a1d70f717c61bf0b3eb27a9bf628a9355"><div class="ttname"><a href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a></div><div class="ttdeci">void(__stdcall *winrt_throw_hresult_handler)(uint32_t</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html"><div class="ttname"><a href="namespacewil_1_1details.html">wil::details</a></div><div class="ttdef"><b>Definicja</b> com.h:1780</div></div>
+<div class="ttc" id="anamespacewil_html"><div class="ttname"><a href="namespacewil.html">wil</a></div><div class="ttdef"><b>Definicja</b> com.h:36</div></div>
+<div class="ttc" id="anamespacewil_html_a153c5a7e7cce048d767a0f12d5238193"><div class="ttname"><a href="namespacewil.html#a153c5a7e7cce048d767a0f12d5238193">wil::unique_rpc_context_handle</a></div><div class="ttdeci">unique_any&lt; TContext, decltype(&amp;details::rpc_closer_t&lt; TContext, close_fn_t, close_fn &gt;::Close), details::rpc_closer_t&lt; TContext, close_fn_t, close_fn &gt;::Close &gt; unique_rpc_context_handle</div><div class="ttdef"><b>Definicja</b> rpc_helpers.h:169</div></div>
+<div class="ttc" id="anamespacewil_html_a664adf37d2f320b1b31fe467b54ddb38"><div class="ttname"><a href="namespacewil.html#a664adf37d2f320b1b31fe467b54ddb38">wil::invoke_rpc_nothrow</a></div><div class="ttdeci">HRESULT invoke_rpc_nothrow(TCall &amp;&amp;... args) WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> rpc_helpers.h:80</div></div>
+<div class="ttc" id="anamespacewil_html_abb98ea4ebdb876c95c842ea58e7b4429"><div class="ttname"><a href="namespacewil.html#abb98ea4ebdb876c95c842ea58e7b4429">wil::unique_any</a></div><div class="ttdeci">unique_any_t&lt; details::unique_storage&lt; details::resource_policy&lt; pointer, close_fn_t, close_fn, pointer_access, pointer_storage, invalid_t, invalid, pointer_invalid &gt; &gt; &gt; unique_any</div><div class="ttdef"><b>Definicja</b> resource.h:441</div></div>
+<div class="ttc" id="anamespacewil_html_af40b8cfa7855d6630d4b9721cf9e4449"><div class="ttname"><a href="namespacewil.html#af40b8cfa7855d6630d4b9721cf9e4449">wil::invoke_rpc_result_nothrow</a></div><div class="ttdeci">HRESULT invoke_rpc_result_nothrow(TResult &amp;result, TCall &amp;&amp;... args) WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> rpc_helpers.h:120</div></div>
+<div class="ttc" id="aresult_8h_html"><div class="ttname"><a href="result_8h.html">result.h</a></div></div>
+<div class="ttc" id="astructwil_1_1details_1_1rpc__closer__t_html"><div class="ttname"><a href="structwil_1_1details_1_1rpc__closer__t.html">wil::details::rpc_closer_t</a></div><div class="ttdef"><b>Definicja</b> rpc_helpers.h:140</div></div>
+<div class="ttc" id="astructwil_1_1details_1_1rpc__closer__t_html_aa062633df5710bfb572e0cbdd2ac9c8c"><div class="ttname"><a href="structwil_1_1details_1_1rpc__closer__t.html#aa062633df5710bfb572e0cbdd2ac9c8c">wil::details::rpc_closer_t::Close</a></div><div class="ttdeci">static void Close(TStorage arg) WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> rpc_helpers.h:141</div></div>
+<div class="ttc" id="awistd__functional_8h_html"><div class="ttname"><a href="wistd__functional_8h.html">wistd_functional.h</a></div></div>
+<div class="ttc" id="awistd__type__traits_8h_html"><div class="ttname"><a href="wistd__type__traits_8h.html">wistd_type_traits.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_b4215c49f8c219dcaeafab53151982b0.html">build</a></li><li class="navelem"><a href="dir_141d15ec1282fe3d2af18ff3d391ea5c.html">windows</a></li><li class="navelem"><a href="dir_736ca63bad218723bef57df1b943be4f.html">x64</a></li><li class="navelem"><a href="dir_63ee30e14b5a59c7f2b2667c4171b684.html">packages</a></li><li class="navelem"><a href="dir_f257c9e37607b9b6686fdb9bf652fe95.html">Microsoft.Windows.ImplementationLibrary</a></li><li class="navelem"><a href="dir_db00352d8ddd04073db4ec0099316f00.html">include</a></li><li class="navelem"><a href="dir_2460e4ee8518f21343078b535f02a3e4.html">wil</a></li><li class="navelem"><a href="rpc__helpers_8h.html">rpc_helpers.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

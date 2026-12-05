@@ -1,0 +1,319 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/nt_result_macros.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('nt__result__macros_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">nt_result_macros.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="nt__result__macros_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//*********************************************************</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">//</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">//    Copyright (c) Microsoft. All rights reserved.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">//    This code is licensed under the MIT License.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">//    THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//    ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//    TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//    PARTICULAR PURPOSE AND NONINFRINGEMENT.</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">//</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">//*********************************************************</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#ifndef __WIL_NT_RESULTMACROS_INCLUDED</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define __WIL_NT_RESULTMACROS_INCLUDED</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="result__macros_8h.html">result_macros.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">// Helpers for return macros</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="nt__result__macros_8h.html#a6f1138e75e4fdbb6f1b8dc98b933c6d2">   17</a></span><span class="preprocessor">#define __NT_RETURN_NTSTATUS(status, str)                    __WI_SUPPRESS_4127_S do { NTSTATUS __status = (status); if (FAILED_NTSTATUS(__status)) { __R_FN(Return_NtStatus)(__R_INFO(str) __status); } return __status; } while ((void)0, 0)</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="nt__result__macros_8h.html#aafc7547d02bb4d8e6bc1be49b4357c84">   18</a></span><span class="preprocessor">#define __NT_RETURN_NTSTATUS_MSG(status, str, fmt, ...)      __WI_SUPPRESS_4127_S do { NTSTATUS __status = (status); if (FAILED_NTSTATUS(__status)) { __R_FN(Return_NtStatusMsg)(__R_INFO(str) __status, fmt, ##__VA_ARGS__); } return __status; } while ((void)0, 0)</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">//*****************************************************************************</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">// Macros for returning failures as NTSTATUS</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">//*****************************************************************************</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">// Always returns a known result (NTSTATUS) - always logs failures</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="nt__result__macros_8h.html#a11d027c9520e4f1329e82aa1a76512f8">   25</a></span><span class="preprocessor">#define NT_RETURN_NTSTATUS(status)                              __NT_RETURN_NTSTATUS(wil::verify_ntstatus(status), #status)</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">// Always returns a known failure (NTSTATUS) - always logs a var-arg message on failure</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="nt__result__macros_8h.html#aa1917970ffcae1dfa31e31df3a1d0eda">   28</a></span><span class="preprocessor">#define NT_RETURN_NTSTATUS_MSG(status, fmt, ...)                __NT_RETURN_NTSTATUS_MSG(wil::verify_ntstatus(status), #status, fmt, ##__VA_ARGS__)</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">// Conditionally returns failures (NTSTATUS) - always logs failures</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="nt__result__macros_8h.html#a831c168ede22cb22bcb00a5da08b8330">   31</a></span><span class="preprocessor">#define NT_RETURN_IF_NTSTATUS_FAILED(status)                    __WI_SUPPRESS_4127_S do { const auto __statusRet = wil::verify_ntstatus(status); if (FAILED_NTSTATUS(__statusRet)) { __NT_RETURN_NTSTATUS(__statusRet, #status); }} __WI_SUPPRESS_4127_E while ((void)0, 0)</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">// Conditionally returns failures (NTSTATUS) - always logs a var-arg message on failure</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="nt__result__macros_8h.html#aefa9eaa9c6c90dd24ceb0fc44f1a02c5">   34</a></span><span class="preprocessor">#define NT_RETURN_IF_NTSTATUS_FAILED_MSG(status, fmt, ...)      __WI_SUPPRESS_4127_S do { const auto __statusRet = wil::verify_ntstatus(status); if (FAILED_NTSTATUS(__statusRet)) { __NT_RETURN_NTSTATUS_MSG(__statusRet, #status, fmt, ##__VA_ARGS__); }} __WI_SUPPRESS_4127_E while((void)0, 0)</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">//*****************************************************************************</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">// Macros to catch and convert exceptions on failure</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">//*****************************************************************************</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">// Use these macros *within* a catch (...) block to handle exceptions</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="nt__result__macros_8h.html#a8ab8fcb69bdb11c814244003b59c3d56">   41</a></span><span class="preprocessor">#define NT_RETURN_CAUGHT_EXCEPTION()                            return __R_FN(Nt_Return_CaughtException)(__R_INFO_ONLY(nullptr))</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="nt__result__macros_8h.html#a0b8634c7594db90bab165289bbd95dcf">   42</a></span><span class="preprocessor">#define NT_RETURN_CAUGHT_EXCEPTION_MSG(fmt, ...)                return __R_FN(Nt_Return_CaughtExceptionMsg)(__R_INFO(nullptr) fmt, ##__VA_ARGS__)</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">// Use these macros in place of a catch block to handle exceptions</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="nt__result__macros_8h.html#af6b7cc38da5f63fbc681f8abffc1d507">   45</a></span><span class="preprocessor">#define NT_CATCH_RETURN()                                       catch (...) { NT_RETURN_CAUGHT_EXCEPTION(); }</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="nt__result__macros_8h.html#a55aacbc7230a56e066283b68a7a510c8">   46</a></span><span class="preprocessor">#define NT_CATCH_RETURN_MSG(fmt, ...)                           catch (...) { NT_RETURN_CAUGHT_EXCEPTION_MSG(fmt, ##__VA_ARGS__); }</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacewil.html">wil</a></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>{</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="comment">//*****************************************************************************</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="comment">// Public Helpers that catch -- mostly only enabled when exceptions are enabled</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="comment">//*****************************************************************************</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="comment">// StatusFromCaughtException is a function that is meant to be called from within a catch(...) block.  Internally</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="comment">// it re-throws and catches the exception to convert it to an NTSTATUS.  If an exception is of an unrecognized type</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="comment">// the function will fail fast.</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="comment">// try</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="comment">// {</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="comment">//     // Code</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="comment">// }</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="comment">// catch (...)</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="comment">// {</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="comment">//     status = wil::StatusFromCaughtException();</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="comment">// }</span></div>
+<div class="foldopen" id="foldopen00067" data-start="{" data-end="}">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="namespacewil.html#ad6f4cf428df5e45eda3a42bf32ca40cd">   67</a></span>    <a class="code hl_function" href="namespacewil.html#ad6f4cf428df5e45eda3a42bf32ca40cd">_Always_</a>(_Post_satisfies_(<span class="keywordflow">return</span> &lt; 0))</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <a class="code hl_function" href="namespacewil.html#a3fefb4f4cb65b82749009b7f4d54196b">__declspec</a>(noinline) inline NTSTATUS StatusFromCaughtException() <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordtype">bool</span> isNormalized = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        NTSTATUS status = STATUS_SUCCESS;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">if</span> (details::g_pfnResultFromCaughtExceptionInternal)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            status = details::g_pfnResultFromCaughtExceptionInternal(<span class="keyword">nullptr</span>, 0, &amp;isNormalized).status;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        }</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keywordflow">if</span> (FAILED_NTSTATUS(status))</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            <span class="keywordflow">return</span> status;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="comment">// Caller bug: an unknown exception was thrown</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        __WIL_PRIVATE_FAIL_FAST_HR_IF(__HRESULT_FROM_WIN32(ERROR_UNHANDLED_EXCEPTION), g_fResultFailFastUnknownExceptions);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">return</span> wil::details::HrToNtStatus(__HRESULT_FROM_WIN32(ERROR_UNHANDLED_EXCEPTION));</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keyword">namespace </span>details</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keyword">template</span>&lt;FailureType&gt;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a2a8857414041705f6a1c101efbdf4d28">   89</a></span>        <a class="code hl_function" href="namespacewil_1_1details.html#a2a8857414041705f6a1c101efbdf4d28">__declspec</a>(noinline) <span class="keyword">inline</span> NTSTATUS ReportStatus_CaughtException(__R_FN_PARAMS_FULL, SupportedExceptions <a class="code hl_variable" href="namespacewil_1_1details.html#a931f2bd2ef7bf56e54ebfb9f63df05d8">supported</a> = SupportedExceptions::Default);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keyword">template</span>&lt;FailureType&gt;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">   91</a></span>        <a class="code hl_function" href="namespacewil_1_1details.html#a2a8857414041705f6a1c101efbdf4d28">__declspec</a>(noinline) <span class="keyword">inline</span> NTSTATUS ReportStatus_CaughtExceptionMsg(__R_FN_PARAMS_FULL, _Printf_format_string_ PCSTR <a class="code hl_variable" href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">formatString</a>, va_list <a class="code hl_variable" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">argList</a>);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="namespacewil_1_1details_1_1_____r___n_s___n_a_m_e.html">   93</a></span>        <span class="keyword">namespace </span><a class="code hl_namespace" href="namespacewil_1_1details_1_1_____r___n_s___n_a_m_e.html">__R_NS_NAME</a></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="preprocessor">#ifdef WIL_ENABLE_EXCEPTIONS</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            __R_DIRECT_METHOD(NTSTATUS, Nt_Return_CaughtException)(__R_DIRECT_FN_PARAMS_ONLY) <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>                __R_FN_LOCALS;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>                <span class="keywordflow">return</span> wil::details::ReportStatus_CaughtException&lt;FailureType::Return&gt;(__R_DIRECT_FN_CALL_ONLY);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            __R_DIRECT_METHOD(NTSTATUS, Nt_Return_CaughtExceptionMsg)(__R_DIRECT_FN_PARAMS _Printf_format_string_ PCSTR <a class="code hl_variable" href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">formatString</a>, ...) <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>                va_list <a class="code hl_variable" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">argList</a>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>                va_start(<a class="code hl_variable" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">argList</a>, <a class="code hl_variable" href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">formatString</a>);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>                __R_FN_LOCALS;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                <span class="keywordflow">return</span> wil::details::ReportStatus_CaughtExceptionMsg&lt;FailureType::Return&gt;(__R_DIRECT_FN_CALL <a class="code hl_variable" href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">formatString</a>, <a class="code hl_variable" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">argList</a>);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        }</div>
+</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keyword">template</span>&lt;FailureType T&gt;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <a class="code hl_function" href="namespacewil_1_1details.html#a2a8857414041705f6a1c101efbdf4d28">__declspec</a>(noinline) <span class="keyword">inline</span> NTSTATUS ReportStatus_CaughtException(__R_FN_PARAMS_FULL, SupportedExceptions <a class="code hl_variable" href="namespacewil_1_1details.html#a931f2bd2ef7bf56e54ebfb9f63df05d8">supported</a>)</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            <span class="keywordtype">wchar_t</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>[2048];</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">  116</a></span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>[0] = L<span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a65441bd0c8c46ad01de42a9d5c811df3">  117</a></span>            <span class="keywordflow">return</span> <a class="code hl_function" href="namespacewil_1_1details.html#a65441bd0c8c46ad01de42a9d5c811df3">ReportFailure_CaughtExceptionCommon&lt;T&gt;</a>(__R_FN_CALL_FULL, <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), <a class="code hl_variable" href="namespacewil_1_1details.html#a931f2bd2ef7bf56e54ebfb9f63df05d8">supported</a>).status;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        }</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keyword">template</span>&lt;&gt;</div>
+<div class="foldopen" id="foldopen00121" data-start="{" data-end="}">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#af56bc5f38f0f8e7998c122e21db5b58e">  121</a></span>        <a class="code hl_function" href="namespacewil_1_1details.html#a2a8857414041705f6a1c101efbdf4d28">__declspec</a>(noinline) <span class="keyword">inline</span> NTSTATUS ReportStatus_CaughtException&lt;FailureType::FailFast&gt;(__R_FN_PARAMS_FULL, SupportedExceptions <a class="code hl_variable" href="namespacewil_1_1details.html#a931f2bd2ef7bf56e54ebfb9f63df05d8">supported</a>)</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>            <span class="keywordtype">wchar_t</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>[2048];</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>[0] = L<span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            RESULT_NORETURN_RESULT(ReportFailure_CaughtExceptionCommon&lt;FailureType::FailFast&gt;(__R_FN_CALL_FULL, <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), <a class="code hl_variable" href="namespacewil_1_1details.html#a931f2bd2ef7bf56e54ebfb9f63df05d8">supported</a>).status);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        }</div>
+</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keyword">template</span>&lt;&gt;</div>
+<div class="foldopen" id="foldopen00129" data-start="{" data-end="}">
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#af56bc5f38f0f8e7998c122e21db5b58e">  129</a></span>        <a class="code hl_function" href="namespacewil_1_1details.html#a2a8857414041705f6a1c101efbdf4d28">__declspec</a>(noinline) <span class="keyword">inline</span> NTSTATUS ReportStatus_CaughtException&lt;FailureType::Exception&gt;(__R_FN_PARAMS_FULL, SupportedExceptions <a class="code hl_variable" href="namespacewil_1_1details.html#a931f2bd2ef7bf56e54ebfb9f63df05d8">supported</a>)</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        {</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            <span class="keywordtype">wchar_t</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>[2048];</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>[0] = L<span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>            RESULT_NORETURN_RESULT(ReportFailure_CaughtExceptionCommon&lt;FailureType::Exception&gt;(__R_FN_CALL_FULL, <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), <a class="code hl_variable" href="namespacewil_1_1details.html#a931f2bd2ef7bf56e54ebfb9f63df05d8">supported</a>).status);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        }</div>
+</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keyword">template</span>&lt;FailureType T&gt;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <a class="code hl_function" href="namespacewil.html#a3fefb4f4cb65b82749009b7f4d54196b">__declspec</a>(noinline) <span class="keyword">inline</span> NTSTATUS ReportStatus_CaughtExceptionMsg(__R_FN_PARAMS_FULL, _Printf_format_string_ PCSTR <a class="code hl_variable" href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">formatString</a>, va_list <a class="code hl_variable" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">argList</a>)</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        {</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>            <span class="comment">// Pre-populate the buffer with our message, the exception message will be added to it...</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>            <span class="keywordtype">wchar_t</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>[2048];</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a3523d061a39327311703b3bcdd8a365e">  141</a></span>            <a class="code hl_function" href="namespacewil_1_1details.html#a3523d061a39327311703b3bcdd8a365e">PrintLoggingMessage</a>(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), <a class="code hl_variable" href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">formatString</a>, <a class="code hl_variable" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">argList</a>);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a20828e563047d08b621ddfe906c94233">  142</a></span>            <a class="code hl_function" href="namespacewil_1_1details.html#a20828e563047d08b621ddfe906c94233">StringCchCatW</a>(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), L<span class="stringliteral">&quot; -- &quot;</span>);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a5c4628646b6aaf355bc2b5cd54c3ff1f">  143</a></span>            <span class="keywordflow">return</span> <a class="code hl_function" href="namespacewil_1_1details.html#a65441bd0c8c46ad01de42a9d5c811df3">ReportFailure_CaughtExceptionCommon&lt;T&gt;</a>(__R_FN_CALL_FULL, <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), SupportedExceptions::Default).status;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <span class="keyword">template</span>&lt;&gt;</div>
+<div class="foldopen" id="foldopen00147" data-start="{" data-end="}">
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a7daad9ac9e95b1bfb4832b6231bed017">  147</a></span>        <a class="code hl_function" href="namespacewil_1_1details.html#a2a8857414041705f6a1c101efbdf4d28">__declspec</a>(noinline) <span class="keyword">inline</span> NTSTATUS ReportStatus_CaughtExceptionMsg&lt;FailureType::FailFast&gt;(__R_FN_PARAMS_FULL, _Printf_format_string_ PCSTR <a class="code hl_variable" href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">formatString</a>, va_list <a class="code hl_variable" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">argList</a>)</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        {</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            <span class="comment">// Pre-populate the buffer with our message, the exception message will be added to it...</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>            <span class="keywordtype">wchar_t</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>[2048];</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>            <a class="code hl_function" href="namespacewil_1_1details.html#a3523d061a39327311703b3bcdd8a365e">PrintLoggingMessage</a>(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), <a class="code hl_variable" href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">formatString</a>, <a class="code hl_variable" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">argList</a>);</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>            <a class="code hl_function" href="namespacewil_1_1details.html#a20828e563047d08b621ddfe906c94233">StringCchCatW</a>(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), L<span class="stringliteral">&quot; -- &quot;</span>);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>            RESULT_NORETURN_RESULT(ReportFailure_CaughtExceptionCommon&lt;FailureType::FailFast&gt;(__R_FN_CALL_FULL, <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), SupportedExceptions::Default).status);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        }</div>
+</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keyword">template</span>&lt;&gt;</div>
+<div class="foldopen" id="foldopen00157" data-start="{" data-end="}">
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a7daad9ac9e95b1bfb4832b6231bed017">  157</a></span>        <a class="code hl_function" href="namespacewil_1_1details.html#a2a8857414041705f6a1c101efbdf4d28">__declspec</a>(noinline) <span class="keyword">inline</span> NTSTATUS ReportStatus_CaughtExceptionMsg&lt;FailureType::Exception&gt;(__R_FN_PARAMS_FULL, _Printf_format_string_ PCSTR <a class="code hl_variable" href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">formatString</a>, va_list <a class="code hl_variable" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">argList</a>)</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        {</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            <span class="comment">// Pre-populate the buffer with our message, the exception message will be added to it...</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            <span class="keywordtype">wchar_t</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>[2048];</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            <a class="code hl_function" href="namespacewil_1_1details.html#a3523d061a39327311703b3bcdd8a365e">PrintLoggingMessage</a>(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), <a class="code hl_variable" href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">formatString</a>, <a class="code hl_variable" href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">argList</a>);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            <a class="code hl_function" href="namespacewil_1_1details.html#a20828e563047d08b621ddfe906c94233">StringCchCatW</a>(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), L<span class="stringliteral">&quot; -- &quot;</span>);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            RESULT_NORETURN_RESULT(ReportFailure_CaughtExceptionCommon&lt;FailureType::Exception&gt;(__R_FN_CALL_FULL, <a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>, ARRAYSIZE(<a class="code hl_variable" href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">message</a>), SupportedExceptions::Default).status);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        }</div>
+</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    }</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>}</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="preprocessor">#endif </span><span class="comment">// __WIL_NT_RESULTMACROS_INCLUDED</span></div>
+<div class="ttc" id="acommon_8h_html_ae3101ed4913f71a2b7c4cea446d778bc"><div class="ttname"><a href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div><div class="ttdeci">#define WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> common.h:246</div></div>
+<div class="ttc" id="anamespacewil_1_1details_1_1_____r___n_s___n_a_m_e_html"><div class="ttname"><a href="namespacewil_1_1details_1_1_____r___n_s___n_a_m_e.html">wil::details::__R_NS_NAME</a></div><div class="ttdef"><b>Definicja</b> nt_result_macros.h:94</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a20828e563047d08b621ddfe906c94233"><div class="ttname"><a href="namespacewil_1_1details.html#a20828e563047d08b621ddfe906c94233">wil::details::StringCchCatW</a></div><div class="ttdeci">StringCchCatW(message, ARRAYSIZE(message), L&quot; -- &quot;)</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a2a8857414041705f6a1c101efbdf4d28"><div class="ttname"><a href="namespacewil_1_1details.html#a2a8857414041705f6a1c101efbdf4d28">wil::details::__declspec</a></div><div class="ttdeci">__declspec(noinline) inline NTSTATUS ReportStatus_CaughtException(__R_FN_PARAMS_FULL</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a3523d061a39327311703b3bcdd8a365e"><div class="ttname"><a href="namespacewil_1_1details.html#a3523d061a39327311703b3bcdd8a365e">wil::details::PrintLoggingMessage</a></div><div class="ttdeci">PrintLoggingMessage(message, ARRAYSIZE(message), formatString, argList)</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a51bbb8116c7e3b39609cfa8a5679f49a"><div class="ttname"><a href="namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a">wil::details::message</a></div><div class="ttdeci">message[0]</div><div class="ttdef"><b>Definicja</b> nt_result_macros.h:116</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a65441bd0c8c46ad01de42a9d5c811df3"><div class="ttname"><a href="namespacewil_1_1details.html#a65441bd0c8c46ad01de42a9d5c811df3">wil::details::ReportFailure_CaughtExceptionCommon&lt; T &gt;</a></div><div class="ttdeci">return ReportFailure_CaughtExceptionCommon&lt; T &gt;(__R_FN_CALL_FULL, message, ARRAYSIZE(message), supported).status</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a6ee31cd9eea14ac6292d3d77433d61a5"><div class="ttname"><a href="namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5">wil::details::formatString</a></div><div class="ttdeci">_Printf_format_string_ PCSTR formatString</div><div class="ttdef"><b>Definicja</b> nt_result_macros.h:91</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a77aae3e63fe0a7bf848334ab37e01d44"><div class="ttname"><a href="namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44">wil::details::argList</a></div><div class="ttdeci">_Printf_format_string_ PCSTR va_list argList</div><div class="ttdef"><b>Definicja</b> nt_result_macros.h:91</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a931f2bd2ef7bf56e54ebfb9f63df05d8"><div class="ttname"><a href="namespacewil_1_1details.html#a931f2bd2ef7bf56e54ebfb9f63df05d8">wil::details::supported</a></div><div class="ttdeci">SupportedExceptions supported</div><div class="ttdef"><b>Definicja</b> nt_result_macros.h:89</div></div>
+<div class="ttc" id="anamespacewil_html"><div class="ttname"><a href="namespacewil.html">wil</a></div><div class="ttdef"><b>Definicja</b> com.h:36</div></div>
+<div class="ttc" id="anamespacewil_html_a3fefb4f4cb65b82749009b7f4d54196b"><div class="ttname"><a href="namespacewil.html#a3fefb4f4cb65b82749009b7f4d54196b">wil::__declspec</a></div><div class="ttdeci">__declspec(noinline) bool GetCaughtExceptionError(_Inout_ wil</div><div class="ttdef"><b>Definicja</b> result.h:790</div></div>
+<div class="ttc" id="anamespacewil_html_ad6f4cf428df5e45eda3a42bf32ca40cd"><div class="ttname"><a href="namespacewil.html#ad6f4cf428df5e45eda3a42bf32ca40cd">wil::_Always_</a></div><div class="ttdeci">_Always_(_Post_satisfies_(return&lt; 0)) __declspec(noinline) inline NTSTATUS StatusFromCaughtException() WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> nt_result_macros.h:67</div></div>
+<div class="ttc" id="aresult__macros_8h_html"><div class="ttname"><a href="result__macros_8h.html">result_macros.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_b4215c49f8c219dcaeafab53151982b0.html">build</a></li><li class="navelem"><a href="dir_141d15ec1282fe3d2af18ff3d391ea5c.html">windows</a></li><li class="navelem"><a href="dir_736ca63bad218723bef57df1b943be4f.html">x64</a></li><li class="navelem"><a href="dir_63ee30e14b5a59c7f2b2667c4171b684.html">packages</a></li><li class="navelem"><a href="dir_f257c9e37607b9b6686fdb9bf652fe95.html">Microsoft.Windows.ImplementationLibrary</a></li><li class="navelem"><a href="dir_db00352d8ddd04073db4ec0099316f00.html">include</a></li><li class="navelem"><a href="dir_2460e4ee8518f21343078b535f02a3e4.html">wil</a></li><li class="navelem"><a href="nt__result__macros_8h.html">nt_result_macros.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

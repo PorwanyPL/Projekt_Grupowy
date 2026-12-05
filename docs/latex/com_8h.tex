@@ -1,0 +1,254 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+com.h}
+\hypertarget{com_8h}{}\label{com_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/com.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/com.h}}
+{\ttfamily \+\#include $<$Weak\+Reference.\+h$>$}\newline
+{\ttfamily \+\#include $<$combaseapi.\+h$>$}\newline
+{\ttfamily \+\#include "{}result.\+h"{}}\newline
+{\ttfamily \+\#include "{}resource.\+h"{}}\newline
+Wykres zależności załączania dla com.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{com_8h__incl}
+\end{center}
+\end{figure}
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{com_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t$<$ T, err\+\_\+policy $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1details}{wil::\+details}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje typów}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T$>$ }\\using \doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::\+com\+\_\+ptr\+\_\+nothrow}} = \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}}$<$T, err\+\_\+returncode\+\_\+policy$>$
+\begin{DoxyCompactList}\small\item\em COM pointer, errors return error codes (see \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} for details). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\using \doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{wil::\+com\+\_\+ptr\+\_\+failfast}} = \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}}$<$T, err\+\_\+failfast\+\_\+policy$>$
+\begin{DoxyCompactList}\small\item\em COM pointer, errors fail-\/fast (see \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} for details). \end{DoxyCompactList}\item 
+using \doxymbox{\hyperlink{namespacewil_ad34cb3f0f9abb774cebc510ae50b86aa}{wil::\+com\+\_\+agile\+\_\+ref\+\_\+nothrow}} = \doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{com\+\_\+ptr\+\_\+nothrow}}$<$IAgile\+Reference$>$
+\begin{DoxyCompactList}\small\item\em Agile reference to a COM interface, errors return error codes (see \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} and \doxylink{namespacewil_a19a22a3a18b1c737bd2aa68c7329dc5a}{com\+\_\+agile\+\_\+query\+\_\+nothrow} for details). \end{DoxyCompactList}\item 
+using \doxymbox{\hyperlink{namespacewil_a86d46c62f3a312aba9555e6677ea9e55}{wil::\+com\+\_\+agile\+\_\+ref\+\_\+failfast}} = \doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{com\+\_\+ptr\+\_\+failfast}}$<$IAgile\+Reference$>$
+\begin{DoxyCompactList}\small\item\em Agile reference to a COM interface, errors fail fast (see \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} and \doxylink{namespacewil_a9417e3f32c2a188f10236526e888baaa}{com\+\_\+agile\+\_\+query\+\_\+failfast} for details). \end{DoxyCompactList}\item 
+using \doxymbox{\hyperlink{namespacewil_a09379b22cb82c55cb1e8feb4bdb3006e}{wil::\+com\+\_\+weak\+\_\+ref\+\_\+nothrow}} = \doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{com\+\_\+ptr\+\_\+nothrow}}$<$IWeak\+Reference$>$
+\begin{DoxyCompactList}\small\item\em Weak reference to a COM interface, errors return error codes (see \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} and \doxylink{namespacewil_a9ed68771d53948829215af530e608530}{com\+\_\+weak\+\_\+query\+\_\+nothrow} for details). \end{DoxyCompactList}\item 
+using \doxymbox{\hyperlink{namespacewil_a43575d91cecf6112cd57e05feb7d6ba0}{wil::\+com\+\_\+weak\+\_\+ref\+\_\+failfast}} = \doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{com\+\_\+ptr\+\_\+failfast}}$<$IWeak\+Reference$>$
+\begin{DoxyCompactList}\small\item\em Weak reference to a COM interface, errors fail fast (see \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} and \doxylink{namespacewil_a68d835f34207d71d2c2ad48f66a67b01}{com\+\_\+weak\+\_\+query\+\_\+failfast} for details). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T, typename Err\+Left, typename Err\+Right$>$ }\\\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespacewil_a0eaddd4cdc0fff801ec8077a0fd5094b}{wil::\+swap}} (\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}}$<$ T, Err\+Left $>$ \&left, \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}}$<$ T, Err\+Right $>$ \&right) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename T, typename Err$>$ }\\\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespacewil_a0e635c62f506e85b9e9b723a5be09770}{wil::\+swap}} (\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}}$<$ T, Err $>$ \&left, \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}}$<$ T, Err $>$ \&right) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Swaps the given com pointers that have the same error handling. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename TLeft, typename Err\+Left, typename TRight, typename Err\+Right$>$ }\\bool \doxymbox{\hyperlink{namespacewil_a2839fe400cd2ef73e31ac02a0a42e2c8}{wil::\+operator==}} (const \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}}$<$ TLeft, Err\+Left $>$ \&left, const \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}}$<$ TRight, Err\+Right $>$ \&right) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename T$>$ }\\T \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{namespacewil_a6fe418aa174a69958d5c052e0957ad32}{wil::\+com\+\_\+raw\+\_\+ptr}} (T \texorpdfstring{$\ast$}{*}ptr)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{com\+\_\+ptr\+\_\+nothrow}}$<$ T $>$ \doxymbox{\hyperlink{namespacewil_a1c097dba248bfe69607a583d4778a0ba}{wil::\+make\+\_\+com\+\_\+ptr\+\_\+nothrow}} (T \texorpdfstring{$\ast$}{*}p)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{com\+\_\+ptr\+\_\+failfast}}$<$ T $>$ \doxymbox{\hyperlink{namespacewil_a410b0271fd4ae5be5329a66864da849f}{wil::\+make\+\_\+com\+\_\+ptr\+\_\+failfast}} (T \texorpdfstring{$\ast$}{*}p)
+\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_1_1details_aa0db81587e4c910bd7b16a2972b6ac75}{wil::\+details::\+\+Get\+Weak\+Reference}} (T \texorpdfstring{$\ast$}{*}ptr, \+\_\+\+COM\+\_\+\+Outptr\_ IWeak\+Reference \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}weak\+Reference)
+\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ Stand-\/alone query helpers}\par
+{\em 
+\begin{DoxyItemize}
+\item Source pointer can be raw interface pointer, any wil com\+\_\+ptr, or WRL Com\+Ptr
+\item Retrieves the requested interface
+\item AV if the source pointer is null
+\item Produce an error if the requested interface is unsupported
+\end{DoxyItemize}
+
+See page\+\_\+query for more information }\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename U, typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{com\+\_\+ptr\+\_\+failfast}}$<$ U $>$ \doxymbox{\hyperlink{namespacewil_a18c14a24a774e9c5fd66526b443e4687}{wil::\+com\+\_\+query\+\_\+failfast}} (T \&\&ptr\+Source)
+\item 
+{\footnotesize template$<$typename U, typename T$>$ }\\\+\_\+\+Success\+\_\+true\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespacewil_ad107bdfd62a34deef16e40004554e5bc}{wil::\+com\+\_\+query\+\_\+to\+\_\+failfast}} (T \&\&ptr\+Source, \+\_\+\+COM\+\_\+\+Outptr\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\item 
+{\footnotesize template$<$typename U, typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_aa262c027f105ab7e01eec625d1394b3d}{wil::\+com\+\_\+query\+\_\+to\+\_\+nothrow}} (T \&\&ptr\+Source, \+\_\+\+COM\+\_\+\+Outptr\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\+\_\+\+Success\+\_\+true\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespacewil_a9c364aefdce41981eb957318070a6732}{wil::\+com\+\_\+query\+\_\+to\+\_\+failfast}} (T \&\&ptr\+Source, REFIID riid, \+\_\+\+COM\+\_\+\+Outptr\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_ae91227757af20ed8e817ab8a4003b0c9}{wil::\+com\+\_\+query\+\_\+to\+\_\+nothrow}} (T \&\&ptr\+Source, REFIID riid, \+\_\+\+COM\+\_\+\+Outptr\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Stand-\/alone try query helpers}\par
+{\em 
+\begin{DoxyItemize}
+\item Source pointer can be raw interface pointer, any wil com\+\_\+ptr, or WRL Com\+Ptr
+\item Attempts to retrieves the requested interface
+\item AV if the source pointer is null
+\item Produce null if the requested interface is unsupported
+\item bool returns \textquotesingle{}true\textquotesingle{} when query was successful (non-\/null return result)
+\end{DoxyItemize}
+
+See page\+\_\+query for more information. }\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class U, typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{com\+\_\+ptr\+\_\+failfast}}$<$ U $>$ \doxymbox{\hyperlink{namespacewil_ad0993b49bd5442a91f3386844448dbed}{wil::\+try\+\_\+com\+\_\+query\+\_\+failfast}} (T \&\&ptr\+Source)
+\item 
+{\footnotesize template$<$class U, typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{com\+\_\+ptr\+\_\+nothrow}}$<$ U $>$ \doxymbox{\hyperlink{namespacewil_a8ff72d6befe21051ad8fc715967d445e}{wil::\+try\+\_\+com\+\_\+query\+\_\+nothrow}} (T \&\&ptr\+Source)
+\item 
+{\footnotesize template$<$typename U, typename T$>$ }\\\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{namespacewil_a2fa4aad71fbe7d872d3ecd4062b69088}{wil::\+try\+\_\+com\+\_\+query\+\_\+to}} (T \&\&ptr\+Source, \+\_\+\+COM\+\_\+\+Outptr\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{namespacewil_abfb981eee8e90dae6e6bb1d3e67ade60}{wil::\+try\+\_\+com\+\_\+query\+\_\+to}} (T \&\&ptr\+Source, REFIID riid, \+\_\+\+COM\+\_\+\+Outptr\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Stand-\/alone copy helpers}\par
+{\em 
+\begin{DoxyItemize}
+\item Source pointer can be raw interface pointer, any wil com\+\_\+ptr, or WRL Com\+Ptr
+\item Retrieves the requested interface
+\item Succeeds with null if the source pointer is null
+\item Produce an error if the requested interface is unsupported
+\end{DoxyItemize}
+
+See page\+\_\+query for more information }\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class U, typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{com\+\_\+ptr\+\_\+failfast}}$<$ U $>$ \doxymbox{\hyperlink{namespacewil_a51b83f4509fb755d9ae45e83ba225d7f}{wil::\+com\+\_\+copy\+\_\+failfast}} (T \&\&ptr\+Source)
+\item 
+{\footnotesize template$<$typename U, typename T$>$ }\\\+\_\+\+Success\+\_\+true\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespacewil_abef844aafd13781e4ca50ba64f82ca63}{wil::\+com\+\_\+copy\+\_\+to\+\_\+failfast}} (T \&\&ptr\+Source, \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\item 
+{\footnotesize template$<$typename U, typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_ae5b17b8b4b3e5d495b768c5c2f45e223}{wil::\+com\+\_\+copy\+\_\+to\+\_\+nothrow}} (T \&\&ptr\+Source, \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\+\_\+\+Success\+\_\+true\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespacewil_a9991b265dc2e488ad5d7df766c6093c5}{wil::\+com\+\_\+copy\+\_\+to\+\_\+failfast}} (T \&\&ptr\+Source, REFIID riid, \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a4f2db03cf7d617b4329435657fb2f81c}{wil::\+com\+\_\+copy\+\_\+to\+\_\+nothrow}} (T \&\&ptr\+Source, REFIID riid, \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Stand-\/alone try copy helpers}\par
+{\em 
+\begin{DoxyItemize}
+\item Source pointer can be raw interface pointer, any wil com\+\_\+ptr, or WRL Com\+Ptr
+\item Attempts to retrieves the requested interface
+\item Succeeds with null if the source pointer is null
+\item Produce null if the requested interface is unsupported
+\item bool returns \textquotesingle{}true\textquotesingle{} when query was successful (non-\/null return result)
+\end{DoxyItemize}
+
+See page\+\_\+query for more information. }\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class U, typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{com\+\_\+ptr\+\_\+failfast}}$<$ U $>$ \doxymbox{\hyperlink{namespacewil_a71b99b8dd416c5016e6979a2b84e933d}{wil::\+try\+\_\+com\+\_\+copy\+\_\+failfast}} (T \&\&ptr\+Source)
+\item 
+{\footnotesize template$<$class U, typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{com\+\_\+ptr\+\_\+nothrow}}$<$ U $>$ \doxymbox{\hyperlink{namespacewil_ac46454248c29035559c52a4f808d1063}{wil::\+try\+\_\+com\+\_\+copy\+\_\+nothrow}} (T \&\&ptr\+Source)
+\item 
+{\footnotesize template$<$typename U, typename T$>$ }\\\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{namespacewil_ab4a30e28675c0c84c9088a7ee1ed15d4}{wil::\+try\+\_\+com\+\_\+copy\+\_\+to}} (T \&\&ptr\+Source, \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{namespacewil_a1e0744771a5f312153b479a3caede103}{wil::\+try\+\_\+com\+\_\+copy\+\_\+to}} (T \&\&ptr\+Source, REFIID riid, \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Create agile reference helpers}\par
+{\em 
+\begin{DoxyItemize}
+\item Attempts to retrieve an agile reference to the requested interface (see \href{https://msdn.microsoft.com/en-us/library/dn269839.aspx}{\texttt{Ro\+Get\+Agile\+Reference}})
+\item Source pointer can be raw interface pointer, any wil com\+\_\+ptr, or WRL Com\+Ptr
+\item {\ttfamily query} methods AV if the source pointer is null
+\item {\ttfamily copy} methods succeed with null if the source pointer is null
+\item Accept optional \href{https://msdn.microsoft.com/en-us/library/dn269836.aspx}{\texttt{Agile\+Reference\+Options}}
+\end{DoxyItemize}
+
+See page\+\_\+query for more information on resolving an agile ref }\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_a86d46c62f3a312aba9555e6677ea9e55}{com\+\_\+agile\+\_\+ref\+\_\+failfast}} \doxymbox{\hyperlink{namespacewil_a9417e3f32c2a188f10236526e888baaa}{wil::\+com\+\_\+agile\+\_\+query\+\_\+failfast}} (T \&\&ptr\+Source, Agile\+Reference\+Options options=AGILEREFERENCE\+\_\+\+DEFAULT)
+\begin{DoxyCompactList}\small\item\em return a \doxylink{namespacewil_a86d46c62f3a312aba9555e6677ea9e55}{com\+\_\+agile\+\_\+ref\+\_\+failfast} representing the given source pointer (fail-\/fast on failure) \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a19a22a3a18b1c737bd2aa68c7329dc5a}{wil::\+com\+\_\+agile\+\_\+query\+\_\+nothrow}} (T \&\&ptr\+Source, \+\_\+\+COM\+\_\+\+Outptr\_ IAgile\+Reference \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result, Agile\+Reference\+Options options=AGILEREFERENCE\+\_\+\+DEFAULT)
+\begin{DoxyCompactList}\small\item\em return a \doxylink{namespacewil_ad34cb3f0f9abb774cebc510ae50b86aa}{com\+\_\+agile\+\_\+ref\+\_\+nothrow} representing the given source pointer (returns an HRESULT on failure) \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_a86d46c62f3a312aba9555e6677ea9e55}{com\+\_\+agile\+\_\+ref\+\_\+failfast}} \doxymbox{\hyperlink{namespacewil_a50a41d8b2e7e8601610875057792d421}{wil::\+com\+\_\+agile\+\_\+copy\+\_\+failfast}} (T \&\&ptr\+Source, Agile\+Reference\+Options options=AGILEREFERENCE\+\_\+\+DEFAULT)
+\begin{DoxyCompactList}\small\item\em return a \doxylink{namespacewil_a86d46c62f3a312aba9555e6677ea9e55}{com\+\_\+agile\+\_\+ref\+\_\+failfast} representing the given source pointer (fail-\/fast on failure, source maybe null) \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a18d03a97f641092660118b4ed3ff3264}{wil::\+com\+\_\+agile\+\_\+copy\+\_\+nothrow}} (T \&\&ptr\+Source, \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ IAgile\+Reference \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result, Agile\+Reference\+Options options=AGILEREFERENCE\+\_\+\+DEFAULT)
+\begin{DoxyCompactList}\small\item\em return an agile ref (com\+\_\+agile\+\_\+ref\+\_\+\+XXX or other representation) representing the given source pointer (return error on failure, source maybe null) \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Create weak reference helpers}
+
+\begin{DoxyItemize}
+\item Attempts to retrieve a weak reference to the requested interface (see WRL\textquotesingle{}s similar \href{https://msdn.microsoft.com/en-us/library/br244853.aspx}{\texttt{Weak\+Ref}})
+\item Source pointer can be raw interface pointer, any wil com\+\_\+ptr, or WRL Com\+Ptr
+\item {\ttfamily query} methods AV if the source pointer is null
+\item {\ttfamily copy} methods succeed with null if the source pointer is null
+\end{DoxyItemize}
+
+See page\+\_\+query for more information on resolving a weak ref \begin{DoxyCompactItemize}
+\item 
+enum class \doxymbox{\hyperlink{namespacewil_a51c8f0c889a7152cb8db6ddefa4b6444}{wil::\+empty\+\_\+string\+\_\+options}} \{ \doxymbox{\hyperlink{namespacewil_a51c8f0c889a7152cb8db6ddefa4b6444acb481641d3b2a581f8458c5f7316955a}{wil::\+returns\+\_\+null}}
+, \doxymbox{\hyperlink{namespacewil_a51c8f0c889a7152cb8db6ddefa4b6444ad7c083595923600fa9f566f491b333ec}{wil::\+returns\+\_\+empty}}
+ \}
+\begin{DoxyCompactList}\small\item\em Controls behavior when reading a zero-\/length string from a stream. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_a43575d91cecf6112cd57e05feb7d6ba0}{com\+\_\+weak\+\_\+ref\+\_\+failfast}} \doxymbox{\hyperlink{namespacewil_a68d835f34207d71d2c2ad48f66a67b01}{wil::\+com\+\_\+weak\+\_\+query\+\_\+failfast}} (T \&\&ptr\+Source)
+\begin{DoxyCompactList}\small\item\em return a \doxylink{namespacewil_a43575d91cecf6112cd57e05feb7d6ba0}{com\+\_\+weak\+\_\+ref\+\_\+failfast} representing the given source pointer (fail-\/fast on failure) \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a9ed68771d53948829215af530e608530}{wil::\+com\+\_\+weak\+\_\+query\+\_\+nothrow}} (T \&\&ptr\+Source, \+\_\+\+COM\+\_\+\+Outptr\_ IWeak\+Reference \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\begin{DoxyCompactList}\small\item\em return a \doxylink{namespacewil_a09379b22cb82c55cb1e8feb4bdb3006e}{com\+\_\+weak\+\_\+ref\+\_\+nothrow} representing the given source pointer (returns an HRESULT on failure) \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{namespacewil_a43575d91cecf6112cd57e05feb7d6ba0}{com\+\_\+weak\+\_\+ref\+\_\+failfast}} \doxymbox{\hyperlink{namespacewil_a15a0e8e2de879fe7cf9e31e335ede6bd}{wil::\+com\+\_\+weak\+\_\+copy\+\_\+failfast}} (T \&\&ptr\+Source)
+\begin{DoxyCompactList}\small\item\em return a \doxylink{namespacewil_a43575d91cecf6112cd57e05feb7d6ba0}{com\+\_\+weak\+\_\+ref\+\_\+failfast} representing the given source pointer (fail-\/fast on failure, source maybe null) \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a9d09da28af9df01d4eb3e294620b806e}{wil::\+com\+\_\+weak\+\_\+copy\+\_\+nothrow}} (T \&\&ptr\+Source, \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ IWeak\+Reference \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result)
+\begin{DoxyCompactList}\small\item\em return a \doxylink{namespacewil_a43575d91cecf6112cd57e05feb7d6ba0}{com\+\_\+weak\+\_\+ref\+\_\+failfast} representing the given source pointer (fail-\/fast on failure, source maybe null) \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\bool \doxymbox{\hyperlink{namespacewil_a135dbc8776781002b0081121ecc78dec}{wil::\+is\+\_\+agile}} (T \&\&ptr\+Source)
+\item 
+{\footnotesize template$<$typename Interface = IUnknown, typename error\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ Interface, error\+\_\+policy $>$ \doxymbox{\hyperlink{namespacewil_a676ceadaeca6453def275dc3db5ec156}{wil::\+\+Co\+Create\+Instance}} (REFCLSID rclsid, DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER)
+\item 
+{\footnotesize template$<$typename Class, typename Interface = IUnknown, typename error\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ Interface, error\+\_\+policy $>$ \doxymbox{\hyperlink{namespacewil_a12837f8a77c0848c6202c25d04306588}{wil::\+\+Co\+Create\+Instance}} (DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER)
+\item 
+{\footnotesize template$<$typename Interface = IUnknown$>$ }\\\doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{wil::\+com\+\_\+ptr\+\_\+failfast}}$<$ Interface $>$ \doxymbox{\hyperlink{namespacewil_a4eee916b169465e0a320bbef03a7f1da}{wil::\+\+Co\+Create\+Instance\+Fail\+Fast}} (REFCLSID rclsid, DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename Class, typename Interface = IUnknown$>$ }\\\doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{wil::\+com\+\_\+ptr\+\_\+failfast}}$<$ Interface $>$ \doxymbox{\hyperlink{namespacewil_aca9f60fe67edf8caf9d12387cfcd6a64}{wil::\+\+Co\+Create\+Instance\+Fail\+Fast}} (DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename Interface = IUnknown$>$ }\\\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::\+com\+\_\+ptr\+\_\+nothrow}}$<$ Interface $>$ \doxymbox{\hyperlink{namespacewil_a5a9c2103063f404b9d20573570cb2e01}{wil::\+\+Co\+Create\+Instance\+No\+Throw}} (REFCLSID rclsid, DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename Class, typename Interface = IUnknown$>$ }\\\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::\+com\+\_\+ptr\+\_\+nothrow}}$<$ Interface $>$ \doxymbox{\hyperlink{namespacewil_a99063af7a1f8ebb68f0f888119ec0902}{wil::\+\+Co\+Create\+Instance\+No\+Throw}} (DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename Interface = IClass\+Factory, typename error\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ Interface, error\+\_\+policy $>$ \doxymbox{\hyperlink{namespacewil_aab40432f5f91ebb0e6ab97f6a5462a8d}{wil::\+\+Co\+Get\+Class\+Object}} (REFCLSID rclsid, DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER)
+\item 
+{\footnotesize template$<$typename Class, typename Interface = IClass\+Factory, typename error\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ Interface, error\+\_\+policy $>$ \doxymbox{\hyperlink{namespacewil_a65b951e7a284b96795710c92edc61c9a}{wil::\+\+Co\+Get\+Class\+Object}} (DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER)
+\item 
+{\footnotesize template$<$typename Interface = IClass\+Factory$>$ }\\\doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{wil::\+com\+\_\+ptr\+\_\+failfast}}$<$ Interface $>$ \doxymbox{\hyperlink{namespacewil_aa81dd9322f9437957d0d39a619cb68fe}{wil::\+\+Co\+Get\+Class\+Object\+Fail\+Fast}} (REFCLSID rclsid, DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER)
+\item 
+{\footnotesize template$<$typename Class, typename Interface = IClass\+Factory$>$ }\\\doxymbox{\hyperlink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{wil::\+com\+\_\+ptr\+\_\+failfast}}$<$ Interface $>$ \doxymbox{\hyperlink{namespacewil_a97be3be29b836663371d2a331b55927c}{wil::\+\+Co\+Get\+Class\+Object\+Fail\+Fast}} (DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER)
+\item 
+{\footnotesize template$<$typename Interface = IClass\+Factory$>$ }\\\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::\+com\+\_\+ptr\+\_\+nothrow}}$<$ Interface $>$ \doxymbox{\hyperlink{namespacewil_a48c8d0c40445dd5eb2903f88784b337d}{wil::\+\+Co\+Get\+Class\+Object\+No\+Throw}} (REFCLSID rclsid, DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER)
+\item 
+{\footnotesize template$<$typename Class, typename Interface = IClass\+Factory$>$ }\\\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::\+com\+\_\+ptr\+\_\+nothrow}}$<$ Interface $>$ \doxymbox{\hyperlink{namespacewil_a869a22cf383c0163ca117491caab05cc}{wil::\+\+Co\+Get\+Class\+Object\+No\+Throw}} (DWORD dw\+Cls\+Context=CLSCTX\+\_\+\+INPROC\+\_\+\+SERVER)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_ae968e084af9759afabc3f3626282e8d1}{wil::\+stream\+\_\+read\+\_\+partial\+\_\+nothrow}} (\+\_\+\+In\_ ISequential\+Stream \texorpdfstring{$\ast$}{*}stream, \+\_\+\+Out\+\_\+writes\+\_\+bytes\+\_\+to\_(size, \texorpdfstring{$\ast$}{*}wrote) \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}data, unsigned long size, unsigned long \texorpdfstring{$\ast$}{*}wrote)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a8beca13b1fa6fe3771e831d4ca0a4a05}{wil::\+stream\+\_\+read\+\_\+nothrow}} (\+\_\+\+In\_ ISequential\+Stream \texorpdfstring{$\ast$}{*}stream, \+\_\+\+Out\+\_\+writes\+\_\+bytes\+\_\+all\_(size) \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}data, unsigned long size)
+\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a6330f732a328978cce126748fbf234e1}{wil::\+stream\+\_\+read\+\_\+nothrow}} (\+\_\+\+In\_ ISequential\+Stream \texorpdfstring{$\ast$}{*}stream, \+\_\+\+Out\_ T \texorpdfstring{$\ast$}{*}p\+Thing)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a734354a7fda3b84d3a706cbca152b2e7}{wil::\+stream\+\_\+write\+\_\+nothrow}} (\+\_\+\+In\_ ISequential\+Stream \texorpdfstring{$\ast$}{*}stream, \+\_\+\+In\+\_\+reads\+\_\+bytes\_(size) const \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}data, unsigned long size)
+\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_ab68b238b3332acf5880e4efc09beaaf4}{wil::\+stream\+\_\+write\+\_\+nothrow}} (\+\_\+\+In\_ ISequential\+Stream \texorpdfstring{$\ast$}{*}stream, const T \&thing)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_ad2544fb43ef91293aa79da9f03d77e3f}{wil::\+stream\+\_\+size\+\_\+nothrow}} (\+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}stream, \+\_\+\+Out\_ unsigned long long \texorpdfstring{$\ast$}{*}value)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_af7418834dc085586b9a073e9d4fef039}{wil::\+stream\+\_\+seek\+\_\+nothrow}} (\+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}stream, long long offset, unsigned long from, \+\_\+\+Out\+\_\+opt\_ unsigned long long \texorpdfstring{$\ast$}{*}value=nullptr)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a93f5983e2338a13535c25fee0d246834}{wil::\+stream\+\_\+set\+\_\+position\+\_\+nothrow}} (\+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}stream, unsigned long long offset, \+\_\+\+Out\+\_\+opt\_ unsigned long long \texorpdfstring{$\ast$}{*}value=nullptr)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a6945b7b2c72f8bb0105076ed9c7d869b}{wil::\+stream\+\_\+seek\+\_\+from\+\_\+current\+\_\+position\+\_\+nothrow}} (\+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}stream, long long amount, \+\_\+\+Out\+\_\+opt\_ unsigned long long \texorpdfstring{$\ast$}{*}value=nullptr)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a5ad46db4b23d8238143eee5124e48ab1}{wil::\+stream\+\_\+get\+\_\+position\+\_\+nothrow}} (\+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}stream, \+\_\+\+Out\_ unsigned long long \texorpdfstring{$\ast$}{*}position)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_ab7266199300adc495930c40e74673c7f}{wil::\+stream\+\_\+reset\+\_\+nothrow}} (\+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}stream)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a77bb948a2365a1361c860dce9ee38dbc}{wil::\+stream\+\_\+copy\+\_\+bytes\+\_\+nothrow}} (\+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}source, \+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}target, unsigned long long amount, \+\_\+\+Out\+\_\+opt\_ unsigned long long \texorpdfstring{$\ast$}{*}p\+Copied=nullptr)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_ac634a768a3d95a341126367756f1876e}{wil::\+stream\+\_\+copy\+\_\+all\+\_\+nothrow}} (\+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}source, \+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}target, \+\_\+\+Out\+\_\+opt\_ unsigned long long \texorpdfstring{$\ast$}{*}p\+Copied=nullptr)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a82dc30fd7ff85f1236122e355128af43}{wil::\+stream\+\_\+copy\+\_\+exact\+\_\+nothrow}} (\+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}source, \+\_\+\+In\_ IStream \texorpdfstring{$\ast$}{*}target, unsigned long long amount)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a04275ae669d7b7dc9855ca4e964e4c30}{wil::\+stream\+\_\+write\+\_\+string\+\_\+nothrow}} (\+\_\+\+In\_ ISequential\+Stream \texorpdfstring{$\ast$}{*}target, \+\_\+\+In\+\_\+reads\+\_\+opt\_(write\+Length) const wchar\+\_\+t \texorpdfstring{$\ast$}{*}source, \+\_\+\+In\_ size\+\_\+t write\+Length)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a95c371ace8dd45fdc437051f7590ffb6}{wil::\+stream\+\_\+write\+\_\+string\+\_\+nothrow}} (\+\_\+\+In\_ ISequential\+Stream \texorpdfstring{$\ast$}{*}target, \+\_\+\+In\+\_\+opt\+\_\+z\_ const wchar\+\_\+t \texorpdfstring{$\ast$}{*}source)
+\end{DoxyCompactItemize}

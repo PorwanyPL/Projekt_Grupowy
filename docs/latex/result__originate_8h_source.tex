@@ -1,0 +1,131 @@
+\doxysection{result\+\_\+originate.\+h}
+\hypertarget{result__originate_8h_source}{}\label{result__originate_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/result\_originate.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/result\_originate.h}}
+\doxymbox{\hyperlink{result__originate_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ Note:\ When\ origination\ is\ enabled\ by\ including\ this\ file,\ origination\ is\ done\ as\ part\ of\ the\ RETURN\_*\ and\ THROW\_*\ macros.\ \ Before\ originating}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ a\ new\ error\ we\ will\ observe\ whether\ there\ is\ already\ an\ error\ payload\ associated\ with\ the\ current\ thread.\ \ If\ there\ is,\ and\ the\ HRESULTs\ match,}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ then\ a\ new\ error\ will\ not\ be\ originated.\ \ Otherwise\ we\ will\ overwrite\ it\ with\ a\ new\ origination.\ \ The\ ABI\ boundary\ for\ WinRT\ APIs\ will\ check\ the}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ per-\/thread\ error\ information.\ \ The\ act\ of\ checking\ the\ error\ clears\ it,\ so\ there\ should\ be\ minimal\ risk\ of\ failing\ to\ originate\ distinct\ errors}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ simply\ because\ the\ HRESULTs\ match.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ For\ THROW\_\ macros\ we\ will\ examine\ the\ thread-\/local\ error\ storage\ once\ per\ throw.\ \ So\ typically\ once,\ with\ additional\ calls\ if\ the\ exception\ is}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ caught\ and\ re-\/thrown.}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ For\ RETURN\_\ macros\ we\ will\ have\ to\ examine\ the\ thread-\/local\ error\ storage\ once\ per\ frame\ as\ the\ call\ stack\ unwinds.\ \ Because\ error\ conditions}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ -\/should-\/\ be\ uncommon\ the\ performance\ impact\ of\ checking\ TLS\ should\ be\ minimal.\ \ The\ more\ expensive\ part\ is\ originating\ the\ error\ because\ it\ must}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ capture\ the\ entire\ stack\ and\ some\ additional\ data.}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_RESULT\_ORIGINATE\_INCLUDED}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ \_\_WIL\_RESULT\_ORIGINATE\_INCLUDED}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result_8h}{result.h}}"{}}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <OleAuto.h>}\ \textcolor{comment}{//\ RestrictedErrorInfo\ uses\ BSTRs\ :(}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.h}}"{}}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{com_8h}{com.h}}"{}}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#include\ <roerrorapi.h>}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00035\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00037\ \ \ \ \ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Note:\ The\ name\ must\ begin\ with\ "{}Raise"{}\ so\ that\ the\ !analyze\ auto-\/bucketing\ will\ ignore\ this\ stack\ frame.\ \ Otherwise\ this\ line\ of\ code\ gets\ all\ the\ blame.}}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \_\_stdcall\ \doxymbox{\hyperlink{namespacewil_1_1details_a58cd96d0c431bd8b13ff48c4b93cc5e1}{RaiseRoOriginateOnWilExceptions}}(wil::FailureInfo\ \textcolor{keyword}{const}\&\ failure)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((failure.type\ ==\ FailureType::Return)\ ||\ (failure.type\ ==\ FailureType::Exception))}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ shouldOriginate\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::com\_ptr\_nothrow<IRestrictedErrorInfo>}}\ restrictedErrorInformation;}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (GetRestrictedErrorInfo(\&restrictedErrorInformation)\ ==\ S\_OK)}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ thread\ already\ has\ an\ error\ origination\ payload.\ \ Don't\ originate\ again\ if\ it\ has\ the\ same\ HRESULT\ that\ we\ are}}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ observing\ right\ now.}}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_bstr\ descriptionUnused;}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ existingHr\ =\ failure.hr;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_bstr\ restrictedDescriptionUnused;}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_bstr\ capabilitySidUnused;}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (SUCCEEDED(restrictedErrorInformation-\/>GetErrorDetails(\&descriptionUnused,\ \&existingHr,\ \&restrictedDescriptionUnused,\ \&capabilitySidUnused)))}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ shouldOriginate\ =\ (failure.hr\ !=\ existingHr);}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (shouldOriginate)}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#if\ WINAPI\_FAMILY\_PARTITION(WINAPI\_PARTITION\_DESKTOP\ |\ WINAPI\_PARTITION\_SYSTEM)}}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_hmodule\ errorModule;}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (GetModuleHandleExW(0,\ L\textcolor{stringliteral}{"{}api-\/ms-\/win-\/core-\/winrt-\/error-\/l1-\/1-\/1.dll"{}},\ \&errorModule))}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ pfn\ =\ \textcolor{keyword}{reinterpret\_cast<}decltype(\&::RoOriginateError)\textcolor{keyword}{>}(GetProcAddress(errorModule.get(),\ \textcolor{stringliteral}{"{}RoOriginateError"{}}));}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pfn\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pfn(failure.hr,\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DESKTOP\ |\ SYSTEM}}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::RoOriginateError(failure.hr,\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DESKTOP\ |\ SYSTEM}}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (restrictedErrorInformation)}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ GetRestrictedErrorInfo\ returns\ ownership\ of\ the\ error\ information.\ \ If\ we\ aren't\ originating,\ and\ an\ error\ was\ already\ present,}}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ then\ we\ need\ to\ restore\ the\ error\ information\ for\ later\ observation.}}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SetRestrictedErrorInfo(restrictedErrorInformation.\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ae7699c2d22b2fbf1ed88056c85e8cd02}{get}}());}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ method\ will\ check\ for\ the\ presence\ of\ stowed\ exception\ data\ on\ the\ current\ thread.\ \ If\ such\ data\ exists,\ and\ the\ HRESULT}}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ matches\ the\ current\ failure,\ then\ we\ will\ call\ RoFailFastWithErrorContext.\ \ RoFailFastWithErrorContext\ in\ this\ situation\ will}}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ result\ in\ -\/VASTLY-\/\ improved\ crash\ bucketing.\ \ It\ is\ hard\ to\ express\ just\ how\ much\ better.\ \ In\ other\ cases\ we\ just\ return\ and}}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ calling\ method\ fails\ fast\ the\ same\ way\ it\ always\ has.}}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \_\_stdcall\ \doxymbox{\hyperlink{namespacewil_1_1details_aee2c99d4665838395cdd46e5b12685a1}{FailfastWithContextCallback}}(wil::FailureInfo\ \textcolor{keyword}{const}\&\ failure)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::com\_ptr\_nothrow<IRestrictedErrorInfo>}}\ restrictedErrorInformation;}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (GetRestrictedErrorInfo(\&restrictedErrorInformation)\ ==\ S\_OK)}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_bstr\ descriptionUnused;}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ existingHr\ =\ failure.hr;}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_bstr\ restrictedDescriptionUnused;}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_bstr\ capabilitySidUnused;}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (SUCCEEDED(restrictedErrorInformation-\/>GetErrorDetails(\&descriptionUnused,\ \&existingHr,\ \&restrictedDescriptionUnused,\ \&capabilitySidUnused))\ \&\&}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (existingHr\ ==\ failure.hr))}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ GetRestrictedErrorInfo\ returns\ ownership\ of\ the\ error\ information.\ \ We\ want\ it\ to\ be\ available\ for\ RoFailFastWithErrorContext}}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ so\ we\ must\ restore\ it\ via\ SetRestrictedErrorInfo\ first.}}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SetRestrictedErrorInfo(restrictedErrorInformation.\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ae7699c2d22b2fbf1ed88056c85e8cd02}{get}}());}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RoFailFastWithErrorContext(existingHr);}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ error\ didn't\ match\ the\ current\ failure.\ \ Put\ it\ back\ in\ thread-\/local\ storage\ even\ though\ we\ aren't\ failing\ fast}}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ in\ this\ method,\ so\ it\ is\ available\ in\ the\ debugger\ just-\/in-\/case.}}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SetRestrictedErrorInfo(restrictedErrorInformation.\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ae7699c2d22b2fbf1ed88056c85e8cd02}{get}}());}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00114\ \ \ \ \ \}\ \textcolor{comment}{//\ namespace\ details}}
+\DoxyCodeLine{00115\ \}\ \textcolor{comment}{//\ namespace\ wil}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \textcolor{comment}{//\ Automatically\ call\ RoOriginateError\ upon\ error\ origination\ by\ including\ this\ file}}
+\DoxyCodeLine{00118\ \doxymbox{\hyperlink{result__originate_8h_aacb26b80020806b362be3a154dd80005}{WI\_HEADER\_INITITALIZATION\_FUNCTION}}(ResultStowedExceptionInitialize,\ []}
+\DoxyCodeLine{00119\ \{}
+\DoxyCodeLine{00120\ \ \ \ \ ::wil::SetOriginateErrorCallback(\doxymbox{\hyperlink{namespacewil_1_1details_a58cd96d0c431bd8b13ff48c4b93cc5e1}{::wil::details::RaiseRoOriginateOnWilExceptions}});}
+\DoxyCodeLine{00121\ \ \ \ \ ::wil::SetFailfastWithContextCallback(\doxymbox{\hyperlink{namespacewil_1_1details_aee2c99d4665838395cdd46e5b12685a1}{::wil::details::FailfastWithContextCallback}});}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{00123\ \});}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_RESULT\_ORIGINATE\_INCLUDED}}
+
+\end{DoxyCode}

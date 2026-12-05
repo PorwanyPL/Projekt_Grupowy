@@ -28,9 +28,17 @@ Diagram współpracy dla Social\+Content.\+Api.\+Services.\+INotification\+Servi
 \doxysubsubsection*{Metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
-void \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_acd3be5b4ea9d11e7b70201019f1b8b3a}{Add\+Publish\+Failed}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}} post, string error)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_acd3be5b4ea9d11e7b70201019f1b8b3a}{Add\+Publish\+Failed}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}} post, string error)
 \begin{DoxyCompactList}\small\item\em Dodaje (bez zapisu -\/ zapisuje wywołujący) powiadomienia o nieudanej publikacji posta. \end{DoxyCompactList}\item 
-Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_addd0ac2428a8305592b699a2d4e56a59}{Notification\+Dto}} $>$ $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a74155a148d36c40720a6a7acec177d2a}{Get\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Cancellation\+Token ct)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a47d28455a58566c15a37d9f48ef54003}{Add\+Published}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}} post)
+\begin{DoxyCompactList}\small\item\em Powiadamia firmę i autorów, że post został opublikowany (bez zapisu). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_aa55b28e3db6d40150c7cfcb2d0015931}{Add\+Approval\+Requested}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}} post, Guid client\+Id)
+\begin{DoxyCompactList}\small\item\em Powiadamia klienta, że post jego konta czeka na akceptację (bez zapisu). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a8ddec9184b99b4b88b08a40e1ddaaf7c}{Add\+Approval\+Decision}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}} post, bool approved, string? comment=null)
+\begin{DoxyCompactList}\small\item\em Powiadamia firmę i autorów o decyzji klienta: zaakceptował albo odrzucił post (bez zapisu). Przy odrzuceniu komunikat zawiera uwagi klienta z poprawkami (jeśli je wpisał). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a49c6936e9ce01565e72a663a4f634d02}{Add\+Chat\+Message}} (Guid recipient\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} recipient\+Role, Guid conversation\+Id, string message)
+\begin{DoxyCompactList}\small\item\em Powiadamia uczestnika o nowej wiadomości w rozmowie (jedno nieprzeczytane powiadomienie na rozmowę; bez zapisu). \end{DoxyCompactList}\item 
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c}{Notification\+Dto}} $>$ $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a74155a148d36c40720a6a7acec177d2a}{Get\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Cancellation\+Token ct)
 \item 
 Task \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_ab0222a9b89214f8ca8ac31454e4721ce}{Mark\+Read\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, Cancellation\+Token ct)
 \item 
@@ -44,11 +52,67 @@ Powiadomienia w aplikacji (brak wcześniejszego mechanizmu, więc najprostsze ro
 \label{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_doc-func-members}
 \Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_doc-func-members}
 \doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a8ddec9184b99b4b88b08a40e1ddaaf7c}\index{SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}!AddApprovalDecision@{AddApprovalDecision}}
+\index{AddApprovalDecision@{AddApprovalDecision}!SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}}
+\doxysubsubsection{\texorpdfstring{AddApprovalDecision()}{AddApprovalDecision()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a8ddec9184b99b4b88b08a40e1ddaaf7c} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Services.\+INotification\+Service.\+Add\+Approval\+Decision (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}}}]{post}{, }\item[{bool}]{approved}{, }\item[{string?}]{comment}{ = {\ttfamily null}}\end{DoxyParamCaption})}
+
+
+
+Powiadamia firmę i autorów o decyzji klienta: zaakceptował albo odrzucił post (bez zapisu). Przy odrzuceniu komunikat zawiera uwagi klienta z poprawkami (jeśli je wpisał). 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_notification_service_a8662853c465fb3e9ae60470c4d0e512a}{Social\+Content.\+Api.\+Services.\+Notification\+Service}}.
+
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_aa55b28e3db6d40150c7cfcb2d0015931}\index{SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}!AddApprovalRequested@{AddApprovalRequested}}
+\index{AddApprovalRequested@{AddApprovalRequested}!SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}}
+\doxysubsubsection{\texorpdfstring{AddApprovalRequested()}{AddApprovalRequested()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_aa55b28e3db6d40150c7cfcb2d0015931} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Services.\+INotification\+Service.\+Add\+Approval\+Requested (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}}}]{post}{, }\item[{Guid}]{client\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Powiadamia klienta, że post jego konta czeka na akceptację (bez zapisu). 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_notification_service_ad52b33d8d07c5a92e927cd059f8c5457}{Social\+Content.\+Api.\+Services.\+Notification\+Service}}.
+
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a49c6936e9ce01565e72a663a4f634d02}\index{SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}!AddChatMessage@{AddChatMessage}}
+\index{AddChatMessage@{AddChatMessage}!SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}}
+\doxysubsubsection{\texorpdfstring{AddChatMessage()}{AddChatMessage()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a49c6936e9ce01565e72a663a4f634d02} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Services.\+INotification\+Service.\+Add\+Chat\+Message (\begin{DoxyParamCaption}\item[{Guid}]{recipient\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{recipient\+Role}{, }\item[{Guid}]{conversation\+Id}{, }\item[{string}]{message}{}\end{DoxyParamCaption})}
+
+
+
+Powiadamia uczestnika o nowej wiadomości w rozmowie (jedno nieprzeczytane powiadomienie na rozmowę; bez zapisu). 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_notification_service_a41d79683b0cc700555a3b89266e3a66f}{Social\+Content.\+Api.\+Services.\+Notification\+Service}}.
+
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a47d28455a58566c15a37d9f48ef54003}\index{SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}!AddPublished@{AddPublished}}
+\index{AddPublished@{AddPublished}!SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}}
+\doxysubsubsection{\texorpdfstring{AddPublished()}{AddPublished()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a47d28455a58566c15a37d9f48ef54003} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Services.\+INotification\+Service.\+Add\+Published (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}}}]{post}{}\end{DoxyParamCaption})}
+
+
+
+Powiadamia firmę i autorów, że post został opublikowany (bez zapisu). 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_notification_service_a93640dc8b5328be43f59eb011893b2f6}{Social\+Content.\+Api.\+Services.\+Notification\+Service}}.
+
 \Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_acd3be5b4ea9d11e7b70201019f1b8b3a}\index{SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}!AddPublishFailed@{AddPublishFailed}}
 \index{AddPublishFailed@{AddPublishFailed}!SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}}
 \doxysubsubsection{\texorpdfstring{AddPublishFailed()}{AddPublishFailed()}}
 {\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_acd3be5b4ea9d11e7b70201019f1b8b3a} 
-void Social\+Content.\+Api.\+Services.\+INotification\+Service.\+Add\+Publish\+Failed (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}}}]{post}{, }\item[{string}]{error}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Services.\+INotification\+Service.\+Add\+Publish\+Failed (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}}}]{post}{, }\item[{string}]{error}{}\end{DoxyParamCaption})}
 
 
 
@@ -62,14 +126,13 @@ Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_
 \index{GetAsync@{GetAsync}!SocialContent.Api.Services.INotificationService@{SocialContent.Api.Services.INotificationService}}
 \doxysubsubsection{\texorpdfstring{GetAsync()}{GetAsync()}}
 {\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_notification_service_a74155a148d36c40720a6a7acec177d2a} 
-Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_addd0ac2428a8305592b699a2d4e56a59}{Notification\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+INotification\+Service.\+Get\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c}{Notification\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+INotification\+Service.\+Get\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
 
 
 
 Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_notification_service_a71a87ddf24f3bdd955379fd82df8ff9b}{Social\+Content.\+Api.\+Services.\+Notification\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -86,8 +149,7 @@ Task Social\+Content.\+Api.\+Services.\+INotification\+Service.\+Mark\+All\+Read
 
 Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_notification_service_a209efa25c1552ac679f42d4d1b67881c}{Social\+Content.\+Api.\+Services.\+Notification\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -104,8 +166,7 @@ Task Social\+Content.\+Api.\+Services.\+INotification\+Service.\+Mark\+Read\+Asy
 
 Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_notification_service_a7d1ba56c2fb19642ea9df8785a82b932}{Social\+Content.\+Api.\+Services.\+Notification\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

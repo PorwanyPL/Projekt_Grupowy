@@ -1,0 +1,59 @@
+\doxysection{binary\+\_\+messenger.\+h}
+\hypertarget{binary__messenger_8h_source}{}\label{binary__messenger_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/binary\_messenger.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/binary\_messenger.h}}
+\doxymbox{\hyperlink{binary__messenger_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_BINARY\_MESSENGER\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_BINARY\_MESSENGER\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ A\ binary\ message\ reply\ callback.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ Used\ for\ submitting\ a\ binary\ reply\ back\ to\ a\ Flutter\ message\ sender.}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ std::function<\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\textcolor{keyword}{const}\ uint8\_t*\ reply,\ \textcolor{keywordtype}{size\_t}\ reply\_size)>}
+\DoxyCodeLine{00018\ \ \ \ \ \doxymbox{\hyperlink{namespaceflutter_a6a5e50ed6280614eb3711a0acf379973}{BinaryReply}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ A\ message\ handler\ callback.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ Used\ for\ receiving\ messages\ from\ Flutter\ and\ providing\ an\ asynchronous\ reply.}}
+\DoxyCodeLine{00023\ \textcolor{keyword}{typedef}\ std::function<}
+\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\textcolor{keyword}{const}\ uint8\_t*\ message,\ \textcolor{keywordtype}{size\_t}\ message\_size,\ \doxymbox{\hyperlink{namespaceflutter_a6a5e50ed6280614eb3711a0acf379973}{BinaryReply}}\ reply)>}
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{namespaceflutter_a273b50adfdcf6d05ebd06bde2e4facb7}{BinaryMessageHandler}};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ A\ protocol\ for\ a\ class\ that\ handles\ communication\ of\ binary\ data\ on\ named}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ channels\ to\ and\ from\ the\ Flutter\ engine.}}
+\DoxyCodeLine{00029\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{BinaryMessenger}}\ \{}
+\DoxyCodeLine{00030\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00031\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{classflutter_1_1_binary_messenger_a43590c0181249a13d1c8d4843c79d246}{\string~BinaryMessenger}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \textcolor{comment}{//\ Sends\ a\ binary\ message\ to\ the\ Flutter\ engine\ on\ the\ specified\ channel.}}
+\DoxyCodeLine{00034\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00035\ \ \ \textcolor{comment}{//\ If\ |reply|\ is\ provided,\ it\ will\ be\ called\ back\ with\ the\ response\ from\ the}}
+\DoxyCodeLine{00036\ \ \ \textcolor{comment}{//\ engine.}}
+\DoxyCodeLine{00037\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_binary_messenger_adc3c50a7c22c43b17e0a9d263ddc854a}{Send}}(\textcolor{keyword}{const}\ std::string\&\ channel,}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t*\ message,}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ message\_size,}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespaceflutter_a6a5e50ed6280614eb3711a0acf379973}{BinaryReply}}\ reply\ =\ \textcolor{keyword}{nullptr})\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \textcolor{comment}{//\ Registers\ a\ message\ handler\ for\ incoming\ binary\ messages\ from\ the\ Flutter}}
+\DoxyCodeLine{00043\ \ \ \textcolor{comment}{//\ side\ on\ the\ specified\ channel.}}
+\DoxyCodeLine{00044\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00045\ \ \ \textcolor{comment}{//\ Replaces\ any\ existing\ handler.\ Provide\ a\ null\ handler\ to\ unregister\ the}}
+\DoxyCodeLine{00046\ \ \ \textcolor{comment}{//\ existing\ handler.}}
+\DoxyCodeLine{00047\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_binary_messenger_ae2183e1f481e789d7fd83b74f563f3c7}{SetMessageHandler}}(\textcolor{keyword}{const}\ std::string\&\ channel,}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespaceflutter_a273b50adfdcf6d05ebd06bde2e4facb7}{BinaryMessageHandler}}\ handler)\ =\ 0;}
+\DoxyCodeLine{00049\ \};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_BINARY\_MESSENGER\_H\_}}
+
+\end{DoxyCode}

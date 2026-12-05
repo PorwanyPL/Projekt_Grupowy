@@ -1,0 +1,127 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+flutter\+\_\+plugin\+\_\+registrar.h}
+\hypertarget{flutter__plugin__registrar_8h}{}\label{flutter__plugin__registrar_8h}\index{frontend/social\_content\_app/windows/flutter/ephemeral/flutter\_plugin\_registrar.h@{frontend/social\_content\_app/windows/flutter/ephemeral/flutter\_plugin\_registrar.h}}
+{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include "{}flutter\+\_\+export.\+h"{}}\newline
+{\ttfamily \+\#include "{}flutter\+\_\+messenger.\+h"{}}\newline
+{\ttfamily \+\#include "{}flutter\+\_\+texture\+\_\+registrar.\+h"{}}\newline
+Wykres zależności załączania dla flutter\+\_\+plugin\+\_\+registrar.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__plugin__registrar_8h__incl}
+\end{center}
+\end{figure}
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__plugin__registrar_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Definicje typów}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct Flutter\+Desktop\+Plugin\+Registrar \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}
+\item 
+typedef \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\texorpdfstring{$\ast$}{*}) \doxymbox{\hyperlink{flutter__plugin__registrar_8h_af9929ddf70ab0c76ea32f233affd52cd}{Flutter\+Desktop\+On\+Plugin\+Registrar\+Destroyed}}(\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} \doxymbox{\hyperlink{flutter__plugin__registrar_8h_abda297fe2fb4969a3c3dd9406d435867}{Flutter\+Desktop\+Plugin\+Registrar\+Get\+Messenger}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} registrar)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}} \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a12ce8e01ef664cefaa04e7855c004909}{Flutter\+Desktop\+Registrar\+Get\+Texture\+Registrar}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} registrar)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a77af80e37c7cc0393250a3fb96adc965}{Flutter\+Desktop\+Plugin\+Registrar\+Set\+Destruction\+Handler}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} registrar, \doxymbox{\hyperlink{flutter__plugin__registrar_8h_af9929ddf70ab0c76ea32f233affd52cd}{Flutter\+Desktop\+On\+Plugin\+Registrar\+Destroyed}} callback)
+\end{DoxyCompactItemize}
+
+
+\label{flutter__plugin__registrar_8h_doc-typedef-members}
+\Hypertarget{flutter__plugin__registrar_8h_doc-typedef-members}
+\doxysubsection{Dokumentacja definicji typów}
+\Hypertarget{flutter__plugin__registrar_8h_af9929ddf70ab0c76ea32f233affd52cd}\index{flutter\_plugin\_registrar.h@{flutter\_plugin\_registrar.h}!FlutterDesktopOnPluginRegistrarDestroyed@{FlutterDesktopOnPluginRegistrarDestroyed}}
+\index{FlutterDesktopOnPluginRegistrarDestroyed@{FlutterDesktopOnPluginRegistrarDestroyed}!flutter\_plugin\_registrar.h@{flutter\_plugin\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopOnPluginRegistrarDestroyed}{FlutterDesktopOnPluginRegistrarDestroyed}}
+{\footnotesize\ttfamily \label{flutter__plugin__registrar_8h_af9929ddf70ab0c76ea32f233affd52cd} 
+typedef \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\texorpdfstring{$\ast$}{*}) Flutter\+Desktop\+On\+Plugin\+Registrar\+Destroyed(\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}})}
+
+\Hypertarget{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}\index{flutter\_plugin\_registrar.h@{flutter\_plugin\_registrar.h}!FlutterDesktopPluginRegistrarRef@{FlutterDesktopPluginRegistrarRef}}
+\index{FlutterDesktopPluginRegistrarRef@{FlutterDesktopPluginRegistrarRef}!flutter\_plugin\_registrar.h@{flutter\_plugin\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopPluginRegistrarRef}{FlutterDesktopPluginRegistrarRef}}
+{\footnotesize\ttfamily \label{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d} 
+typedef struct Flutter\+Desktop\+Plugin\+Registrar\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}
+
+
+
+\label{flutter__plugin__registrar_8h_doc-func-members}
+\Hypertarget{flutter__plugin__registrar_8h_doc-func-members}
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{flutter__plugin__registrar_8h_abda297fe2fb4969a3c3dd9406d435867}\index{flutter\_plugin\_registrar.h@{flutter\_plugin\_registrar.h}!FlutterDesktopPluginRegistrarGetMessenger@{FlutterDesktopPluginRegistrarGetMessenger}}
+\index{FlutterDesktopPluginRegistrarGetMessenger@{FlutterDesktopPluginRegistrarGetMessenger}!flutter\_plugin\_registrar.h@{flutter\_plugin\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopPluginRegistrarGetMessenger()}{FlutterDesktopPluginRegistrarGetMessenger()}}
+{\footnotesize\ttfamily \label{flutter__plugin__registrar_8h_abda297fe2fb4969a3c3dd9406d435867} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} Flutter\+Desktop\+Plugin\+Registrar\+Get\+Messenger (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}]{registrar}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{flutter__plugin__registrar_8h_abda297fe2fb4969a3c3dd9406d435867_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__plugin__registrar_8h_abda297fe2fb4969a3c3dd9406d435867_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__plugin__registrar_8h_a77af80e37c7cc0393250a3fb96adc965}\index{flutter\_plugin\_registrar.h@{flutter\_plugin\_registrar.h}!FlutterDesktopPluginRegistrarSetDestructionHandler@{FlutterDesktopPluginRegistrarSetDestructionHandler}}
+\index{FlutterDesktopPluginRegistrarSetDestructionHandler@{FlutterDesktopPluginRegistrarSetDestructionHandler}!flutter\_plugin\_registrar.h@{flutter\_plugin\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopPluginRegistrarSetDestructionHandler()}{FlutterDesktopPluginRegistrarSetDestructionHandler()}}
+{\footnotesize\ttfamily \label{flutter__plugin__registrar_8h_a77af80e37c7cc0393250a3fb96adc965} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Plugin\+Registrar\+Set\+Destruction\+Handler (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}]{registrar}{, }\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_af9929ddf70ab0c76ea32f233affd52cd}{Flutter\+Desktop\+On\+Plugin\+Registrar\+Destroyed}}}]{callback}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{flutter__plugin__registrar_8h_a77af80e37c7cc0393250a3fb96adc965_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__plugin__registrar_8h_a77af80e37c7cc0393250a3fb96adc965_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__plugin__registrar_8h_a12ce8e01ef664cefaa04e7855c004909}\index{flutter\_plugin\_registrar.h@{flutter\_plugin\_registrar.h}!FlutterDesktopRegistrarGetTextureRegistrar@{FlutterDesktopRegistrarGetTextureRegistrar}}
+\index{FlutterDesktopRegistrarGetTextureRegistrar@{FlutterDesktopRegistrarGetTextureRegistrar}!flutter\_plugin\_registrar.h@{flutter\_plugin\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopRegistrarGetTextureRegistrar()}{FlutterDesktopRegistrarGetTextureRegistrar()}}
+{\footnotesize\ttfamily \label{flutter__plugin__registrar_8h_a12ce8e01ef664cefaa04e7855c004909} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}} Flutter\+Desktop\+Registrar\+Get\+Texture\+Registrar (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}]{registrar}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=216pt]{flutter__plugin__registrar_8h_a12ce8e01ef664cefaa04e7855c004909_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__plugin__registrar_8h_a12ce8e01ef664cefaa04e7855c004909_icgraph}
+\end{center}
+\end{figure}

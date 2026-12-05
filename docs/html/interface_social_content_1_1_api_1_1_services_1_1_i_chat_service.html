@@ -1,0 +1,630 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja interfejsu SocialContent.Api.Services.IChatService</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html','','interface_social_content_1_1_api_1_1_services_1_1_i_chat_service-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja interfejsu SocialContent.Api.Services.IChatService</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Czat (v8). Wszystkie reguły uprawnień są tutaj, po stronie serwera (REST i hub używają tego samego serwisu):  
+ <a href="#details">Więcej...</a></p>
+<div class="dynheader">
+Diagram dziedziczenia dla SocialContent.Api.Services.IChatService</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_i_chat_service_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="a_social_content_8_api_8_services_8_i_chat_service_inherit__map" id="a_social_content_8_api_8_services_8_i_chat_service_inherit__map">
+<area shape="rect" title="Czat (v8). Wszystkie reguły uprawnień są tutaj, po stronie serwera (REST i hub używają tego samego se..." alt="" coords="12,5,187,304"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html" title=" " alt="" coords="5,352,193,923"/>
+<area shape="poly" title=" " alt="" coords="100,316,102,352,97,352,99,322"/>
+</map>
+</div>
+<div class="dynheader">
+Diagram współpracy dla SocialContent.Api.Services.IChatService:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_i_chat_service_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="a_social_content_8_api_8_services_8_i_chat_service_coll__map" id="a_social_content_8_api_8_services_8_i_chat_service_coll__map">
+<area shape="rect" title="Czat (v8). Wszystkie reguły uprawnień są tutaj, po stronie serwera (REST i hub używają tego samego se..." alt="" coords="5,5,180,304"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:a45a6b8351f0843fbddd2e89be3181ce0" id="r_a45a6b8351f0843fbddd2e89be3181ce0"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a45a6b8351f0843fbddd2e89be3181ce0">GetChatManagerAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
+<tr class="memitem:afb49c147466aa09943f28b6f51740450" id="r_afb49c147466aa09943f28b6f51740450"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afb49c147466aa09943f28b6f51740450">SetChatManagerAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid? managerId, CancellationToken ct)</td></tr>
+<tr class="memitem:a7822683d1cc09865d47eb277d087bece" id="r_a7822683d1cc09865d47eb277d087bece"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7822683d1cc09865d47eb277d087bece">GetContactsAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
+<tr class="memitem:ae72734ceed26dc4187dfe97d68401136" id="r_ae72734ceed26dc4187dfe97d68401136"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae72734ceed26dc4187dfe97d68401136">SearchContactsAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, string? search, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#aa1231e1a3c1f37b8cd4b8971049b87fb">ChatContactSearchMode</a> mode, CancellationToken ct)</td></tr>
+<tr class="memdesc:ae72734ceed26dc4187dfe97d68401136"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo, z kim nie wolno pisać). Pusta fraza = wszystkie dozwolone kontakty.  <br /></td></tr>
+<tr class="memitem:a1b8457f3adee97f3794e9c599f76980e" id="r_a1b8457f3adee97f3794e9c599f76980e"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1b8457f3adee97f3794e9c599f76980e">GetConversationsAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
+<tr class="memitem:a2f5d5a29fec9082fd724388ce03fe1d4" id="r_a2f5d5a29fec9082fd724388ce03fe1d4"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2f5d5a29fec9082fd724388ce03fe1d4">OpenDirectAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid otherId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> otherRole, CancellationToken ct)</td></tr>
+<tr class="memitem:ae2587a5798fa2555d7eca9222fe1df28" id="r_ae2587a5798fa2555d7eca9222fe1df28"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae2587a5798fa2555d7eca9222fe1df28">CreateGroupAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto.html">CreateGroupDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:ae6ab81c44def6f9bd3ad0c00076ee5db" id="r_ae6ab81c44def6f9bd3ad0c00076ee5db"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae6ab81c44def6f9bd3ad0c00076ee5db">GetMessagesAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid conversationId, DateTime? before, int limit, CancellationToken ct)</td></tr>
+<tr class="memitem:aa7ae31f1a90af1ae8336f5bcee978c97" id="r_aa7ae31f1a90af1ae8336f5bcee978c97"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa7ae31f1a90af1ae8336f5bcee978c97">SendAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid conversationId, string? text, CancellationToken ct)</td></tr>
+<tr class="memitem:a4d44269a8858df426e07c0a251ae6b12" id="r_a4d44269a8858df426e07c0a251ae6b12"><td class="memItemLeft">Task&#160;</td><td class="memItemRight"><a class="el" href="#a4d44269a8858df426e07c0a251ae6b12">MarkReadAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid conversationId, CancellationToken ct)</td></tr>
+<tr class="memitem:a615ad83e8559504e8b96bd0dcce5bc8f" id="r_a615ad83e8559504e8b96bd0dcce5bc8f"><td class="memItemLeft">Task&lt; bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a615ad83e8559504e8b96bd0dcce5bc8f">CanChatAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid otherId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> otherRole, CancellationToken ct)</td></tr>
+<tr class="memdesc:a615ad83e8559504e8b96bd0dcce5bc8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Czy para może czatować (reguły 1-4); używane też w testach.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Czat (v8). Wszystkie reguły uprawnień są tutaj, po stronie serwera (REST i hub używają tego samego serwisu): </p>
+<ol type="1">
+<li>Właściciel firmy wyznacza jednego managera, który może czatować ze WSZYSTKIMI klientami (także niewspółpracującymi).</li>
+<li>Pozostali managerowie czatują tylko z klientami współpracującymi z ich firmą (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html" title="Relacja firma - klient (CompanyUser n - m ClientUser) jako osobna encja, bo niesie dane relacji: pseu...">CompanyClient</a>) oraz z użytkownikami własnej firmy.</li>
+<li>Właściciel firmy czatuje ze wszystkimi użytkownikami poza managerami innych firm.</li>
+<li>Klient czatuje z firmami oraz z managerami, którzy mogą z nim czatować (reguły 1-2 działają symetrycznie); klient z klientem nie. Grupa to rozmowa w obrębie jednej firmy: jej właściciel i managerowie. Zablokowane konta (firma, manager) są pomijane. Uprawnienie jest sprawdzane przy każdym odczycie historii i wysłaniu wiadomości (nie tylko przy tworzeniu rozmowy), więc cofnięcie współpracy albo uprawnienia managera od razu zamyka rozmowę. </li>
+</ol>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a615ad83e8559504e8b96bd0dcce5bc8f" name="a615ad83e8559504e8b96bd0dcce5bc8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a615ad83e8559504e8b96bd0dcce5bc8f">&#9670;&#160;</a></span>CanChatAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; bool &gt; SocialContent.Api.Services.IChatService.CanChatAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>otherId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>otherRole</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Czy para może czatować (reguły 1-4); używane też w testach. </p>
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a615ad83e8559504e8b96bd0dcce5bc8f_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a615ad83e8559504e8b96bd0dcce5bc8f_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a615ad83e8559504e8b96bd0dcce5bc8f_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a615ad83e8559504e8b96bd0dcce5bc8f_cgraph">
+<area shape="rect" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="5,29,196,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="244,29,429,72"/>
+<area shape="poly" title=" " alt="" coords="196,48,231,50,225,51,196,53"/>
+<area shape="poly" title=" " alt="" coords="292,27,290,19,297,10,313,5,336,3,362,5,378,14,373,13,360,10,336,8,314,10,300,15,295,21,296,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae2587a5798fa2555d7eca9222fe1df28" name="ae2587a5798fa2555d7eca9222fe1df28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2587a5798fa2555d7eca9222fe1df28">&#9670;&#160;</a></span>CreateGroupAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; SocialContent.Api.Services.IChatService.CreateGroupAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto.html">CreateGroupDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae2587a5798fa2555d7eca9222fe1df28_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae2587a5798fa2555d7eca9222fe1df28_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae2587a5798fa2555d7eca9222fe1df28_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae2587a5798fa2555d7eca9222fe1df28_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,218,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="266,29,451,72"/>
+<area shape="poly" title=" " alt="" coords="218,48,252,51,247,51,218,53"/>
+<area shape="poly" title=" " alt="" coords="312,27,310,19,318,10,334,5,358,3,385,5,402,14,397,13,383,10,358,8,335,10,321,15,315,21,316,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a45a6b8351f0843fbddd2e89be3181ce0" name="a45a6b8351f0843fbddd2e89be3181ce0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45a6b8351f0843fbddd2e89be3181ce0">&#9670;&#160;</a></span>GetChatManagerAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt; SocialContent.Api.Services.IChatService.GetChatManagerAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a9abce927dce81b5723176aee622a77fe">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a45a6b8351f0843fbddd2e89be3181ce0_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a45a6b8351f0843fbddd2e89be3181ce0_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a45a6b8351f0843fbddd2e89be3181ce0_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a45a6b8351f0843fbddd2e89be3181ce0_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,243,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="291,29,476,72"/>
+<area shape="poly" title=" " alt="" coords="243,48,278,51,272,51,243,53"/>
+<area shape="poly" title=" " alt="" coords="335,27,332,19,341,10,358,5,383,3,411,5,429,14,424,13,410,10,383,8,359,10,344,15,338,21,339,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a7822683d1cc09865d47eb277d087bece" name="a7822683d1cc09865d47eb277d087bece"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7822683d1cc09865d47eb277d087bece">&#9670;&#160;</a></span>GetContactsAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> &gt; &gt; SocialContent.Api.Services.IChatService.GetContactsAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a020bc056c50d03c175974a3f088c6107">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a7822683d1cc09865d47eb277d087bece_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a7822683d1cc09865d47eb277d087bece_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a7822683d1cc09865d47eb277d087bece_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a7822683d1cc09865d47eb277d087bece_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,218,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="266,29,451,72"/>
+<area shape="poly" title=" " alt="" coords="218,48,252,51,247,51,218,53"/>
+<area shape="poly" title=" " alt="" coords="312,27,310,19,318,10,334,5,358,3,385,5,402,14,397,13,383,10,358,8,335,10,321,15,315,21,316,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a1b8457f3adee97f3794e9c599f76980e" name="a1b8457f3adee97f3794e9c599f76980e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b8457f3adee97f3794e9c599f76980e">&#9670;&#160;</a></span>GetConversationsAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; &gt; SocialContent.Api.Services.IChatService.GetConversationsAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a1b8457f3adee97f3794e9c599f76980e_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a1b8457f3adee97f3794e9c599f76980e_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a1b8457f3adee97f3794e9c599f76980e_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a1b8457f3adee97f3794e9c599f76980e_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,249,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="297,29,482,72"/>
+<area shape="poly" title=" " alt="" coords="249,48,284,51,278,51,249,53"/>
+<area shape="poly" title=" " alt="" coords="340,27,338,19,346,10,363,5,389,3,417,5,436,14,430,13,416,10,389,8,364,10,349,15,343,21,345,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae6ab81c44def6f9bd3ad0c00076ee5db" name="ae6ab81c44def6f9bd3ad0c00076ee5db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6ab81c44def6f9bd3ad0c00076ee5db">&#9670;&#160;</a></span>GetMessagesAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt; &gt; SocialContent.Api.Services.IChatService.GetMessagesAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>conversationId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DateTime?</td>          <td class="paramname"><span class="paramname"><em>before</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>limit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a432a727d0ed2599610c180e0543c6700">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae6ab81c44def6f9bd3ad0c00076ee5db_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae6ab81c44def6f9bd3ad0c00076ee5db_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae6ab81c44def6f9bd3ad0c00076ee5db_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae6ab81c44def6f9bd3ad0c00076ee5db_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,225,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="273,29,458,72"/>
+<area shape="poly" title=" " alt="" coords="225,48,260,51,254,51,225,53"/>
+<area shape="poly" title=" " alt="" coords="318,27,316,19,324,10,341,5,365,3,392,5,410,14,404,13,391,10,365,8,342,10,327,15,321,21,323,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a4d44269a8858df426e07c0a251ae6b12" name="a4d44269a8858df426e07c0a251ae6b12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d44269a8858df426e07c0a251ae6b12">&#9670;&#160;</a></span>MarkReadAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task SocialContent.Api.Services.IChatService.MarkReadAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>conversationId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a93bdf2814e835f9edeb45b98b0ff7e33">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a4d44269a8858df426e07c0a251ae6b12_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a4d44269a8858df426e07c0a251ae6b12_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a4d44269a8858df426e07c0a251ae6b12_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a4d44269a8858df426e07c0a251ae6b12_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,204,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="252,29,437,72"/>
+<area shape="poly" title=" " alt="" coords="204,48,239,50,234,51,204,53"/>
+<area shape="poly" title=" " alt="" coords="299,27,297,19,305,10,321,5,344,3,370,5,387,14,382,13,369,10,344,8,322,10,308,15,302,21,304,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a2f5d5a29fec9082fd724388ce03fe1d4" name="a2f5d5a29fec9082fd724388ce03fe1d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f5d5a29fec9082fd724388ce03fe1d4">&#9670;&#160;</a></span>OpenDirectAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; SocialContent.Api.Services.IChatService.OpenDirectAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>otherId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>otherRole</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a2f5d5a29fec9082fd724388ce03fe1d4_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a2f5d5a29fec9082fd724388ce03fe1d4_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a2f5d5a29fec9082fd724388ce03fe1d4_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a2f5d5a29fec9082fd724388ce03fe1d4_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,210,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="258,29,443,72"/>
+<area shape="poly" title=" " alt="" coords="210,48,245,51,239,51,210,53"/>
+<area shape="poly" title=" " alt="" coords="305,27,303,19,310,10,326,5,350,3,376,5,393,14,388,13,375,10,350,8,327,10,313,15,308,21,309,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae72734ceed26dc4187dfe97d68401136" name="ae72734ceed26dc4187dfe97d68401136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae72734ceed26dc4187dfe97d68401136">&#9670;&#160;</a></span>SearchContactsAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> &gt; &gt; SocialContent.Api.Services.IChatService.SearchContactsAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>search</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#aa1231e1a3c1f37b8cd4b8971049b87fb">ChatContactSearchMode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo, z kim nie wolno pisać). Pusta fraza = wszystkie dozwolone kontakty. </p>
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a0ae901942177dbae42d8f9f8d9cb8420">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae72734ceed26dc4187dfe97d68401136_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae72734ceed26dc4187dfe97d68401136_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae72734ceed26dc4187dfe97d68401136_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae72734ceed26dc4187dfe97d68401136_cgraph">
+<area shape="rect" title="Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo,..." alt="" coords="5,29,238,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="286,29,471,72"/>
+<area shape="poly" title=" " alt="" coords="238,48,272,51,267,51,238,53"/>
+<area shape="poly" title=" " alt="" coords="330,27,328,19,336,10,353,5,378,3,406,5,424,14,418,13,404,10,378,8,354,10,339,15,333,21,335,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aa7ae31f1a90af1ae8336f5bcee978c97" name="aa7ae31f1a90af1ae8336f5bcee978c97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7ae31f1a90af1ae8336f5bcee978c97">&#9670;&#160;</a></span>SendAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt; SocialContent.Api.Services.IChatService.SendAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>conversationId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a64bd36cb2f105ead5a36f1a5448087bc">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_aa7ae31f1a90af1ae8336f5bcee978c97_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_aa7ae31f1a90af1ae8336f5bcee978c97_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_aa7ae31f1a90af1ae8336f5bcee978c97_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_aa7ae31f1a90af1ae8336f5bcee978c97_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,191,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="239,29,424,72"/>
+<area shape="poly" title=" " alt="" coords="191,48,226,50,220,51,191,53"/>
+<area shape="poly" title=" " alt="" coords="287,27,285,19,293,10,308,5,331,3,356,5,373,14,368,13,355,10,331,8,309,10,296,15,290,21,292,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="afb49c147466aa09943f28b6f51740450" name="afb49c147466aa09943f28b6f51740450"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb49c147466aa09943f28b6f51740450">&#9670;&#160;</a></span>SetChatManagerAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt; SocialContent.Api.Services.IChatService.SetChatManagerAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid?</td>          <td class="paramname"><span class="paramname"><em>managerId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad0e5c088c8b513e09548308625a3ce15">SocialContent.Api.Services.ChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_afb49c147466aa09943f28b6f51740450_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_afb49c147466aa09943f28b6f51740450_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_afb49c147466aa09943f28b6f51740450_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_chat_service_afb49c147466aa09943f28b6f51740450_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,242,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="290,29,475,72"/>
+<area shape="poly" title=" " alt="" coords="242,48,277,51,271,51,242,53"/>
+<area shape="poly" title=" " alt="" coords="334,27,332,19,340,10,357,5,382,3,410,5,428,14,423,13,409,10,382,8,358,10,343,15,337,21,338,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<hr/>Dokumentacja dla tego interfejsu została wygenerowana z pliku:<ul>
+<li>backend/SocialContent.Api/Services/<a class="el" href="_chat_service_8cs.html">ChatService.cs</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_social_content.html">SocialContent</a></li><li class="navelem"><a href="namespace_social_content_1_1_api.html">Api</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_services.html">Services</a></li><li class="navelem"><a href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html">IChatService</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

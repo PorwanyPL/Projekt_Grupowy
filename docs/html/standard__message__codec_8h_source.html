@@ -1,0 +1,198 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/include/flutter/standard_message_codec.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('standard__message__codec_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">standard_message_codec.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="standard__message__codec_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2013 The Flutter Authors. All rights reserved.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Use of this source code is governed by a BSD-style license that can be</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// found in the LICENSE file.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_STANDARD_MESSAGE_CODEC_H_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_STANDARD_MESSAGE_CODEC_H_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="encodable__value_8h.html">encodable_value.h</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="message__codec_8h.html">message_codec.h</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="standard__codec__serializer_8h.html">standard_codec_serializer.h</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceflutter.html">flutter</a> {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">// A binary message encoding/decoding mechanism for communications to/from the</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">// Flutter engine via message channels.</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classflutter_1_1_standard_message_codec.html">   18</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#addc0228dd81114487b08224c035612c6">StandardMessageCodec</a> : <span class="keyword">public</span> <a class="code hl_function" href="classflutter_1_1_message_codec.html#af9b57e012578aca2a008cbd3537c55c1">MessageCodec</a>&lt;EncodableValue&gt; {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <span class="comment">// Returns an instance of the codec, optionally using a custom serializer to</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <span class="comment">// add support for more types.</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="comment">// If provided, |serializer| must be long-lived. If no serializer is provided,</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="comment">// the default will be used.</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <span class="comment">// The instance returned for a given |serializer| will be shared, and</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <span class="comment">// any instance returned from this will be long-lived, and can be safely</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="comment">// passed to, e.g., channel constructors.</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="keyword">static</span> <span class="keyword">const</span> <a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#addc0228dd81114487b08224c035612c6">StandardMessageCodec</a>&amp; <a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#a823d304fb0b4b9789e28085cf01bac59">GetInstance</a>(</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>      <span class="keyword">const</span> <a class="code hl_class" href="classflutter_1_1_standard_codec_serializer.html">StandardCodecSerializer</a>* serializer = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classflutter_1_1_standard_message_codec.html#a4361a4d5cb603786e2b2e2db10cd50ba">   32</a></span>  <a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#a4361a4d5cb603786e2b2e2db10cd50ba">~StandardMessageCodec</a>();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  <span class="comment">// Prevent copying.</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classflutter_1_1_standard_message_codec.html#addc0228dd81114487b08224c035612c6">   35</a></span>  <a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#addc0228dd81114487b08224c035612c6">StandardMessageCodec</a>(<a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#addc0228dd81114487b08224c035612c6">StandardMessageCodec</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classflutter_1_1_standard_message_codec.html#aa7d32f53de8a340825ac29dde96af980">   36</a></span>  <a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#addc0228dd81114487b08224c035612c6">StandardMessageCodec</a>&amp; <a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#aa7d32f53de8a340825ac29dde96af980">operator=</a>(<a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#addc0228dd81114487b08224c035612c6">StandardMessageCodec</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  <span class="comment">// |flutter::MessageCodec|</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  std::unique_ptr&lt;EncodableValue&gt; <a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#ad3070f61ad66f8febe96c386934ef48b">DecodeMessageInternal</a>(</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>      <span class="keyword">const</span> uint8_t* binary_message,</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>      <span class="keyword">const</span> <span class="keywordtype">size_t</span> message_size) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <span class="comment">// |flutter::MessageCodec|</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  std::unique_ptr&lt;std::vector&lt;uint8_t&gt;&gt; <a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#ade30bb7e4343a56caf7383dd69c79009">EncodeMessageInternal</a>(</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>      <span class="keyword">const</span> <a class="code hl_class" href="classflutter_1_1_encodable_value.html">EncodableValue</a>&amp; message) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="comment">// Instances should be obtained via GetInstance.</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classflutter_1_1_standard_message_codec.html#addc0228dd81114487b08224c035612c6">StandardMessageCodec</a>(<span class="keyword">const</span> <a class="code hl_class" href="classflutter_1_1_standard_codec_serializer.html">StandardCodecSerializer</a>* serializer);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classflutter_1_1_standard_message_codec.html#a83ea977282d759df985bf2d0a87f7ffc">   52</a></span>  <span class="keyword">const</span> <a class="code hl_class" href="classflutter_1_1_standard_codec_serializer.html">StandardCodecSerializer</a>* <a class="code hl_variable" href="classflutter_1_1_standard_message_codec.html#a83ea977282d759df985bf2d0a87f7ffc">serializer_</a>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>};</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}  <span class="comment">// namespace flutter</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="preprocessor">#endif  </span><span class="comment">// FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_STANDARD_MESSAGE_CODEC_H_</span></div>
+<div class="ttc" id="aclassflutter_1_1_encodable_value_html"><div class="ttname"><a href="classflutter_1_1_encodable_value.html">flutter::EncodableValue</a></div><div class="ttdef"><b>Definicja</b> encodable_value.h:166</div></div>
+<div class="ttc" id="aclassflutter_1_1_message_codec_html_af9b57e012578aca2a008cbd3537c55c1"><div class="ttname"><a href="classflutter_1_1_message_codec.html#af9b57e012578aca2a008cbd3537c55c1">flutter::MessageCodec&lt; EncodableValue &gt;::MessageCodec</a></div><div class="ttdeci">MessageCodec()=default</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html">flutter::StandardCodecSerializer</a></div><div class="ttdef"><b>Definicja</b> standard_codec_serializer.h:18</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_message_codec_html_a4361a4d5cb603786e2b2e2db10cd50ba"><div class="ttname"><a href="classflutter_1_1_standard_message_codec.html#a4361a4d5cb603786e2b2e2db10cd50ba">flutter::StandardMessageCodec::~StandardMessageCodec</a></div><div class="ttdeci">~StandardMessageCodec()</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_message_codec_html_a823d304fb0b4b9789e28085cf01bac59"><div class="ttname"><a href="classflutter_1_1_standard_message_codec.html#a823d304fb0b4b9789e28085cf01bac59">flutter::StandardMessageCodec::GetInstance</a></div><div class="ttdeci">static const StandardMessageCodec &amp; GetInstance(const StandardCodecSerializer *serializer=nullptr)</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:293</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_message_codec_html_a83ea977282d759df985bf2d0a87f7ffc"><div class="ttname"><a href="classflutter_1_1_standard_message_codec.html#a83ea977282d759df985bf2d0a87f7ffc">flutter::StandardMessageCodec::serializer_</a></div><div class="ttdeci">const StandardCodecSerializer * serializer_</div><div class="ttdef"><b>Definicja</b> standard_message_codec.h:52</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_message_codec_html_aa7d32f53de8a340825ac29dde96af980"><div class="ttname"><a href="classflutter_1_1_standard_message_codec.html#aa7d32f53de8a340825ac29dde96af980">flutter::StandardMessageCodec::operator=</a></div><div class="ttdeci">StandardMessageCodec &amp; operator=(StandardMessageCodec const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_message_codec_html_ad3070f61ad66f8febe96c386934ef48b"><div class="ttname"><a href="classflutter_1_1_standard_message_codec.html#ad3070f61ad66f8febe96c386934ef48b">flutter::StandardMessageCodec::DecodeMessageInternal</a></div><div class="ttdeci">std::unique_ptr&lt; EncodableValue &gt; DecodeMessageInternal(const uint8_t *binary_message, const size_t message_size) const override</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:319</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_message_codec_html_addc0228dd81114487b08224c035612c6"><div class="ttname"><a href="classflutter_1_1_standard_message_codec.html#addc0228dd81114487b08224c035612c6">flutter::StandardMessageCodec::StandardMessageCodec</a></div><div class="ttdeci">StandardMessageCodec(StandardMessageCodec const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_message_codec_html_ade30bb7e4343a56caf7383dd69c79009"><div class="ttname"><a href="classflutter_1_1_standard_message_codec.html#ade30bb7e4343a56caf7383dd69c79009">flutter::StandardMessageCodec::EncodeMessageInternal</a></div><div class="ttdeci">std::unique_ptr&lt; std::vector&lt; uint8_t &gt; &gt; EncodeMessageInternal(const EncodableValue &amp;message) const override</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:330</div></div>
+<div class="ttc" id="aencodable__value_8h_html"><div class="ttname"><a href="encodable__value_8h.html">encodable_value.h</a></div></div>
+<div class="ttc" id="amessage__codec_8h_html"><div class="ttname"><a href="message__codec_8h.html">message_codec.h</a></div></div>
+<div class="ttc" id="anamespaceflutter_html"><div class="ttname"><a href="namespaceflutter.html">flutter</a></div><div class="ttdef"><b>Definicja</b> binary_messenger_impl.h:15</div></div>
+<div class="ttc" id="astandard__codec__serializer_8h_html"><div class="ttname"><a href="standard__codec__serializer_8h.html">standard_codec_serializer.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="dir_1f79792809c9a1f2e135da2cca27c4ca.html">include</a></li><li class="navelem"><a href="dir_141e10fab89ee74546cf62f9ec9db89f.html">flutter</a></li><li class="navelem"><a href="standard__message__codec_8h.html">standard_message_codec.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+var nt__result__macros_8h =
+[
+    [ "__NT_RETURN_NTSTATUS", "nt__result__macros_8h.html#a6f1138e75e4fdbb6f1b8dc98b933c6d2", null ],
+    [ "__NT_RETURN_NTSTATUS_MSG", "nt__result__macros_8h.html#aafc7547d02bb4d8e6bc1be49b4357c84", null ],
+    [ "NT_CATCH_RETURN", "nt__result__macros_8h.html#af6b7cc38da5f63fbc681f8abffc1d507", null ],
+    [ "NT_CATCH_RETURN_MSG", "nt__result__macros_8h.html#a55aacbc7230a56e066283b68a7a510c8", null ],
+    [ "NT_RETURN_CAUGHT_EXCEPTION", "nt__result__macros_8h.html#a8ab8fcb69bdb11c814244003b59c3d56", null ],
+    [ "NT_RETURN_CAUGHT_EXCEPTION_MSG", "nt__result__macros_8h.html#a0b8634c7594db90bab165289bbd95dcf", null ],
+    [ "NT_RETURN_IF_NTSTATUS_FAILED", "nt__result__macros_8h.html#a831c168ede22cb22bcb00a5da08b8330", null ],
+    [ "NT_RETURN_IF_NTSTATUS_FAILED_MSG", "nt__result__macros_8h.html#aefa9eaa9c6c90dd24ceb0fc44f1a02c5", null ],
+    [ "NT_RETURN_NTSTATUS", "nt__result__macros_8h.html#a11d027c9520e4f1329e82aa1a76512f8", null ],
+    [ "NT_RETURN_NTSTATUS_MSG", "nt__result__macros_8h.html#aa1917970ffcae1dfa31e31df3a1d0eda", null ],
+    [ "wil::details::__declspec", "namespacewil_1_1details.html#a2a8857414041705f6a1c101efbdf4d28", null ],
+    [ "wil::details::__declspec", "namespacewil_1_1details.html#af56bc5f38f0f8e7998c122e21db5b58e", null ],
+    [ "wil::details::__declspec", "namespacewil_1_1details.html#af56bc5f38f0f8e7998c122e21db5b58e", null ],
+    [ "wil::details::__declspec", "namespacewil_1_1details.html#a7daad9ac9e95b1bfb4832b6231bed017", null ],
+    [ "wil::details::__declspec", "namespacewil_1_1details.html#a7daad9ac9e95b1bfb4832b6231bed017", null ],
+    [ "wil::_Always_", "namespacewil.html#ad6f4cf428df5e45eda3a42bf32ca40cd", null ],
+    [ "wil::details::PrintLoggingMessage", "namespacewil_1_1details.html#a3523d061a39327311703b3bcdd8a365e", null ],
+    [ "wil::details::ReportFailure_CaughtExceptionCommon< T >", "namespacewil_1_1details.html#a65441bd0c8c46ad01de42a9d5c811df3", null ],
+    [ "wil::details::ReportFailure_CaughtExceptionCommon< T >", "namespacewil_1_1details.html#a5c4628646b6aaf355bc2b5cd54c3ff1f", null ],
+    [ "wil::details::StringCchCatW", "namespacewil_1_1details.html#a20828e563047d08b621ddfe906c94233", null ],
+    [ "wil::details::argList", "namespacewil_1_1details.html#a77aae3e63fe0a7bf848334ab37e01d44", null ],
+    [ "wil::details::formatString", "namespacewil_1_1details.html#a6ee31cd9eea14ac6292d3d77433d61a5", null ],
+    [ "wil::details::message", "namespacewil_1_1details.html#a51bbb8116c7e3b39609cfa8a5679f49a", null ],
+    [ "wil::details::supported", "namespacewil_1_1details.html#a931f2bd2ef7bf56e54ebfb9f63df05d8", null ]
+];

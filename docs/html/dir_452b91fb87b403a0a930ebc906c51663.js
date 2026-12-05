@@ -1,6 +1,7 @@
 var dir_452b91fb87b403a0a930ebc906c51663 =
 [
     [ "AuthController.cs", "_auth_controller_8cs.html", "_auth_controller_8cs" ],
+    [ "ChatController.cs", "_chat_controller_8cs.html", "_chat_controller_8cs" ],
     [ "ClientUsersController.cs", "_client_users_controller_8cs.html", "_client_users_controller_8cs" ],
     [ "ManagerUsersController.cs", "_manager_users_controller_8cs.html", "_manager_users_controller_8cs" ],
     [ "MediaController.cs", "_media_controller_8cs.html", "_media_controller_8cs" ],

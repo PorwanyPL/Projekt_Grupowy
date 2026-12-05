@@ -1,0 +1,93 @@
+\doxysection{Dokumentacja struktury wil::apartment\+\_\+variable\+\_\+platform}
+\hypertarget{structwil_1_1apartment__variable__platform}{}\label{structwil_1_1apartment__variable__platform}\index{wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}}
+
+
+{\ttfamily \+\#include $<$com\+\_\+apartment\+\_\+variable.\+h$>$}
+
+
+
+Diagram współpracy dla wil::apartment\+\_\+variable\+\_\+platform:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=256pt]{structwil_1_1apartment__variable__platform__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_aa5334b71862e1a6ccd490ee24d3920e9}{shutdown\+\_\+type}} = \doxymbox{\hyperlink{namespacewil_a5c9a1491360371f0f40b87145a29b373}{wil::\+unique\+\_\+apartment\+\_\+shutdown\+\_\+registration}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static unsigned long long \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_a05a0a91e167bc10af9261acf15f024de}{Get\+Apartment\+Id}} ()
+\item 
+static auto \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_aee990a92e50a61fe52359164bf1e6906}{Register\+For\+Apartment\+Shutdown}} (IApartment\+Shutdown \texorpdfstring{$\ast$}{*}observer)
+\item 
+static \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_a41eb75b55f29f541aae3352591db02d7}{Un\+Register\+For\+Apartment\+Shutdown}} (APARTMENT\+\_\+\+SHUTDOWN\+\_\+\+REGISTRATION\+\_\+\+COOKIE cookie)
+\item 
+static auto \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_ad6e9d040d6aff9844bda579ff5f11eae}{Co\+Initialize\+Ex}} (DWORD coinit\+Flags=0)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne atrybuty publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr unsigned long \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_abb166252e27260ba37aefa6dca4ddc07}{Async\+Rundown\+Delay\+For\+Testing\+Races}} = INFINITE
+\end{DoxyCompactItemize}
+
+
+\label{structwil_1_1apartment__variable__platform_doc-typedef-members}
+\Hypertarget{structwil_1_1apartment__variable__platform_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{structwil_1_1apartment__variable__platform_aa5334b71862e1a6ccd490ee24d3920e9}\index{wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}!shutdown\_type@{shutdown\_type}}
+\index{shutdown\_type@{shutdown\_type}!wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}}
+\doxysubsubsection{\texorpdfstring{shutdown\_type}{shutdown\_type}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable__platform_aa5334b71862e1a6ccd490ee24d3920e9} 
+using \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_aa5334b71862e1a6ccd490ee24d3920e9}{wil::\+apartment\+\_\+variable\+\_\+platform::\+shutdown\+\_\+type}} = \doxymbox{\hyperlink{namespacewil_a5c9a1491360371f0f40b87145a29b373}{wil::\+unique\+\_\+apartment\+\_\+shutdown\+\_\+registration}}}
+
+
+
+\label{structwil_1_1apartment__variable__platform_doc-func-members}
+\Hypertarget{structwil_1_1apartment__variable__platform_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{structwil_1_1apartment__variable__platform_ad6e9d040d6aff9844bda579ff5f11eae}\index{wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}!CoInitializeEx@{CoInitializeEx}}
+\index{CoInitializeEx@{CoInitializeEx}!wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}}
+\doxysubsubsection{\texorpdfstring{CoInitializeEx()}{CoInitializeEx()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable__platform_ad6e9d040d6aff9844bda579ff5f11eae} 
+auto wil::\+apartment\+\_\+variable\+\_\+platform::\+\+Co\+Initialize\+Ex (\begin{DoxyParamCaption}\item[{DWORD}]{coinit\+Flags}{ = {\ttfamily 0}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{structwil_1_1apartment__variable__platform_a05a0a91e167bc10af9261acf15f024de}\index{wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}!GetApartmentId@{GetApartmentId}}
+\index{GetApartmentId@{GetApartmentId}!wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}}
+\doxysubsubsection{\texorpdfstring{GetApartmentId()}{GetApartmentId()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable__platform_a05a0a91e167bc10af9261acf15f024de} 
+unsigned long long wil::\+apartment\+\_\+variable\+\_\+platform::\+\+Get\+Apartment\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{structwil_1_1apartment__variable__platform_aee990a92e50a61fe52359164bf1e6906}\index{wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}!RegisterForApartmentShutdown@{RegisterForApartmentShutdown}}
+\index{RegisterForApartmentShutdown@{RegisterForApartmentShutdown}!wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}}
+\doxysubsubsection{\texorpdfstring{RegisterForApartmentShutdown()}{RegisterForApartmentShutdown()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable__platform_aee990a92e50a61fe52359164bf1e6906} 
+auto wil::\+apartment\+\_\+variable\+\_\+platform::\+\+Register\+For\+Apartment\+Shutdown (\begin{DoxyParamCaption}\item[{IApartment\+Shutdown \texorpdfstring{$\ast$}{*}}]{observer}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{structwil_1_1apartment__variable__platform_a41eb75b55f29f541aae3352591db02d7}\index{wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}!UnRegisterForApartmentShutdown@{UnRegisterForApartmentShutdown}}
+\index{UnRegisterForApartmentShutdown@{UnRegisterForApartmentShutdown}!wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}}
+\doxysubsubsection{\texorpdfstring{UnRegisterForApartmentShutdown()}{UnRegisterForApartmentShutdown()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable__platform_a41eb75b55f29f541aae3352591db02d7} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+apartment\+\_\+variable\+\_\+platform::\+\+Un\+Register\+For\+Apartment\+Shutdown (\begin{DoxyParamCaption}\item[{APARTMENT\+\_\+\+SHUTDOWN\+\_\+\+REGISTRATION\+\_\+\+COOKIE}]{cookie}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+\label{structwil_1_1apartment__variable__platform_doc-variable-members}
+\Hypertarget{structwil_1_1apartment__variable__platform_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{structwil_1_1apartment__variable__platform_abb166252e27260ba37aefa6dca4ddc07}\index{wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}!AsyncRundownDelayForTestingRaces@{AsyncRundownDelayForTestingRaces}}
+\index{AsyncRundownDelayForTestingRaces@{AsyncRundownDelayForTestingRaces}!wil::apartment\_variable\_platform@{wil::apartment\_variable\_platform}}
+\doxysubsubsection{\texorpdfstring{AsyncRundownDelayForTestingRaces}{AsyncRundownDelayForTestingRaces}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable__platform_abb166252e27260ba37aefa6dca4ddc07} 
+unsigned long wil::\+apartment\+\_\+variable\+\_\+platform::\+\+Async\+Rundown\+Delay\+For\+Testing\+Races = INFINITE\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+
+
+Dokumentacja dla tej struktury została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{com__apartment__variable_8h}{com\+\_\+apartment\+\_\+variable.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,594 @@
+\doxysection{common.\+h}
+\hypertarget{common_8h_source}{}\label{common_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/common.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/common.h}}
+\doxymbox{\hyperlink{common_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_COMMON\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_COMMON\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#if\ defined(\_KERNEL\_MODE\ )\ \&\&\ !defined(\_\_WIL\_MIN\_KERNEL)}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ This\ define\ indicates\ that\ the\ WIL\ usage\ is\ in\ a\ kernel\ mode\ context\ where}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ a\ high\ degree\ of\ WIL\ functionality\ is\ desired.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ Use\ (sparingly)\ to\ change\ behavior\ based\ on\ whether\ WIL\ is\ being\ used\ in\ kernel}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ mode\ or\ user\ mode.}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ WIL\_KERNEL\_MODE}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ Defining\ WIL\_HIDE\_DEPRECATED\ will\ hide\ everything\ deprecated.}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ Each\ wave\ of\ deprecation\ will\ add\ a\ new\ WIL\_HIDE\_DEPRECATED\_YYMM\ number\ that\ can\ be\ used\ to\ lock\ deprecation\ at}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ a\ particular\ point,\ allowing\ components\ to\ avoid\ backslide\ and\ catch\ up\ to\ the\ current\ independently.}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#ifdef\ WIL\_HIDE\_DEPRECATED}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ WIL\_HIDE\_DEPRECATED\_1809}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#ifdef\ WIL\_HIDE\_DEPRECATED\_1809}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ WIL\_HIDE\_DEPRECATED\_1612}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#ifdef\ WIL\_HIDE\_DEPRECATED\_1612}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ WIL\_HIDE\_DEPRECATED\_1611}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ Implementation\ side\ note:\ ideally\ the\ deprecation\ would\ be\ done\ with\ the\ function-\/level\ declspec}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ as\ it\ allows\ you\ to\ utter\ the\ error\ text\ when\ used.\ \ The\ declspec\ works,\ but\ doing\ it\ selectively\ with}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ a\ macro\ makes\ intellisense\ deprecation\ comments\ not\ work.\ \ So\ we\ just\ use\ the\ \#pragma\ deprecation.}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#ifdef\ WIL\_WARN\_DEPRECATED}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ WIL\_WARN\_DEPRECATED\_1809}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#ifdef\ WIL\_WARN\_DEPRECATED\_1809}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ WIL\_WARN\_DEPRECATED\_1612}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#ifdef\ WIL\_WARN\_DEPRECATED\_1612}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ WIL\_WARN\_DEPRECATED\_1611}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifdef\ WIL\_WARN\_DEPRECATED\_1809}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ WIL\_WARN\_DEPRECATED\_1809\_PRAGMA(...)\ \_\_pragma(deprecated(\_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ WIL\_WARN\_DEPRECATED\_1809\_PRAGMA(...)}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#ifdef\ WIL\_WARN\_DEPRECATED\_1611}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ WIL\_WARN\_DEPRECATED\_1611\_PRAGMA(...)\ \_\_pragma(deprecated(\_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ WIL\_WARN\_DEPRECATED\_1611\_PRAGMA(...)}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#ifdef\ WIL\_WARN\_DEPRECATED\_1612}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ WIL\_WARN\_DEPRECATED\_1612\_PRAGMA(...)\ \_\_pragma(deprecated(\_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#define\ WIL\_WARN\_DEPRECATED\_1612\_PRAGMA(...)}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#if\ defined(\_MSVC\_LANG)}}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ \_\_WI\_SUPPRESS\_4127\_S\ \_\_pragma(warning(push))\ \_\_pragma(warning(disable:4127))\ \_\_pragma(warning(disable:26498))\ \_\_pragma(warning(disable:4245))}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ \_\_WI\_SUPPRESS\_4127\_E\ \_\_pragma(warning(pop))}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ \_\_WI\_SUPPRESS\_NULLPTR\_ANALYSIS\ \_\_pragma(warning(suppress:28285))\ \_\_pragma(warning(suppress:6504))}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ \_\_WI\_SUPPRESS\_NONINIT\_ANALYSIS\ \_\_pragma(warning(suppress:26495))}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ \_\_WI\_SUPPRESS\_NOEXCEPT\_ANALYSIS\ \_\_pragma(warning(suppress:26439))}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#define\ \_\_WI\_SUPPRESS\_4127\_S}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ \_\_WI\_SUPPRESS\_4127\_E}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ \_\_WI\_SUPPRESS\_NULLPTR\_ANALYSIS}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ \_\_WI\_SUPPRESS\_NONINIT\_ANALYSIS}}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#define\ \_\_WI\_SUPPRESS\_NOEXCEPT\_ANALYSIS}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#include\ <sal.h>}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{comment}{//\ Some\ SAL\ remapping\ /\ decoration\ to\ better\ support\ Doxygen.\ \ Macros\ that\ look\ like\ function\ calls\ can}}
+\DoxyCodeLine{00081\ \textcolor{comment}{//\ confuse\ Doxygen\ when\ they\ are\ used\ to\ decorate\ a\ function\ or\ variable.\ \ We\ simplify\ some\ of\ these\ to}}
+\DoxyCodeLine{00082\ \textcolor{comment}{//\ basic\ macros\ without\ the\ function\ for\ common\ use\ cases.}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ \_Success\_return\_\ \_Success\_(return)}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#define\ \_Success\_true\_\ \_Success\_(true)}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ \_\_declspec\_noinline\_\ \_\_declspec(noinline)}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#define\ \_\_declspec\_selectany\_\ \_\_declspec(selectany)}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ WI\_FLATTEN(...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_VA\_ARGS\_\_}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ \_\_WI\_PASTE\_imp(a,\ b)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ a\#\#b}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ WI\_PASTE(a,\ b)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WI\_PASTE\_imp(a,\ b)}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_VA\_OPT\_IMPL(F,\ T,\ ...)\ T}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_VA\_OPT\_(...)\ \_\_WI\_HAS\_VA\_OPT\_IMPL(\_\_VA\_OPT\_\_(0,)\ 1,\ 0)}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ WI\_HAS\_VA\_OPT\ \_\_WI\_HAS\_VA\_OPT\_(unused)}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ \_\_WI\_ARGS\_COUNT1(A0,\ A1,\ A2,\ A3,\ A4,\ A5,\ A6,\ A7,\ A8,\ A9,\ A10,\ A11,\ A12,\ A13,\ A14,\ A15,\ A16,\ A17,\ A18,\ A19,\ A20,\ A21,\ A22,\ A23,\ A24,\ A25,\ A26,\ A27,\ A28,\ A29,\ \(\backslash\)}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ A30,\ A31,\ A32,\ A33,\ A34,\ A35,\ A36,\ A37,\ A38,\ A39,\ A40,\ A41,\ A42,\ A43,\ A44,\ A45,\ A46,\ A47,\ A48,\ A49,\ A50,\ A51,\ A52,\ A53,\ A54,\ A55,\ A56,\ A57,\ A58,\ A59,\ \(\backslash\)}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ A60,\ A61,\ A62,\ A63,\ A64,\ A65,\ A66,\ A67,\ A68,\ A69,\ A70,\ A71,\ A72,\ A73,\ A74,\ A75,\ A76,\ A77,\ A78,\ A79,\ A80,\ A81,\ A82,\ A83,\ A84,\ A85,\ A86,\ A87,\ A88,\ A89,\ \(\backslash\)}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ A90,\ A91,\ A92,\ A93,\ A94,\ A95,\ A96,\ A97,\ A98,\ A99,\ count,\ ...)\ count}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ \_\_WI\_ARGS\_COUNT0(...)\ WI\_FLATTEN(\_\_WI\_ARGS\_COUNT1(\_\_VA\_ARGS\_\_,\ 99,\ 98,\ 97,\ 96,\ 95,\ 94,\ 93,\ 92,\ 91,\ 90,\ 89,\ 88,\ 87,\ 86,\ 85,\ 84,\ 83,\ 82,\ 81,\ 80,\ \(\backslash\)}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 79,\ 78,\ 77,\ 76,\ 75,\ 74,\ 73,\ 72,\ 71,\ 70,\ 69,\ 68,\ 67,\ 66,\ 65,\ 64,\ 63,\ 62,\ 61,\ 60,\ 59,\ 58,\ 57,\ 56,\ 55,\ 54,\ 53,\ 52,\ 51,\ 50,\ \ 49,\ 48,\ 47,\ 46,\ 45,\ 44,\ 43,\ 42,\ 41,\ 40,\ \(\backslash\)}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 39,\ 38,\ 37,\ 36,\ 35,\ 34,\ 33,\ 32,\ 31,\ 30,\ 29,\ 28,\ 27,\ 26,\ 25,\ 24,\ 23,\ 22,\ 21,\ 20,\ 19,\ 18,\ 17,\ 16,\ 15,\ 14,\ 13,\ 12,\ 11,\ 10,\ 9,\ 8,\ 7,\ 6,\ 5,\ 4,\ 3,\ 2,\ 1,\ 0))}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#define\ \_\_WI\_ARGS\_COUNT\_PREFIX(...)\ 0,\ \_\_VA\_ARGS\_\_}}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#if\ WI\_HAS\_VA\_OPT}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ WI\_ARGS\_COUNT(...)\ \_\_WI\_ARGS\_COUNT0(0\ \_\_VA\_OPT\_\_(,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#define\ WI\_ARGS\_COUNT(...)\ \_\_WI\_ARGS\_COUNT0(\_\_WI\_ARGS\_COUNT\_PREFIX(\_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp0(\ fn)}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp1(\ fn,\ arg)\ \ \ \ \ \ fn(arg)}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp2(\ fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp1(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp3(\ fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp2(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp4(\ fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp3(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp5(\ fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp4(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp6(\ fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp5(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp7(\ fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp6(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp8(\ fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp7(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp9(\ fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp8(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp10(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp9(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp11(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp10(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp12(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp11(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp13(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp12(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp14(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp13(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp15(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp14(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp16(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp15(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp17(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp16(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp18(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp17(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp19(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp18(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp20(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp19(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp21(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp20(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp22(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp21(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp23(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp22(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp24(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp23(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp25(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp24(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp26(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp25(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp27(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp26(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp28(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp27(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp29(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp28(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp30(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp29(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp31(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp30(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp32(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp31(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp33(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp32(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp34(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp33(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp35(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp34(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp36(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp35(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp37(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp36(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp38(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp37(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp39(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp38(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp40(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp39(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp41(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp40(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp42(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp41(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp43(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp42(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp44(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp43(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp45(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp44(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp46(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp45(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp47(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp46(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp48(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp47(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp49(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp48(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp50(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp49(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp51(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp50(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp52(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp51(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp53(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp52(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp54(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp53(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp55(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp54(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp56(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp55(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp57(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp56(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp58(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp57(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp59(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp58(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp60(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp59(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp61(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp60(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp62(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp61(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp63(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp62(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp64(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp63(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp65(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp64(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp66(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp65(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp67(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp66(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp68(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp67(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp69(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp68(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp70(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp69(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp71(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp70(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp72(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp71(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp73(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp72(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp74(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp73(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp75(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp74(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp76(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp75(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp77(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp76(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp78(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp77(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp79(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp78(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp80(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp79(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp81(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp80(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp82(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp81(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp83(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp82(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp84(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp83(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp85(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp84(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp86(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp85(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp87(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp86(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp88(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp87(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp89(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp88(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp90(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp89(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp91(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp90(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp92(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp91(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp93(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp92(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp94(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp93(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp95(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp94(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp96(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp95(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp97(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp96(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp98(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp97(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp99(fn,\ arg,\ ...)\ fn(arg)\ WI\_FLATTEN(\_\_WI\_FOR\_imp98(fn,\ \_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#define\ \_\_WI\_FOR\_imp(n,\ fnAndArgs)\ \ WI\_PASTE(\_\_WI\_FOR\_imp,\ n)\ fnAndArgs}}
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00236\ \textcolor{preprocessor}{\#define\ WI\_FOREACH(fn,\ ...)\ \_\_WI\_FOR\_imp(WI\_ARGS\_COUNT(\_\_VA\_ARGS\_\_),\ (fn,\ \#\#\_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#define\ WI\_MACRO\_DISPATCH(name,\ ...)\ WI\_PASTE(WI\_PASTE(name,\ WI\_ARGS\_COUNT(\_\_VA\_ARGS\_\_)),\ (\_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00243\ \textcolor{preprocessor}{\#if\ !defined(\_\_cplusplus)\ ||\ defined(\_\_WIL\_MIN\_KERNEL)}}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#define\ WI\_ODR\_PRAGMA(NAME,\ TOKEN)}}
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\#define\ WI\_NOEXCEPT}}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00248\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\#pragma\ warning(push)}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\#pragma\ warning(disable:4714)\ \ \ \ }\textcolor{comment}{//\ \_\_forceinline\ not\ honored}}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \textcolor{comment}{//\ DO\ NOT\ add\ *any*\ further\ includes\ to\ this\ file\ -\/-\/\ there\ should\ be\ no\ dependencies\ from\ its\ usage}}
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{wistd__type__traits_8h}{wistd\_type\_traits.h}}"{}}}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#define\ WI\_ODR\_PRAGMA(NAME,\ TOKEN)\ \ \_\_pragma(detect\_mismatch("{}ODR\_violation\_"{}\ NAME\ "{}\_mismatch"{},\ TOKEN))}}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#ifdef\ WIL\_KERNEL\_MODE}}
+\DoxyCodeLine{00259\ \doxymbox{\hyperlink{common_8h_a130fe466b9ad85b671fbf5da1c735e08}{WI\_ODR\_PRAGMA}}(\textcolor{stringliteral}{"{}WIL\_KERNEL\_MODE"{}},\ \textcolor{stringliteral}{"{}1"{}})}
+\DoxyCodeLine{00260\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00261\ \doxymbox{\hyperlink{common_8h_a130fe466b9ad85b671fbf5da1c735e08}{WI\_ODR\_PRAGMA}}(\textcolor{stringliteral}{"{}WIL\_KERNEL\_MODE"{}},\ \textcolor{stringliteral}{"{}0"{}})}
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00264\ \textcolor{preprocessor}{\#if\ (defined(\_CPPUNWIND)\ ||\ defined(\_\_EXCEPTIONS))\ \&\&\ !defined(WIL\_SUPPRESS\_EXCEPTIONS)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\#define\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00281\ \textcolor{preprocessor}{\#if\ defined(WIL\_EXCEPTION\_MODE)}}
+\DoxyCodeLine{00282\ \textcolor{keyword}{static\_assert}(WIL\_EXCEPTION\_MODE\ <=\ 2,\ \textcolor{stringliteral}{"{}Invalid\ exception\ mode"{}});}
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\#elif\ !defined(WIL\_LOCK\_EXCEPTION\_MODE)}}
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#define\ WIL\_EXCEPTION\_MODE\ 0\ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ default,\ can\ link\ exception-\/based\ and\ non-\/exception\ based\ libraries\ together}}
+\DoxyCodeLine{00285\ \textcolor{preprocessor}{\#pragma\ detect\_mismatch("{}ODR\_violation\_WIL\_EXCEPTION\_MODE\_mismatch"{},\ "{}0"{})}}
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#elif\ defined(WIL\_ENABLE\_EXCEPTIONS)}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#define\ WIL\_EXCEPTION\_MODE\ 1\ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ new\ code\ optimization:\ \ ONLY\ support\ linking\ libraries\ together\ that\ have\ exceptions\ enabled}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#pragma\ detect\_mismatch("{}ODR\_violation\_WIL\_EXCEPTION\_MODE\_mismatch"{},\ "{}1"{})}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00290\ \textcolor{preprocessor}{\#define\ WIL\_EXCEPTION\_MODE\ 2\ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ old\ code\ optimization:\ \ ONLY\ support\ linking\ libraries\ that\ are\ NOT\ using\ exceptions}}
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#pragma\ detect\_mismatch("{}ODR\_violation\_WIL\_EXCEPTION\_MODE\_mismatch"{},\ "{}2"{})}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#if\ WIL\_EXCEPTION\_MODE\ ==\ 1\ \&\&\ !defined(WIL\_ENABLE\_EXCEPTIONS)}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\#error\ Must\ enable\ exceptions\ when\ WIL\_EXCEPTION\_MODE\ ==\ 1}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ \textcolor{comment}{//\ block\ for\ documentation\ only}}
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#if\ defined(WIL\_DOXYGEN)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00304\ \textcolor{preprocessor}{\#define\ WIL\_SUPPRESS\_EXCEPTIONS}}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\#define\ WIL\_LOCK\_EXCEPTION\_MODE}}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#define\ WIL\_EXCEPTION\_MODE}}
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00322\ \textcolor{preprocessor}{\#if\ (\_\_cplusplus\ >=\ 201703)\ ||\ (\_MSVC\_LANG\ >=\ 201703)}}
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#define\ WIL\_HAS\_CXX\_17\ 1}}
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00325\ \textcolor{preprocessor}{\#define\ WIL\_HAS\_CXX\_17\ 0}}
+\DoxyCodeLine{00326\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00327\ }
+\DoxyCodeLine{00328\ \textcolor{comment}{//\ Until\ we'll\ have\ C++17\ enabled\ in\ our\ code\ base,\ we're\ falling\ back\ to\ SAL}}
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#define\ WI\_NODISCARD\ \_\_WI\_LIBCPP\_NODISCARD\_ATTRIBUTE}}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\#define\ \_\_R\_ENABLE\_IF\_IS\_CLASS(ptrType)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<wistd::is\_class<ptrType>::value,\ void*>\ =\ (void*)0}}
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#define\ \_\_R\_ENABLE\_IF\_IS\_NOT\_CLASS(ptrType)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<!wistd::is\_class<ptrType>::value,\ void*>\ =\ (void*)0}}
+\DoxyCodeLine{00333\ }
+\DoxyCodeLine{00376\ }
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#define\ WI\_EnumValue(val)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ static\_cast<::wil::integral\_from\_enum<decltype(val)>>(val)}}
+\DoxyCodeLine{00380\ \textcolor{preprocessor}{\#define\ WI\_StaticAssertSingleBitSet(flag)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ static\_cast<decltype(flag)>(::wil::details::verify\_single\_flag\_helper<static\_cast<unsigned\ long\ long>(WI\_EnumValue(flag))>::value)}}
+\DoxyCodeLine{00381\ }
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00386\ \textcolor{preprocessor}{\#define\ WI\_SetAllFlags(var,\ flags)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((var)\ |=\ (flags))}}
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#define\ WI\_SetFlag(var,\ flag)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_SetAllFlags(var,\ WI\_StaticAssertSingleBitSet(flag))}}
+\DoxyCodeLine{00390\ \textcolor{preprocessor}{\#define\ WI\_SetFlagIf(var,\ flag,\ condition)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ do\ \{\ if\ (wil::verify\_bool(condition))\ \{\ WI\_SetFlag(var,\ flag);\ \}\ \}\ while\ ((void)0,\ 0)}}
+\DoxyCodeLine{00391\ }
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\#define\ WI\_ClearAllFlags(var,\ flags)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((var)\ \&=\ \string~(flags))}}
+\DoxyCodeLine{00395\ \textcolor{preprocessor}{\#define\ WI\_ClearFlag(var,\ flag)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ClearAllFlags(var,\ WI\_StaticAssertSingleBitSet(flag))}}
+\DoxyCodeLine{00397\ \textcolor{preprocessor}{\#define\ WI\_ClearFlagIf(var,\ flag,\ condition)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ do\ \{\ if\ (wil::verify\_bool(condition))\ \{\ WI\_ClearFlag(var,\ flag);\ \}\ \}\ while\ ((void)0,\ 0)}}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00400\ \textcolor{preprocessor}{\#define\ WI\_UpdateFlag(var,\ flag,\ isFlagSet)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (wil::verify\_bool(isFlagSet)\ ?\ WI\_SetFlag(var,\ flag)\ :\ WI\_ClearFlag(var,\ flag))}}
+\DoxyCodeLine{00402\ \textcolor{preprocessor}{\#define\ WI\_UpdateFlagsInMask(var,\ flagsMask,\ newFlags)\ \ \ \ \ \ wil::details::UpdateFlagsInMaskHelper(var,\ flagsMask,\ newFlags)}}
+\DoxyCodeLine{00403\ }
+\DoxyCodeLine{00405\ \textcolor{preprocessor}{\#define\ WI\_ToggleAllFlags(var,\ flags)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((var)\ \string^=\ (flags))}}
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\#define\ WI\_ToggleFlag(var,\ flag)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ToggleAllFlags(var,\ WI\_StaticAssertSingleBitSet(flag))}}
+\DoxyCodeLine{00409\ }
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\#define\ WI\_AreAllFlagsSet(val,\ flags)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::details::AreAllFlagsSetHelper(val,\ flags)}}
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\#define\ WI\_IsAnyFlagSet(val,\ flags)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (static\_cast<decltype((val)\ \&\ (flags))>(WI\_EnumValue(val)\ \&\ WI\_EnumValue(flags))\ !=\ static\_cast<decltype((val)\ \&\ (flags))>(0))}}
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\#define\ WI\_IsFlagSet(val,\ flag)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_IsAnyFlagSet(val,\ WI\_StaticAssertSingleBitSet(flag))}}
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00421\ \textcolor{preprocessor}{\#define\ WI\_AreAllFlagsClear(val,\ flags)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (static\_cast<decltype((val)\ \&\ (flags))>(WI\_EnumValue(val)\ \&\ WI\_EnumValue(flags))\ ==\ static\_cast<decltype((val)\ \&\ (flags))>(0))}}
+\DoxyCodeLine{00423\ \textcolor{preprocessor}{\#define\ WI\_IsAnyFlagClear(val,\ flags)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (!wil::details::AreAllFlagsSetHelper(val,\ flags))}}
+\DoxyCodeLine{00425\ \textcolor{preprocessor}{\#define\ WI\_IsFlagClear(val,\ flag)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_AreAllFlagsClear(val,\ WI\_StaticAssertSingleBitSet(flag))}}
+\DoxyCodeLine{00426\ }
+\DoxyCodeLine{00428\ \textcolor{preprocessor}{\#define\ WI\_IsSingleFlagSet(val)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::details::IsSingleFlagSetHelper(val)}}
+\DoxyCodeLine{00430\ \textcolor{preprocessor}{\#define\ WI\_IsSingleFlagSetInMask(val,\ mask)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::details::IsSingleFlagSetHelper((val)\ \&\ (mask))}}
+\DoxyCodeLine{00432\ \textcolor{preprocessor}{\#define\ WI\_IsClearOrSingleFlagSet(val)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::details::IsClearOrSingleFlagSetHelper(val)}}
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\#define\ WI\_IsClearOrSingleFlagSetInMask(val,\ mask)\ \ \ \ \ \ \ \ \ \ wil::details::IsClearOrSingleFlagSetHelper((val)\ \&\ (mask))}}
+\DoxyCodeLine{00436\ }
+\DoxyCodeLine{00437\ \textcolor{preprocessor}{\#if\ defined(WIL\_DOXYGEN)}}
+\DoxyCodeLine{00444\ This\ functionality\ is\ primarily\ provided\ as\ a\ building\ block\ for\ header-\/based\ libraries\ (such\ as\ WIL)}
+\DoxyCodeLine{00445\ to\ be\ able\ to\ layer\ additional\ functionality\ into\ other\ libraries\ by\ their\ mere\ inclusion.\ \ Alternative\ models}
+\DoxyCodeLine{00446\ of\ initialization\ should\ be\ used\ whenever\ they\ are\ available.}
+\DoxyCodeLine{00447\ \string~\string~\string~\string~}
+\DoxyCodeLine{00448\ \#if\ WINAPI\_FAMILY\_PARTITION(WINAPI\_PARTITION\_DESKTOP)}
+\DoxyCodeLine{00449\ WI\_HEADER\_INITITALIZATION\_FUNCTION(InitializeDesktopFamilyApis,\ []}
+\DoxyCodeLine{00450\ \{}
+\DoxyCodeLine{00451\ \ \ \ \ g\_pfnGetModuleName\ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ GetCurrentModuleName;}
+\DoxyCodeLine{00452\ \ \ \ \ g\_pfnFailFastInLoaderCallout\ \ \ \ =\ FailFastInLoaderCallout;}
+\DoxyCodeLine{00453\ \ \ \ \ return\ 1;}
+\DoxyCodeLine{00454\ \});}
+\DoxyCodeLine{00455\ \#endif}
+\DoxyCodeLine{00456\ \string~\string~\string~\string~}
+\DoxyCodeLine{00457\ The\ above\ example\ is\ used\ within\ WIL\ to\ decide\ whether\ or\ not\ the\ library\ containing\ WIL\ is\ allowed\ to\ use}
+\DoxyCodeLine{00458\ desktop\ APIs.\ \ Building\ this\ functionality\ as\ \#IFDEFs\ within\ functions\ would\ create\ ODR\ violations,\ whereas}
+\DoxyCodeLine{00459\ doing\ it\ with\ global\ function\ pointers\ and\ header\ initialization\ allows\ a\ runtime\ determination.\ */\textcolor{preprocessor}{}}
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\#define\ WI\_HEADER\_INITITALIZATION\_FUNCTION(name,\ fn)}}
+\DoxyCodeLine{00461\ \textcolor{preprocessor}{\#elif\ defined(\_M\_IX86)}}
+\DoxyCodeLine{00462\ \textcolor{preprocessor}{\#define\ WI\_HEADER\_INITITALIZATION\_FUNCTION(name,\ fn)\ \(\backslash\)}}
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\ \ \ \ extern\ "{}C"{}\ \{\ \_\_declspec(selectany)\ unsigned\ char\ g\_header\_init\_\ \#\#\ name\ =\ static\_cast<unsigned\ char>(fn());\ \}\ \(\backslash\)}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\ \ \ \ \_\_pragma(comment(linker,\ "{}/INCLUDE:\_g\_header\_init\_"{}\ \#name))}}
+\DoxyCodeLine{00465\ \textcolor{preprocessor}{\#elif\ defined(\_M\_IA64)\ ||\ defined(\_M\_AMD64)\ ||\ defined(\_M\_ARM)\ ||\ defined(\_M\_ARM64)}}
+\DoxyCodeLine{00466\ \textcolor{preprocessor}{\#define\ WI\_HEADER\_INITITALIZATION\_FUNCTION(name,\ fn)\ \(\backslash\)}}
+\DoxyCodeLine{00467\ \textcolor{preprocessor}{\ \ \ \ extern\ "{}C"{}\ \{\ \_\_declspec(selectany)\ unsigned\ char\ g\_header\_init\_\ \#\#\ name\ =\ static\_cast<unsigned\ char>(fn());\ \}\ \(\backslash\)}}
+\DoxyCodeLine{00468\ \textcolor{preprocessor}{\ \ \ \ \_\_pragma(comment(linker,\ "{}/INCLUDE:g\_header\_init\_"{}\ \#name))}}
+\DoxyCodeLine{00469\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00470\ \textcolor{preprocessor}{\ \ \ \ \#error\ linker\ pragma\ must\ include\ g\_header\_init\ variation}}
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00473\ }
+\DoxyCodeLine{00478\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00479\ \{}
+\DoxyCodeLine{00481\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00482\ \ \ \ \ \{}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }pointer\_range}
+\DoxyCodeLine{00485\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \ \ \ \ pointer\_range(T\ begin\_,\ T\ end\_)\ :\ m\_begin(begin\_),\ m\_end(end\_)\ \{\}}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \ \ \ \ T\ begin()\textcolor{keyword}{\ const\ \ }\{\ \textcolor{keywordflow}{return}\ m\_begin;\ \}}
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ \ \ \ \ T\ end()\textcolor{keyword}{\ const\ \ \ \ }\{\ \textcolor{keywordflow}{return}\ m\_end;\ \}}
+\DoxyCodeLine{00490\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00491\ \ \ \ \ \ \ \ \ \ \ \ \ T\ m\_begin;}
+\DoxyCodeLine{00492\ \ \ \ \ \ \ \ \ \ \ \ \ T\ m\_end;}
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00494\ \ \ \ \ \}}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00501\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00502\ \ \ \ \ details::pointer\_range<T>\ make\_range(T\ begin,\ T\ end)}
+\DoxyCodeLine{00503\ \ \ \ \ \{}
+\DoxyCodeLine{00504\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ details::pointer\_range<T>(begin,\ end);}
+\DoxyCodeLine{00505\ \ \ \ \ \}}
+\DoxyCodeLine{00506\ }
+\DoxyCodeLine{00511\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00512\ \ \ \ \ details::pointer\_range<T>\ make\_range(T\ begin,\ \textcolor{keywordtype}{size\_t}\ count)}
+\DoxyCodeLine{00513\ \ \ \ \ \{}
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ details::pointer\_range<T>(begin,\ begin\ +\ count);}
+\DoxyCodeLine{00515\ \ \ \ \ \}}
+\DoxyCodeLine{00516\ }
+\DoxyCodeLine{00517\ }
+\DoxyCodeLine{00521\ }
+\DoxyCodeLine{00524\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00525\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ assign\_to\_opt\_param(\_Out\_opt\_\ T\ *outParam,\ T\ val)}
+\DoxyCodeLine{00526\ \ \ \ \ \{}
+\DoxyCodeLine{00527\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (outParam\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00528\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ \ \ \ \ *outParam\ =\ val;}
+\DoxyCodeLine{00530\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00531\ \ \ \ \ \}}
+\DoxyCodeLine{00532\ }
+\DoxyCodeLine{00535\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00536\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ assign\_null\_to\_opt\_param(\_Out\_opt\_\ T\ *outParam)}
+\DoxyCodeLine{00537\ \ \ \ \ \{}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (outParam\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00539\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00540\ \ \ \ \ \ \ \ \ \ \ \ \ *outParam\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00541\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00542\ \ \ \ \ \}}
+\DoxyCodeLine{00544\ }
+\DoxyCodeLine{00554\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{bool}...>\ \textcolor{keyword}{struct\ }variadic\_logical\_or;}
+\DoxyCodeLine{00556\ \ \ \ \ \textcolor{keyword}{template}\ <>\ \textcolor{keyword}{struct\ }variadic\_logical\_or<>\ :\ wistd::false\_type\ \{\ \};}
+\DoxyCodeLine{00557\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{bool}...\ Rest>\ \textcolor{keyword}{struct\ }variadic\_logical\_or<true,\ Rest...>\ :\ wistd::true\_type\ \{\ \};}
+\DoxyCodeLine{00558\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{bool}...\ Rest>\ \textcolor{keyword}{struct\ }variadic\_logical\_or<false,\ Rest...>\ :\ variadic\_logical\_or<Rest...>::type\ \{\ \};}
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00562\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00563\ \ \ \ \ \{}
+\DoxyCodeLine{00564\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ flag>}
+\DoxyCodeLine{00565\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }verify\_single\_flag\_helper}
+\DoxyCodeLine{00566\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00567\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}((flag\ !=\ 0)\ \&\&\ ((flag\ \&\ (flag\ -\/\ 1))\ ==\ 0),\ \textcolor{stringliteral}{"{}Single\ flag\ expected,\ zero\ or\ multiple\ flags\ found"{}});}
+\DoxyCodeLine{00568\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ value\ =\ flag;}
+\DoxyCodeLine{00569\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00570\ \ \ \ \ \}}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00573\ }
+\DoxyCodeLine{00581\ }
+\DoxyCodeLine{00587\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \_\_R\_ENABLE\_IF\_IS\_CLASS(T)>}
+\DoxyCodeLine{00588\ \ \ \ \ \_Post\_satisfies\_(\textcolor{keywordflow}{return}\ ==\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{bool}\textcolor{keyword}{>}(val))}
+\DoxyCodeLine{00589\ \ \ \ \ \_\_forceinline\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ verify\_bool(\textcolor{keyword}{const}\ T\&\ val)}
+\DoxyCodeLine{00590\ \ \ \ \ \{}
+\DoxyCodeLine{00591\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{bool}\textcolor{keyword}{>}(val);}
+\DoxyCodeLine{00592\ \ \ \ \ \}}
+\DoxyCodeLine{00593\ }
+\DoxyCodeLine{00594\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \_\_R\_ENABLE\_IF\_IS\_NOT\_CLASS(T)>}
+\DoxyCodeLine{00595\ \ \ \ \ \_\_forceinline\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ verify\_bool(T\ \textcolor{comment}{/*val*/})}
+\DoxyCodeLine{00596\ \ \ \ \ \{}
+\DoxyCodeLine{00597\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(!wistd::is\_same<T,\ T>::value,\ \textcolor{stringliteral}{"{}Wrong\ Type:\ bool/BOOL/BOOLEAN/boolean\ expected"{}});}
+\DoxyCodeLine{00598\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00599\ \ \ \ \ \}}
+\DoxyCodeLine{00600\ }
+\DoxyCodeLine{00601\ \ \ \ \ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00602\ \ \ \ \ \_Post\_satisfies\_(\textcolor{keywordflow}{return}\ ==\ val)}
+\DoxyCodeLine{00603\ \ \ \ \ \_\_forceinline\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ verify\_bool<bool>(\textcolor{keywordtype}{bool}\ val)}
+\DoxyCodeLine{00604\ \ \ \ \ \{}
+\DoxyCodeLine{00605\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ val;}
+\DoxyCodeLine{00606\ \ \ \ \ \}}
+\DoxyCodeLine{00607\ }
+\DoxyCodeLine{00608\ \ \ \ \ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00609\ \ \ \ \ \_Post\_satisfies\_(\textcolor{keywordflow}{return}\ ==\ (val\ !=\ 0))}
+\DoxyCodeLine{00610\ \ \ \ \ \_\_forceinline\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ verify\_bool<int>(\textcolor{keywordtype}{int}\ val)}
+\DoxyCodeLine{00611\ \ \ \ \ \{}
+\DoxyCodeLine{00612\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (val\ !=\ 0);}
+\DoxyCodeLine{00613\ \ \ \ \ \}}
+\DoxyCodeLine{00614\ }
+\DoxyCodeLine{00615\ \ \ \ \ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00616\ \ \ \ \ \_Post\_satisfies\_(\textcolor{keywordflow}{return}\ ==\ !!val)}
+\DoxyCodeLine{00617\ \ \ \ \ \_\_forceinline\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ verify\_bool<unsigned\ char>(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ val)}
+\DoxyCodeLine{00618\ \ \ \ \ \{}
+\DoxyCodeLine{00619\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ !!val;}
+\DoxyCodeLine{00620\ \ \ \ \ \}}
+\DoxyCodeLine{00621\ }
+\DoxyCodeLine{00627\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00628\ \ \ \ \ \_Post\_satisfies\_(\textcolor{keywordflow}{return}\ ==\ val)}
+\DoxyCodeLine{00629\ \ \ \ \ \_\_forceinline\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ verify\_BOOL(T\ val)}
+\DoxyCodeLine{00630\ \ \ \ \ \{}
+\DoxyCodeLine{00631\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Note:\ Written\ in\ terms\ of\ 'int'\ as\ BOOL\ is\ actually:\ \ typedef\ int\ BOOL;}}
+\DoxyCodeLine{00632\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}((wistd::is\_same<T,\ int>::value),\ \textcolor{stringliteral}{"{}Wrong\ Type:\ BOOL\ expected"{}});}
+\DoxyCodeLine{00633\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ val;}
+\DoxyCodeLine{00634\ \ \ \ \ \}}
+\DoxyCodeLine{00635\ }
+\DoxyCodeLine{00640\ \ \ \ \ Note\ that\ occasionally\ you\ might\ run\ into\ an\ HRESULT\ which\ is\ directly\ defined\ with\ a\ \#define,\ such\ as:}
+\DoxyCodeLine{00641\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00642\ \ \ \ \ \#define\ UIA\_E\_NOTSUPPORTED\ \ \ 0x80040204}
+\DoxyCodeLine{00643\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00644\ \ \ \ \ Though\ this\ looks\ like\ an\ \`{}HRESULT`,\ this\ is\ actually\ an\ \`{}unsigned\ long`\ (the\ hex\ specification\ forces\ this).\ \ When}
+\DoxyCodeLine{00645\ \ \ \ \ these\ are\ encountered\ and\ they\ are\ NOT\ in\ the\ public\ SDK\ (have\ not\ yet\ shipped\ to\ the\ public),\ then\ you\ should\ change}
+\DoxyCodeLine{00646\ \ \ \ \ their\ definition\ to\ match\ the\ manner\ in\ which\ \`{}HRESULT`\ constants\ are\ defined\ in\ winerror.h:}
+\DoxyCodeLine{00647\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00648\ \ \ \ \ \#define\ E\_NOTIMPL\ \ \ \ \ \ \ \ \ \ \ \ \_HRESULT\_TYPEDEF\_(0x80004001L)}
+\DoxyCodeLine{00649\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00650\ \ \ \ \ When\ these\ are\ encountered\ in\ the\ public\ SDK,\ their\ type\ should\ not\ be\ changed\ and\ you\ should\ use\ a\ static\_cast}
+\DoxyCodeLine{00651\ \ \ \ \ to\ use\ this\ value\ in\ a\ macro\ that\ utilizes\ \`{}verify\_hresult`,\ for\ example:}
+\DoxyCodeLine{00652\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00653\ \ \ \ \ RETURN\_HR\_IF(static\_cast<HRESULT>(UIA\_E\_NOTSUPPORTED),\ (patternId\ !=\ UIA\_DragPatternId));}
+\DoxyCodeLine{00654\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00655\ \ \ \ \ @param\ val\ The\ HRESULT\ returning\ expression}
+\DoxyCodeLine{00656\ \ \ \ \ @return\ An\ HRESULT\ representing\ the\ evaluation\ of\ \`{}val`.\ */}
+\DoxyCodeLine{00657\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00658\ \ \ \ \ \_Post\_satisfies\_(\textcolor{keywordflow}{return}\ ==\ hr)}
+\DoxyCodeLine{00659\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{namespacewil_ad9ed791d82e291c9394433ad1964d0fb}{verify\_hresult}}(T\ hr)}
+\DoxyCodeLine{00660\ \ \ \ \ \{}
+\DoxyCodeLine{00661\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Note:\ Written\ in\ terms\ of\ 'long'\ as\ HRESULT\ is\ actually:\ \ typedef\ \_Return\_type\_success\_(return\ >=\ 0)\ long\ HRESULT}}
+\DoxyCodeLine{00662\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(wistd::is\_same<T,\ long>::value,\ \textcolor{stringliteral}{"{}Wrong\ Type:\ HRESULT\ expected"{}});}
+\DoxyCodeLine{00663\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ hr;}
+\DoxyCodeLine{00664\ \ \ \ \ \}}
+\DoxyCodeLine{00665\ }
+\DoxyCodeLine{00670\ \ \ \ \ Note\ that\ occasionally\ you\ might\ run\ into\ an\ NTSTATUS\ which\ is\ directly\ defined\ with\ a\ \#define,\ such\ as:}
+\DoxyCodeLine{00671\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00672\ \ \ \ \ \#define\ STATUS\_NOT\_SUPPORTED\ \ \ \ \ \ \ \ \ \ \ \ \ 0x1}
+\DoxyCodeLine{00673\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00674\ \ \ \ \ Though\ this\ looks\ like\ an\ \`{}NTSTATUS`,\ this\ is\ actually\ an\ \`{}unsigned\ long`\ (the\ hex\ specification\ forces\ this).\ \ When}
+\DoxyCodeLine{00675\ \ \ \ \ these\ are\ encountered\ and\ they\ are\ NOT\ in\ the\ public\ SDK\ (have\ not\ yet\ shipped\ to\ the\ public),\ then\ you\ should\ change}
+\DoxyCodeLine{00676\ \ \ \ \ their\ definition\ to\ match\ the\ manner\ in\ which\ \`{}NTSTATUS`\ constants\ are\ defined\ in\ ntstatus.h:}
+\DoxyCodeLine{00677\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00678\ \ \ \ \ \#define\ STATUS\_NOT\_SUPPORTED\ \ \ \ \ \ \ \ \ \ \ \ \ ((NTSTATUS)0xC00000BBL)}
+\DoxyCodeLine{00679\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00680\ \ \ \ \ When\ these\ are\ encountered\ in\ the\ public\ SDK,\ their\ type\ should\ not\ be\ changed\ and\ you\ should\ use\ a\ static\_cast}
+\DoxyCodeLine{00681\ \ \ \ \ to\ use\ this\ value\ in\ a\ macro\ that\ utilizes\ \`{}verify\_ntstatus`,\ for\ example:}
+\DoxyCodeLine{00682\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00683\ \ \ \ \ NT\_RETURN\_IF\_FALSE(static\_cast<NTSTATUS>(STATUS\_NOT\_SUPPORTED),\ (dispatch-\/>Version\ ==\ HKE\_V1\_0));}
+\DoxyCodeLine{00684\ \ \ \ \ \string~\string~\string~\string~}
+\DoxyCodeLine{00685\ \ \ \ \ @param\ val\ The\ NTSTATUS\ returning\ expression}
+\DoxyCodeLine{00686\ \ \ \ \ @return\ An\ NTSTATUS\ representing\ the\ evaluation\ of\ \`{}val`.\ */}
+\DoxyCodeLine{00687\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00688\ \ \ \ \ \_Post\_satisfies\_(\textcolor{keywordflow}{return}\ ==\ status)}
+\DoxyCodeLine{00689\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{long}\ verify\_ntstatus(T\ status)}
+\DoxyCodeLine{00690\ \ \ \ \ \{}
+\DoxyCodeLine{00691\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Note:\ Written\ in\ terms\ of\ 'long'\ as\ NTSTATUS\ is\ actually:\ \ typedef\ \_Return\_type\_success\_(return\ >=\ 0)\ long\ NTSTATUS}}
+\DoxyCodeLine{00692\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(wistd::is\_same<T,\ long>::value,\ \textcolor{stringliteral}{"{}Wrong\ Type:\ NTSTATUS\ expected"{}});}
+\DoxyCodeLine{00693\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ status;}
+\DoxyCodeLine{00694\ \ \ \ \ \}}
+\DoxyCodeLine{00696\ }
+\DoxyCodeLine{00698\ \ \ \ \ \textcolor{comment}{//\ Implementation\ details\ for\ macros\ and\ helper\ functions...\ do\ not\ use\ directly.}}
+\DoxyCodeLine{00699\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00700\ \ \ \ \ \{}
+\DoxyCodeLine{00701\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Use\ size-\/specific\ casts\ to\ avoid\ sign\ extending\ numbers\ -\/-\/\ avoid\ warning\ C4310:\ cast\ truncates\ constant\ value}}
+\DoxyCodeLine{00702\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#define\ \_\_WI\_MAKE\_UNSIGNED(val)\ \(\backslash\)}}
+\DoxyCodeLine{00703\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ (\_\_pragma(warning(push))\ \_\_pragma(warning(disable:\ 4310\ 4309))\ (sizeof(val)\ ==\ 1\ ?\ static\_cast<unsigned\ char>(val)\ :\ \(\backslash\)}}
+\DoxyCodeLine{00704\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sizeof(val)\ ==\ 2\ ?\ static\_cast<unsigned\ short>(val)\ :\ \(\backslash\)}}
+\DoxyCodeLine{00705\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sizeof(val)\ ==\ 4\ ?\ static\_cast<unsigned\ long>(val)\ :\ \ \(\backslash\)}}
+\DoxyCodeLine{00706\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ static\_cast<unsigned\ long\ long>(val))\ \_\_pragma(warning(pop)))}}
+\DoxyCodeLine{00707\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#define\ \_\_WI\_IS\_UNSIGNED\_SINGLE\_FLAG\_SET(val)\ ((val)\ \&\&\ !((val)\ \&\ ((val)\ -\/\ 1)))}}
+\DoxyCodeLine{00708\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#define\ \_\_WI\_IS\_SINGLE\_FLAG\_SET(val)\ \_\_WI\_IS\_UNSIGNED\_SINGLE\_FLAG\_SET(\_\_WI\_MAKE\_UNSIGNED(val))}}
+\DoxyCodeLine{00709\ }
+\DoxyCodeLine{00710\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ TVal,\ \textcolor{keyword}{typename}\ TFlags>}
+\DoxyCodeLine{00711\ \ \ \ \ \ \ \ \ \_\_forceinline\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ AreAllFlagsSetHelper(TVal\ val,\ TFlags\ flags)}
+\DoxyCodeLine{00712\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00713\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ((val\ \&\ flags)\ ==\ \textcolor{keyword}{static\_cast<}decltype(val\ \&\ flags)\textcolor{keyword}{>}(flags));}
+\DoxyCodeLine{00714\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00715\ }
+\DoxyCodeLine{00716\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ TVal>}
+\DoxyCodeLine{00717\ \ \ \ \ \ \ \ \ \_\_forceinline\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ IsSingleFlagSetHelper(TVal\ val)}
+\DoxyCodeLine{00718\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00719\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_WI\_IS\_SINGLE\_FLAG\_SET(val);}
+\DoxyCodeLine{00720\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00721\ }
+\DoxyCodeLine{00722\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ TVal>}
+\DoxyCodeLine{00723\ \ \ \ \ \ \ \ \ \_\_forceinline\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ IsClearOrSingleFlagSetHelper(TVal\ val)}
+\DoxyCodeLine{00724\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00725\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ((val\ ==\ \textcolor{keyword}{static\_cast<}wistd::remove\_reference\_t<TVal>\textcolor{keyword}{>}(0))\ ||\ IsSingleFlagSetHelper(val));}
+\DoxyCodeLine{00726\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00727\ }
+\DoxyCodeLine{00728\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ TVal,\ \textcolor{keyword}{typename}\ TMask,\ \textcolor{keyword}{typename}\ TFlags>}
+\DoxyCodeLine{00729\ \ \ \ \ \ \ \ \ \_\_forceinline\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{void}\ UpdateFlagsInMaskHelper(\_Inout\_\ TVal\&\ val,\ TMask\ mask,\ TFlags\ flags)}
+\DoxyCodeLine{00730\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00731\ \ \ \ \ \ \ \ \ \ \ \ \ val\ =\ \textcolor{keyword}{static\_cast<}wistd::remove\_reference\_t<TVal>\textcolor{keyword}{>}((val\ \&\ \string~mask)\ |\ (flags\ \&\ mask));}
+\DoxyCodeLine{00732\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00733\ }
+\DoxyCodeLine{00734\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{long}>}
+\DoxyCodeLine{00735\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }variable\_size;}
+\DoxyCodeLine{00736\ }
+\DoxyCodeLine{00737\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00738\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }variable\_size<1>}
+\DoxyCodeLine{00739\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00740\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ type;}
+\DoxyCodeLine{00741\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00742\ }
+\DoxyCodeLine{00743\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00744\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }variable\_size<2>}
+\DoxyCodeLine{00745\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00746\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ type;}
+\DoxyCodeLine{00747\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00748\ }
+\DoxyCodeLine{00749\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00750\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }variable\_size<4>}
+\DoxyCodeLine{00751\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00752\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ type;}
+\DoxyCodeLine{00753\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00754\ }
+\DoxyCodeLine{00755\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00756\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }variable\_size<8>}
+\DoxyCodeLine{00757\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00758\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ type;}
+\DoxyCodeLine{00759\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00760\ }
+\DoxyCodeLine{00761\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00762\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }variable\_size\_mapping}
+\DoxyCodeLine{00763\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00764\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ variable\_size<\textcolor{keyword}{sizeof}(T)>::type\ type;}
+\DoxyCodeLine{00765\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00766\ \ \ \ \ \}\ \textcolor{comment}{//\ details}}
+\DoxyCodeLine{00768\ }
+\DoxyCodeLine{00771\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00772\ \ \ \ \ \textcolor{keyword}{using\ }integral\_from\_enum\ =\ \textcolor{keyword}{typename}\ details::variable\_size\_mapping<T>::type;}
+\DoxyCodeLine{00773\ \}\ \textcolor{comment}{//\ wil}}
+\DoxyCodeLine{00774\ }
+\DoxyCodeLine{00775\ \textcolor{preprocessor}{\#pragma\ warning(pop)}}
+\DoxyCodeLine{00776\ }
+\DoxyCodeLine{00777\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_cplusplus}}
+\DoxyCodeLine{00778\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_COMMON\_INCLUDED}}
+
+\end{DoxyCode}

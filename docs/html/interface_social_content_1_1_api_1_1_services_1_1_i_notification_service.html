@@ -119,9 +119,9 @@ Diagram dziedziczenia dla SocialContent.Api.Services.INotificationService</div>
 <div class="dyncontent">
 <div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_notification_service__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_i_notification_service_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="a_social_content_8_api_8_services_8_i_notification_service_inherit__map" id="a_social_content_8_api_8_services_8_i_notification_service_inherit__map">
-<area shape="rect" title="Powiadomienia w aplikacji (brak wcześniejszego mechanizmu, więc najprostsze rozwiązanie zgodne ze sto..." alt="" coords="5,5,180,155"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html" title=" " alt="" coords="5,203,180,352"/>
-<area shape="poly" title=" " alt="" coords="94,167,95,204,90,203,92,172"/>
+<area shape="rect" title="Powiadomienia w aplikacji (brak wcześniejszego mechanizmu, więc najprostsze rozwiązanie zgodne ze sto..." alt="" coords="5,5,180,240"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html" title=" " alt="" coords="5,288,180,544"/>
+<area shape="poly" title=" " alt="" coords="93,252,95,289,90,288,92,257"/>
 </map>
 </div>
 <div class="dynheader">
@@ -129,21 +129,140 @@ Diagram współpracy dla SocialContent.Api.Services.INotificationService:</div>
 <div class="dyncontent">
 <div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_notification_service__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_i_notification_service_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_services_8_i_notification_service_coll__map" id="a_social_content_8_api_8_services_8_i_notification_service_coll__map">
-<area shape="rect" title="Powiadomienia w aplikacji (brak wcześniejszego mechanizmu, więc najprostsze rozwiązanie zgodne ze sto..." alt="" coords="5,5,180,155"/>
+<area shape="rect" title="Powiadomienia w aplikacji (brak wcześniejszego mechanizmu, więc najprostsze rozwiązanie zgodne ze sto..." alt="" coords="5,5,180,240"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:acd3be5b4ea9d11e7b70201019f1b8b3a" id="r_acd3be5b4ea9d11e7b70201019f1b8b3a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acd3be5b4ea9d11e7b70201019f1b8b3a">AddPublishFailed</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html">Post</a> post, string error)</td></tr>
+<tr class="memitem:acd3be5b4ea9d11e7b70201019f1b8b3a" id="r_acd3be5b4ea9d11e7b70201019f1b8b3a"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#acd3be5b4ea9d11e7b70201019f1b8b3a">AddPublishFailed</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html">Post</a> post, string error)</td></tr>
 <tr class="memdesc:acd3be5b4ea9d11e7b70201019f1b8b3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dodaje (bez zapisu - zapisuje wywołujący) powiadomienia o nieudanej publikacji posta.  <br /></td></tr>
-<tr class="memitem:a74155a148d36c40720a6a7acec177d2a" id="r_a74155a148d36c40720a6a7acec177d2a"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#addd0ac2428a8305592b699a2d4e56a59">NotificationDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a74155a148d36c40720a6a7acec177d2a">GetAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
+<tr class="memitem:a47d28455a58566c15a37d9f48ef54003" id="r_a47d28455a58566c15a37d9f48ef54003"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a47d28455a58566c15a37d9f48ef54003">AddPublished</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html">Post</a> post)</td></tr>
+<tr class="memdesc:a47d28455a58566c15a37d9f48ef54003"><td class="mdescLeft">&#160;</td><td class="mdescRight">Powiadamia firmę i autorów, że post został opublikowany (bez zapisu).  <br /></td></tr>
+<tr class="memitem:aa55b28e3db6d40150c7cfcb2d0015931" id="r_aa55b28e3db6d40150c7cfcb2d0015931"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa55b28e3db6d40150c7cfcb2d0015931">AddApprovalRequested</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html">Post</a> post, Guid clientId)</td></tr>
+<tr class="memdesc:aa55b28e3db6d40150c7cfcb2d0015931"><td class="mdescLeft">&#160;</td><td class="mdescRight">Powiadamia klienta, że post jego konta czeka na akceptację (bez zapisu).  <br /></td></tr>
+<tr class="memitem:a8ddec9184b99b4b88b08a40e1ddaaf7c" id="r_a8ddec9184b99b4b88b08a40e1ddaaf7c"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8ddec9184b99b4b88b08a40e1ddaaf7c">AddApprovalDecision</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html">Post</a> post, bool approved, string? comment=null)</td></tr>
+<tr class="memdesc:a8ddec9184b99b4b88b08a40e1ddaaf7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Powiadamia firmę i autorów o decyzji klienta: zaakceptował albo odrzucił post (bez zapisu). Przy odrzuceniu komunikat zawiera uwagi klienta z poprawkami (jeśli je wpisał).  <br /></td></tr>
+<tr class="memitem:a49c6936e9ce01565e72a663a4f634d02" id="r_a49c6936e9ce01565e72a663a4f634d02"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a49c6936e9ce01565e72a663a4f634d02">AddChatMessage</a> (Guid recipientId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> recipientRole, Guid conversationId, string message)</td></tr>
+<tr class="memdesc:a49c6936e9ce01565e72a663a4f634d02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Powiadamia uczestnika o nowej wiadomości w rozmowie (jedno nieprzeczytane powiadomienie na rozmowę; bez zapisu).  <br /></td></tr>
+<tr class="memitem:a74155a148d36c40720a6a7acec177d2a" id="r_a74155a148d36c40720a6a7acec177d2a"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#add51996b5fde77bed3a4a9df3a10c01c">NotificationDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a74155a148d36c40720a6a7acec177d2a">GetAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
 <tr class="memitem:ab0222a9b89214f8ca8ac31454e4721ce" id="r_ab0222a9b89214f8ca8ac31454e4721ce"><td class="memItemLeft">Task&#160;</td><td class="memItemRight"><a class="el" href="#ab0222a9b89214f8ca8ac31454e4721ce">MarkReadAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
 <tr class="memitem:a2c358167089ecea0b2467d72f72c31e2" id="r_a2c358167089ecea0b2467d72f72c31e2"><td class="memItemLeft">Task&#160;</td><td class="memItemRight"><a class="el" href="#a2c358167089ecea0b2467d72f72c31e2">MarkAllReadAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
 <div class="textblock"><p>Powiadomienia w aplikacji (brak wcześniejszego mechanizmu, więc najprostsze rozwiązanie zgodne ze stosem: tabela w bazie odczytywana przez API). Odbiorcy: administrator firmy i managerowie powiązani z postem. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a8ddec9184b99b4b88b08a40e1ddaaf7c" name="a8ddec9184b99b4b88b08a40e1ddaaf7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ddec9184b99b4b88b08a40e1ddaaf7c">&#9670;&#160;</a></span>AddApprovalDecision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Services.INotificationService.AddApprovalDecision </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html">Post</a></td>          <td class="paramname"><span class="paramname"><em>post</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>approved</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>comment</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Powiadamia firmę i autorów o decyzji klienta: zaakceptował albo odrzucił post (bez zapisu). Przy odrzuceniu komunikat zawiera uwagi klienta z poprawkami (jeśli je wpisał). </p>
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a8662853c465fb3e9ae60470c4d0e512a">SocialContent.Api.Services.NotificationService</a>.</p>
+
+</div>
+</div>
+<a id="aa55b28e3db6d40150c7cfcb2d0015931" name="aa55b28e3db6d40150c7cfcb2d0015931"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa55b28e3db6d40150c7cfcb2d0015931">&#9670;&#160;</a></span>AddApprovalRequested()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Services.INotificationService.AddApprovalRequested </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html">Post</a></td>          <td class="paramname"><span class="paramname"><em>post</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Powiadamia klienta, że post jego konta czeka na akceptację (bez zapisu). </p>
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#ad52b33d8d07c5a92e927cd059f8c5457">SocialContent.Api.Services.NotificationService</a>.</p>
+
+</div>
+</div>
+<a id="a49c6936e9ce01565e72a663a4f634d02" name="a49c6936e9ce01565e72a663a4f634d02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49c6936e9ce01565e72a663a4f634d02">&#9670;&#160;</a></span>AddChatMessage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Services.INotificationService.AddChatMessage </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>recipientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>recipientRole</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>conversationId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>message</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Powiadamia uczestnika o nowej wiadomości w rozmowie (jedno nieprzeczytane powiadomienie na rozmowę; bez zapisu). </p>
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a41d79683b0cc700555a3b89266e3a66f">SocialContent.Api.Services.NotificationService</a>.</p>
+
+</div>
+</div>
+<a id="a47d28455a58566c15a37d9f48ef54003" name="a47d28455a58566c15a37d9f48ef54003"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47d28455a58566c15a37d9f48ef54003">&#9670;&#160;</a></span>AddPublished()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Services.INotificationService.AddPublished </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html">Post</a></td>          <td class="paramname"><span class="paramname"><em>post</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Powiadamia firmę i autorów, że post został opublikowany (bez zapisu). </p>
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a93640dc8b5328be43f59eb011893b2f6">SocialContent.Api.Services.NotificationService</a>.</p>
+
+</div>
+</div>
 <a id="acd3be5b4ea9d11e7b70201019f1b8b3a" name="acd3be5b4ea9d11e7b70201019f1b8b3a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acd3be5b4ea9d11e7b70201019f1b8b3a">&#9670;&#160;</a></span>AddPublishFailed()</h2>
 
@@ -151,7 +270,7 @@ Metody publiczne</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Services.INotificationService.AddPublishFailed </td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Services.INotificationService.AddPublishFailed </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html">Post</a></td>          <td class="paramname"><span class="paramname"><em>post</em></span>, </td>
         </tr>
@@ -176,7 +295,7 @@ Metody publiczne</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#addd0ac2428a8305592b699a2d4e56a59">NotificationDto</a> &gt; &gt; SocialContent.Api.Services.INotificationService.GetAsync </td>
+          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#add51996b5fde77bed3a4a9df3a10c01c">NotificationDto</a> &gt; &gt; SocialContent.Api.Services.INotificationService.GetAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
         </tr>

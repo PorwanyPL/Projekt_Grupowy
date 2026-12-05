@@ -1,0 +1,310 @@
+\doxysection{Dokumentacja klasy flutter::Standard\+Codec\+Serializer}
+\hypertarget{classflutter_1_1_standard_codec_serializer}{}\label{classflutter_1_1_standard_codec_serializer}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+
+
+{\ttfamily \+\#include $<$standard\+\_\+codec\+\_\+serializer.\+h$>$}
+
+
+
+Diagram współpracy dla flutter::Standard\+Codec\+Serializer:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{classflutter_1_1_standard_codec_serializer__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_a38e8e3f1f52450afe0fa7ad36d82875b}{\texorpdfstring{$\sim$}{\string~}\+Standard\+Codec\+Serializer}} ()
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2}{Standard\+Codec\+Serializer}} (Standard\+Codec\+Serializer const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2}{Standard\+Codec\+Serializer}} \& \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ab437ee838e363b0e626b25a05d842207}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2}{Standard\+Codec\+Serializer}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_encodable_value}{Encodable\+Value}} \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_adc9dd1a79f4d29c5e50e7552da36e8d1}{Read\+Value}} (\doxymbox{\hyperlink{classflutter_1_1_byte_stream_reader}{Byte\+Stream\+Reader}} \texorpdfstring{$\ast$}{*}stream) const
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_a0cbf573ca6a0c2e0d178df476dc53e2b}{Write\+Value}} (const \doxymbox{\hyperlink{classflutter_1_1_encodable_value}{Encodable\+Value}} \&value, \doxymbox{\hyperlink{classflutter_1_1_byte_stream_writer}{Byte\+Stream\+Writer}} \texorpdfstring{$\ast$}{*}stream) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static const \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2}{Standard\+Codec\+Serializer}} \& \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ad4f199cbf70f6dc676840791979509b6}{Get\+Instance}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ac29f470509e8bb413e80faa113291b05}{Standard\+Codec\+Serializer}} ()
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_encodable_value}{Encodable\+Value}} \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ae3b0b5e0e2a63f07846c288ac772b5ed}{Read\+Value\+Of\+Type}} (uint8\+\_\+t type, \doxymbox{\hyperlink{classflutter_1_1_byte_stream_reader}{Byte\+Stream\+Reader}} \texorpdfstring{$\ast$}{*}stream) const
+\item 
+size\+\_\+t \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_aea718566d7935e9f4154be4bfc035f65}{Read\+Size}} (\doxymbox{\hyperlink{classflutter_1_1_byte_stream_reader}{Byte\+Stream\+Reader}} \texorpdfstring{$\ast$}{*}stream) const
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_a8eb71d1dfafe559d64a348dbf4eb6d57}{Write\+Size}} (size\+\_\+t size, \doxymbox{\hyperlink{classflutter_1_1_byte_stream_writer}{Byte\+Stream\+Writer}} \texorpdfstring{$\ast$}{*}stream) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{classflutter_1_1_encodable_value}{Encodable\+Value}} \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ace5a1933a43306d1c81037037c84dc7b}{Read\+Vector}} (\doxymbox{\hyperlink{classflutter_1_1_byte_stream_reader}{Byte\+Stream\+Reader}} \texorpdfstring{$\ast$}{*}stream) const
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_aaaac0e0fb03d8f70478945503e83d66f}{Write\+Vector}} (const std::\+vector$<$ T $>$ vector, \doxymbox{\hyperlink{classflutter_1_1_byte_stream_writer}{Byte\+Stream\+Writer}} \texorpdfstring{$\ast$}{*}stream) const
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_standard_codec_serializer_doc-constructors}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_a38e8e3f1f52450afe0fa7ad36d82875b}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!````~StandardCodecSerializer@{\texorpdfstring{$\sim$}{\string~}StandardCodecSerializer}}
+\index{````~StandardCodecSerializer@{\texorpdfstring{$\sim$}{\string~}StandardCodecSerializer}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}StandardCodecSerializer()}{\string~StandardCodecSerializer()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_a38e8e3f1f52450afe0fa7ad36d82875b} 
+flutter::\+\+Standard\+Codec\+Serializer::\+\texorpdfstring{$\sim$}{\string~}\+Standard\+Codec\+Serializer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_a38e8e3f1f52450afe0fa7ad36d82875b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!StandardCodecSerializer@{StandardCodecSerializer}}
+\index{StandardCodecSerializer@{StandardCodecSerializer}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{StandardCodecSerializer()}{StandardCodecSerializer()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2} 
+flutter::\+\+Standard\+Codec\+Serializer::\+\+Standard\+Codec\+Serializer (\begin{DoxyParamCaption}\item[{Standard\+Codec\+Serializer const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=235pt]{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_ac29f470509e8bb413e80faa113291b05}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!StandardCodecSerializer@{StandardCodecSerializer}}
+\index{StandardCodecSerializer@{StandardCodecSerializer}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{StandardCodecSerializer()}{StandardCodecSerializer()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_ac29f470509e8bb413e80faa113291b05} 
+flutter::\+\+Standard\+Codec\+Serializer::\+\+Standard\+Codec\+Serializer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [default]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_ac29f470509e8bb413e80faa113291b05_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_standard_codec_serializer_doc-func-members}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_ad4f199cbf70f6dc676840791979509b6}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!GetInstance@{GetInstance}}
+\index{GetInstance@{GetInstance}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{GetInstance()}{GetInstance()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_ad4f199cbf70f6dc676840791979509b6} 
+const \doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2}{Standard\+Codec\+Serializer}} \& flutter::\+\+Standard\+Codec\+Serializer::\+\+Get\+Instance (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_ad4f199cbf70f6dc676840791979509b6_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_ad4f199cbf70f6dc676840791979509b6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_ab437ee838e363b0e626b25a05d842207}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_ab437ee838e363b0e626b25a05d842207} 
+\doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2}{Standard\+Codec\+Serializer}} \& flutter::\+\+Standard\+Codec\+Serializer::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_standard_codec_serializer_ac615f7fe3b5923bc84e5c5ad5d64fbe2}{Standard\+Codec\+Serializer}} const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_ab437ee838e363b0e626b25a05d842207_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_aea718566d7935e9f4154be4bfc035f65}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!ReadSize@{ReadSize}}
+\index{ReadSize@{ReadSize}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{ReadSize()}{ReadSize()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_aea718566d7935e9f4154be4bfc035f65} 
+size\+\_\+t flutter::\+\+Standard\+Codec\+Serializer::\+\+Read\+Size (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_byte_stream_reader}{Byte\+Stream\+Reader}} \texorpdfstring{$\ast$}{*}}]{stream}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_aea718566d7935e9f4154be4bfc035f65_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_aea718566d7935e9f4154be4bfc035f65_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_adc9dd1a79f4d29c5e50e7552da36e8d1}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!ReadValue@{ReadValue}}
+\index{ReadValue@{ReadValue}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{ReadValue()}{ReadValue()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_adc9dd1a79f4d29c5e50e7552da36e8d1} 
+\doxymbox{\hyperlink{classflutter_1_1_encodable_value}{Encodable\+Value}} flutter::\+\+Standard\+Codec\+Serializer::\+\+Read\+Value (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_byte_stream_reader}{Byte\+Stream\+Reader}} \texorpdfstring{$\ast$}{*}}]{stream}{}\end{DoxyParamCaption}) const}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_adc9dd1a79f4d29c5e50e7552da36e8d1_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_adc9dd1a79f4d29c5e50e7552da36e8d1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_ae3b0b5e0e2a63f07846c288ac772b5ed}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!ReadValueOfType@{ReadValueOfType}}
+\index{ReadValueOfType@{ReadValueOfType}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{ReadValueOfType()}{ReadValueOfType()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_ae3b0b5e0e2a63f07846c288ac772b5ed} 
+\doxymbox{\hyperlink{classflutter_1_1_encodable_value}{Encodable\+Value}} flutter::\+\+Standard\+Codec\+Serializer::\+\+Read\+Value\+Of\+Type (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{type}{, }\item[{\doxymbox{\hyperlink{classflutter_1_1_byte_stream_reader}{Byte\+Stream\+Reader}} \texorpdfstring{$\ast$}{*}}]{stream}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_ae3b0b5e0e2a63f07846c288ac772b5ed_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_ae3b0b5e0e2a63f07846c288ac772b5ed_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_ace5a1933a43306d1c81037037c84dc7b}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!ReadVector@{ReadVector}}
+\index{ReadVector@{ReadVector}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{ReadVector()}{ReadVector()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_ace5a1933a43306d1c81037037c84dc7b} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_encodable_value}{Encodable\+Value}} flutter::\+\+Standard\+Codec\+Serializer::\+\+Read\+Vector (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_byte_stream_reader}{Byte\+Stream\+Reader}} \texorpdfstring{$\ast$}{*}}]{stream}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_ace5a1933a43306d1c81037037c84dc7b_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_ace5a1933a43306d1c81037037c84dc7b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_a8eb71d1dfafe559d64a348dbf4eb6d57}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!WriteSize@{WriteSize}}
+\index{WriteSize@{WriteSize}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{WriteSize()}{WriteSize()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_a8eb71d1dfafe559d64a348dbf4eb6d57} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Standard\+Codec\+Serializer::\+\+Write\+Size (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{size}{, }\item[{\doxymbox{\hyperlink{classflutter_1_1_byte_stream_writer}{Byte\+Stream\+Writer}} \texorpdfstring{$\ast$}{*}}]{stream}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_a8eb71d1dfafe559d64a348dbf4eb6d57_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_a8eb71d1dfafe559d64a348dbf4eb6d57_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_a0cbf573ca6a0c2e0d178df476dc53e2b}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!WriteValue@{WriteValue}}
+\index{WriteValue@{WriteValue}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{WriteValue()}{WriteValue()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_a0cbf573ca6a0c2e0d178df476dc53e2b} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Standard\+Codec\+Serializer::\+\+Write\+Value (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classflutter_1_1_encodable_value}{Encodable\+Value}} \&}]{value}{, }\item[{\doxymbox{\hyperlink{classflutter_1_1_byte_stream_writer}{Byte\+Stream\+Writer}} \texorpdfstring{$\ast$}{*}}]{stream}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_a0cbf573ca6a0c2e0d178df476dc53e2b_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_a0cbf573ca6a0c2e0d178df476dc53e2b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_standard_codec_serializer_aaaac0e0fb03d8f70478945503e83d66f}\index{flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}!WriteVector@{WriteVector}}
+\index{WriteVector@{WriteVector}!flutter::StandardCodecSerializer@{flutter::StandardCodecSerializer}}
+\doxysubsubsection{\texorpdfstring{WriteVector()}{WriteVector()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_standard_codec_serializer_aaaac0e0fb03d8f70478945503e83d66f} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Standard\+Codec\+Serializer::\+\+Write\+Vector (\begin{DoxyParamCaption}\item[{const std::\+vector$<$ T $>$}]{vector}{, }\item[{\doxymbox{\hyperlink{classflutter_1_1_byte_stream_writer}{Byte\+Stream\+Writer}} \texorpdfstring{$\ast$}{*}}]{stream}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_aaaac0e0fb03d8f70478945503e83d66f_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_standard_codec_serializer_aaaac0e0fb03d8f70478945503e83d66f_icgraph}
+\end{center}
+\end{figure}
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{standard__codec__serializer_8h}{standard\+\_\+codec\+\_\+serializer.\+h}}\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\doxymbox{\hyperlink{standard__codec_8cc}{standard\+\_\+codec.\+cc}}\end{DoxyCompactItemize}

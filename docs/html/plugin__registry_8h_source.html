@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/include/flutter/plugin_registry.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('plugin__registry_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">plugin_registry.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="plugin__registry_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2013 The Flutter Authors. All rights reserved.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Use of this source code is governed by a BSD-style license that can be</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// found in the LICENSE file.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_PLUGIN_REGISTRY_H_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_PLUGIN_REGISTRY_H_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;<a class="code" href="flutter__plugin__registrar_8h.html">flutter_plugin_registrar.h</a>&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceflutter.html">flutter</a> {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">// Vends PluginRegistrars for named plugins.</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">//</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">// Plugins are identified by unique string keys, typically the name of the</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">// plugin&#39;s main class.</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registry.html">   18</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_plugin_registry.html#aca6e5e593b41bfac11ca268f5d15415d">PluginRegistry</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registry.html#aca6e5e593b41bfac11ca268f5d15415d">   20</a></span>  <a class="code hl_function" href="classflutter_1_1_plugin_registry.html#aca6e5e593b41bfac11ca268f5d15415d">PluginRegistry</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registry.html#af8ce0824408f750e336e80fae40d7a96">   21</a></span>  <span class="keyword">virtual</span> <a class="code hl_function" href="classflutter_1_1_plugin_registry.html#af8ce0824408f750e336e80fae40d7a96">~PluginRegistry</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="comment">// Prevent copying.</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registry.html#a27c92133a1c96d72e685bf86ca69bee5">   24</a></span>  <a class="code hl_function" href="classflutter_1_1_plugin_registry.html#a27c92133a1c96d72e685bf86ca69bee5">PluginRegistry</a>(<a class="code hl_function" href="classflutter_1_1_plugin_registry.html#aca6e5e593b41bfac11ca268f5d15415d">PluginRegistry</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registry.html#a1b9a9fcb5e862e2e30e28169dc486c9f">   25</a></span>  <a class="code hl_function" href="classflutter_1_1_plugin_registry.html#aca6e5e593b41bfac11ca268f5d15415d">PluginRegistry</a>&amp; <a class="code hl_function" href="classflutter_1_1_plugin_registry.html#a1b9a9fcb5e862e2e30e28169dc486c9f">operator=</a>(<a class="code hl_function" href="classflutter_1_1_plugin_registry.html#aca6e5e593b41bfac11ca268f5d15415d">PluginRegistry</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <span class="comment">// Returns the FlutterDesktopPluginRegistrarRef to register a plugin with the</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="comment">// given name.</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="comment">// The name must be unique across the application.</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registry.html#a8e1e7f9bfb87db06b94fe1c43d894c7f">   31</a></span>  <span class="keyword">virtual</span> <a class="code hl_typedef" href="flutter__plugin__registrar_8h.html#a14d8082bd462b15eb9b6504529f87d6d">FlutterDesktopPluginRegistrarRef</a> <a class="code hl_function" href="classflutter_1_1_plugin_registry.html#a8e1e7f9bfb87db06b94fe1c43d894c7f">GetRegistrarForPlugin</a>(</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>      <span class="keyword">const</span> std::string&amp; plugin_name) = 0;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>};</div>
+</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>}  <span class="comment">// namespace flutter</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#endif  </span><span class="comment">// FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_PLUGIN_REGISTRY_H_</span></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registry_html_a1b9a9fcb5e862e2e30e28169dc486c9f"><div class="ttname"><a href="classflutter_1_1_plugin_registry.html#a1b9a9fcb5e862e2e30e28169dc486c9f">flutter::PluginRegistry::operator=</a></div><div class="ttdeci">PluginRegistry &amp; operator=(PluginRegistry const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registry_html_a27c92133a1c96d72e685bf86ca69bee5"><div class="ttname"><a href="classflutter_1_1_plugin_registry.html#a27c92133a1c96d72e685bf86ca69bee5">flutter::PluginRegistry::PluginRegistry</a></div><div class="ttdeci">PluginRegistry(PluginRegistry const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registry_html_a8e1e7f9bfb87db06b94fe1c43d894c7f"><div class="ttname"><a href="classflutter_1_1_plugin_registry.html#a8e1e7f9bfb87db06b94fe1c43d894c7f">flutter::PluginRegistry::GetRegistrarForPlugin</a></div><div class="ttdeci">virtual FlutterDesktopPluginRegistrarRef GetRegistrarForPlugin(const std::string &amp;plugin_name)=0</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registry_html_aca6e5e593b41bfac11ca268f5d15415d"><div class="ttname"><a href="classflutter_1_1_plugin_registry.html#aca6e5e593b41bfac11ca268f5d15415d">flutter::PluginRegistry::PluginRegistry</a></div><div class="ttdeci">PluginRegistry()=default</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registry_html_af8ce0824408f750e336e80fae40d7a96"><div class="ttname"><a href="classflutter_1_1_plugin_registry.html#af8ce0824408f750e336e80fae40d7a96">flutter::PluginRegistry::~PluginRegistry</a></div><div class="ttdeci">virtual ~PluginRegistry()=default</div></div>
+<div class="ttc" id="aflutter__plugin__registrar_8h_html"><div class="ttname"><a href="flutter__plugin__registrar_8h.html">flutter_plugin_registrar.h</a></div></div>
+<div class="ttc" id="aflutter__plugin__registrar_8h_html_a14d8082bd462b15eb9b6504529f87d6d"><div class="ttname"><a href="flutter__plugin__registrar_8h.html#a14d8082bd462b15eb9b6504529f87d6d">FlutterDesktopPluginRegistrarRef</a></div><div class="ttdeci">struct FlutterDesktopPluginRegistrar * FlutterDesktopPluginRegistrarRef</div><div class="ttdef"><b>Definicja</b> flutter_plugin_registrar.h:20</div></div>
+<div class="ttc" id="anamespaceflutter_html"><div class="ttname"><a href="namespaceflutter.html">flutter</a></div><div class="ttdef"><b>Definicja</b> binary_messenger_impl.h:15</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="dir_1f79792809c9a1f2e135da2cca27c4ca.html">include</a></li><li class="navelem"><a href="dir_141e10fab89ee74546cf62f9ec9db89f.html">flutter</a></li><li class="navelem"><a href="plugin__registry_8h.html">plugin_registry.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

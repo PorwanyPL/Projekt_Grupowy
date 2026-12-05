@@ -1,0 +1,49 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\+basic\+\_\+message\+\_\+channel.h}
+\hypertarget{basic__message__channel_8h}{}\label{basic__message__channel_8h}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/basic\_message\_channel.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/basic\_message\_channel.h}}
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+{\ttfamily \+\#include $<$utility$>$}\newline
+{\ttfamily \+\#include "{}binary\+\_\+messenger.\+h"{}}\newline
+{\ttfamily \+\#include "{}message\+\_\+codec.\+h"{}}\newline
+Wykres zależności załączania dla basic\+\_\+message\+\_\+channel.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{basic__message__channel_8h__incl}
+\end{center}
+\end{figure}
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{basic__message__channel_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel$<$ T $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespaceflutter}{flutter}}
+\item 
+namespace \doxymbox{\hyperlink{namespaceflutter_1_1internal}{flutter::\+internal}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje typów}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T$>$ }\\using \doxymbox{\hyperlink{namespaceflutter_af8ed07a334ef3a4d1938165e02874159}{flutter::\+\+Message\+Reply}} = std::\+function$<$\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(const T\& reply)$>$
+\item 
+{\footnotesize template$<$typename T$>$ }\\using \doxymbox{\hyperlink{namespaceflutter_a344aa98106fffe7dde418ee424cdd2d5}{flutter::\+\+Message\+Handler}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespaceflutter_1_1internal_abe66e13e53ee8b219c0f02fce1f8d106}{flutter::\+internal::\+\+Resize\+Channel}} (\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*}messenger, std::\+string name, int new\+\_\+size)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespaceflutter_1_1internal_a4a1e158d84021dad9fc7bf1eeea6d6b4}{flutter::\+internal::\+\+Set\+Channel\+Warns\+On\+Overflow}} (\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*}messenger, std::\+string name, bool warns)
+\end{DoxyCompactItemize}

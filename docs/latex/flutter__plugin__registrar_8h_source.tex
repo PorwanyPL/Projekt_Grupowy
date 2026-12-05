@@ -1,0 +1,51 @@
+\doxysection{flutter\+\_\+plugin\+\_\+registrar.\+h}
+\hypertarget{flutter__plugin__registrar_8h_source}{}\label{flutter__plugin__registrar_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/flutter\_plugin\_registrar.h@{frontend/social\_content\_app/windows/flutter/ephemeral/flutter\_plugin\_registrar.h}}
+\doxymbox{\hyperlink{flutter__plugin__registrar_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_PUBLIC\_FLUTTER\_PLUGIN\_REGISTRAR\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_PUBLIC\_FLUTTER\_PLUGIN\_REGISTRAR\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{flutter__export_8h}{flutter\_export.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{flutter__messenger_8h}{flutter\_messenger.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{flutter__texture__registrar_8h}{flutter\_texture\_registrar.h}}"{}}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#if\ defined(\_\_cplusplus)}}
+\DoxyCodeLine{00016\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ defined(\_\_cplusplus)}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ Opaque\ reference\ to\ a\ plugin\ registrar.}}
+\DoxyCodeLine{00020\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }FlutterDesktopPluginRegistrar*\ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{FlutterDesktopPluginRegistrarRef}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ Function\ pointer\ type\ for\ registrar\ destruction\ callback.}}
+\DoxyCodeLine{00023\ \textcolor{keyword}{typedef}\ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}\ (*\doxymbox{\hyperlink{flutter__plugin__registrar_8h_af9929ddf70ab0c76ea32f233affd52cd}{FlutterDesktopOnPluginRegistrarDestroyed}})(}
+\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{FlutterDesktopPluginRegistrarRef}});}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ Returns\ the\ engine\ messenger\ associated\ with\ this\ registrar.}}
+\DoxyCodeLine{00027\ \doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\_EXPORT}}\ \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{FlutterDesktopMessengerRef}}}
+\DoxyCodeLine{00028\ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_abda297fe2fb4969a3c3dd9406d435867}{FlutterDesktopPluginRegistrarGetMessenger}}(}
+\DoxyCodeLine{00029\ \ \ \ \ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{FlutterDesktopPluginRegistrarRef}}\ registrar);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ Returns\ the\ texture\ registrar\ associated\ with\ this\ registrar.}}
+\DoxyCodeLine{00032\ \doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\_EXPORT}}\ \doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{FlutterDesktopTextureRegistrarRef}}}
+\DoxyCodeLine{00033\ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a12ce8e01ef664cefaa04e7855c004909}{FlutterDesktopRegistrarGetTextureRegistrar}}(}
+\DoxyCodeLine{00034\ \ \ \ \ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{FlutterDesktopPluginRegistrarRef}}\ registrar);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ Registers\ a\ callback\ to\ be\ called\ when\ the\ plugin\ registrar\ is\ destroyed.}}
+\DoxyCodeLine{00037\ \doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\_EXPORT}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a77af80e37c7cc0393250a3fb96adc965}{FlutterDesktopPluginRegistrarSetDestructionHandler}}(}
+\DoxyCodeLine{00038\ \ \ \ \ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{FlutterDesktopPluginRegistrarRef}}\ registrar,}
+\DoxyCodeLine{00039\ \ \ \ \ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_af9929ddf70ab0c76ea32f233affd52cd}{FlutterDesktopOnPluginRegistrarDestroyed}}\ callback);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#if\ defined(\_\_cplusplus)}}
+\DoxyCodeLine{00042\ \}\ \ \textcolor{comment}{//\ extern\ "{}C"{}}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_PUBLIC\_FLUTTER\_PLUGIN\_REGISTRAR\_H\_}}
+
+\end{DoxyCode}

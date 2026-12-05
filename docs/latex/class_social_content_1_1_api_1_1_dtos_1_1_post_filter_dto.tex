@@ -1,0 +1,141 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto}
+\hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto}{}\label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto}\index{SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}}
+
+
+Filtry listy postów (parametry zapytania GET /\+api/\+\+Posts). Pola różnych kategorii łączą się koniunkcją (I), wartości w obrębie jednej listy -\/ alternatywą (LUB). Filtry działają na logicznych postach (grupach wariantów) i zawsze w zakresie postów widocznych dla zalogowanej roli.  
+
+
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=214pt]{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Właściwości}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_ac4b999e3cb26383d3624f4bee6d8ab74}{Type}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Typ treści (visibility): Text, Photo, Video. \end{DoxyCompactList}\item 
+Guid? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a64a3b118956eaa7ba6dabf8e6cbca9e5}{Account\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Post ma wariant na tym koncie. \end{DoxyCompactList}\item 
+Guid? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_ad787548eac786939b5d9e20dc12c5e5f}{Manager\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Przypisana osoba (autor/\+współautor): id managera. \end{DoxyCompactList}\item 
+List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af3e3ea6c27a6d6b271f34baf8522450d}{Post\+Status}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a3c47cd162f68badcf168f4813f21614a}{Status}} = new()\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Status zbiorczy posta; można podać kilka (status=Draft\&status=Failed). \end{DoxyCompactList}\item 
+List$<$ string $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a359f2fee9f1c36cd36bb5fdbbf26eff3}{Tag}} = new()\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Tagi treści: post ma którykolwiek z podanych (bez względu na wielkość liter). \end{DoxyCompactList}\item 
+List$<$ Guid $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_aa665d9e3dcfb276a093051abac35d8a1}{Account\+Ids}} = new()\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Profile (konta): post ma wariant na którymkolwiek z podanych kont. \end{DoxyCompactList}\item 
+List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a72648fc9c24292425c7fd12ef492a562}{Platform}} = new()\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Platformy: post ma wariant na którejkolwiek z podanych platform. \end{DoxyCompactList}\item 
+Date\+Time? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a8e349ff4135cca7e9669ddc26da538f3}{From}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Początek zakresu dat (UTC, włącznie) liczony po dacie publikacji posta (termin, a po publikacji -\/ czas publikacji; dla szkiców -\/ data utworzenia). \end{DoxyCompactList}\item 
+Date\+Time? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a51016b9326a4decda40cec0917c32c4f}{To}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Koniec zakresu dat (UTC, włącznie). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Filtry listy postów (parametry zapytania GET /\+api/\+\+Posts). Pola różnych kategorii łączą się koniunkcją (I), wartości w obrębie jednej listy -\/ alternatywą (LUB). Filtry działają na logicznych postach (grupach wariantów) i zawsze w zakresie postów widocznych dla zalogowanej roli. 
+
+\label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_doc-property-members}
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_doc-property-members}
+\doxysubsection{Dokumentacja właściwości}
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a64a3b118956eaa7ba6dabf8e6cbca9e5}\index{SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}!AccountId@{AccountId}}
+\index{AccountId@{AccountId}!SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}}
+\doxysubsubsection{\texorpdfstring{AccountId}{AccountId}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a64a3b118956eaa7ba6dabf8e6cbca9e5} 
+Guid? Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto.\+Account\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Post ma wariant na tym koncie. 
+
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_aa665d9e3dcfb276a093051abac35d8a1}\index{SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}!AccountIds@{AccountIds}}
+\index{AccountIds@{AccountIds}!SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}}
+\doxysubsubsection{\texorpdfstring{AccountIds}{AccountIds}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_aa665d9e3dcfb276a093051abac35d8a1} 
+List$<$Guid$>$ Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto.\+Account\+Ids = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Profile (konta): post ma wariant na którymkolwiek z podanych kont. 
+
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a8e349ff4135cca7e9669ddc26da538f3}\index{SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}!From@{From}}
+\index{From@{From}!SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}}
+\doxysubsubsection{\texorpdfstring{From}{From}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a8e349ff4135cca7e9669ddc26da538f3} 
+Date\+Time? Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto.\+From\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Początek zakresu dat (UTC, włącznie) liczony po dacie publikacji posta (termin, a po publikacji -\/ czas publikacji; dla szkiców -\/ data utworzenia). 
+
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_ad787548eac786939b5d9e20dc12c5e5f}\index{SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}!ManagerId@{ManagerId}}
+\index{ManagerId@{ManagerId}!SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}}
+\doxysubsubsection{\texorpdfstring{ManagerId}{ManagerId}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_ad787548eac786939b5d9e20dc12c5e5f} 
+Guid? Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto.\+Manager\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Przypisana osoba (autor/\+współautor): id managera. 
+
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a72648fc9c24292425c7fd12ef492a562}\index{SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}!Platform@{Platform}}
+\index{Platform@{Platform}!SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}}
+\doxysubsubsection{\texorpdfstring{Platform}{Platform}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a72648fc9c24292425c7fd12ef492a562} 
+List$<$\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}$>$ Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto.\+Platform = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Platformy: post ma wariant na którejkolwiek z podanych platform. 
+
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a3c47cd162f68badcf168f4813f21614a}\index{SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}!Status@{Status}}
+\index{Status@{Status}!SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}}
+\doxysubsubsection{\texorpdfstring{Status}{Status}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a3c47cd162f68badcf168f4813f21614a} 
+List$<$\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af3e3ea6c27a6d6b271f34baf8522450d}{Post\+Status}}$>$ Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto.\+Status = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Status zbiorczy posta; można podać kilka (status=Draft\&status=Failed). 
+
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a359f2fee9f1c36cd36bb5fdbbf26eff3}\index{SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}!Tag@{Tag}}
+\index{Tag@{Tag}!SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}}
+\doxysubsubsection{\texorpdfstring{Tag}{Tag}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a359f2fee9f1c36cd36bb5fdbbf26eff3} 
+List$<$string$>$ Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto.\+Tag = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Tagi treści: post ma którykolwiek z podanych (bez względu na wielkość liter). 
+
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a51016b9326a4decda40cec0917c32c4f}\index{SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}!To@{To}}
+\index{To@{To}!SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}}
+\doxysubsubsection{\texorpdfstring{To}{To}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_a51016b9326a4decda40cec0917c32c4f} 
+Date\+Time? Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto.\+To\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Koniec zakresu dat (UTC, włącznie). 
+
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_ac4b999e3cb26383d3624f4bee6d8ab74}\index{SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}!Type@{Type}}
+\index{Type@{Type}!SocialContent.Api.Dtos.PostFilterDto@{SocialContent.Api.Dtos.PostFilterDto}}
+\doxysubsubsection{\texorpdfstring{Type}{Type}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto_ac4b999e3cb26383d3624f4bee6d8ab74} 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}? Social\+Content.\+Api.\+Dtos.\+Post\+Filter\+Dto.\+Type\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Typ treści (visibility): Text, Photo, Video. 
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Dtos/\doxymbox{\hyperlink{_post_filter_dto_8cs}{Post\+Filter\+Dto.\+cs}}\end{DoxyCompactItemize}

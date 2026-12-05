@@ -7,8 +7,7 @@ Zarządzanie managerami (Manager\+User) przez firmę. Dostępne wyłącznie dla 
 
 
 
-Diagram dziedziczenia dla Social\+Content.\+Api.\+Controllers.\+Manager\+Users\+Controller
-\nopagebreak
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Controllers.\+Manager\+Users\+Controller\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -17,8 +16,7 @@ Diagram dziedziczenia dla Social\+Content.\+Api.\+Controllers.\+Manager\+Users\+
 \end{figure}
 
 
-Diagram współpracy dla Social\+Content.\+Api.\+Controllers.\+Manager\+Users\+Controller:
-\nopagebreak
+Diagram współpracy dla Social\+Content.\+Api.\+Controllers.\+Manager\+Users\+Controller:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -90,8 +88,7 @@ Tworzy managera (imię, nazwisko, wiek, opis) przypisanego do firmy zalogowanego
 
 Wymagane pola: first\+Name i last\+Name (1-\/50 znaków; litery, myślnik, apostrof), age (18-\/100), description (1-\/2000 znaków). Adres e-\/mail musi być unikalny we wszystkich rolach, a hasło ma mieć 8-\/128 znaków, w tym małą literę, wielką literę i cyfrę.
 
-$<$response code="{}201"{}$>$Manager został utworzony; w nagłówku Location adres nowego zasobu.$<$/\+response$>$ $<$response code="{}400"{}$>$Dane nie spełniają reguł walidacji (w tym brak lub niepoprawny e-\/mail albo hasło).$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik nie ma roli Company\+User.$<$/\+response$>$ $<$response code="{}409"{}$>$Konto z tym adresem e-\/mail już istnieje.$<$/\+response$>$ Oto graf wywołań dla tej funkcji:
-\nopagebreak
+$<$response code="{}201"{}$>$Manager został utworzony; w nagłówku Location adres nowego zasobu.$<$/\+response$>$ $<$response code="{}400"{}$>$Dane nie spełniają reguł walidacji (w tym brak lub niepoprawny e-\/mail albo hasło).$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik nie ma roli Company\+User.$<$/\+response$>$ $<$response code="{}409"{}$>$Konto z tym adresem e-\/mail już istnieje.$<$/\+response$>$ Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -134,8 +131,7 @@ Zwraca dane jednego managera swojej firmy. Manager innej firmy jest traktowany j
 {\em id} & Identyfikator managera (GUID).\\
 \hline
 \end{DoxyParams}
-$<$response code="{}200"{}$>$Znaleziony manager.$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik nie ma roli Company\+User.$<$/\+response$>$ $<$response code="{}404"{}$>$Manager o podanym identyfikatorze nie istnieje w tej firmie.$<$/\+response$>$ Oto graf wywoływań tej funkcji:
-\nopagebreak
+$<$response code="{}200"{}$>$Znaleziony manager.$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik nie ma roli Company\+User.$<$/\+response$>$ $<$response code="{}404"{}$>$Manager o podanym identyfikatorze nie istnieje w tej firmie.$<$/\+response$>$ Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

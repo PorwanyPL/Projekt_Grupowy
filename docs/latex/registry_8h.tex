@@ -1,0 +1,71 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+registry.h}
+\hypertarget{registry_8h}{}\label{registry_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/registry.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/registry.h}}
+{\ttfamily \+\#include $<$winreg.\+h$>$}\newline
+{\ttfamily \+\#include $<$new.\+h$>$}\newline
+{\ttfamily \+\#include "{}resource.\+h"{}}\newline
+Wykres zależności załączania dla registry.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{registry_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{wil::\+registry\+\_\+watcher\+\_\+t$<$ storage\+\_\+t, err\+\_\+policy $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{registry_8h_aed1ea290b85471592ec11618ced66abf}{\+\_\+\+\_\+\+WIL\+\_\+\+REGISTRY\+\_\+\+CHANGE\+\_\+\+CALLBACK\+\_\+\+TEST}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje typów}
+\begin{DoxyCompactItemize}
+\item 
+typedef \doxymbox{\hyperlink{classwil_1_1unique__any__t}{unique\+\_\+any\+\_\+t}}$<$ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{registry\+\_\+watcher\+\_\+t}}$<$ details::\+unique\+\_\+storage$<$ details::\+registry\+\_\+watcher\+\_\+state\+\_\+resource\+\_\+policy $>$, err\+\_\+returncode\+\_\+policy $>$ $>$ \doxymbox{\hyperlink{namespacewil_af0a747696b83af6b2ae4843793b03cd2}{wil::\+unique\+\_\+registry\+\_\+watcher\+\_\+nothrow}}
+\item 
+typedef \doxymbox{\hyperlink{classwil_1_1unique__any__t}{unique\+\_\+any\+\_\+t}}$<$ \doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{registry\+\_\+watcher\+\_\+t}}$<$ details::\+unique\+\_\+storage$<$ details::\+registry\+\_\+watcher\+\_\+state\+\_\+resource\+\_\+policy $>$, err\+\_\+failfast\+\_\+policy $>$ $>$ \doxymbox{\hyperlink{namespacewil_a0a79402fd34296fbe43d0880a4215de2}{wil::\+unique\+\_\+registry\+\_\+watcher\+\_\+failfast}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Wyliczenia}
+\begin{DoxyCompactItemize}
+\item 
+enum class \doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{wil::\+\+Registry\+Change\+Kind}} \{ \doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203da7f090bbab1cc7f9c08bf4e54d932d3c0}{wil::\+\+Modify}} = 0
+, \doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203daf2a6c498fb90ee345d997f888fce3b18}{wil::\+\+Delete}} = 1
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacewil_af0a747696b83af6b2ae4843793b03cd2}{unique\+\_\+registry\+\_\+watcher\+\_\+nothrow}} \doxymbox{\hyperlink{namespacewil_ac306821229c09f1f266338e4db023d60}{wil::\+make\+\_\+registry\+\_\+watcher\+\_\+nothrow}} (HKEY root\+Key, \+\_\+\+In\_ PCWSTR sub\+Key, bool is\+Recursive, wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&callback) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{namespacewil_af0a747696b83af6b2ae4843793b03cd2}{unique\+\_\+registry\+\_\+watcher\+\_\+nothrow}} \doxymbox{\hyperlink{namespacewil_a549df70c5bef43549735ff8892771eaf}{wil::\+make\+\_\+registry\+\_\+watcher\+\_\+nothrow}} (unique\+\_\+hkey \&\&key\+To\+Watch, bool is\+Recursive, wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&callback) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{namespacewil_a0a79402fd34296fbe43d0880a4215de2}{unique\+\_\+registry\+\_\+watcher\+\_\+failfast}} \doxymbox{\hyperlink{namespacewil_aa690a4a2248f22328da53099815a1457}{wil::\+make\+\_\+registry\+\_\+watcher\+\_\+failfast}} (HKEY root\+Key, \+\_\+\+In\_ PCWSTR sub\+Key, bool is\+Recursive, wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&callback)
+\item 
+\doxymbox{\hyperlink{namespacewil_a0a79402fd34296fbe43d0880a4215de2}{unique\+\_\+registry\+\_\+watcher\+\_\+failfast}} \doxymbox{\hyperlink{namespacewil_a6442ed2ae1ec698747ec58dd0b847490}{wil::\+make\+\_\+registry\+\_\+watcher\+\_\+failfast}} (unique\+\_\+hkey \&\&key\+To\+Watch, bool is\+Recursive, wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&callback)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Zmienne}
+\begin{DoxyCompactItemize}
+\item 
+size\+\_\+t const \doxymbox{\hyperlink{namespacewil_ae5f676db31ec12abcbf4da8f0f05971f}{wil::\+max\+\_\+registry\+\_\+key\+\_\+name\+\_\+length}} = 255
+\item 
+size\+\_\+t const \doxymbox{\hyperlink{namespacewil_ae086c7f39e2feb13fc37cd3bb7d8f0af}{wil::\+max\+\_\+registry\+\_\+value\+\_\+name\+\_\+length}} = 16383
+\begin{DoxyCompactList}\small\item\em The maximum number of characters allowed in a registry value\textquotesingle{}s name. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{registry_8h_doc-define-members}
+\Hypertarget{registry_8h_doc-define-members}
+\doxysubsection{Dokumentacja definicji}
+\Hypertarget{registry_8h_aed1ea290b85471592ec11618ced66abf}\index{registry.h@{registry.h}!\_\_WIL\_REGISTRY\_CHANGE\_CALLBACK\_TEST@{\_\_WIL\_REGISTRY\_CHANGE\_CALLBACK\_TEST}}
+\index{\_\_WIL\_REGISTRY\_CHANGE\_CALLBACK\_TEST@{\_\_WIL\_REGISTRY\_CHANGE\_CALLBACK\_TEST}!registry.h@{registry.h}}
+\doxysubsubsection{\texorpdfstring{\_\_WIL\_REGISTRY\_CHANGE\_CALLBACK\_TEST}{\_\_WIL\_REGISTRY\_CHANGE\_CALLBACK\_TEST}}
+{\footnotesize\ttfamily \label{registry_8h_aed1ea290b85471592ec11618ced66abf} 
+\+\#define \+\_\+\+\_\+\+WIL\+\_\+\+REGISTRY\+\_\+\+CHANGE\+\_\+\+CALLBACK\+\_\+\+TEST}
+

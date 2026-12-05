@@ -1,0 +1,265 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/result_originate.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('result__originate_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">result_originate.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="result__originate_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//*********************************************************</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">//</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">//    Copyright (c) Microsoft. All rights reserved.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">//    This code is licensed under the MIT License.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">//    THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//    ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//    TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//    PARTICULAR PURPOSE AND NONINFRINGEMENT.</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">//</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">//*********************************************************</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">// Note: When origination is enabled by including this file, origination is done as part of the RETURN_* and THROW_* macros.  Before originating</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">// a new error we will observe whether there is already an error payload associated with the current thread.  If there is, and the HRESULTs match,</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">// then a new error will not be originated.  Otherwise we will overwrite it with a new origination.  The ABI boundary for WinRT APIs will check the</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">// per-thread error information.  The act of checking the error clears it, so there should be minimal risk of failing to originate distinct errors</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">// simply because the HRESULTs match.</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">//</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">// For THROW_ macros we will examine the thread-local error storage once per throw.  So typically once, with additional calls if the exception is</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">// caught and re-thrown.</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">//</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">// For RETURN_ macros we will have to examine the thread-local error storage once per frame as the call stack unwinds.  Because error conditions</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// -should- be uncommon the performance impact of checking TLS should be minimal.  The more expensive part is originating the error because it must</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">// capture the entire stack and some additional data.</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#ifndef __WIL_RESULT_ORIGINATE_INCLUDED</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#define __WIL_RESULT_ORIGINATE_INCLUDED</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &quot;<a class="code" href="result_8h.html">result.h</a>&quot;</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#include &lt;OleAuto.h&gt;</span> <span class="comment">// RestrictedErrorInfo uses BSTRs :(</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &quot;<a class="code" href="build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h.html">resource.h</a>&quot;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &quot;<a class="code" href="com_8h.html">com.h</a>&quot;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &lt;roerrorapi.h&gt;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacewil.html">wil</a></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>{</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">namespace </span><a class="code hl_namespace" href="namespacewil_1_1details.html">details</a></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="comment">// Note: The name must begin with &quot;Raise&quot; so that the !analyze auto-bucketing will ignore this stack frame.  Otherwise this line of code gets all the blame.</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="}">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a58cd96d0c431bd8b13ff48c4b93cc5e1">   39</a></span>        <span class="keyword">inline</span> <span class="keywordtype">void</span> __stdcall <a class="code hl_function" href="namespacewil_1_1details.html#a58cd96d0c431bd8b13ff48c4b93cc5e1">RaiseRoOriginateOnWilExceptions</a>(wil::FailureInfo <span class="keyword">const</span>&amp; failure) <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            <span class="keywordflow">if</span> ((failure.type == FailureType::Return) || (failure.type == FailureType::Exception))</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                <span class="keywordtype">bool</span> shouldOriginate = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>                <a class="code hl_typedef" href="namespacewil.html#ae5ee4d4db794741cc87e4729ba2fa033">wil::com_ptr_nothrow&lt;IRestrictedErrorInfo&gt;</a> restrictedErrorInformation;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                <span class="keywordflow">if</span> (GetRestrictedErrorInfo(&amp;restrictedErrorInformation) == S_OK)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>                    <span class="comment">// This thread already has an error origination payload.  Don&#39;t originate again if it has the same HRESULT that we are</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                    <span class="comment">// observing right now.</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                    wil::unique_bstr descriptionUnused;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                    HRESULT existingHr = failure.hr;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                    wil::unique_bstr restrictedDescriptionUnused;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                    wil::unique_bstr capabilitySidUnused;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                    <span class="keywordflow">if</span> (SUCCEEDED(restrictedErrorInformation-&gt;GetErrorDetails(&amp;descriptionUnused, &amp;existingHr, &amp;restrictedDescriptionUnused, &amp;capabilitySidUnused)))</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                    {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                        shouldOriginate = (failure.hr != existingHr);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                    }</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                }</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                <span class="keywordflow">if</span> (shouldOriginate)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="preprocessor">#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                    wil::unique_hmodule errorModule;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                    <span class="keywordflow">if</span> (GetModuleHandleExW(0, L<span class="stringliteral">&quot;api-ms-win-core-winrt-error-l1-1-1.dll&quot;</span>, &amp;errorModule))</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                    {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                        <span class="keyword">auto</span> pfn = <span class="keyword">reinterpret_cast&lt;</span>decltype(&amp;::RoOriginateError)<span class="keyword">&gt;</span>(GetProcAddress(errorModule.get(), <span class="stringliteral">&quot;RoOriginateError&quot;</span>));</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                        <span class="keywordflow">if</span> (pfn != <span class="keyword">nullptr</span>)</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                        {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                            pfn(failure.hr, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                        }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                    }</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="preprocessor">#else </span><span class="comment">// DESKTOP | SYSTEM</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                    ::RoOriginateError(failure.hr, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="preprocessor">#endif </span><span class="comment">// DESKTOP | SYSTEM</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                }</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                <span class="keywordflow">else</span> <span class="keywordflow">if</span> (restrictedErrorInformation)</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                    <span class="comment">// GetRestrictedErrorInfo returns ownership of the error information.  If we aren&#39;t originating, and an error was already present,</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                    <span class="comment">// then we need to restore the error information for later observation.</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                    SetRestrictedErrorInfo(restrictedErrorInformation.<a class="code hl_function" href="classwil_1_1com__ptr__t.html#ae7699c2d22b2fbf1ed88056c85e8cd02">get</a>());</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        }</div>
+</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="comment">// This method will check for the presence of stowed exception data on the current thread.  If such data exists, and the HRESULT</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="comment">// matches the current failure, then we will call RoFailFastWithErrorContext.  RoFailFastWithErrorContext in this situation will</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="comment">// result in -VASTLY- improved crash bucketing.  It is hard to express just how much better.  In other cases we just return and</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="comment">// the calling method fails fast the same way it always has.</span></div>
+<div class="foldopen" id="foldopen00089" data-start="{" data-end="}">
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#aee2c99d4665838395cdd46e5b12685a1">   89</a></span>        <span class="keyword">inline</span> <span class="keywordtype">void</span> __stdcall <a class="code hl_function" href="namespacewil_1_1details.html#aee2c99d4665838395cdd46e5b12685a1">FailfastWithContextCallback</a>(wil::FailureInfo <span class="keyword">const</span>&amp; failure) <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <a class="code hl_typedef" href="namespacewil.html#ae5ee4d4db794741cc87e4729ba2fa033">wil::com_ptr_nothrow&lt;IRestrictedErrorInfo&gt;</a> restrictedErrorInformation;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            <span class="keywordflow">if</span> (GetRestrictedErrorInfo(&amp;restrictedErrorInformation) == S_OK)</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                wil::unique_bstr descriptionUnused;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                HRESULT existingHr = failure.hr;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>                wil::unique_bstr restrictedDescriptionUnused;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>                wil::unique_bstr capabilitySidUnused;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>                <span class="keywordflow">if</span> (SUCCEEDED(restrictedErrorInformation-&gt;GetErrorDetails(&amp;descriptionUnused, &amp;existingHr, &amp;restrictedDescriptionUnused, &amp;capabilitySidUnused)) &amp;&amp;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>                    (existingHr == failure.hr))</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>                {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>                    <span class="comment">// GetRestrictedErrorInfo returns ownership of the error information.  We want it to be available for RoFailFastWithErrorContext</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                    <span class="comment">// so we must restore it via SetRestrictedErrorInfo first.</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>                    SetRestrictedErrorInfo(restrictedErrorInformation.<a class="code hl_function" href="classwil_1_1com__ptr__t.html#ae7699c2d22b2fbf1ed88056c85e8cd02">get</a>());</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>                    RoFailFastWithErrorContext(existingHr);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>                }</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>                <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>                    <span class="comment">// The error didn&#39;t match the current failure.  Put it back in thread-local storage even though we aren&#39;t failing fast</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                    <span class="comment">// in this method, so it is available in the debugger just-in-case.</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>                    SetRestrictedErrorInfo(restrictedErrorInformation.<a class="code hl_function" href="classwil_1_1com__ptr__t.html#ae7699c2d22b2fbf1ed88056c85e8cd02">get</a>());</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>                }</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            }</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        }</div>
+</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    } <span class="comment">// namespace details</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>} <span class="comment">// namespace wil</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="comment">// Automatically call RoOriginateError upon error origination by including this file</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="result__originate_8h.html#aacb26b80020806b362be3a154dd80005">  118</a></span><a class="code hl_function" href="result__originate_8h.html#aacb26b80020806b362be3a154dd80005">WI_HEADER_INITITALIZATION_FUNCTION</a>(ResultStowedExceptionInitialize, []</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>{</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    ::wil::SetOriginateErrorCallback(<a class="code hl_function" href="namespacewil_1_1details.html#a58cd96d0c431bd8b13ff48c4b93cc5e1">::wil::details::RaiseRoOriginateOnWilExceptions</a>);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    ::wil::SetFailfastWithContextCallback(<a class="code hl_function" href="namespacewil_1_1details.html#aee2c99d4665838395cdd46e5b12685a1">::wil::details::FailfastWithContextCallback</a>);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordflow">return</span> 1;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>});</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="preprocessor">#endif </span><span class="comment">// __WIL_RESULT_ORIGINATE_INCLUDED</span></div>
+<div class="ttc" id="abuild_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h_html"><div class="ttname"><a href="build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h.html">resource.h</a></div></div>
+<div class="ttc" id="aclasswil_1_1com__ptr__t_html_ae7699c2d22b2fbf1ed88056c85e8cd02"><div class="ttname"><a href="classwil_1_1com__ptr__t.html#ae7699c2d22b2fbf1ed88056c85e8cd02">wil::com_ptr_t::get</a></div><div class="ttdeci">pointer get() const WI_NOEXCEPT</div><div class="ttdoc">Returns the pointer.</div><div class="ttdef"><b>Definicja</b> com.h:443</div></div>
+<div class="ttc" id="acom_8h_html"><div class="ttname"><a href="com_8h.html">com.h</a></div></div>
+<div class="ttc" id="acommon_8h_html_ae3101ed4913f71a2b7c4cea446d778bc"><div class="ttname"><a href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div><div class="ttdeci">#define WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> common.h:246</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html"><div class="ttname"><a href="namespacewil_1_1details.html">wil::details</a></div><div class="ttdef"><b>Definicja</b> com.h:1780</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a58cd96d0c431bd8b13ff48c4b93cc5e1"><div class="ttname"><a href="namespacewil_1_1details.html#a58cd96d0c431bd8b13ff48c4b93cc5e1">wil::details::RaiseRoOriginateOnWilExceptions</a></div><div class="ttdeci">void __stdcall RaiseRoOriginateOnWilExceptions(wil::FailureInfo const &amp;failure) WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> result_originate.h:39</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_aee2c99d4665838395cdd46e5b12685a1"><div class="ttname"><a href="namespacewil_1_1details.html#aee2c99d4665838395cdd46e5b12685a1">wil::details::FailfastWithContextCallback</a></div><div class="ttdeci">void __stdcall FailfastWithContextCallback(wil::FailureInfo const &amp;failure) WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> result_originate.h:89</div></div>
+<div class="ttc" id="anamespacewil_html"><div class="ttname"><a href="namespacewil.html">wil</a></div><div class="ttdef"><b>Definicja</b> com.h:36</div></div>
+<div class="ttc" id="anamespacewil_html_ae5ee4d4db794741cc87e4729ba2fa033"><div class="ttname"><a href="namespacewil.html#ae5ee4d4db794741cc87e4729ba2fa033">wil::com_ptr_nothrow</a></div><div class="ttdeci">com_ptr_t&lt; T, err_returncode_policy &gt; com_ptr_nothrow</div><div class="ttdoc">COM pointer, errors return error codes (see com_ptr_t for details).</div><div class="ttdef"><b>Definicja</b> com.h:914</div></div>
+<div class="ttc" id="aresult_8h_html"><div class="ttname"><a href="result_8h.html">result.h</a></div></div>
+<div class="ttc" id="aresult__originate_8h_html_aacb26b80020806b362be3a154dd80005"><div class="ttname"><a href="result__originate_8h.html#aacb26b80020806b362be3a154dd80005">WI_HEADER_INITITALIZATION_FUNCTION</a></div><div class="ttdeci">WI_HEADER_INITITALIZATION_FUNCTION(ResultStowedExceptionInitialize, [] { ::wil::SetOriginateErrorCallback(::wil::details::RaiseRoOriginateOnWilExceptions);::wil::SetFailfastWithContextCallback(::wil::details::FailfastWithContextCallback);return 1;})</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_b4215c49f8c219dcaeafab53151982b0.html">build</a></li><li class="navelem"><a href="dir_141d15ec1282fe3d2af18ff3d391ea5c.html">windows</a></li><li class="navelem"><a href="dir_736ca63bad218723bef57df1b943be4f.html">x64</a></li><li class="navelem"><a href="dir_63ee30e14b5a59c7f2b2667c4171b684.html">packages</a></li><li class="navelem"><a href="dir_f257c9e37607b9b6686fdb9bf652fe95.html">Microsoft.Windows.ImplementationLibrary</a></li><li class="navelem"><a href="dir_db00352d8ddd04073db4ec0099316f00.html">include</a></li><li class="navelem"><a href="dir_2460e4ee8518f21343078b535f02a3e4.html">wil</a></li><li class="navelem"><a href="result__originate_8h.html">result_originate.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/include/flutter/texture_registrar.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('texture__registrar_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">texture_registrar.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="texture__registrar_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2013 The Flutter Authors. All rights reserved.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Use of this source code is governed by a BSD-style license that can be</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// found in the LICENSE file.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_TEXTURE_REGISTRAR_H_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_TEXTURE_REGISTRAR_H_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;<a class="code" href="flutter__texture__registrar_8h.html">flutter_texture_registrar.h</a>&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;variant&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceflutter.html">flutter</a> {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">// A pixel buffer texture.</span></div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="classflutter_1_1_pixel_buffer_texture.html">   19</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_pixel_buffer_texture.html#ac3099cdb19e08541991b15148dbcb895">PixelBufferTexture</a> {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <span class="comment">// A callback used for retrieving pixel buffers.</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="keyword">typedef</span> std::function&lt;<span class="keyword">const</span> <a class="code hl_struct" href="struct_flutter_desktop_pixel_buffer.html">FlutterDesktopPixelBuffer</a>*(<span class="keywordtype">size_t</span> width,</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>                                                         <span class="keywordtype">size_t</span> height)&gt;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classflutter_1_1_pixel_buffer_texture.html#ab63d5c0dd307eeda93b226cad0eea510">   24</a></span>      <a class="code hl_typedef" href="classflutter_1_1_pixel_buffer_texture.html#ab63d5c0dd307eeda93b226cad0eea510">CopyBufferCallback</a>;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <span class="comment">// Creates a pixel buffer texture that uses the provided |copy_buffer_cb| to</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <span class="comment">// retrieve the buffer.</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="comment">// As the callback is usually invoked from the render thread, the callee must</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="comment">// take care of proper synchronization. It also needs to be ensured that the</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="comment">// returned buffer isn&#39;t released prior to unregistering this texture.</span></div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classflutter_1_1_pixel_buffer_texture.html#ac3099cdb19e08541991b15148dbcb895">   31</a></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classflutter_1_1_pixel_buffer_texture.html#ac3099cdb19e08541991b15148dbcb895">PixelBufferTexture</a>(<a class="code hl_typedef" href="classflutter_1_1_pixel_buffer_texture.html#ab63d5c0dd307eeda93b226cad0eea510">CopyBufferCallback</a> copy_buffer_callback)</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>      : <a class="code hl_variable" href="classflutter_1_1_pixel_buffer_texture.html#a8ed603d7fcff245eb0c7c607ca02cfe2">copy_buffer_callback_</a>(std::move(copy_buffer_callback)) {}</div>
+</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  <span class="comment">// Returns the callback-provided FlutterDesktopPixelBuffer that contains the</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="comment">// actual pixel data. The intended surface size is specified by |width| and</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  <span class="comment">// |height|.</span></div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="}">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classflutter_1_1_pixel_buffer_texture.html#a531d466eea67e1de91cb0b461c3dec21">   37</a></span>  <span class="keyword">const</span> <a class="code hl_struct" href="struct_flutter_desktop_pixel_buffer.html">FlutterDesktopPixelBuffer</a>* <a class="code hl_function" href="classflutter_1_1_pixel_buffer_texture.html#a531d466eea67e1de91cb0b461c3dec21">CopyPixelBuffer</a>(<span class="keywordtype">size_t</span> width,</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>                                                   <span class="keywordtype">size_t</span> height)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_pixel_buffer_texture.html#a8ed603d7fcff245eb0c7c607ca02cfe2">copy_buffer_callback_</a>(width, height);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  }</div>
+</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classflutter_1_1_pixel_buffer_texture.html#a8ed603d7fcff245eb0c7c607ca02cfe2">   43</a></span>  <span class="keyword">const</span> <a class="code hl_typedef" href="classflutter_1_1_pixel_buffer_texture.html#ab63d5c0dd307eeda93b226cad0eea510">CopyBufferCallback</a> <a class="code hl_variable" href="classflutter_1_1_pixel_buffer_texture.html#a8ed603d7fcff245eb0c7c607ca02cfe2">copy_buffer_callback_</a>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>};</div>
+</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment">// A GPU surface-based texture.</span></div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="};">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classflutter_1_1_gpu_surface_texture.html">   47</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_gpu_surface_texture.html#a0697f58103b06c2bdbbf70f312a7a881">GpuSurfaceTexture</a> {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="comment">// A callback used for retrieving surface descriptors.</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keyword">typedef</span> std::function&lt;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>      <span class="keyword">const</span> <a class="code hl_struct" href="struct_flutter_desktop_gpu_surface_descriptor.html">FlutterDesktopGpuSurfaceDescriptor</a>*(<span class="keywordtype">size_t</span> width, <span class="keywordtype">size_t</span> height)&gt;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classflutter_1_1_gpu_surface_texture.html#a4a85815e63480d61a70e3c0aecfb7bc8">   52</a></span>      <a class="code hl_typedef" href="classflutter_1_1_gpu_surface_texture.html#a4a85815e63480d61a70e3c0aecfb7bc8">ObtainDescriptorCallback</a>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="}">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classflutter_1_1_gpu_surface_texture.html#a0697f58103b06c2bdbbf70f312a7a881">   54</a></span>  <a class="code hl_function" href="classflutter_1_1_gpu_surface_texture.html#a0697f58103b06c2bdbbf70f312a7a881">GpuSurfaceTexture</a>(<a class="code hl_enumeration" href="flutter__texture__registrar_8h.html#aabb06d8d17577450e4d254025fd51c5e">FlutterDesktopGpuSurfaceType</a> <a class="code hl_function" href="classflutter_1_1_gpu_surface_texture.html#a2f181e2269f6f47e4be0a42f82b11818">surface_type</a>,</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                    <a class="code hl_typedef" href="classflutter_1_1_gpu_surface_texture.html#a4a85815e63480d61a70e3c0aecfb7bc8">ObtainDescriptorCallback</a> obtain_descriptor_callback)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>      : <a class="code hl_variable" href="classflutter_1_1_gpu_surface_texture.html#ab4a98b2633e8e44286e23ffc5377b8b9">surface_type_</a>(<a class="code hl_function" href="classflutter_1_1_gpu_surface_texture.html#a2f181e2269f6f47e4be0a42f82b11818">surface_type</a>),</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <a class="code hl_variable" href="classflutter_1_1_gpu_surface_texture.html#a94b09501c4ae57d8abe1177e89e1474e">obtain_descriptor_callback_</a>(std::move(obtain_descriptor_callback)) {}</div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="comment">// Returns the callback-provided FlutterDesktopGpuSurfaceDescriptor that</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="comment">// contains the surface handle. The intended surface size is specified by</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <span class="comment">// |width| and |height|.</span></div>
+<div class="foldopen" id="foldopen00062" data-start="{" data-end="}">
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classflutter_1_1_gpu_surface_texture.html#ab2923be5e9d998246f93a3549b4128c3">   62</a></span>  <span class="keyword">const</span> <a class="code hl_struct" href="struct_flutter_desktop_gpu_surface_descriptor.html">FlutterDesktopGpuSurfaceDescriptor</a>* <a class="code hl_function" href="classflutter_1_1_gpu_surface_texture.html#ab2923be5e9d998246f93a3549b4128c3">ObtainDescriptor</a>(</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>      <span class="keywordtype">size_t</span> width,</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>      <span class="keywordtype">size_t</span> height)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_gpu_surface_texture.html#a94b09501c4ae57d8abe1177e89e1474e">obtain_descriptor_callback_</a>(width, height);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  }</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="comment">// Gets the surface type.</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classflutter_1_1_gpu_surface_texture.html#a2f181e2269f6f47e4be0a42f82b11818">   69</a></span>  <a class="code hl_enumeration" href="flutter__texture__registrar_8h.html#aabb06d8d17577450e4d254025fd51c5e">FlutterDesktopGpuSurfaceType</a> <a class="code hl_function" href="classflutter_1_1_gpu_surface_texture.html#a2f181e2269f6f47e4be0a42f82b11818">surface_type</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_gpu_surface_texture.html#ab4a98b2633e8e44286e23ffc5377b8b9">surface_type_</a>; }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classflutter_1_1_gpu_surface_texture.html#ab4a98b2633e8e44286e23ffc5377b8b9">   72</a></span>  <span class="keyword">const</span> <a class="code hl_enumeration" href="flutter__texture__registrar_8h.html#aabb06d8d17577450e4d254025fd51c5e">FlutterDesktopGpuSurfaceType</a> <a class="code hl_variable" href="classflutter_1_1_gpu_surface_texture.html#ab4a98b2633e8e44286e23ffc5377b8b9">surface_type_</a>;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classflutter_1_1_gpu_surface_texture.html#a94b09501c4ae57d8abe1177e89e1474e">   73</a></span>  <span class="keyword">const</span> <a class="code hl_typedef" href="classflutter_1_1_gpu_surface_texture.html#a4a85815e63480d61a70e3c0aecfb7bc8">ObtainDescriptorCallback</a> <a class="code hl_variable" href="classflutter_1_1_gpu_surface_texture.html#a94b09501c4ae57d8abe1177e89e1474e">obtain_descriptor_callback_</a>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>};</div>
+</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="comment">// The available texture variants.</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="comment">// Only PixelBufferTexture is currently implemented.</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment">// Other variants are expected to be added in the future.</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="namespaceflutter.html#ab9479cef3756b449535afe53b9e70e4d">   79</a></span><span class="keyword">typedef</span> std::variant&lt;PixelBufferTexture, GpuSurfaceTexture&gt; <a class="code hl_typedef" href="namespaceflutter.html#ab9479cef3756b449535afe53b9e70e4d">TextureVariant</a>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment">// An object keeping track of external textures.</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment">//</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment">// Thread safety:</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment">// It&#39;s safe to call the member methods from any thread.</span></div>
+<div class="foldopen" id="foldopen00085" data-start="{" data-end="};">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classflutter_1_1_texture_registrar.html">   85</a></span><span class="keyword">class </span><a class="code hl_class" href="classflutter_1_1_texture_registrar.html">TextureRegistrar</a> {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classflutter_1_1_texture_registrar.html#a4d3f935b48be5a60260d5318352db40e">   87</a></span>  <span class="keyword">virtual</span> <a class="code hl_function" href="classflutter_1_1_texture_registrar.html#a4d3f935b48be5a60260d5318352db40e">~TextureRegistrar</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  <span class="comment">// Registers a |texture| object and returns the ID for that texture.</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classflutter_1_1_texture_registrar.html#af58691c97e0e0d426077c4bd6ad608b3">   90</a></span>  <span class="keyword">virtual</span> int64_t <a class="code hl_function" href="classflutter_1_1_texture_registrar.html#af58691c97e0e0d426077c4bd6ad608b3">RegisterTexture</a>(<a class="code hl_typedef" href="namespaceflutter.html#ab9479cef3756b449535afe53b9e70e4d">TextureVariant</a>* texture) = 0;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  <span class="comment">// Notifies the flutter engine that the texture object corresponding</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  <span class="comment">// to |texure_id| needs to render a new frame.</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <span class="comment">// For PixelBufferTextures, this will effectively make the engine invoke</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <span class="comment">// the callback that was provided upon creating the texture.</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classflutter_1_1_texture_registrar.html#a7c2fb5152f99563ac3f2a919fc0df836">   97</a></span>  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classflutter_1_1_texture_registrar.html#a7c2fb5152f99563ac3f2a919fc0df836">MarkTextureFrameAvailable</a>(int64_t texture_id) = 0;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="comment">// Asynchronously unregisters an existing texture object.</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  <span class="comment">// Upon completion, the optional |callback| gets invoked.</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classflutter_1_1_texture_registrar.html#a5263aadf26b9cafcfac2542c84eebe11">  101</a></span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_texture_registrar.html#a5263aadf26b9cafcfac2542c84eebe11">UnregisterTexture</a>(int64_t texture_id,</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                                 std::function&lt;<span class="keywordtype">void</span>()&gt; callback) = 0;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  <span class="comment">// Unregisters an existing texture object.</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  <span class="comment">// DEPRECATED: Use UnregisterTexture(texture_id, optional_callback) instead.</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classflutter_1_1_texture_registrar.html#a1aab7cdce594f344fa29f10257b2aa40">  106</a></span>  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classflutter_1_1_texture_registrar.html#a1aab7cdce594f344fa29f10257b2aa40">UnregisterTexture</a>(int64_t texture_id) = 0;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>};</div>
+</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>}  <span class="comment">// namespace flutter</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="preprocessor">#endif  </span><span class="comment">// FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_TEXTURE_REGISTRAR_H_</span></div>
+<div class="ttc" id="aclassflutter_1_1_gpu_surface_texture_html_a0697f58103b06c2bdbbf70f312a7a881"><div class="ttname"><a href="classflutter_1_1_gpu_surface_texture.html#a0697f58103b06c2bdbbf70f312a7a881">flutter::GpuSurfaceTexture::GpuSurfaceTexture</a></div><div class="ttdeci">GpuSurfaceTexture(FlutterDesktopGpuSurfaceType surface_type, ObtainDescriptorCallback obtain_descriptor_callback)</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:54</div></div>
+<div class="ttc" id="aclassflutter_1_1_gpu_surface_texture_html_a2f181e2269f6f47e4be0a42f82b11818"><div class="ttname"><a href="classflutter_1_1_gpu_surface_texture.html#a2f181e2269f6f47e4be0a42f82b11818">flutter::GpuSurfaceTexture::surface_type</a></div><div class="ttdeci">FlutterDesktopGpuSurfaceType surface_type() const</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:69</div></div>
+<div class="ttc" id="aclassflutter_1_1_gpu_surface_texture_html_a4a85815e63480d61a70e3c0aecfb7bc8"><div class="ttname"><a href="classflutter_1_1_gpu_surface_texture.html#a4a85815e63480d61a70e3c0aecfb7bc8">flutter::GpuSurfaceTexture::ObtainDescriptorCallback</a></div><div class="ttdeci">std::function&lt; const FlutterDesktopGpuSurfaceDescriptor *(size_t width, size_t height)&gt; ObtainDescriptorCallback</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:52</div></div>
+<div class="ttc" id="aclassflutter_1_1_gpu_surface_texture_html_a94b09501c4ae57d8abe1177e89e1474e"><div class="ttname"><a href="classflutter_1_1_gpu_surface_texture.html#a94b09501c4ae57d8abe1177e89e1474e">flutter::GpuSurfaceTexture::obtain_descriptor_callback_</a></div><div class="ttdeci">const ObtainDescriptorCallback obtain_descriptor_callback_</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:73</div></div>
+<div class="ttc" id="aclassflutter_1_1_gpu_surface_texture_html_ab2923be5e9d998246f93a3549b4128c3"><div class="ttname"><a href="classflutter_1_1_gpu_surface_texture.html#ab2923be5e9d998246f93a3549b4128c3">flutter::GpuSurfaceTexture::ObtainDescriptor</a></div><div class="ttdeci">const FlutterDesktopGpuSurfaceDescriptor * ObtainDescriptor(size_t width, size_t height) const</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:62</div></div>
+<div class="ttc" id="aclassflutter_1_1_gpu_surface_texture_html_ab4a98b2633e8e44286e23ffc5377b8b9"><div class="ttname"><a href="classflutter_1_1_gpu_surface_texture.html#ab4a98b2633e8e44286e23ffc5377b8b9">flutter::GpuSurfaceTexture::surface_type_</a></div><div class="ttdeci">const FlutterDesktopGpuSurfaceType surface_type_</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:72</div></div>
+<div class="ttc" id="aclassflutter_1_1_pixel_buffer_texture_html_a531d466eea67e1de91cb0b461c3dec21"><div class="ttname"><a href="classflutter_1_1_pixel_buffer_texture.html#a531d466eea67e1de91cb0b461c3dec21">flutter::PixelBufferTexture::CopyPixelBuffer</a></div><div class="ttdeci">const FlutterDesktopPixelBuffer * CopyPixelBuffer(size_t width, size_t height) const</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:37</div></div>
+<div class="ttc" id="aclassflutter_1_1_pixel_buffer_texture_html_a8ed603d7fcff245eb0c7c607ca02cfe2"><div class="ttname"><a href="classflutter_1_1_pixel_buffer_texture.html#a8ed603d7fcff245eb0c7c607ca02cfe2">flutter::PixelBufferTexture::copy_buffer_callback_</a></div><div class="ttdeci">const CopyBufferCallback copy_buffer_callback_</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:43</div></div>
+<div class="ttc" id="aclassflutter_1_1_pixel_buffer_texture_html_ab63d5c0dd307eeda93b226cad0eea510"><div class="ttname"><a href="classflutter_1_1_pixel_buffer_texture.html#ab63d5c0dd307eeda93b226cad0eea510">flutter::PixelBufferTexture::CopyBufferCallback</a></div><div class="ttdeci">std::function&lt; const FlutterDesktopPixelBuffer *(size_t width, size_t height)&gt; CopyBufferCallback</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:24</div></div>
+<div class="ttc" id="aclassflutter_1_1_pixel_buffer_texture_html_ac3099cdb19e08541991b15148dbcb895"><div class="ttname"><a href="classflutter_1_1_pixel_buffer_texture.html#ac3099cdb19e08541991b15148dbcb895">flutter::PixelBufferTexture::PixelBufferTexture</a></div><div class="ttdeci">PixelBufferTexture(CopyBufferCallback copy_buffer_callback)</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:31</div></div>
+<div class="ttc" id="aclassflutter_1_1_texture_registrar_html"><div class="ttname"><a href="classflutter_1_1_texture_registrar.html">flutter::TextureRegistrar</a></div><div class="ttdef"><b>Definicja</b> texture_registrar.h:85</div></div>
+<div class="ttc" id="aclassflutter_1_1_texture_registrar_html_a1aab7cdce594f344fa29f10257b2aa40"><div class="ttname"><a href="classflutter_1_1_texture_registrar.html#a1aab7cdce594f344fa29f10257b2aa40">flutter::TextureRegistrar::UnregisterTexture</a></div><div class="ttdeci">virtual bool UnregisterTexture(int64_t texture_id)=0</div></div>
+<div class="ttc" id="aclassflutter_1_1_texture_registrar_html_a4d3f935b48be5a60260d5318352db40e"><div class="ttname"><a href="classflutter_1_1_texture_registrar.html#a4d3f935b48be5a60260d5318352db40e">flutter::TextureRegistrar::~TextureRegistrar</a></div><div class="ttdeci">virtual ~TextureRegistrar()=default</div></div>
+<div class="ttc" id="aclassflutter_1_1_texture_registrar_html_a5263aadf26b9cafcfac2542c84eebe11"><div class="ttname"><a href="classflutter_1_1_texture_registrar.html#a5263aadf26b9cafcfac2542c84eebe11">flutter::TextureRegistrar::UnregisterTexture</a></div><div class="ttdeci">virtual void UnregisterTexture(int64_t texture_id, std::function&lt; void()&gt; callback)=0</div></div>
+<div class="ttc" id="aclassflutter_1_1_texture_registrar_html_a7c2fb5152f99563ac3f2a919fc0df836"><div class="ttname"><a href="classflutter_1_1_texture_registrar.html#a7c2fb5152f99563ac3f2a919fc0df836">flutter::TextureRegistrar::MarkTextureFrameAvailable</a></div><div class="ttdeci">virtual bool MarkTextureFrameAvailable(int64_t texture_id)=0</div></div>
+<div class="ttc" id="aclassflutter_1_1_texture_registrar_html_af58691c97e0e0d426077c4bd6ad608b3"><div class="ttname"><a href="classflutter_1_1_texture_registrar.html#af58691c97e0e0d426077c4bd6ad608b3">flutter::TextureRegistrar::RegisterTexture</a></div><div class="ttdeci">virtual int64_t RegisterTexture(TextureVariant *texture)=0</div></div>
+<div class="ttc" id="aflutter__texture__registrar_8h_html"><div class="ttname"><a href="flutter__texture__registrar_8h.html">flutter_texture_registrar.h</a></div></div>
+<div class="ttc" id="aflutter__texture__registrar_8h_html_aabb06d8d17577450e4d254025fd51c5e"><div class="ttname"><a href="flutter__texture__registrar_8h.html#aabb06d8d17577450e4d254025fd51c5e">FlutterDesktopGpuSurfaceType</a></div><div class="ttdeci">FlutterDesktopGpuSurfaceType</div><div class="ttdef"><b>Definicja</b> flutter_texture_registrar.h:32</div></div>
+<div class="ttc" id="anamespaceflutter_html"><div class="ttname"><a href="namespaceflutter.html">flutter</a></div><div class="ttdef"><b>Definicja</b> binary_messenger_impl.h:15</div></div>
+<div class="ttc" id="anamespaceflutter_html_ab9479cef3756b449535afe53b9e70e4d"><div class="ttname"><a href="namespaceflutter.html#ab9479cef3756b449535afe53b9e70e4d">flutter::TextureVariant</a></div><div class="ttdeci">std::variant&lt; PixelBufferTexture, GpuSurfaceTexture &gt; TextureVariant</div><div class="ttdef"><b>Definicja</b> texture_registrar.h:79</div></div>
+<div class="ttc" id="astruct_flutter_desktop_gpu_surface_descriptor_html"><div class="ttname"><a href="struct_flutter_desktop_gpu_surface_descriptor.html">FlutterDesktopGpuSurfaceDescriptor</a></div><div class="ttdef"><b>Definicja</b> flutter_texture_registrar.h:70</div></div>
+<div class="ttc" id="astruct_flutter_desktop_pixel_buffer_html"><div class="ttname"><a href="struct_flutter_desktop_pixel_buffer.html">FlutterDesktopPixelBuffer</a></div><div class="ttdef"><b>Definicja</b> flutter_texture_registrar.h:56</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="dir_1f79792809c9a1f2e135da2cca27c4ca.html">include</a></li><li class="navelem"><a href="dir_141e10fab89ee74546cf62f9ec9db89f.html">flutter</a></li><li class="navelem"><a href="texture__registrar_8h.html">texture_registrar.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

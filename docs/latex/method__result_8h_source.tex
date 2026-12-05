@@ -1,0 +1,82 @@
+\doxysection{method\+\_\+result.\+h}
+\hypertarget{method__result_8h_source}{}\label{method__result_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/method\_result.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/method\_result.h}}
+\doxymbox{\hyperlink{method__result_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_METHOD\_RESULT\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_METHOD\_RESULT\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value}{EncodableValue}};}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Encapsulates\ a\ result\ returned\ from\ a\ MethodCall.\ Only\ one\ method\ should\ be}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ called\ on\ any\ given\ instance.}}
+\DoxyCodeLine{00016\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T\ =\ EncodableValue>}
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{MethodResult}}\ \{}
+\DoxyCodeLine{00018\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{MethodResult}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{classflutter_1_1_method_result_acd9ab8da5e7177c7061f7b1d15f73402}{\string~MethodResult}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \textcolor{comment}{//\ Prevent\ copying.}}
+\DoxyCodeLine{00024\ \ \ \doxymbox{\hyperlink{classflutter_1_1_method_result_a1e1524eb9bcd778d39327bece478dfc2}{MethodResult}}(\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{MethodResult}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00025\ \ \ \doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{MethodResult}}\&\ \doxymbox{\hyperlink{classflutter_1_1_method_result_a13a6f9fe50a47839ef73c2597b5457f4}{operator=}}(\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{MethodResult}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \textcolor{comment}{//\ Sends\ a\ success\ response,\ indicating\ that\ the\ call\ completed\ successfully}}
+\DoxyCodeLine{00028\ \ \ \textcolor{comment}{//\ with\ the\ given\ result.}}
+\DoxyCodeLine{00029\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_method_result_a990b98e11c55aef031cb433bc1b6f433}{Success}}(\textcolor{keyword}{const}\ T\&\ result)\ \{\ \doxymbox{\hyperlink{classflutter_1_1_method_result_a41539dc1554138e4f52da7051f365571}{SuccessInternal}}(\&result);\ \}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \textcolor{comment}{//\ Sends\ a\ success\ response,\ indicating\ that\ the\ call\ completed\ successfully}}
+\DoxyCodeLine{00032\ \ \ \textcolor{comment}{//\ with\ no\ result.}}
+\DoxyCodeLine{00033\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_method_result_ab5cc64c5a1d72de78d5a9212a2fea28a}{Success}}()\ \{\ \doxymbox{\hyperlink{classflutter_1_1_method_result_a41539dc1554138e4f52da7051f365571}{SuccessInternal}}(\textcolor{keyword}{nullptr});\ \}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \textcolor{comment}{//\ Sends\ an\ error\ response,\ indicating\ that\ the\ call\ was\ understood\ but}}
+\DoxyCodeLine{00036\ \ \ \textcolor{comment}{//\ handling\ failed\ in\ some\ way.}}
+\DoxyCodeLine{00037\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00038\ \ \ \textcolor{comment}{//\ error\_code:\ A\ string\ error\ code\ describing\ the\ error.}}
+\DoxyCodeLine{00039\ \ \ \textcolor{comment}{//\ error\_message:\ A\ user-\/readable\ error\ message.}}
+\DoxyCodeLine{00040\ \ \ \textcolor{comment}{//\ error\_details:\ Arbitrary\ extra\ details\ about\ the\ error.}}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_method_result_a38a441cbe542b14eee155ff992b86a29}{Error}}(\textcolor{keyword}{const}\ std::string\&\ error\_code,}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ error\_message,}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ T\&\ error\_details)\ \{}
+\DoxyCodeLine{00044\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_method_result_a10cfc17a9e6da00650bf4727af21e048}{ErrorInternal}}(error\_code,\ error\_message,\ \&error\_details);}
+\DoxyCodeLine{00045\ \ \ \}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \textcolor{comment}{//\ Sends\ an\ error\ response,\ indicating\ that\ the\ call\ was\ understood\ but}}
+\DoxyCodeLine{00048\ \ \ \textcolor{comment}{//\ handling\ failed\ in\ some\ way.}}
+\DoxyCodeLine{00049\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00050\ \ \ \textcolor{comment}{//\ error\_code:\ A\ string\ error\ code\ describing\ the\ error.}}
+\DoxyCodeLine{00051\ \ \ \textcolor{comment}{//\ error\_message:\ A\ user-\/readable\ error\ message\ (optional).}}
+\DoxyCodeLine{00052\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_method_result_ab77c1d1d46a8674e75dfbef0b87593d0}{Error}}(\textcolor{keyword}{const}\ std::string\&\ error\_code,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ error\_message\ =\ \textcolor{stringliteral}{"{}"{}})\ \{}
+\DoxyCodeLine{00054\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_method_result_a10cfc17a9e6da00650bf4727af21e048}{ErrorInternal}}(error\_code,\ error\_message,\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00055\ \ \ \}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \textcolor{comment}{//\ Sends\ a\ not-\/implemented\ response,\ indicating\ that\ the\ method\ either\ was\ not}}
+\DoxyCodeLine{00058\ \ \ \textcolor{comment}{//\ recognized,\ or\ has\ not\ been\ implemented.}}
+\DoxyCodeLine{00059\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_method_result_a321ba4e0a38d4c683ffd275afedb52a2}{NotImplemented}}()\ \{\ \doxymbox{\hyperlink{classflutter_1_1_method_result_a6e5940fb7d7f513ff3da28333424a0f6}{NotImplementedInternal}}();\ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00062\ \ \ \textcolor{comment}{//\ Implementation\ of\ the\ public\ interface,\ to\ be\ provided\ by\ subclasses.}}
+\DoxyCodeLine{00063\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_method_result_a41539dc1554138e4f52da7051f365571}{SuccessInternal}}(\textcolor{keyword}{const}\ T*\ result)\ =\ 0;}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \textcolor{comment}{//\ Implementation\ of\ the\ public\ interface,\ to\ be\ provided\ by\ subclasses.}}
+\DoxyCodeLine{00066\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_method_result_a10cfc17a9e6da00650bf4727af21e048}{ErrorInternal}}(\textcolor{keyword}{const}\ std::string\&\ error\_code,}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ error\_message,}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ T*\ error\_details)\ =\ 0;}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \textcolor{comment}{//\ Implementation\ of\ the\ public\ interface,\ to\ be\ provided\ by\ subclasses.}}
+\DoxyCodeLine{00071\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_method_result_a6e5940fb7d7f513ff3da28333424a0f6}{NotImplementedInternal}}()\ =\ 0;}
+\DoxyCodeLine{00072\ \};}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_METHOD\_RESULT\_H\_}}
+
+\end{DoxyCode}

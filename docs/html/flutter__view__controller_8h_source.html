@@ -1,0 +1,224 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/include/flutter/flutter_view_controller.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('flutter__view__controller_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">flutter_view_controller.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="flutter__view__controller_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2013 The Flutter Authors. All rights reserved.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Use of this source code is governed by a BSD-style license that can be</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// found in the LICENSE file.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_FLUTTER_VIEW_CONTROLLER_H_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_FLUTTER_VIEW_CONTROLLER_H_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;<a class="code" href="flutter__windows_8h.html">flutter_windows.h</a>&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;windows.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="dart__project_8h.html">dart_project.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="flutter__engine_8h.html">flutter_engine.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="flutter__view_8h.html">flutter_view.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceflutter.html">flutter</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">// A controller for a view displaying Flutter content.</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">//</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// This is the primary wrapper class for the desktop C API.</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">// If you use this class, you should not call any of the setup or teardown</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">// methods in the C API directly, as this class will do that internally.</span></div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_view_controller.html">   25</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a520d1142998801f14f0ab03cfa8f6ddf">FlutterViewController</a> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <span class="comment">// Creates a FlutterView that can be parented into a Windows View hierarchy</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="comment">// either using HWNDs.</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="comment">// This also creates a new FlutterEngine.</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="comment">// |dart_project| will be used to configure the engine backing this view.</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  <a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a520d1142998801f14f0ab03cfa8f6ddf">FlutterViewController</a>(<span class="keywordtype">int</span> width, <span class="keywordtype">int</span> height, <span class="keyword">const</span> <a class="code hl_class" href="classflutter_1_1_dart_project.html">DartProject</a>&amp; project);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="keyword">virtual</span> <a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a520d1142998801f14f0ab03cfa8f6ddf">~FlutterViewController</a>();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  <span class="comment">// Prevent copying.</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_view_controller.html#a688296ee469d17351274bf356da2b7a6">   38</a></span>  <a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a688296ee469d17351274bf356da2b7a6">FlutterViewController</a>(<a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a520d1142998801f14f0ab03cfa8f6ddf">FlutterViewController</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_view_controller.html#a583b14855b875e431b9aff1e56b5c5c2">   39</a></span>  <a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a520d1142998801f14f0ab03cfa8f6ddf">FlutterViewController</a>&amp; <a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a583b14855b875e431b9aff1e56b5c5c2">operator=</a>(<a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a520d1142998801f14f0ab03cfa8f6ddf">FlutterViewController</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="comment">// Returns the view controller&#39;s view ID.</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <a class="code hl_typedef" href="namespaceflutter.html#aa6fc991da83dec3f0308ac1aac075fb1">FlutterViewId</a> <a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#aa180394365c1cab2d7841b33ed45a612">view_id</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <span class="comment">// Returns the engine running Flutter content in this view.</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_view_controller.html#ab6af3b4fa27fc5e520c3fa1f97996466">   45</a></span>  <a class="code hl_class" href="classflutter_1_1_flutter_engine.html">FlutterEngine</a>* <a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#ab6af3b4fa27fc5e520c3fa1f97996466">engine</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_flutter_view_controller.html#a7b0bf0d58c73fb5121e3fe874962d865">engine_</a>.get(); }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="comment">// Returns the view managed by this controller.</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_view_controller.html#a336b01dfb9ac600c18bfe27285438d37">   48</a></span>  <a class="code hl_class" href="classflutter_1_1_flutter_view.html">FlutterView</a>* <a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a336b01dfb9ac600c18bfe27285438d37">view</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_flutter_view_controller.html#a4fde3e4b12eb069b98d55923f7c96d88">view_</a>.get(); }</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="comment">// Requests new frame from the engine and repaints the view.</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a4b66fc9f3c48683304fb6356dea9e581">ForceRedraw</a>();</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="comment">// Allows the Flutter engine and any interested plugins an opportunity to</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="comment">// handle the given message.</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="comment">// If a result is returned, then the message was handled in such a way that</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="comment">// further handling should not be done.</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  std::optional&lt;LRESULT&gt; <a class="code hl_function" href="classflutter_1_1_flutter_view_controller.html#a3673a933064b1a0da07a01a4f226fda5">HandleTopLevelWindowProc</a>(HWND hwnd,</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                                                  UINT message,</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                                                  WPARAM wparam,</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                                                  LPARAM lparam);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="comment">// Handle for interacting with the C API&#39;s view controller, if any.</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_view_controller.html#a007722a971862dddd90915fd66284912">   65</a></span>  <a class="code hl_typedef" href="flutter__windows_8h.html#a1379789dead6a038987966f6494dcab0">FlutterDesktopViewControllerRef</a> <a class="code hl_variable" href="classflutter_1_1_flutter_view_controller.html#a007722a971862dddd90915fd66284912">controller_</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="comment">// The backing engine</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_view_controller.html#a7b0bf0d58c73fb5121e3fe874962d865">   68</a></span>  std::shared_ptr&lt;FlutterEngine&gt; <a class="code hl_variable" href="classflutter_1_1_flutter_view_controller.html#a7b0bf0d58c73fb5121e3fe874962d865">engine_</a>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  <span class="comment">// The owned FlutterView.</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_view_controller.html#a4fde3e4b12eb069b98d55923f7c96d88">   71</a></span>  std::unique_ptr&lt;FlutterView&gt; <a class="code hl_variable" href="classflutter_1_1_flutter_view_controller.html#a4fde3e4b12eb069b98d55923f7c96d88">view_</a>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>};</div>
+</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}  <span class="comment">// namespace flutter</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="preprocessor">#endif  </span><span class="comment">// FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_FLUTTER_VIEW_CONTROLLER_H_</span></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html"><div class="ttname"><a href="classflutter_1_1_dart_project.html">flutter::DartProject</a></div><div class="ttdef"><b>Definicja</b> dart_project.h:60</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html">flutter::FlutterEngine</a></div><div class="ttdef"><b>Definicja</b> flutter_engine.h:28</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_a007722a971862dddd90915fd66284912"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#a007722a971862dddd90915fd66284912">flutter::FlutterViewController::controller_</a></div><div class="ttdeci">FlutterDesktopViewControllerRef controller_</div><div class="ttdef"><b>Definicja</b> flutter_view_controller.h:65</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_a336b01dfb9ac600c18bfe27285438d37"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#a336b01dfb9ac600c18bfe27285438d37">flutter::FlutterViewController::view</a></div><div class="ttdeci">FlutterView * view() const</div><div class="ttdef"><b>Definicja</b> flutter_view_controller.h:48</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_a3673a933064b1a0da07a01a4f226fda5"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#a3673a933064b1a0da07a01a4f226fda5">flutter::FlutterViewController::HandleTopLevelWindowProc</a></div><div class="ttdeci">std::optional&lt; LRESULT &gt; HandleTopLevelWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam)</div><div class="ttdef"><b>Definicja</b> flutter_view_controller.cc:42</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_a4b66fc9f3c48683304fb6356dea9e581"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#a4b66fc9f3c48683304fb6356dea9e581">flutter::FlutterViewController::ForceRedraw</a></div><div class="ttdeci">void ForceRedraw()</div><div class="ttdef"><b>Definicja</b> flutter_view_controller.cc:38</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_a4fde3e4b12eb069b98d55923f7c96d88"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#a4fde3e4b12eb069b98d55923f7c96d88">flutter::FlutterViewController::view_</a></div><div class="ttdeci">std::unique_ptr&lt; FlutterView &gt; view_</div><div class="ttdef"><b>Definicja</b> flutter_view_controller.h:71</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_a520d1142998801f14f0ab03cfa8f6ddf"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#a520d1142998801f14f0ab03cfa8f6ddf">flutter::FlutterViewController::FlutterViewController</a></div><div class="ttdeci">FlutterViewController(int width, int height, const DartProject &amp;project)</div><div class="ttdef"><b>Definicja</b> flutter_view_controller.cc:12</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_a583b14855b875e431b9aff1e56b5c5c2"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#a583b14855b875e431b9aff1e56b5c5c2">flutter::FlutterViewController::operator=</a></div><div class="ttdeci">FlutterViewController &amp; operator=(FlutterViewController const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_a688296ee469d17351274bf356da2b7a6"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#a688296ee469d17351274bf356da2b7a6">flutter::FlutterViewController::FlutterViewController</a></div><div class="ttdeci">FlutterViewController(FlutterViewController const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_a7b0bf0d58c73fb5121e3fe874962d865"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#a7b0bf0d58c73fb5121e3fe874962d865">flutter::FlutterViewController::engine_</a></div><div class="ttdeci">std::shared_ptr&lt; FlutterEngine &gt; engine_</div><div class="ttdef"><b>Definicja</b> flutter_view_controller.h:68</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_aa180394365c1cab2d7841b33ed45a612"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#aa180394365c1cab2d7841b33ed45a612">flutter::FlutterViewController::view_id</a></div><div class="ttdeci">FlutterViewId view_id() const</div><div class="ttdef"><b>Definicja</b> flutter_view_controller.cc:32</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_controller_html_ab6af3b4fa27fc5e520c3fa1f97996466"><div class="ttname"><a href="classflutter_1_1_flutter_view_controller.html#ab6af3b4fa27fc5e520c3fa1f97996466">flutter::FlutterViewController::engine</a></div><div class="ttdeci">FlutterEngine * engine() const</div><div class="ttdef"><b>Definicja</b> flutter_view_controller.h:45</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_html"><div class="ttname"><a href="classflutter_1_1_flutter_view.html">flutter::FlutterView</a></div><div class="ttdef"><b>Definicja</b> flutter_view.h:16</div></div>
+<div class="ttc" id="adart__project_8h_html"><div class="ttname"><a href="dart__project_8h.html">dart_project.h</a></div></div>
+<div class="ttc" id="aflutter__engine_8h_html"><div class="ttname"><a href="flutter__engine_8h.html">flutter_engine.h</a></div></div>
+<div class="ttc" id="aflutter__view_8h_html"><div class="ttname"><a href="flutter__view_8h.html">flutter_view.h</a></div></div>
+<div class="ttc" id="aflutter__windows_8h_html"><div class="ttname"><a href="flutter__windows_8h.html">flutter_windows.h</a></div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a1379789dead6a038987966f6494dcab0"><div class="ttname"><a href="flutter__windows_8h.html#a1379789dead6a038987966f6494dcab0">FlutterDesktopViewControllerRef</a></div><div class="ttdeci">struct FlutterDesktopViewController * FlutterDesktopViewControllerRef</div><div class="ttdef"><b>Definicja</b> flutter_windows.h:25</div></div>
+<div class="ttc" id="anamespaceflutter_html"><div class="ttname"><a href="namespaceflutter.html">flutter</a></div><div class="ttdef"><b>Definicja</b> binary_messenger_impl.h:15</div></div>
+<div class="ttc" id="anamespaceflutter_html_aa6fc991da83dec3f0308ac1aac075fb1"><div class="ttname"><a href="namespaceflutter.html#aa6fc991da83dec3f0308ac1aac075fb1">flutter::FlutterViewId</a></div><div class="ttdeci">int64_t FlutterViewId</div><div class="ttdef"><b>Definicja</b> flutter_view.h:13</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="dir_1f79792809c9a1f2e135da2cca27c4ca.html">include</a></li><li class="navelem"><a href="dir_141e10fab89ee74546cf62f9ec9db89f.html">flutter</a></li><li class="navelem"><a href="flutter__view__controller_8h.html">flutter_view_controller.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

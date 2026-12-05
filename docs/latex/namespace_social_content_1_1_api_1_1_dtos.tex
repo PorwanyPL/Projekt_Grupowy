@@ -3,14 +3,20 @@
 \doxysubsubsection*{Komponenty}
 \begin{DoxyCompactItemize}
 \item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_approval_mode_dto}{Approval\+Mode\+Dto}}
+\begin{DoxyCompactList}\small\item\em Wybór klienta: kto akceptuje posty przed publikacją na jego kontach zarządzanych przez daną firmę. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto}{Assign\+Managers\+Dto}}
 \begin{DoxyCompactList}\small\item\em Pełna lista managerów przypisanych do konta społecznościowego (pominięci zostaną odpięci). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_client_alias_dto}{Client\+Alias\+Dto}}
+\begin{DoxyCompactList}\small\item\em Pseudonim klienta nadawany przez firmę. Pusty lub pominięty usuwa pseudonim. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto}{Create\+Group\+Dto}}
+\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_facebook_post_details_dto}{Facebook\+Post\+Details\+Dto}}
 \begin{DoxyCompactList}\small\item\em Dane specyficzne dla Facebook\+Post -\/ zapis i odczyt. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_instagram_post_details_dto}{Instagram\+Post\+Details\+Dto}}
 \begin{DoxyCompactList}\small\item\em Dane specyficzne dla Instagram\+Post -\/ zapis i odczyt. \end{DoxyCompactList}\item 
-class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_link_client_dto}{Link\+Client\+Dto}}
-\begin{DoxyCompactList}\small\item\em Powiązanie istniejącego klienta z firmą po adresie e-\/mail, którego klient użył przy rejestracji. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto}{Invite\+Company\+Dto}}
+\begin{DoxyCompactList}\small\item\em Zaproszenie firmy do zarządzania kontem społecznościowym; firmę wskazuje się adresem e-\/mail jej konta. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_login_dto}{Login\+Dto}}
 \begin{DoxyCompactList}\small\item\em Dane logowania. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_manager_access_dto}{Manager\+Access\+Dto}}
@@ -21,35 +27,59 @@ class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_manager_use
 \begin{DoxyCompactList}\small\item\em Dane nowego managera tworzonego przez firmę. Konto logowania (e-\/mail i hasło) powstaje zawsze razem z managerem. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_manager_user_write_dto}{Manager\+User\+Write\+Dto}}
 \begin{DoxyCompactList}\small\item\em Dane managera przy tworzeniu i pełnej aktualizacji (wszystkie pola wymagane). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_open_direct_conversation_dto}{Open\+Direct\+Conversation\+Dto}}
+\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_picture_write_dto}{Picture\+Write\+Dto}}
 \begin{DoxyCompactList}\small\item\em Zdjęcie dodawane do posta: odwołanie do pliku przesłanego wcześniej przez POST /\+api/\+\+Media. Format i rozmiar ustala serwer. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto}{Post\+Filter\+Dto}}
+\begin{DoxyCompactList}\small\item\em Filtry listy postów (parametry zapytania GET /\+api/\+\+Posts). Pola różnych kategorii łączą się koniunkcją (I), wartości w obrębie jednej listy -\/ alternatywą (LUB). Filtry działają na logicznych postach (grupach wariantów) i zawsze w zakresie postów widocznych dla zalogowanej roli. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto}{Post\+Write\+Dto}}
 \begin{DoxyCompactList}\small\item\em Dane posta przy tworzeniu i pełnej aktualizacji. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_register_client_dto}{Register\+Client\+Dto}}
 \begin{DoxyCompactList}\small\item\em Samodzielna rejestracja klienta (Client\+User): dane osobowe (jak w \doxylink{class_social_content_1_1_api_1_1_dtos_1_1_manager_user_write_dto}{Manager\+User\+Write\+Dto}) oraz dane logowania. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_register_company_dto}{Register\+Company\+Dto}}
 \begin{DoxyCompactList}\small\item\em Rejestracja administratora firmy (Company\+User): nazwa firmy oraz dane logowania. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_reject_post_dto}{Reject\+Post\+Dto}}
+\begin{DoxyCompactList}\small\item\em Odrzucenie posta przez klienta: opcjonalne uwagi z poprawkami. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_send_chat_message_dto}{Send\+Chat\+Message\+Dto}}
+\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_set_chat_manager_dto}{Set\+Chat\+Manager\+Dto}}
+\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}{Social\+Account\+Write\+Dto}}
-\begin{DoxyCompactList}\small\item\em Dane konta społecznościowego przy tworzeniu i pełnej aktualizacji. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Dane konta społecznościowego przy tworzeniu (klient) i pełnej aktualizacji. Managerów do konta przypisuje firma osobno. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_tik_tok_post_details_dto}{Tik\+Tok\+Post\+Details\+Dto}}
 \begin{DoxyCompactList}\small\item\em Dane specyficzne dla Tik\+Tok\+Post -\/ zapis i odczyt. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_two_factor_setting_dto}{Two\+Factor\+Setting\+Dto}}
+\begin{DoxyCompactList}\small\item\em Włączenie lub wyłączenie weryfikacji dwuetapowej (wymaga potwierdzenia hasłem). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_verify_code_dto}{Verify\+Code\+Dto}}
+\begin{DoxyCompactList}\small\item\em Drugi krok logowania: kod z e-\/maila. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_video_write_dto}{Video\+Write\+Dto}}
 \begin{DoxyCompactList}\small\item\em Wideo dodawane do posta: odwołanie do pliku przesłanego wcześniej przez POST /\+api/\+\+Media. Format i rozmiar ustala serwer. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Funkcje}
 \begin{DoxyCompactItemize}
 \item 
-record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310}{Auth\+Response\+Dto}} (string Access\+Token, string Token\+Type, Date\+Time Expires\+At, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a54fa4a1178843b0d4b61dbaa9a6c64f9}{User\+Profile\+Dto}} User)
-\begin{DoxyCompactList}\small\item\em Wynik rejestracji lub logowania. \end{DoxyCompactList}\item 
-record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a5c9de00e9eabf295a07d0cc25a6595af}{Client\+User\+Dto}} (Guid Id, string First\+Name, string Last\+Name, int Age, string Description, string Email)
-\begin{DoxyCompactList}\small\item\em Klient (Client\+User) widziany przez firmę, z którą jest powiązany. \end{DoxyCompactList}\item 
-record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a202be65eb42639bc1ac4e7ca83249ff2}{Company\+Dto}} (Guid Company\+Id, string Name)
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} (string Access\+Token, string Token\+Type, Date\+Time Expires\+At, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}{User\+Profile\+Dto}}? User, bool Two\+Factor\+Required=false, Guid? Challenge\+Id=null, string? Masked\+Email=null)
+\begin{DoxyCompactList}\small\item\em Wynik rejestracji lub logowania (także pierwszego kroku logowania z weryfikacją dwuetapową). \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} (Guid Id, Guid Conversation\+Id, Guid Sender\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Sender\+Role, string Sender\+Name, string Text, Date\+Time Sent\+At)
+\begin{DoxyCompactList}\small\item\em Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie Receive\+Message). \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ab390e1cd8413b3691012fc3c8d472883}{Chat\+Participant\+Dto}} (Guid User\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role, string Name)
+\begin{DoxyCompactList}\small\item\em Uczestnik rozmowy. \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} (Guid Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a071cf1d3ef8cdfb9c174800648027695}{Conversation\+Kind}} Kind, string Title, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ab390e1cd8413b3691012fc3c8d472883}{Chat\+Participant\+Dto}} $>$ Participants, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}}? Last\+Message, int Unread\+Count)
+\begin{DoxyCompactList}\small\item\em Rozmowa na liście: tytuł (dla rozmowy 1 na 1 -\/ nazwa rozmówcy), ostatnia wiadomość i liczba nieprzeczytanych. \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca}{Chat\+Contact\+Dto}} (Guid User\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role, string Name, string? Description, string? Email=null)
+\begin{DoxyCompactList}\small\item\em Osoba, z którą zalogowany użytkownik może rozpocząć rozmowę 1 na 1. \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}{Chat\+Manager\+Dto}} (Guid? Manager\+Id, string? Manager\+Name)
+\begin{DoxyCompactList}\small\item\em Manager upoważniony do czatowania ze wszystkimi klientami (null = nikt). \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ada68ed1c326413c9a7e795ed9ba9fb36}{Client\+User\+Dto}} (Guid Id, string First\+Name, string Last\+Name, int Age, string Description, string Email, string? Alias=null, string Display\+Name="{}"{}, int Pending\+Invitations=0)
+\begin{DoxyCompactList}\small\item\em Klient (Client\+User) widziany przez firmę (lub jej managera), z którą jest powiązany. \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_abae35596da748f4235eaad402262fc9d}{Company\+Dto}} (Guid Company\+Id, string Name, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a27bbe04bfcb7191c44ce727157874d46}{Post\+Approval\+Mode}} Approval\+Mode=Post\+Approval\+Mode.\+Manager)
 \begin{DoxyCompactList}\small\item\em Firma (Company\+User) widziana przez powiązanego z nią klienta. Bez danych logowania. \end{DoxyCompactList}\item 
 record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55}{Manager\+User\+Dto}} (Guid Id, string First\+Name, string Last\+Name, int Age, string Description, List$<$ Guid $>$? Social\+Account\+Ids=null, bool? Has\+Login\+Account=null, bool? Is\+Access\+Blocked=null, string? Email=null)
 \begin{DoxyCompactList}\small\item\em Manager (Manager\+User). Nie zawiera adresu e-\/mail ani żadnych danych logowania. \end{DoxyCompactList}\item 
 record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aa0fd27387a0b37aecd8ae65847153f09}{Media\+Upload\+Dto}} (string Storage\+Key, string File\+Name, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a69fa4d0e7790a5208a0e053b4f1f8990}{Media\+Kind}} Kind, Format\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a0c3f1cb5f7bb21f1bd3e439f254aa373}{Format}} Format\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a0c3f1cb5f7bb21f1bd3e439f254aa373}{Format}}, int Size\+Kb)
 \begin{DoxyCompactList}\small\item\em Wynik przesłania pliku. Storage\+Key i File\+Name przekazuje się w pictures/\+videos przy tworzeniu posta. \end{DoxyCompactList}\item 
-record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_addd0ac2428a8305592b699a2d4e56a59}{Notification\+Dto}} (Guid Id, Guid? Post\+Id, string Message, Date\+Time Created\+At, bool Is\+Read)
-\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c}{Notification\+Dto}} (Guid Id, Guid? Post\+Id, string Message, Date\+Time Created\+At, bool Is\+Read, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a3a5ab4d7678c692778534f057256c1ea}{Notification\+Target}} Target\+Type=Notification\+Target.\+None, Guid? Target\+Id=null)
+\begin{DoxyCompactList}\small\item\em Powiadomienie. Target\+Type + Target\+Id wskazują, dokąd prowadzi kliknięcie (Post: Group\+Id posta, Chat: id rozmowy, None: nigdzie). \end{DoxyCompactList}\item 
 record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8}{Picture\+Dto}} (Guid Id, string File\+Name, Format\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a0c3f1cb5f7bb21f1bd3e439f254aa373}{Format}} Format\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a0c3f1cb5f7bb21f1bd3e439f254aa373}{Format}}, int Size\+Kb, string Storage\+Key)
 \begin{DoxyCompactList}\small\item\em 
 \begin{DoxyParams}{Parametry}
@@ -57,13 +87,15 @@ record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7e
 \hline
 \end{DoxyParams}
 \end{DoxyCompactList}\item 
-record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b}{Post\+Dto}} (Guid Id, string Title, Date\+Time Created\+At, string Description, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}} Visibility, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8}{Picture\+Dto}} $>$ Pictures, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a}{Video\+Dto}} $>$ Videos, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55}{Manager\+User\+Dto}} $>$ Manager\+Users, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af3e3ea6c27a6d6b271f34baf8522450d}{Post\+Status}} Status, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}? Platform, Date\+Time? Scheduled\+At, Date\+Time? Published\+At, string? External\+Post\+Id, string? Error\+Message, Guid? Target\+Account\+Id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_facebook_post_details_dto}{Facebook\+Post\+Details\+Dto}}? Facebook, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_instagram_post_details_dto}{Instagram\+Post\+Details\+Dto}}? Instagram, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_tik_tok_post_details_dto}{Tik\+Tok\+Post\+Details\+Dto}}? Tik\+Tok, bool Can\+Edit=false, bool Can\+Delete=false, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a7f997b5c76d2c7892a53da391a9bbbab}{Post\+Lock\+Dto}}? Lock=null)
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} (Guid Id, string Title, Date\+Time Created\+At, string Description, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}} Visibility, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8}{Picture\+Dto}} $>$ Pictures, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a}{Video\+Dto}} $>$ Videos, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55}{Manager\+User\+Dto}} $>$ Manager\+Users, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af3e3ea6c27a6d6b271f34baf8522450d}{Post\+Status}} Status, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}? Platform, Date\+Time? Scheduled\+At, Date\+Time? Published\+At, string? External\+Post\+Id, string? Error\+Message, Guid? Target\+Account\+Id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_facebook_post_details_dto}{Facebook\+Post\+Details\+Dto}}? Facebook, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_instagram_post_details_dto}{Instagram\+Post\+Details\+Dto}}? Instagram, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_tik_tok_post_details_dto}{Tik\+Tok\+Post\+Details\+Dto}}? Tik\+Tok, bool Can\+Edit=false, bool Can\+Delete=false, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a7f997b5c76d2c7892a53da391a9bbbab}{Post\+Lock\+Dto}}? Lock=null, bool Can\+Approve=false, List$<$ string $>$? Tags=null, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ac6205bc8d353c1f5ca3e12a06a4e1737}{Post\+Target\+Dto}} $>$? Targets=null, string? Counterpart\+Name=null, string? Rejection\+Comment=null)
 \begin{DoxyCompactList}\small\item\em Post wraz z mediami, managerami, statusem publikacji i (dla postów platform) danymi platformy. \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ac6205bc8d353c1f5ca3e12a06a4e1737}{Post\+Target\+Dto}} (Guid Post\+Id, Guid? Account\+Id, string Account\+Name, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}? Platform, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af3e3ea6c27a6d6b271f34baf8522450d}{Post\+Status}} Status, string? Error\+Message)
+\begin{DoxyCompactList}\small\item\em Jedno konto/\+platforma posta (wariant w grupie). \end{DoxyCompactList}\item 
 record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a7f997b5c76d2c7892a53da391a9bbbab}{Post\+Lock\+Dto}} (string Holder\+Name, Date\+Time Expires\+At, bool Held\+By\+Me=false)
 \begin{DoxyCompactList}\small\item\em Blokada edycji posta. \end{DoxyCompactList}\item 
-record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} (Guid Id, string Account\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}} Platform, string External\+Platform\+Id, string Account\+Name, Date\+Time Token\+Expires\+At, bool Is\+Active, string? Error\+Message, bool Has\+Refresh\+Token, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8}{Picture\+Dto}} $>$ Pictures, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a}{Video\+Dto}} $>$ Videos, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55}{Manager\+User\+Dto}} $>$ Manager\+Users)
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} (Guid Id, string Account\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}} Platform, string External\+Platform\+Id, string Account\+Name, Date\+Time Token\+Expires\+At, bool Is\+Active, string? Error\+Message, bool Has\+Refresh\+Token, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8}{Picture\+Dto}} $>$ Pictures, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a}{Video\+Dto}} $>$ Videos, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55}{Manager\+User\+Dto}} $>$ Manager\+Users, Guid Owner\+Client\+Id=default, string Owner\+Name="{}"{}, Guid Company\+Id=default, string Company\+Name="{}"{}, Management\+Status\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_ab068e974a7580b8929c6a2deab3135a2}{Management\+Status}} Management\+Status\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_ab068e974a7580b8929c6a2deab3135a2}{Management\+Status}}=Management\+Status.\+Invited, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a27bbe04bfcb7191c44ce727157874d46}{Post\+Approval\+Mode}} Approval\+Mode=Post\+Approval\+Mode.\+Manager)
 \begin{DoxyCompactList}\small\item\em Konto społecznościowe. Nigdy nie zawiera tokenów (Access\+Token, Refresh\+Token). \end{DoxyCompactList}\item 
-record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a54fa4a1178843b0d4b61dbaa9a6c64f9}{User\+Profile\+Dto}} (Guid Id, string Role, string Email, string Display\+Name, Guid? Company\+Id, int? Age, string? Description)
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}{User\+Profile\+Dto}} (Guid Id, string Role, string Email, string Display\+Name, Guid? Company\+Id, int? Age, string? Description, bool Two\+Factor\+Enabled=false)
 \begin{DoxyCompactList}\small\item\em Zalogowany użytkownik wraz z rolą i adresem e-\/mail (widocznym tylko dla niego samego). \end{DoxyCompactList}\item 
 record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a}{Video\+Dto}} (Guid Id, string File\+Name, Format\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a0c3f1cb5f7bb21f1bd3e439f254aa373}{Format}} Format\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a0c3f1cb5f7bb21f1bd3e439f254aa373}{Format}}, int Size\+Kb, int? Length, string Storage\+Key)
 \end{DoxyCompactItemize}
@@ -72,23 +104,31 @@ record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a847506c91
 \label{namespace_social_content_1_1_api_1_1_dtos_doc-func-members}
 \Hypertarget{namespace_social_content_1_1_api_1_1_dtos_doc-func-members}
 \doxysubsection{Dokumentacja funkcji}
-\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!AuthResponseDto@{AuthResponseDto}}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!AuthResponseDto@{AuthResponseDto}}
 \index{AuthResponseDto@{AuthResponseDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
 \doxysubsubsection{\texorpdfstring{AuthResponseDto()}{AuthResponseDto()}}
-{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310} 
-record Social\+Content.\+Api.\+Dtos.\+Auth\+Response\+Dto (\begin{DoxyParamCaption}\item[{string}]{Access\+Token}{, }\item[{string}]{Token\+Type}{, }\item[{Date\+Time}]{Expires\+At}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a54fa4a1178843b0d4b61dbaa9a6c64f9}{User\+Profile\+Dto}}}]{User}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6} 
+record Social\+Content.\+Api.\+Dtos.\+Auth\+Response\+Dto (\begin{DoxyParamCaption}\item[{string}]{Access\+Token}{, }\item[{string}]{Token\+Type}{, }\item[{Date\+Time}]{Expires\+At}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}{User\+Profile\+Dto}}?}]{User}{, }\item[{bool}]{Two\+Factor\+Required}{ = {\ttfamily false}, }\item[{Guid?}]{Challenge\+Id}{ = {\ttfamily null}, }\item[{string?}]{Masked\+Email}{ = {\ttfamily null}}\end{DoxyParamCaption})}
 
 
 
-Wynik rejestracji lub logowania. 
+Wynik rejestracji lub logowania (także pierwszego kroku logowania z weryfikacją dwuetapową). 
 
 
 \begin{DoxyParams}{Parametry}
-{\em Access\+Token} & Token JWT; przekazuj w nagłówku Authorization: Bearer.\\
+{\em Access\+Token} & Token JWT; przekazuj w nagłówku Authorization: Bearer. Pusty, gdy wymagany jest kod (Two\+Factor\+Required).\\
 \hline
 {\em Token\+Type} & Zawsze "{}\+Bearer"{}.\\
 \hline
 {\em Expires\+At} & Moment wygaśnięcia tokenu (UTC).\\
+\hline
+{\em User} & Profil zalogowanego; null, gdy wymagany jest jeszcze kod.\\
+\hline
+{\em Two\+Factor\+Required} & True: hasło poprawne, ale trzeba jeszcze wywołać POST /\+api/\+\+Auth/\+login/\+verify-\/code z kodem z e-\/maila.\\
+\hline
+{\em Challenge\+Id} & Identyfikator wyzwania do przekazania przy weryfikacji kodu.\\
+\hline
+{\em Masked\+Email} & Zamaskowany adres, na który wysłano kod (np. k\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}@demo.pl).\\
 \hline
 \end{DoxyParams}
 Oto graf wywołań dla tej funkcji:
@@ -96,7 +136,7 @@ Oto graf wywołań dla tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310_cgraph}
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6_cgraph}
 \end{center}
 \end{figure}
 Oto graf wywoływań tej funkcji:
@@ -104,25 +144,25 @@ Oto graf wywoływań tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310_icgraph}
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6_icgraph}
 \end{center}
 \end{figure}
-\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a5c9de00e9eabf295a07d0cc25a6595af}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!ClientUserDto@{ClientUserDto}}
-\index{ClientUserDto@{ClientUserDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
-\doxysubsubsection{\texorpdfstring{ClientUserDto()}{ClientUserDto()}}
-{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_a5c9de00e9eabf295a07d0cc25a6595af} 
-record Social\+Content.\+Api.\+Dtos.\+Client\+User\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{string}]{First\+Name}{, }\item[{string}]{Last\+Name}{, }\item[{int}]{Age}{, }\item[{string}]{Description}{, }\item[{string}]{Email}{}\end{DoxyParamCaption})}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!ChatContactDto@{ChatContactDto}}
+\index{ChatContactDto@{ChatContactDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
+\doxysubsubsection{\texorpdfstring{ChatContactDto()}{ChatContactDto()}}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca} 
+record Social\+Content.\+Api.\+Dtos.\+Chat\+Contact\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{User\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{Role}{, }\item[{string}]{Name}{, }\item[{string?}]{Description}{, }\item[{string?}]{Email}{ = {\ttfamily null}}\end{DoxyParamCaption})}
 
 
 
-Klient (Client\+User) widziany przez firmę, z którą jest powiązany. 
+Osoba, z którą zalogowany użytkownik może rozpocząć rozmowę 1 na 1. 
 
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=227pt]{namespace_social_content_1_1_api_1_1_dtos_a5c9de00e9eabf295a07d0cc25a6595af_cgraph}
+\includegraphics[width=223pt]{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca_cgraph}
 \end{center}
 \end{figure}
 Oto graf wywoływań tej funkcji:
@@ -130,25 +170,143 @@ Oto graf wywoływań tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a5c9de00e9eabf295a07d0cc25a6595af_icgraph}
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca_icgraph}
 \end{center}
 \end{figure}
-\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a202be65eb42639bc1ac4e7ca83249ff2}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!CompanyDto@{CompanyDto}}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!ChatManagerDto@{ChatManagerDto}}
+\index{ChatManagerDto@{ChatManagerDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
+\doxysubsubsection{\texorpdfstring{ChatManagerDto()}{ChatManagerDto()}}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61} 
+record Social\+Content.\+Api.\+Dtos.\+Chat\+Manager\+Dto (\begin{DoxyParamCaption}\item[{Guid?}]{Manager\+Id}{, }\item[{string?}]{Manager\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Manager upoważniony do czatowania ze wszystkimi klientami (null = nikt). 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=223pt]{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!ChatMessageDto@{ChatMessageDto}}
+\index{ChatMessageDto@{ChatMessageDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
+\doxysubsubsection{\texorpdfstring{ChatMessageDto()}{ChatMessageDto()}}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905} 
+record Social\+Content.\+Api.\+Dtos.\+Chat\+Message\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{Guid}]{Conversation\+Id}{, }\item[{Guid}]{Sender\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{Sender\+Role}{, }\item[{string}]{Sender\+Name}{, }\item[{string}]{Text}{, }\item[{Date\+Time}]{Sent\+At}{}\end{DoxyParamCaption})}
+
+
+
+Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie Receive\+Message). 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=223pt]{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_ab390e1cd8413b3691012fc3c8d472883}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!ChatParticipantDto@{ChatParticipantDto}}
+\index{ChatParticipantDto@{ChatParticipantDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
+\doxysubsubsection{\texorpdfstring{ChatParticipantDto()}{ChatParticipantDto()}}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_ab390e1cd8413b3691012fc3c8d472883} 
+record Social\+Content.\+Api.\+Dtos.\+Chat\+Participant\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{User\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{Role}{, }\item[{string}]{Name}{}\end{DoxyParamCaption})}
+
+
+
+Uczestnik rozmowy. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=223pt]{namespace_social_content_1_1_api_1_1_dtos_ab390e1cd8413b3691012fc3c8d472883_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_ab390e1cd8413b3691012fc3c8d472883_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_ada68ed1c326413c9a7e795ed9ba9fb36}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!ClientUserDto@{ClientUserDto}}
+\index{ClientUserDto@{ClientUserDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
+\doxysubsubsection{\texorpdfstring{ClientUserDto()}{ClientUserDto()}}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_ada68ed1c326413c9a7e795ed9ba9fb36} 
+record Social\+Content.\+Api.\+Dtos.\+Client\+User\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{string}]{First\+Name}{, }\item[{string}]{Last\+Name}{, }\item[{int}]{Age}{, }\item[{string}]{Description}{, }\item[{string}]{Email}{, }\item[{string?}]{Alias}{ = {\ttfamily null}, }\item[{string}]{Display\+Name}{ = {\ttfamily "{}"{}}, }\item[{int}]{Pending\+Invitations}{ = {\ttfamily 0}}\end{DoxyParamCaption})}
+
+
+
+Klient (Client\+User) widziany przez firmę (lub jej managera), z którą jest powiązany. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em Alias} & Pseudonim nadany klientowi przez firmę; null, gdy firma go nie ustawiła.\\
+\hline
+{\em Display\+Name} & Nazwa do wyświetlania w widokach firmy: pseudonim albo imię i nazwisko.\\
+\hline
+{\em Pending\+Invitations} & Liczba kont klienta czekających na decyzję firmy (zaproszenia).\\
+\hline
+\end{DoxyParams}
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{namespace_social_content_1_1_api_1_1_dtos_ada68ed1c326413c9a7e795ed9ba9fb36_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_ada68ed1c326413c9a7e795ed9ba9fb36_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_abae35596da748f4235eaad402262fc9d}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!CompanyDto@{CompanyDto}}
 \index{CompanyDto@{CompanyDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
 \doxysubsubsection{\texorpdfstring{CompanyDto()}{CompanyDto()}}
-{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_a202be65eb42639bc1ac4e7ca83249ff2} 
-record Social\+Content.\+Api.\+Dtos.\+Company\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Company\+Id}{, }\item[{string}]{Name}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_abae35596da748f4235eaad402262fc9d} 
+record Social\+Content.\+Api.\+Dtos.\+Company\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Company\+Id}{, }\item[{string}]{Name}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a27bbe04bfcb7191c44ce727157874d46}{Post\+Approval\+Mode}}}]{Approval\+Mode}{ = {\ttfamily PostApprovalMode.Manager}}\end{DoxyParamCaption})}
 
 
 
 Firma (Company\+User) widziana przez powiązanego z nią klienta. Bez danych logowania. 
 
+
+\begin{DoxyParams}{Parametry}
+{\em Approval\+Mode} & Wybór klienta dla tej firmy: kto akceptuje posty przed publikacją (Manager albo Client).\\
+\hline
+\end{DoxyParams}
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=260pt]{namespace_social_content_1_1_api_1_1_dtos_a202be65eb42639bc1ac4e7ca83249ff2_cgraph}
+\includegraphics[width=260pt]{namespace_social_content_1_1_api_1_1_dtos_abae35596da748f4235eaad402262fc9d_cgraph}
 \end{center}
 \end{figure}
 Oto graf wywoływań tej funkcji:
@@ -156,7 +314,33 @@ Oto graf wywoływań tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a202be65eb42639bc1ac4e7ca83249ff2_icgraph}
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_abae35596da748f4235eaad402262fc9d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!ConversationDto@{ConversationDto}}
+\index{ConversationDto@{ConversationDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
+\doxysubsubsection{\texorpdfstring{ConversationDto()}{ConversationDto()}}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a} 
+record Social\+Content.\+Api.\+Dtos.\+Conversation\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a071cf1d3ef8cdfb9c174800648027695}{Conversation\+Kind}}}]{Kind}{, }\item[{string}]{Title}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ab390e1cd8413b3691012fc3c8d472883}{Chat\+Participant\+Dto}} $>$}]{Participants}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}}?}]{Last\+Message}{, }\item[{int}]{Unread\+Count}{}\end{DoxyParamCaption})}
+
+
+
+Rozmowa na liście: tytuł (dla rozmowy 1 na 1 -\/ nazwa rozmówcy), ostatnia wiadomość i liczba nieprzeczytanych. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!ManagerUserDto@{ManagerUserDto}}
@@ -180,16 +364,14 @@ Manager (Manager\+User). Nie zawiera adresu e-\/mail ani żadnych danych logowan
 {\em Is\+Access\+Blocked} & Czy dostęp managera jest zablokowany. Tak samo jak Has\+Login\+Account: null w obiektach zagnieżdżonych.\\
 \hline
 \end{DoxyParams}
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=239pt]{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55_cgraph}
 \end{center}
 \end{figure}
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -206,34 +388,36 @@ record Social\+Content.\+Api.\+Dtos.\+Media\+Upload\+Dto (\begin{DoxyParamCaptio
 
 Wynik przesłania pliku. Storage\+Key i File\+Name przekazuje się w pictures/\+videos przy tworzeniu posta. 
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=228pt]{namespace_social_content_1_1_api_1_1_dtos_aa0fd27387a0b37aecd8ae65847153f09_cgraph}
 \end{center}
 \end{figure}
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_aa0fd27387a0b37aecd8ae65847153f09_icgraph}
 \end{center}
 \end{figure}
-\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_addd0ac2428a8305592b699a2d4e56a59}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!NotificationDto@{NotificationDto}}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!NotificationDto@{NotificationDto}}
 \index{NotificationDto@{NotificationDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
 \doxysubsubsection{\texorpdfstring{NotificationDto()}{NotificationDto()}}
-{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_addd0ac2428a8305592b699a2d4e56a59} 
-record Social\+Content.\+Api.\+Dtos.\+Notification\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{Guid?}]{Post\+Id}{, }\item[{string}]{Message}{, }\item[{Date\+Time}]{Created\+At}{, }\item[{bool}]{Is\+Read}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c} 
+record Social\+Content.\+Api.\+Dtos.\+Notification\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{Guid?}]{Post\+Id}{, }\item[{string}]{Message}{, }\item[{Date\+Time}]{Created\+At}{, }\item[{bool}]{Is\+Read}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a3a5ab4d7678c692778534f057256c1ea}{Notification\+Target}}}]{Target\+Type}{ = {\ttfamily NotificationTarget.None}, }\item[{Guid?}]{Target\+Id}{ = {\ttfamily null}}\end{DoxyParamCaption})}
+
+
+
+Powiadomienie. Target\+Type + Target\+Id wskazują, dokąd prowadzi kliknięcie (Post: Group\+Id posta, Chat: id rozmowy, None: nigdzie). 
 
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=267pt]{namespace_social_content_1_1_api_1_1_dtos_addd0ac2428a8305592b699a2d4e56a59_cgraph}
+\includegraphics[width=267pt]{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c_cgraph}
 \end{center}
 \end{figure}
 Oto graf wywoływań tej funkcji:
@@ -241,7 +425,7 @@ Oto graf wywoływań tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_addd0ac2428a8305592b699a2d4e56a59_icgraph}
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!PictureDto@{PictureDto}}
@@ -259,27 +443,25 @@ record Social\+Content.\+Api.\+Dtos.\+Picture\+Dto (\begin{DoxyParamCaption}\ite
 \end{DoxyParams}
 
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=248pt]{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8_cgraph}
 \end{center}
 \end{figure}
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8_icgraph}
 \end{center}
 \end{figure}
-\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!PostDto@{PostDto}}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!PostDto@{PostDto}}
 \index{PostDto@{PostDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
 \doxysubsubsection{\texorpdfstring{PostDto()}{PostDto()}}
-{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b} 
-record Social\+Content.\+Api.\+Dtos.\+Post\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{string}]{Title}{, }\item[{Date\+Time}]{Created\+At}{, }\item[{string}]{Description}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}}]{Visibility}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8}{Picture\+Dto}} $>$}]{Pictures}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a}{Video\+Dto}} $>$}]{Videos}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55}{Manager\+User\+Dto}} $>$}]{Manager\+Users}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af3e3ea6c27a6d6b271f34baf8522450d}{Post\+Status}}}]{Status}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}?}]{Platform}{, }\item[{Date\+Time?}]{Scheduled\+At}{, }\item[{Date\+Time?}]{Published\+At}{, }\item[{string?}]{External\+Post\+Id}{, }\item[{string?}]{Error\+Message}{, }\item[{Guid?}]{Target\+Account\+Id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_facebook_post_details_dto}{Facebook\+Post\+Details\+Dto}}?}]{Facebook}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_instagram_post_details_dto}{Instagram\+Post\+Details\+Dto}}?}]{Instagram}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_tik_tok_post_details_dto}{Tik\+Tok\+Post\+Details\+Dto}}?}]{Tik\+Tok}{, }\item[{bool}]{Can\+Edit}{ = {\ttfamily false}, }\item[{bool}]{Can\+Delete}{ = {\ttfamily false}, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a7f997b5c76d2c7892a53da391a9bbbab}{Post\+Lock\+Dto}}?}]{Lock}{ = {\ttfamily null}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c} 
+record Social\+Content.\+Api.\+Dtos.\+Post\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{string}]{Title}{, }\item[{Date\+Time}]{Created\+At}{, }\item[{string}]{Description}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}}]{Visibility}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8}{Picture\+Dto}} $>$}]{Pictures}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a}{Video\+Dto}} $>$}]{Videos}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55}{Manager\+User\+Dto}} $>$}]{Manager\+Users}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af3e3ea6c27a6d6b271f34baf8522450d}{Post\+Status}}}]{Status}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}?}]{Platform}{, }\item[{Date\+Time?}]{Scheduled\+At}{, }\item[{Date\+Time?}]{Published\+At}{, }\item[{string?}]{External\+Post\+Id}{, }\item[{string?}]{Error\+Message}{, }\item[{Guid?}]{Target\+Account\+Id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_facebook_post_details_dto}{Facebook\+Post\+Details\+Dto}}?}]{Facebook}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_instagram_post_details_dto}{Instagram\+Post\+Details\+Dto}}?}]{Instagram}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_tik_tok_post_details_dto}{Tik\+Tok\+Post\+Details\+Dto}}?}]{Tik\+Tok}{, }\item[{bool}]{Can\+Edit}{ = {\ttfamily false}, }\item[{bool}]{Can\+Delete}{ = {\ttfamily false}, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a7f997b5c76d2c7892a53da391a9bbbab}{Post\+Lock\+Dto}}?}]{Lock}{ = {\ttfamily null}, }\item[{bool}]{Can\+Approve}{ = {\ttfamily false}, }\item[{List$<$ string $>$?}]{Tags}{ = {\ttfamily null}, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ac6205bc8d353c1f5ca3e12a06a4e1737}{Post\+Target\+Dto}} $>$?}]{Targets}{ = {\ttfamily null}, }\item[{string?}]{Counterpart\+Name}{ = {\ttfamily null}, }\item[{string?}]{Rejection\+Comment}{ = {\ttfamily null}}\end{DoxyParamCaption})}
 
 
 
@@ -287,6 +469,18 @@ Post wraz z mediami, managerami, statusem publikacji i (dla postów platform) da
 
 
 \begin{DoxyParams}{Parametry}
+{\em Id} & Identyfikator logicznego posta (Group\+Id): dla posta na wiele platform wspólny dla wszystkich wariantów.\\
+\hline
+{\em Status} & Status zbiorczy: gdy warianty mają różne statusy, wygrywa najpilniejszy (Publishing, Failed, Awaiting\+Approval, Rejected, Scheduled, Draft, Published); statusy poszczególnych platform są w targets.\\
+\hline
+{\em Targets} & Konta i platformy, na które post jest przeznaczony (jeden wpis na wariant).\\
+\hline
+{\em Tags} & Tagi treści.\\
+\hline
+{\em Counterpart\+Name} & Dla firmy i managera: klient (pseudonim nadany przez firmę), dla klienta: firma, która obsługuje konto posta.\\
+\hline
+{\em Rejection\+Comment} & Uwagi klienta z poprawkami wpisane przy odrzuceniu posta (status Rejected); null, gdy ich nie było.\\
+\hline
 {\em Platform} & Rodzaj posta; null dla posta ogólnego.\\
 \hline
 {\em Can\+Edit} & Czy zalogowany użytkownik może teraz edytować post (uprawnienia do konta i status; nie uwzględnia blokady edycji przez inną osobę).\\
@@ -303,7 +497,7 @@ Oto graf wywołań dla tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b_cgraph}
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c_cgraph}
 \end{center}
 \end{figure}
 Oto graf wywoływań tej funkcji:
@@ -311,7 +505,7 @@ Oto graf wywoływań tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b_icgraph}
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a7f997b5c76d2c7892a53da391a9bbbab}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!PostLockDto@{PostLockDto}}
@@ -333,8 +527,7 @@ Blokada edycji posta.
 {\em Held\+By\+Me} & Czy blokadę ma zalogowany użytkownik.\\
 \hline
 \end{DoxyParams}
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -349,11 +542,37 @@ Oto graf wywoływań tej funkcji:
 \includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a7f997b5c76d2c7892a53da391a9bbbab_icgraph}
 \end{center}
 \end{figure}
-\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!SocialAccountDto@{SocialAccountDto}}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_ac6205bc8d353c1f5ca3e12a06a4e1737}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!PostTargetDto@{PostTargetDto}}
+\index{PostTargetDto@{PostTargetDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
+\doxysubsubsection{\texorpdfstring{PostTargetDto()}{PostTargetDto()}}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_ac6205bc8d353c1f5ca3e12a06a4e1737} 
+record Social\+Content.\+Api.\+Dtos.\+Post\+Target\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Post\+Id}{, }\item[{Guid?}]{Account\+Id}{, }\item[{string}]{Account\+Name}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}?}]{Platform}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af3e3ea6c27a6d6b271f34baf8522450d}{Post\+Status}}}]{Status}{, }\item[{string?}]{Error\+Message}{}\end{DoxyParamCaption})}
+
+
+
+Jedno konto/\+platforma posta (wariant w grupie). 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=222pt]{namespace_social_content_1_1_api_1_1_dtos_ac6205bc8d353c1f5ca3e12a06a4e1737_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_ac6205bc8d353c1f5ca3e12a06a4e1737_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!SocialAccountDto@{SocialAccountDto}}
 \index{SocialAccountDto@{SocialAccountDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
 \doxysubsubsection{\texorpdfstring{SocialAccountDto()}{SocialAccountDto()}}
-{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6} 
-record Social\+Content.\+Api.\+Dtos.\+Social\+Account\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{string}]{Account\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}}]{Platform}{, }\item[{string}]{External\+Platform\+Id}{, }\item[{string}]{Account\+Name}{, }\item[{Date\+Time}]{Token\+Expires\+At}{, }\item[{bool}]{Is\+Active}{, }\item[{string?}]{Error\+Message}{, }\item[{bool}]{Has\+Refresh\+Token}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8}{Picture\+Dto}} $>$}]{Pictures}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a}{Video\+Dto}} $>$}]{Videos}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55}{Manager\+User\+Dto}} $>$}]{Manager\+Users}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748} 
+record Social\+Content.\+Api.\+Dtos.\+Social\+Account\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{string}]{Account\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}}]{Platform}{, }\item[{string}]{External\+Platform\+Id}{, }\item[{string}]{Account\+Name}{, }\item[{Date\+Time}]{Token\+Expires\+At}{, }\item[{bool}]{Is\+Active}{, }\item[{string?}]{Error\+Message}{, }\item[{bool}]{Has\+Refresh\+Token}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aadf4c4e7eaba770fe7840988564635c8}{Picture\+Dto}} $>$}]{Pictures}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a}{Video\+Dto}} $>$}]{Videos}{, }\item[{List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a495242330434158f8c18ed9aacb00d55}{Manager\+User\+Dto}} $>$}]{Manager\+Users}{, }\item[{Guid}]{Owner\+Client\+Id}{ = {\ttfamily default}, }\item[{string}]{Owner\+Name}{ = {\ttfamily "{}"{}}, }\item[{Guid}]{Company\+Id}{ = {\ttfamily default}, }\item[{string}]{Company\+Name}{ = {\ttfamily "{}"{}}, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_ab068e974a7580b8929c6a2deab3135a2}{Management\+Status}}}]{Management\+Status}{ = {\ttfamily ManagementStatus.Invited}, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a27bbe04bfcb7191c44ce727157874d46}{Post\+Approval\+Mode}}}]{Approval\+Mode}{ = {\ttfamily PostApprovalMode.Manager}}\end{DoxyParamCaption})}
 
 
 
@@ -367,13 +586,19 @@ Konto społecznościowe. Nigdy nie zawiera tokenów (Access\+Token, Refresh\+Tok
 \hline
 {\em Videos} & Wideo z postów kierowanych na to konto.\\
 \hline
+{\em Owner\+Name} & Klient-\/właściciel: dla firmy i managera jego pseudonim nadany przez firmę (albo imię i nazwisko), dla klienta jego własne imię i nazwisko.\\
+\hline
+{\em \doxylink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_ab068e974a7580b8929c6a2deab3135a2}{Management\+Status}} & Stan zaproszenia firmy (Invited, Accepted, Declined).\\
+\hline
+{\em Approval\+Mode} & Kto akceptuje posty tego konta (ustawienie klienta dla firmy zarządzającej).\\
+\hline
 \end{DoxyParams}
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=229pt]{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6_cgraph}
+\includegraphics[width=229pt]{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748_cgraph}
 \end{center}
 \end{figure}
 Oto graf wywoływań tej funkcji:
@@ -381,14 +606,14 @@ Oto graf wywoływań tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6_icgraph}
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748_icgraph}
 \end{center}
 \end{figure}
-\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a54fa4a1178843b0d4b61dbaa9a6c64f9}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!UserProfileDto@{UserProfileDto}}
+\Hypertarget{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!UserProfileDto@{UserProfileDto}}
 \index{UserProfileDto@{UserProfileDto}!SocialContent.Api.Dtos@{SocialContent.Api.Dtos}}
 \doxysubsubsection{\texorpdfstring{UserProfileDto()}{UserProfileDto()}}
-{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_a54fa4a1178843b0d4b61dbaa9a6c64f9} 
-record Social\+Content.\+Api.\+Dtos.\+User\+Profile\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{string}]{Role}{, }\item[{string}]{Email}{, }\item[{string}]{Display\+Name}{, }\item[{Guid?}]{Company\+Id}{, }\item[{int?}]{Age}{, }\item[{string?}]{Description}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233} 
+record Social\+Content.\+Api.\+Dtos.\+User\+Profile\+Dto (\begin{DoxyParamCaption}\item[{Guid}]{Id}{, }\item[{string}]{Role}{, }\item[{string}]{Email}{, }\item[{string}]{Display\+Name}{, }\item[{Guid?}]{Company\+Id}{, }\item[{int?}]{Age}{, }\item[{string?}]{Description}{, }\item[{bool}]{Two\+Factor\+Enabled}{ = {\ttfamily false}}\end{DoxyParamCaption})}
 
 
 
@@ -406,13 +631,15 @@ Zalogowany użytkownik wraz z rolą i adresem e-\/mail (widocznym tylko dla nieg
 \hline
 {\em Description} & Opis; null dla Company\+User.\\
 \hline
+{\em Two\+Factor\+Enabled} & Czy logowanie wymaga kodu wysłanego e-\/mailem.\\
+\hline
 \end{DoxyParams}
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=223pt]{namespace_social_content_1_1_api_1_1_dtos_a54fa4a1178843b0d4b61dbaa9a6c64f9_cgraph}
+\includegraphics[width=223pt]{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233_cgraph}
 \end{center}
 \end{figure}
 Oto graf wywoływań tej funkcji:
@@ -420,7 +647,7 @@ Oto graf wywoływań tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_a54fa4a1178843b0d4b61dbaa9a6c64f9_icgraph}
+\includegraphics[width=350pt]{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a}\index{SocialContent.Api.Dtos@{SocialContent.Api.Dtos}!VideoDto@{VideoDto}}
@@ -436,16 +663,14 @@ record Social\+Content.\+Api.\+Dtos.\+Video\+Dto (\begin{DoxyParamCaption}\item[
 {\em Storage\+Key} & Klucz pliku; treść pobiera się z GET /\+api/\+\+Media/\{storage\+Key\}.\\
 \hline
 \end{DoxyParams}
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=242pt]{namespace_social_content_1_1_api_1_1_dtos_a847506c916704f10e02d71e58eaf822a_cgraph}
 \end{center}
 \end{figure}
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

@@ -1,0 +1,381 @@
+\doxysection{Dokumentacja klasy wil::Trace\+Logging\+Provider}
+\hypertarget{classwil_1_1_trace_logging_provider}{}\label{classwil_1_1_trace_logging_provider}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+
+
+{\ttfamily \+\#include $<$Tracelogging.\+h$>$}
+
+
+
+Diagram dziedziczenia dla wil::Trace\+Logging\+Provider
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classwil_1_1_trace_logging_provider__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla wil::Trace\+Logging\+Provider:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classwil_1_1_trace_logging_provider__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f}{Trace\+Logging\+Provider}} (\+\_\+\+In\_ Trace\+Logging\+Provider const \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f}{Trace\+Logging\+Provider}} \& \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a2998fcdaa8f2370ef786be265e3ee950}{operator=}} (\doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f}{Trace\+Logging\+Provider}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a2dc955eb87171a50e72f2921135e1324}{operator new}} (size\+\_\+t)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_acaa2f9fd0df7eba4797346b5b20ab9ad}{operator new\+[$\,$]}} (size\+\_\+t)=delete
+\item 
+Trace\+Logging\+HProvider const \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a34441928bfeac810a1413914de3c7ca3}{Provider\_}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a246cafa5574e45c07c26330a9780077a}{Initialize}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440}{On\+Error\+Reported}} (bool already\+Reported, Failure\+Info const \&failure) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a40be6558917d07b35f67573e19641c55}{Trace\+Logging\+Provider}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+virtual \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_aafcf66a058bacc47bc35fd8f6cdd434a}{\texorpdfstring{$\sim$}{\string~}\+Trace\+Logging\+Provider}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+bool \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_aa07e07526295a87c5ef030e507d0bd30}{Is\+Enabled\_}} (UCHAR event\+Level, ULONGLONG event\+Keywords) const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_ac4c9e36988e9752e7e784bba8e27630a}{Set\+Error\+Reporting\+Type\_}} (\doxymbox{\hyperlink{namespacewil_aabb43d1abf254628341581d2298e5a77}{Error\+Reporting\+Type}} type)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a630c964b83baeebec01f650ba9f1421f}{Report\+Telemetry\+Failure}} (Failure\+Info const \&failure) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a0368bab6e46ebbac4c29b87f56454bf6}{Report\+Trace\+Logging\+Failure}} (Failure\+Info const \&failure) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_ac1248c552908adc7ebac84c7383a5043}{Report\+Trace\+Logging\+Error}} (\+\_\+\+In\_ \+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR format\+String, va\+\_\+list arg\+List) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_ab62b4954eea2edf23c882511fd3b62e1}{Report\+Trace\+Logging\+Message}} (\+\_\+\+In\_ \+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR format\+String, va\+\_\+list arg\+List) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a2da6f0e93052328aa5592681f270910f}{Register}} (Trace\+Logging\+HProvider const provider\+Handle, TLG\+\_\+\+PENABLECALLBACK callback=nullptr) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_aae6d1d47d542d94a6728b4af7761e0db}{Attach\+Provider}} (Trace\+Logging\+HProvider const provider\+Handle) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+static bool \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_afd17c1e969ec00d3a3f47b648e02427e}{Was\+Already\+Reported\+To\+Telemetry}} (long failure\+Id) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_ab07b117815a9919c22b5146e6cfbb455}{Notify\+Failure}} (Failure\+Info const \&failure) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}} override
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35}{Internal\+Initialize}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+Trace\+Logging\+HProvider \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a718b4fbc5d9bafbd4b4e9f4f85197f86}{m\+\_\+provider\+Handle}}
+\item 
+bool \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a115b55740786caa565cb10bd5a4e3f87}{m\+\_\+owns\+Provider\+Handle}}
+\item 
+\doxymbox{\hyperlink{namespacewil_aabb43d1abf254628341581d2298e5a77}{Error\+Reporting\+Type}} \doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_a988ee7addb0f2b4d336fcc9f6f800a5b}{m\+\_\+error\+Reporting\+Type}}
+\end{DoxyCompactItemize}
+
+
+\label{classwil_1_1_trace_logging_provider_doc-constructors}
+\Hypertarget{classwil_1_1_trace_logging_provider_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!TraceLoggingProvider@{TraceLoggingProvider}}
+\index{TraceLoggingProvider@{TraceLoggingProvider}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{TraceLoggingProvider()}{TraceLoggingProvider()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f} 
+wil::\+\+Trace\+Logging\+Provider::\+\+Trace\+Logging\+Provider (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ Trace\+Logging\+Provider const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=209pt]{classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_a40be6558917d07b35f67573e19641c55}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!TraceLoggingProvider@{TraceLoggingProvider}}
+\index{TraceLoggingProvider@{TraceLoggingProvider}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{TraceLoggingProvider()}{TraceLoggingProvider()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a40be6558917d07b35f67573e19641c55} 
+wil::\+\+Trace\+Logging\+Provider::\+\+Trace\+Logging\+Provider (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+\Hypertarget{classwil_1_1_trace_logging_provider_aafcf66a058bacc47bc35fd8f6cdd434a}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!````~TraceLoggingProvider@{\texorpdfstring{$\sim$}{\string~}TraceLoggingProvider}}
+\index{````~TraceLoggingProvider@{\texorpdfstring{$\sim$}{\string~}TraceLoggingProvider}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}TraceLoggingProvider()}{\string~TraceLoggingProvider()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_aafcf66a058bacc47bc35fd8f6cdd434a} 
+virtual wil::\+\+Trace\+Logging\+Provider::\+\texorpdfstring{$\sim$}{\string~}\+Trace\+Logging\+Provider (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+\label{classwil_1_1_trace_logging_provider_doc-func-members}
+\Hypertarget{classwil_1_1_trace_logging_provider_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1_trace_logging_provider_aae6d1d47d542d94a6728b4af7761e0db}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!AttachProvider@{AttachProvider}}
+\index{AttachProvider@{AttachProvider}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{AttachProvider()}{AttachProvider()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_aae6d1d47d542d94a6728b4af7761e0db} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Trace\+Logging\+Provider::\+\+Attach\+Provider (\begin{DoxyParamCaption}\item[{Trace\+Logging\+HProvider const}]{provider\+Handle}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_aae6d1d47d542d94a6728b4af7761e0db_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_a246cafa5574e45c07c26330a9780077a}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!Initialize@{Initialize}}
+\index{Initialize@{Initialize}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{Initialize()}{Initialize()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a246cafa5574e45c07c26330a9780077a} 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Trace\+Logging\+Provider::\+\+Initialize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_a246cafa5574e45c07c26330a9780077a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!InternalInitialize@{InternalInitialize}}
+\index{InternalInitialize@{InternalInitialize}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{InternalInitialize()}{InternalInitialize()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Trace\+Logging\+Provider::\+\+Internal\+Initialize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_aa07e07526295a87c5ef030e507d0bd30}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!IsEnabled\_@{IsEnabled\_}}
+\index{IsEnabled\_@{IsEnabled\_}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{IsEnabled\_()}{IsEnabled\_()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_aa07e07526295a87c5ef030e507d0bd30} 
+bool wil::\+\+Trace\+Logging\+Provider::\+\+Is\+Enabled\_ (\begin{DoxyParamCaption}\item[{UCHAR}]{event\+Level}{, }\item[{ULONGLONG}]{event\+Keywords}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_aa07e07526295a87c5ef030e507d0bd30_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_ab07b117815a9919c22b5146e6cfbb455}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!NotifyFailure@{NotifyFailure}}
+\index{NotifyFailure@{NotifyFailure}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{NotifyFailure()}{NotifyFailure()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_ab07b117815a9919c22b5146e6cfbb455} 
+bool wil::\+\+Trace\+Logging\+Provider::\+\+Notify\+Failure (\begin{DoxyParamCaption}\item[{Failure\+Info const \&}]{failure}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [private]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_ab07b117815a9919c22b5146e6cfbb455_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!OnErrorReported@{OnErrorReported}}
+\index{OnErrorReported@{OnErrorReported}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{OnErrorReported()}{OnErrorReported()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440} 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Trace\+Logging\+Provider::\+\+On\+Error\+Reported (\begin{DoxyParamCaption}\item[{bool}]{already\+Reported}{, }\item[{Failure\+Info const \&}]{failure}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_a2dc955eb87171a50e72f2921135e1324}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!operator new@{operator new}}
+\index{operator new@{operator new}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{operator new()}{operator new()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a2dc955eb87171a50e72f2921135e1324} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*} wil::\+\+Trace\+Logging\+Provider::\+operator new (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classwil_1_1_trace_logging_provider_acaa2f9fd0df7eba4797346b5b20ab9ad}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!operator new\+[]@{operator new[]}}
+\index{operator new\+[]@{operator new[]}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{operator new[]()}{operator new[]()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_acaa2f9fd0df7eba4797346b5b20ab9ad} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*} wil::\+\+Trace\+Logging\+Provider::\+operator new\+[$\,$] (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classwil_1_1_trace_logging_provider_a2998fcdaa8f2370ef786be265e3ee950}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a2998fcdaa8f2370ef786be265e3ee950} 
+\doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f}{Trace\+Logging\+Provider}} \& wil::\+\+Trace\+Logging\+Provider::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f}{Trace\+Logging\+Provider}} const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_a2998fcdaa8f2370ef786be265e3ee950_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_a34441928bfeac810a1413914de3c7ca3}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!Provider\_@{Provider\_}}
+\index{Provider\_@{Provider\_}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{Provider\_()}{Provider\_()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a34441928bfeac810a1413914de3c7ca3} 
+Trace\+Logging\+HProvider const wil::\+\+Trace\+Logging\+Provider::\+\+Provider\_ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1_trace_logging_provider_a2da6f0e93052328aa5592681f270910f}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!Register@{Register}}
+\index{Register@{Register}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{Register()}{Register()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a2da6f0e93052328aa5592681f270910f} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Trace\+Logging\+Provider::\+\+Register (\begin{DoxyParamCaption}\item[{Trace\+Logging\+HProvider const}]{provider\+Handle}{, }\item[{TLG\+\_\+\+PENABLECALLBACK}]{callback}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_a2da6f0e93052328aa5592681f270910f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_a630c964b83baeebec01f650ba9f1421f}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!ReportTelemetryFailure@{ReportTelemetryFailure}}
+\index{ReportTelemetryFailure@{ReportTelemetryFailure}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{ReportTelemetryFailure()}{ReportTelemetryFailure()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a630c964b83baeebec01f650ba9f1421f} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Trace\+Logging\+Provider::\+\+Report\+Telemetry\+Failure (\begin{DoxyParamCaption}\item[{Failure\+Info const \&}]{failure}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_a630c964b83baeebec01f650ba9f1421f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_ac1248c552908adc7ebac84c7383a5043}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!ReportTraceLoggingError@{ReportTraceLoggingError}}
+\index{ReportTraceLoggingError@{ReportTraceLoggingError}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{ReportTraceLoggingError()}{ReportTraceLoggingError()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_ac1248c552908adc7ebac84c7383a5043} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Trace\+Logging\+Provider::\+\+Report\+Trace\+Logging\+Error (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ \+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR}]{format\+String}{, }\item[{va\+\_\+list}]{arg\+List}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_ac1248c552908adc7ebac84c7383a5043_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_a0368bab6e46ebbac4c29b87f56454bf6}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!ReportTraceLoggingFailure@{ReportTraceLoggingFailure}}
+\index{ReportTraceLoggingFailure@{ReportTraceLoggingFailure}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{ReportTraceLoggingFailure()}{ReportTraceLoggingFailure()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a0368bab6e46ebbac4c29b87f56454bf6} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Trace\+Logging\+Provider::\+\+Report\+Trace\+Logging\+Failure (\begin{DoxyParamCaption}\item[{Failure\+Info const \&}]{failure}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_a0368bab6e46ebbac4c29b87f56454bf6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_ab62b4954eea2edf23c882511fd3b62e1}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!ReportTraceLoggingMessage@{ReportTraceLoggingMessage}}
+\index{ReportTraceLoggingMessage@{ReportTraceLoggingMessage}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{ReportTraceLoggingMessage()}{ReportTraceLoggingMessage()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_ab62b4954eea2edf23c882511fd3b62e1} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Trace\+Logging\+Provider::\+\+Report\+Trace\+Logging\+Message (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ \+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR}]{format\+String}{, }\item[{va\+\_\+list}]{arg\+List}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_ab62b4954eea2edf23c882511fd3b62e1_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_trace_logging_provider_ac4c9e36988e9752e7e784bba8e27630a}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!SetErrorReportingType\_@{SetErrorReportingType\_}}
+\index{SetErrorReportingType\_@{SetErrorReportingType\_}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{SetErrorReportingType\_()}{SetErrorReportingType\_()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_ac4c9e36988e9752e7e784bba8e27630a} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Trace\+Logging\+Provider::\+\+Set\+Error\+Reporting\+Type\_ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacewil_aabb43d1abf254628341581d2298e5a77}{Error\+Reporting\+Type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+\Hypertarget{classwil_1_1_trace_logging_provider_afd17c1e969ec00d3a3f47b648e02427e}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!WasAlreadyReportedToTelemetry@{WasAlreadyReportedToTelemetry}}
+\index{WasAlreadyReportedToTelemetry@{WasAlreadyReportedToTelemetry}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{WasAlreadyReportedToTelemetry()}{WasAlreadyReportedToTelemetry()}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_afd17c1e969ec00d3a3f47b648e02427e} 
+bool wil::\+\+Trace\+Logging\+Provider::\+\+Was\+Already\+Reported\+To\+Telemetry (\begin{DoxyParamCaption}\item[{long}]{failure\+Id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [protected]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_trace_logging_provider_afd17c1e969ec00d3a3f47b648e02427e_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1_trace_logging_provider_doc-variable-members}
+\Hypertarget{classwil_1_1_trace_logging_provider_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1_trace_logging_provider_a988ee7addb0f2b4d336fcc9f6f800a5b}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!m\_errorReportingType@{m\_errorReportingType}}
+\index{m\_errorReportingType@{m\_errorReportingType}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{m\_errorReportingType}{m\_errorReportingType}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a988ee7addb0f2b4d336fcc9f6f800a5b} 
+\doxymbox{\hyperlink{namespacewil_aabb43d1abf254628341581d2298e5a77}{Error\+Reporting\+Type}} wil::\+\+Trace\+Logging\+Provider::\+m\+\_\+error\+Reporting\+Type\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1_trace_logging_provider_a115b55740786caa565cb10bd5a4e3f87}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!m\_ownsProviderHandle@{m\_ownsProviderHandle}}
+\index{m\_ownsProviderHandle@{m\_ownsProviderHandle}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{m\_ownsProviderHandle}{m\_ownsProviderHandle}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a115b55740786caa565cb10bd5a4e3f87} 
+bool wil::\+\+Trace\+Logging\+Provider::\+m\+\_\+owns\+Provider\+Handle\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1_trace_logging_provider_a718b4fbc5d9bafbd4b4e9f4f85197f86}\index{wil::TraceLoggingProvider@{wil::TraceLoggingProvider}!m\_providerHandle@{m\_providerHandle}}
+\index{m\_providerHandle@{m\_providerHandle}!wil::TraceLoggingProvider@{wil::TraceLoggingProvider}}
+\doxysubsubsection{\texorpdfstring{m\_providerHandle}{m\_providerHandle}}
+{\footnotesize\ttfamily \label{classwil_1_1_trace_logging_provider_a718b4fbc5d9bafbd4b4e9f4f85197f86} 
+Trace\+Logging\+HProvider wil::\+\+Trace\+Logging\+Provider::\+m\+\_\+provider\+Handle\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{_tracelogging_8h}{Tracelogging.\+h}}\end{DoxyCompactItemize}

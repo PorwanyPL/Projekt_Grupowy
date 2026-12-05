@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['text_0',['Text',['../namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a4804dd0313cdca6c236eba45fffb570ea9dffbf69ffba8bc38bc4e01abf4b1675',1,'SocialContent::Api::Domain::Enums']]],
-  ['tiktok_1',['TikTok',['../namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af84d315bd8f627a2df46fda79fa38ff4ad7a9a3e2a98999afaa77e64983165058',1,'SocialContent::Api::Domain::Enums']]]
+  ['lowpowerpreference_0',['LowPowerPreference',['../flutter__windows_8h.html#a6a1d30476855b41df7d373340e7c1290a0fb9ebfee627933f61180e0e186d1d75',1,'LowPowerPreference:&#160;flutter_windows.h'],['../namespaceflutter.html#a8637c3741bf5574832c3616388d99a86aaee24b4a15d909ec25129a19e36bb64a',1,'flutter::LowPowerPreference']]]
 ];

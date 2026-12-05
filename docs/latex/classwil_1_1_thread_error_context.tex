@@ -1,0 +1,101 @@
+\doxysection{Dokumentacja klasy wil::Thread\+Error\+Context}
+\hypertarget{classwil_1_1_thread_error_context}{}\label{classwil_1_1_thread_error_context}\index{wil::ThreadErrorContext@{wil::ThreadErrorContext}}
+
+
+{\ttfamily \+\#include $<$result.\+h$>$}
+
+
+
+Diagram współpracy dla wil::Thread\+Error\+Context:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=196pt]{classwil_1_1_thread_error_context__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_thread_error_context_a10736b24a3e0c63ff8ed34e9077704b2}{Thread\+Error\+Context}} ()
+\item 
+\doxymbox{\hyperlink{classwil_1_1_thread_error_context_afe97bbe20cf569cb14732559002f0fa8}{\texorpdfstring{$\sim$}{\string~}\+Thread\+Error\+Context}} ()
+\item 
+bool \doxymbox{\hyperlink{classwil_1_1_thread_error_context_adae49149bad5c2a70b91eed6027829c2}{Get\+Last\+Error}} (Failure\+Info \&info, HRESULT match\+Requirement=S\+\_\+\+OK)
+\item 
+\doxymbox{\hyperlink{classwil_1_1_thread_error_context_a24861ddb6c8fa18e5281a995be3e0a80}{\+\_\+\+\_\+declspec}} (noinline) bool Get\+Caught\+Exception\+Error(\+\_\+\+Inout\_ \doxymbox{\hyperlink{namespacewil}{wil}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+details\+\_\+abi::\+\+Thread\+Local\+Data \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\+\_\+data}}
+\item 
+unsigned long \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a50244c6af444877983155107f311a37d}{m\+\_\+sequence\+Id\+Start}} \{\}
+\item 
+unsigned long \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a7db79b61ffa16a897f31e420007e66e2}{m\+\_\+sequence\+Id\+Last}} \{\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Use this class to manage retrieval of information about an error occurring in the requested code. Construction of this class sets a point in time after which you can use the Get\+Last\+Error class method to retrieve the origination of the last error that occurred on this thread since the class was created. 
+
+\label{classwil_1_1_thread_error_context_doc-constructors}
+\Hypertarget{classwil_1_1_thread_error_context_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1_thread_error_context_a10736b24a3e0c63ff8ed34e9077704b2}\index{wil::ThreadErrorContext@{wil::ThreadErrorContext}!ThreadErrorContext@{ThreadErrorContext}}
+\index{ThreadErrorContext@{ThreadErrorContext}!wil::ThreadErrorContext@{wil::ThreadErrorContext}}
+\doxysubsubsection{\texorpdfstring{ThreadErrorContext()}{ThreadErrorContext()}}
+{\footnotesize\ttfamily \label{classwil_1_1_thread_error_context_a10736b24a3e0c63ff8ed34e9077704b2} 
+wil::\+\+Thread\+Error\+Context::\+\+Thread\+Error\+Context (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1_thread_error_context_afe97bbe20cf569cb14732559002f0fa8}\index{wil::ThreadErrorContext@{wil::ThreadErrorContext}!````~ThreadErrorContext@{\texorpdfstring{$\sim$}{\string~}ThreadErrorContext}}
+\index{````~ThreadErrorContext@{\texorpdfstring{$\sim$}{\string~}ThreadErrorContext}!wil::ThreadErrorContext@{wil::ThreadErrorContext}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}ThreadErrorContext()}{\string~ThreadErrorContext()}}
+{\footnotesize\ttfamily \label{classwil_1_1_thread_error_context_afe97bbe20cf569cb14732559002f0fa8} 
+wil::\+\+Thread\+Error\+Context::\+\texorpdfstring{$\sim$}{\string~}\+Thread\+Error\+Context (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{classwil_1_1_thread_error_context_doc-func-members}
+\Hypertarget{classwil_1_1_thread_error_context_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1_thread_error_context_a24861ddb6c8fa18e5281a995be3e0a80}\index{wil::ThreadErrorContext@{wil::ThreadErrorContext}!\_\_declspec@{\_\_declspec}}
+\index{\_\_declspec@{\_\_declspec}!wil::ThreadErrorContext@{wil::ThreadErrorContext}}
+\doxysubsubsection{\texorpdfstring{\_\_declspec()}{\_\_declspec()}}
+{\footnotesize\ttfamily \label{classwil_1_1_thread_error_context_a24861ddb6c8fa18e5281a995be3e0a80} 
+wil::\+\+Thread\+Error\+Context::\+\+\_\+\+\_\+declspec (\begin{DoxyParamCaption}\item[{noinline}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Retrieves the origin of the current exception (within a catch block) since this class was constructed. See Get\+Caught\+Exception\+Error for more information \Hypertarget{classwil_1_1_thread_error_context_adae49149bad5c2a70b91eed6027829c2}\index{wil::ThreadErrorContext@{wil::ThreadErrorContext}!GetLastError@{GetLastError}}
+\index{GetLastError@{GetLastError}!wil::ThreadErrorContext@{wil::ThreadErrorContext}}
+\doxysubsubsection{\texorpdfstring{GetLastError()}{GetLastError()}}
+{\footnotesize\ttfamily \label{classwil_1_1_thread_error_context_adae49149bad5c2a70b91eed6027829c2} 
+bool wil::\+\+Thread\+Error\+Context::\+\+Get\+Last\+Error (\begin{DoxyParamCaption}\item[{Failure\+Info \&}]{info}{, }\item[{HRESULT}]{match\+Requirement}{ = {\ttfamily S\_OK}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Retrieves the origination of the last error that occurred since this class was constructed. The optional parameter allows the failure information returned to be filtered to a specific result. 
+
+\label{classwil_1_1_thread_error_context_doc-variable-members}
+\Hypertarget{classwil_1_1_thread_error_context_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}\index{wil::ThreadErrorContext@{wil::ThreadErrorContext}!m\_data@{m\_data}}
+\index{m\_data@{m\_data}!wil::ThreadErrorContext@{wil::ThreadErrorContext}}
+\doxysubsubsection{\texorpdfstring{m\_data}{m\_data}}
+{\footnotesize\ttfamily \label{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2} 
+details\+\_\+abi::\+\+Thread\+Local\+Data\texorpdfstring{$\ast$}{*} wil::\+\+Thread\+Error\+Context::\+m\+\_\+data\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1_thread_error_context_a7db79b61ffa16a897f31e420007e66e2}\index{wil::ThreadErrorContext@{wil::ThreadErrorContext}!m\_sequenceIdLast@{m\_sequenceIdLast}}
+\index{m\_sequenceIdLast@{m\_sequenceIdLast}!wil::ThreadErrorContext@{wil::ThreadErrorContext}}
+\doxysubsubsection{\texorpdfstring{m\_sequenceIdLast}{m\_sequenceIdLast}}
+{\footnotesize\ttfamily \label{classwil_1_1_thread_error_context_a7db79b61ffa16a897f31e420007e66e2} 
+unsigned long wil::\+\+Thread\+Error\+Context::\+m\+\_\+sequence\+Id\+Last \{\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1_thread_error_context_a50244c6af444877983155107f311a37d}\index{wil::ThreadErrorContext@{wil::ThreadErrorContext}!m\_sequenceIdStart@{m\_sequenceIdStart}}
+\index{m\_sequenceIdStart@{m\_sequenceIdStart}!wil::ThreadErrorContext@{wil::ThreadErrorContext}}
+\doxysubsubsection{\texorpdfstring{m\_sequenceIdStart}{m\_sequenceIdStart}}
+{\footnotesize\ttfamily \label{classwil_1_1_thread_error_context_a50244c6af444877983155107f311a37d} 
+unsigned long wil::\+\+Thread\+Error\+Context::\+m\+\_\+sequence\+Id\+Start \{\}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{result_8h}{result.\+h}}\end{DoxyCompactItemize}

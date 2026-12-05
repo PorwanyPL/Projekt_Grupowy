@@ -112,16 +112,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interface_soci
 </div><!--header-->
 <div class="contents">
 
-<p>Konta społecznościowe firmy. Odczyt: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> widzi wszystkie konta firmy, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> tylko przypisane do siebie. Zapis (tworzenie, zmiana, usuwanie, przypisywanie managerów): wyłącznie firma, przez <code>companyId</code>.  
+<p>Konta społecznościowe. Tworzy je klient (podając e-mail firmy, która ma nimi zarządzać) i zaprasza firmę; firma przyjmuje lub odrzuca zaproszenie i przypisuje managerów. Odczyt: klient - własne konta, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> - konta zapraszających go i obsługiwanych klientów, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> - tylko przypisane do siebie.  
  <a href="#details">Więcej...</a></p>
 <div class="dynheader">
 Diagram dziedziczenia dla SocialContent.Api.Services.ISocialAccountService</div>
 <div class="dyncontent">
 <div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_i_social_account_service_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="a_social_content_8_api_8_services_8_i_social_account_service_inherit__map" id="a_social_content_8_api_8_services_8_i_social_account_service_inherit__map">
-<area shape="rect" title="Konta społecznościowe firmy. Odczyt: CompanyUser widzi wszystkie konta firmy, ManagerUser tylko przyp..." alt="" coords="5,5,180,197"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html" title=" " alt="" coords="5,245,180,501"/>
-<area shape="poly" title=" " alt="" coords="93,210,95,246,90,245,92,215"/>
+<area shape="rect" title="Konta społecznościowe. Tworzy je klient (podając e&#45;mail firmy, która ma nimi zarządzać) i zaprasza fi..." alt="" coords="5,5,180,261"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html" title=" " alt="" coords="5,309,180,736"/>
+<area shape="poly" title=" " alt="" coords="93,274,95,310,90,309,92,279"/>
 </map>
 </div>
 <div class="dynheader">
@@ -129,22 +129,53 @@ Diagram współpracy dla SocialContent.Api.Services.ISocialAccountService:</div>
 <div class="dyncontent">
 <div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_i_social_account_service_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_services_8_i_social_account_service_coll__map" id="a_social_content_8_api_8_services_8_i_social_account_service_coll__map">
-<area shape="rect" title="Konta społecznościowe firmy. Odczyt: CompanyUser widzi wszystkie konta firmy, ManagerUser tylko przyp..." alt="" coords="5,5,180,197"/>
+<area shape="rect" title="Konta społecznościowe. Tworzy je klient (podając e&#45;mail firmy, która ma nimi zarządzać) i zaprasza fi..." alt="" coords="5,5,180,261"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:a295157100f3bf8dae8779124d8f1bcd2" id="r_a295157100f3bf8dae8779124d8f1bcd2"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a295157100f3bf8dae8779124d8f1bcd2">GetAllAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
-<tr class="memitem:a423c3f9af65729ef3f480cd24805b916" id="r_a423c3f9af65729ef3f480cd24805b916"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a423c3f9af65729ef3f480cd24805b916">GetAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
-<tr class="memitem:a8fe62f2e932b83538bb4d14d7b3ca3ef" id="r_a8fe62f2e932b83538bb4d14d7b3ca3ef"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8fe62f2e932b83538bb4d14d7b3ca3ef">CreateAsync</a> (Guid companyId, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memitem:a624130b0db3bdf55accd288a17be9ad2" id="r_a624130b0db3bdf55accd288a17be9ad2"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a624130b0db3bdf55accd288a17be9ad2">UpdateAsync</a> (Guid companyId, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memitem:af18e7200f7b5ae8ddb7ba24530b402e3" id="r_af18e7200f7b5ae8ddb7ba24530b402e3"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af18e7200f7b5ae8ddb7ba24530b402e3">AssignManagersAsync</a> (Guid companyId, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto.html">AssignManagersDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memitem:a4a76054cce6360a0764083293e212d47" id="r_a4a76054cce6360a0764083293e212d47"><td class="memItemLeft">Task&#160;</td><td class="memItemRight"><a class="el" href="#a4a76054cce6360a0764083293e212d47">DeleteAsync</a> (Guid companyId, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:a2fc69508e50293eb8ba94f51e7f06ea0" id="r_a2fc69508e50293eb8ba94f51e7f06ea0"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2fc69508e50293eb8ba94f51e7f06ea0">GetAllAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid? clientId, Guid? companyId, CancellationToken ct)</td></tr>
+<tr class="memitem:a423c3f9af65729ef3f480cd24805b916" id="r_a423c3f9af65729ef3f480cd24805b916"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a423c3f9af65729ef3f480cd24805b916">GetAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:ac426d5fda96bc4bb6606e4870c544abf" id="r_ac426d5fda96bc4bb6606e4870c544abf"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac426d5fda96bc4bb6606e4870c544abf">CreateAsync</a> (Guid clientId, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:af74841c706e4f56e5df64a2fcaaf51f2" id="r_af74841c706e4f56e5df64a2fcaaf51f2"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af74841c706e4f56e5df64a2fcaaf51f2">UpdateAsync</a> (Guid clientId, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:ad4fe3a5cb7c7d2b0a7f9218f608d78f9" id="r_ad4fe3a5cb7c7d2b0a7f9218f608d78f9"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad4fe3a5cb7c7d2b0a7f9218f608d78f9">InviteAsync</a> (Guid clientId, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto.html">InviteCompanyDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:acdca633401837416914b59f303872095" id="r_acdca633401837416914b59f303872095"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acdca633401837416914b59f303872095">AcceptInvitationAsync</a> (Guid companyId, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:a83196cd1e6450acd6d550d1482cda2ae" id="r_a83196cd1e6450acd6d550d1482cda2ae"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a83196cd1e6450acd6d550d1482cda2ae">DeclineInvitationAsync</a> (Guid companyId, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:af18e7200f7b5ae8ddb7ba24530b402e3" id="r_af18e7200f7b5ae8ddb7ba24530b402e3"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af18e7200f7b5ae8ddb7ba24530b402e3">AssignManagersAsync</a> (Guid companyId, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto.html">AssignManagersDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:ad443482ae368817312b0a9d5c1a8e439" id="r_ad443482ae368817312b0a9d5c1a8e439"><td class="memItemLeft">Task&#160;</td><td class="memItemRight"><a class="el" href="#ad443482ae368817312b0a9d5c1a8e439">DeleteAsync</a> (Guid clientId, Guid id, CancellationToken ct)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
-<div class="textblock"><p>Konta społecznościowe firmy. Odczyt: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> widzi wszystkie konta firmy, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> tylko przypisane do siebie. Zapis (tworzenie, zmiana, usuwanie, przypisywanie managerów): wyłącznie firma, przez <code>companyId</code>. </p>
+<div class="textblock"><p>Konta społecznościowe. Tworzy je klient (podając e-mail firmy, która ma nimi zarządzać) i zaprasza firmę; firma przyjmuje lub odrzuca zaproszenie i przypisuje managerów. Odczyt: klient - własne konta, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> - konta zapraszających go i obsługiwanych klientów, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> - tylko przypisane do siebie. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="acdca633401837416914b59f303872095" name="acdca633401837416914b59f303872095"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdca633401837416914b59f303872095">&#9670;&#160;</a></span>AcceptInvitationAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.AcceptInvitationAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a76f6afc3a07f41a41d2ce90689626694">SocialContent.Api.Services.SocialAccountService</a>.</p>
+
+</div>
+</div>
 <a id="af18e7200f7b5ae8ddb7ba24530b402e3" name="af18e7200f7b5ae8ddb7ba24530b402e3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af18e7200f7b5ae8ddb7ba24530b402e3">&#9670;&#160;</a></span>AssignManagersAsync()</h2>
 
@@ -152,7 +183,7 @@ Metody publiczne</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.AssignManagersAsync </td>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.AssignManagersAsync </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
         </tr>
@@ -178,16 +209,16 @@ Metody publiczne</h2></td></tr>
 
 </div>
 </div>
-<a id="a8fe62f2e932b83538bb4d14d7b3ca3ef" name="a8fe62f2e932b83538bb4d14d7b3ca3ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8fe62f2e932b83538bb4d14d7b3ca3ef">&#9670;&#160;</a></span>CreateAsync()</h2>
+<a id="ac426d5fda96bc4bb6606e4870c544abf" name="ac426d5fda96bc4bb6606e4870c544abf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac426d5fda96bc4bb6606e4870c544abf">&#9670;&#160;</a></span>CreateAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.CreateAsync </td>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.CreateAsync </td>
           <td>(</td>
-          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -202,18 +233,18 @@ Metody publiczne</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a0d6ca12811fce2cbbbc11147ab293d2a">SocialContent.Api.Services.SocialAccountService</a>.</p>
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#aaf5e44b767c44e95ffadee946d674d28">SocialContent.Api.Services.SocialAccountService</a>.</p>
 
 </div>
 </div>
-<a id="a4a76054cce6360a0764083293e212d47" name="a4a76054cce6360a0764083293e212d47"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4a76054cce6360a0764083293e212d47">&#9670;&#160;</a></span>DeleteAsync()</h2>
+<a id="a83196cd1e6450acd6d550d1482cda2ae" name="a83196cd1e6450acd6d550d1482cda2ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83196cd1e6450acd6d550d1482cda2ae">&#9670;&#160;</a></span>DeclineInvitationAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task SocialContent.Api.Services.ISocialAccountService.DeleteAsync </td>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.DeclineInvitationAsync </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
         </tr>
@@ -230,20 +261,25 @@ Metody publiczne</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a7e8d269ee2081973eaf8f1732c68183d">SocialContent.Api.Services.SocialAccountService</a>.</p>
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a905bd34dadbbd709680a5ef81f1ae8fe">SocialContent.Api.Services.SocialAccountService</a>.</p>
 
 </div>
 </div>
-<a id="a295157100f3bf8dae8779124d8f1bcd2" name="a295157100f3bf8dae8779124d8f1bcd2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a295157100f3bf8dae8779124d8f1bcd2">&#9670;&#160;</a></span>GetAllAsync()</h2>
+<a id="ad443482ae368817312b0a9d5c1a8e439" name="ad443482ae368817312b0a9d5c1a8e439"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad443482ae368817312b0a9d5c1a8e439">&#9670;&#160;</a></span>DeleteAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Services.ISocialAccountService.GetAllAsync </td>
+          <td class="memname">Task SocialContent.Api.Services.ISocialAccountService.DeleteAsync </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -253,12 +289,45 @@ Metody publiczne</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a490c652f2c38eb907c790dd3762939de">SocialContent.Api.Services.SocialAccountService</a>.</p>
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a58157db95c00573053cfa13b1a558006">SocialContent.Api.Services.SocialAccountService</a>.</p>
+
+</div>
+</div>
+<a id="a2fc69508e50293eb8ba94f51e7f06ea0" name="a2fc69508e50293eb8ba94f51e7f06ea0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fc69508e50293eb8ba94f51e7f06ea0">&#9670;&#160;</a></span>GetAllAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Services.ISocialAccountService.GetAllAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid?</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid?</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a3c17b03c6d2e760f4cd4b6a5bcf0d0ec">SocialContent.Api.Services.SocialAccountService</a>.</p>
 <div class="dynheader">
 Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
-<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a295157100f3bf8dae8779124d8f1bcd2_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a295157100f3bf8dae8779124d8f1bcd2_cgraph" loading="lazy" alt=""/></div>
-<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a295157100f3bf8dae8779124d8f1bcd2_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a295157100f3bf8dae8779124d8f1bcd2_cgraph">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a2fc69508e50293eb8ba94f51e7f06ea0_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a2fc69508e50293eb8ba94f51e7f06ea0_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a2fc69508e50293eb8ba94f51e7f06ea0_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a2fc69508e50293eb8ba94f51e7f06ea0_cgraph">
 <area shape="rect" title=" " alt="" coords="5,29,236,72"/>
 <area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="284,29,469,72"/>
 <area shape="poly" title=" " alt="" coords="236,48,271,51,265,51,236,53"/>
@@ -275,7 +344,7 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.GetAsync </td>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.GetAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
         </tr>
@@ -307,16 +376,49 @@ Oto graf wywołań dla tej funkcji:</div>
 
 </div>
 </div>
-<a id="a624130b0db3bdf55accd288a17be9ad2" name="a624130b0db3bdf55accd288a17be9ad2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a624130b0db3bdf55accd288a17be9ad2">&#9670;&#160;</a></span>UpdateAsync()</h2>
+<a id="ad4fe3a5cb7c7d2b0a7f9218f608d78f9" name="ad4fe3a5cb7c7d2b0a7f9218f608d78f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4fe3a5cb7c7d2b0a7f9218f608d78f9">&#9670;&#160;</a></span>InviteAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.UpdateAsync </td>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.InviteAsync </td>
           <td>(</td>
-          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto.html">InviteCompanyDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ab985b6328ae51d0868a700c6273a97f6">SocialContent.Api.Services.SocialAccountService</a>.</p>
+
+</div>
+</div>
+<a id="af74841c706e4f56e5df64a2fcaaf51f2" name="af74841c706e4f56e5df64a2fcaaf51f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af74841c706e4f56e5df64a2fcaaf51f2">&#9670;&#160;</a></span>UpdateAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.ISocialAccountService.UpdateAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -336,7 +438,7 @@ Oto graf wywołań dla tej funkcji:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a5d0c5673692e564fd0608971a56e72f1">SocialContent.Api.Services.SocialAccountService</a>.</p>
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a47b41830c3dde61d7a4cfa9455e8ecdf">SocialContent.Api.Services.SocialAccountService</a>.</p>
 
 </div>
 </div>

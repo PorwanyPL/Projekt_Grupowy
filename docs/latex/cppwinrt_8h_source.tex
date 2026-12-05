@@ -1,0 +1,353 @@
+\doxysection{cppwinrt.\+h}
+\hypertarget{cppwinrt_8h_source}{}\label{cppwinrt_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/cppwinrt.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/cppwinrt.h}}
+\doxymbox{\hyperlink{cppwinrt_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_CPPWINRT\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_CPPWINRT\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{common_8h}{common.h}}"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <windows.h>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <unknwn.h>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <inspectable.h>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <hstring.h>}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ WIL\ and\ C++/WinRT\ use\ two\ different\ exception\ types\ for\ communicating\ HRESULT\ failures.\ Thus,\ both\ libraries\ need\ to}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ understand\ how\ to\ translate\ these\ exception\ types\ into\ the\ correct\ HRESULT\ values\ at\ the\ ABI\ boundary.\ Prior\ to}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ C++/WinRT\ "{}2.0"{}\ this\ was\ accomplished\ by\ injecting\ the\ WINRT\_EXTERNAL\_CATCH\_CLAUSE\ macro\ -\/\ that\ WIL\ defines\ below\ -\/}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ into\ its\ exception\ handler\ (winrt::to\_hresult).\ Starting\ with\ C++/WinRT\ "{}2.0"{}\ this\ mechanism\ has\ shifted\ to\ a\ global}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ function\ pointer\ -\/\ winrt\_to\_hresult\_handler\ -\/\ that\ WIL\ sets\ automatically\ when\ this\ header\ is\ included\ and}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ 'CPPWINRT\_SUPPRESS\_STATIC\_INITIALIZERS'\ is\ not\ defined.}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{wil::details}}}
+\DoxyCodeLine{00029\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{comment}{//\ Since\ the\ C++/WinRT\ version\ macro\ is\ a\ string...}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//\ For\ example:\ "{}2.0.210122.3"{}}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ version\_from\_string(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ versionString)}
+\DoxyCodeLine{00033\ \ \ \ \ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ result\ =\ 0;}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ str\ =\ versionString;}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ ((*str\ >=\ \textcolor{charliteral}{'0'})\ \&\&\ (*str\ <=\ \textcolor{charliteral}{'9'}))}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ result\ *\ 10\ +\ (*str\ -\/\ \textcolor{charliteral}{'0'});}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ ++str;}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00043\ \ \ \ \ \}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ major\_version\_from\_string(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ versionString)}
+\DoxyCodeLine{00046\ \ \ \ \ \{}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ version\_from\_string(versionString);}
+\DoxyCodeLine{00048\ \ \ \ \ \}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ minor\_version\_from\_string(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ versionString)}
+\DoxyCodeLine{00051\ \ \ \ \ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ str\ =\ versionString;}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ dotCount\ =\ 0;}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ ((*str\ !=\ \textcolor{charliteral}{'\(\backslash\)0'}))}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (*str\ ==\ \textcolor{charliteral}{'.'})}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ++dotCount;}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ ++str;}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (dotCount\ ==\ 2)}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (*str\ ==\ \textcolor{charliteral}{'\(\backslash\)0'})}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ version\_from\_string(str);}
+\DoxyCodeLine{00074\ \ \ \ \ \}}
+\DoxyCodeLine{00075\ \}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#ifdef\ CPPWINRT\_VERSION}}
+\DoxyCodeLine{00079\ \textcolor{comment}{//\ Prior\ to\ C++/WinRT\ "{}2.0"{}\ this\ header\ needed\ to\ be\ included\ before\ 'winrt/base.h'\ so\ that\ our\ definition\ of}}
+\DoxyCodeLine{00080\ \textcolor{comment}{//\ 'WINRT\_EXTERNAL\_CATCH\_CLAUSE'\ would\ get\ picked\ up\ in\ the\ implementation\ of\ 'winrt::to\_hresult'.\ This\ is\ no\ longer}}
+\DoxyCodeLine{00081\ \textcolor{comment}{//\ problematic,\ so\ only\ emit\ an\ error\ when\ using\ a\ version\ of\ C++/WinRT\ prior\ to\ 2.0}}
+\DoxyCodeLine{00082\ \textcolor{keyword}{static\_assert}(::wil::details::major\_version\_from\_string(CPPWINRT\_VERSION)\ >=\ 2,}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{stringliteral}{"{}Please\ include\ wil/cppwinrt.h\ before\ including\ any\ C++/WinRT\ headers"{}});}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \textcolor{comment}{//\ NOTE:\ Will\ eventually\ be\ removed\ once\ C++/WinRT\ 2.0\ use\ can\ be\ assumed}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#ifdef\ WINRT\_EXTERNAL\_CATCH\_CLAUSE}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ \_\_WI\_CONFLICTING\_WINRT\_EXTERNAL\_CATCH\_CLAUSE\ 1}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ WINRT\_EXTERNAL\_CATCH\_CLAUSE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\ \ \ \ catch\ (const\ wil::ResultException\&\ e)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return\ winrt::hresult\_error(e.GetErrorCode(),\ winrt::to\_hstring(e.what())).to\_abi();\ \ \(\backslash\)}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\ \ \ \ \}}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result__macros_8h}{result\_macros.h}}"{}}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#include\ <winrt/base.h>}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#if\ \_\_WI\_CONFLICTING\_WINRT\_EXTERNAL\_CATCH\_CLAUSE}}
+\DoxyCodeLine{00101\ \textcolor{keyword}{static\_assert}(::wil::details::major\_version\_from\_string(CPPWINRT\_VERSION)\ >=\ 2,}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{stringliteral}{"{}C++/WinRT\ external\ catch\ clause\ already\ defined\ outside\ of\ WIL"{}});}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \textcolor{comment}{//\ In\ C++/WinRT\ 2.0\ and\ beyond,\ this\ function\ pointer\ exists.\ In\ earlier\ versions\ it\ does\ not.\ It's\ much\ easier\ to\ avoid}}
+\DoxyCodeLine{00106\ \textcolor{comment}{//\ linker\ errors\ than\ it\ is\ to\ SFINAE\ on\ variable\ existence,\ so\ we\ declare\ the\ variable\ here,\ but\ are\ careful\ not\ to}}
+\DoxyCodeLine{00107\ \textcolor{comment}{//\ use\ it\ unless\ the\ version\ of\ C++/WinRT\ is\ high\ enough}}
+\DoxyCodeLine{00108\ \textcolor{keyword}{extern}\ std::int32\_t(\_\_stdcall*\ winrt\_to\_hresult\_handler)(\textcolor{keywordtype}{void}*)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{comment}{//\ The\ same\ is\ true\ with\ this\ function\ pointer\ as\ well,\ except\ that\ the\ version\ must\ be\ 2.X\ or\ higher.}}
+\DoxyCodeLine{00111\ \textcolor{keyword}{extern}\ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\_\_stdcall*\ winrt\_throw\_hresult\_handler)(uint32\_t,\ \textcolor{keywordtype}{char}\ \textcolor{keyword}{const}*,\ \textcolor{keywordtype}{char}\ \textcolor{keyword}{const}*,\ \textcolor{keywordtype}{void}*,\ winrt::hresult\ \textcolor{keyword}{const})\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00114\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{wil::details}}}
+\DoxyCodeLine{00115\ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ MaybeGetExceptionString(}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ winrt::hresult\_error\&\ exception,}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \_Out\_writes\_opt\_(debugStringChars)\ PWSTR\ debugString,}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \_When\_(debugString\ !=\ \textcolor{keyword}{nullptr},\ \_Pre\_satisfies\_(debugStringChars\ >\ 0))\ \textcolor{keywordtype}{size\_t}\ debugStringChars)}
+\DoxyCodeLine{00120\ \ \ \ \ \{}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (debugString)}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ StringCchPrintfW(debugString,\ debugStringChars,\ L\textcolor{stringliteral}{"{}winrt::hresult\_error:\ \%ls"{}},\ exception.message().c\_str());}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00125\ \ \ \ \ \}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ \_\_stdcall\ ResultFromCaughtException\_CppWinRt(}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \_Inout\_updates\_opt\_(debugStringChars)\ PWSTR\ debugString,}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \_When\_(debugString\ !=\ \textcolor{keyword}{nullptr},\ \_Pre\_satisfies\_(debugStringChars\ >\ 0))\ \textcolor{keywordtype}{size\_t}\ debugStringChars,}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \_Inout\_\ \textcolor{keywordtype}{bool}*\ isNormalized)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00131\ \ \ \ \ \{}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (g\_pfnResultFromCaughtException)}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw};}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ ResultException\&\ exception)}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *isNormalized\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ exception.GetErrorCode();}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ winrt::hresult\_error\&\ exception)}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ exception.to\_abi();}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::bad\_alloc\&\ exception)}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ E\_OUTOFMEMORY;}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::out\_of\_range\&\ exception)}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ E\_BOUNDS;}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::invalid\_argument\&\ exception)}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ E\_INVALIDARG;}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (...)}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ hr\ =\ RecognizeCaughtExceptionFromCallback(debugString,\ debugStringChars);}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (FAILED(hr))}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ hr;}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw};}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ ResultException\&\ exception)}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *isNormalized\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ exception.GetErrorCode();}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ winrt::hresult\_error\&\ exception)}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ exception.to\_abi();}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::bad\_alloc\&\ exception)}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ E\_OUTOFMEMORY;}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::out\_of\_range\&\ exception)}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ E\_BOUNDS;}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::invalid\_argument\&\ exception)}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ E\_INVALIDARG;}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::exception\&\ exception)}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MaybeGetExceptionString(exception,\ debugString,\ debugStringChars);}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ HRESULT\_FROM\_WIN32(ERROR\_UNHANDLED\_EXCEPTION);}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (...)}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Fall\ through\ to\ returning\ 'S\_OK'\ below}}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Tell\ the\ caller\ that\ we\ were\ unable\ to\ map\ the\ exception\ by\ succeeding...}}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00218\ \ \ \ \ \}}
+\DoxyCodeLine{00219\ \}}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00223\ \{}
+\DoxyCodeLine{00224\ \ \ \ \ \textcolor{keyword}{inline}\ std::int32\_t\ \_\_stdcall\ \doxymbox{\hyperlink{namespacewil_ad9d7e83a347dfc1d7b2eb28a75677718}{winrt\_to\_hresult}}(\textcolor{keywordtype}{void}*\ returnAddress)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00225\ \ \ \ \ \{}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ C++/WinRT\ only\ gives\ us\ the\ return\ address\ (caller),\ so\ pass\ along\ an\ empty\ 'DiagnosticsInfo'\ since\ we\ don't}}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ have\ accurate\ file/line/etc.\ information}}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}std::int32\_t\textcolor{keyword}{>}(details::ReportFailure\_CaughtException<FailureType::Return>(\_\_R\_DIAGNOSTICS\_RA(DiagnosticsInfo\{\},\ returnAddress)));}
+\DoxyCodeLine{00229\ \ \ \ \ \}}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \_\_stdcall\ \doxymbox{\hyperlink{namespacewil_abf699a215a7c8360a89c1e112fd67467}{winrt\_throw\_hresult}}(uint32\_t\ lineNumber,\ \textcolor{keywordtype}{char}\ \textcolor{keyword}{const}*\ fileName,\ \textcolor{keywordtype}{char}\ \textcolor{keyword}{const}*\ functionName,\ \textcolor{keywordtype}{void}*\ returnAddress,\ winrt::hresult\ \textcolor{keyword}{const}\ result)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00232\ \ \ \ \ \{}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ callerReturnAddress\{\textcolor{keyword}{nullptr}\};\ PCSTR\ code\{\textcolor{keyword}{nullptr}\};}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ wil::details::ReportFailure\_Hr<FailureType::Log>(\_\_R\_FN\_CALL\_FULL\ \_\_R\_COMMA\ result);}
+\DoxyCodeLine{00235\ \ \ \ \ \}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{namespacewil_a080a810bcd0a9bf9796b2b1f282690fc}{WilInitialize\_CppWinRT}}()}
+\DoxyCodeLine{00238\ \ \ \ \ \{}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ details::g\_pfnResultFromCaughtException\_CppWinRt\ =\ details::ResultFromCaughtException\_CppWinRt;}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keyword}{constexpr}\ (details::major\_version\_from\_string(CPPWINRT\_VERSION)\ >=\ 2)}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT(winrt\_to\_hresult\_handler\ ==\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ winrt\_to\_hresult\_handler\ =\ \doxymbox{\hyperlink{namespacewil_ad9d7e83a347dfc1d7b2eb28a75677718}{winrt\_to\_hresult}};}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keyword}{constexpr}\ ((details::major\_version\_from\_string(CPPWINRT\_VERSION)\ >=\ 2)\ \&\&\ (details::minor\_version\_from\_string(CPPWINRT\_VERSION)\ >=\ 210122))}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT(winrt\_throw\_hresult\_handler\ ==\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ winrt\_throw\_hresult\_handler\ =\ \doxymbox{\hyperlink{namespacewil_abf699a215a7c8360a89c1e112fd67467}{winrt\_throw\_hresult}};}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00251\ \ \ \ \ \}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00254\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00255\ \ \ \ \ \{}
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#ifndef\ CPPWINRT\_SUPPRESS\_STATIC\_INITIALIZERS}}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{common_8h_a130fe466b9ad85b671fbf5da1c735e08}{WI\_ODR\_PRAGMA}}(\textcolor{stringliteral}{"{}CPPWINRT\_SUPPRESS\_STATIC\_INITIALIZERS"{}},\ \textcolor{stringliteral}{"{}0"{}})}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{result__originate_8h_aacb26b80020806b362be3a154dd80005}{WI\_HEADER\_INITITALIZATION\_FUNCTION}}(\doxymbox{\hyperlink{namespacewil_a080a810bcd0a9bf9796b2b1f282690fc}{WilInitialize\_CppWinRT}},\ []}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a080a810bcd0a9bf9796b2b1f282690fc}{::wil::WilInitialize\_CppWinRT}}();}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{common_8h_a130fe466b9ad85b671fbf5da1c735e08}{WI\_ODR\_PRAGMA}}(\textcolor{stringliteral}{"{}CPPWINRT\_SUPPRESS\_STATIC\_INITIALIZERS"{}},\ \textcolor{stringliteral}{"{}1"{}})}
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00266\ \ \ \ \ \}}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{comment}{//\ Provides\ an\ overload\ of\ verify\_hresult\ so\ that\ the\ WIL\ macros\ can\ recognize\ winrt::hresult\ as\ a\ valid\ "{}hresult"{}\ type.}}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{namespacewil_ad9ed791d82e291c9394433ad1964d0fb}{verify\_hresult}}(winrt::hresult\ hr)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00271\ \ \ \ \ \{}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ hr;}
+\DoxyCodeLine{00273\ \ \ \ \ \}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{comment}{//\ Provides\ versions\ of\ get\_abi\ and\ put\_abi\ for\ genericity\ that\ directly\ use\ HSTRING\ for\ convenience.}}
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_a1025d8fed1cfccce6bc25a2bd2e66ad0}{get\_abi}}(T\ \textcolor{keyword}{const}\&\ \textcolor{keywordtype}{object})\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00278\ \ \ \ \ \{}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ winrt::get\_abi(\textcolor{keywordtype}{object});}
+\DoxyCodeLine{00280\ \ \ \ \ \}}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_a1025d8fed1cfccce6bc25a2bd2e66ad0}{get\_abi}}(winrt::hstring\ \textcolor{keyword}{const}\&\ \textcolor{keywordtype}{object})\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00283\ \ \ \ \ \{}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}HSTRING\textcolor{keyword}{>}(winrt::get\_abi(\textcolor{keywordtype}{object}));}
+\DoxyCodeLine{00285\ \ \ \ \ \}}
+\DoxyCodeLine{00286\ }
+\DoxyCodeLine{00287\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_adadb5a6675616c3e966588802580a00a}{put\_abi}}(T\&\ \textcolor{keywordtype}{object})\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00289\ \ \ \ \ \{}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ winrt::put\_abi(\textcolor{keywordtype}{object});}
+\DoxyCodeLine{00291\ \ \ \ \ \}}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00293\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_adadb5a6675616c3e966588802580a00a}{put\_abi}}(winrt::hstring\&\ \textcolor{keywordtype}{object})\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00294\ \ \ \ \ \{}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{reinterpret\_cast<}HSTRING*\textcolor{keyword}{>}(winrt::put\_abi(\textcolor{keywordtype}{object}));}
+\DoxyCodeLine{00296\ \ \ \ \ \}}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ \ \ \ \ inline\ ::IUnknown*\ \doxymbox{\hyperlink{namespacewil_a6fe418aa174a69958d5c052e0957ad32}{com\_raw\_ptr}}(\textcolor{keyword}{const}\ winrt::Windows::Foundation::IUnknown\&\ ptr)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00299\ \ \ \ \ \{}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}::IUnknown*\textcolor{keyword}{>}(winrt::get\_abi(ptr));}
+\DoxyCodeLine{00301\ \ \ \ \ \}}
+\DoxyCodeLine{00302\ }
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{comment}{//\ Needed\ to\ power\ wil::cx\_object\_from\_abi\ that\ requires\ IInspectable}}
+\DoxyCodeLine{00304\ \ \ \ \ inline\ ::IInspectable*\ \doxymbox{\hyperlink{namespacewil_a6fe418aa174a69958d5c052e0957ad32}{com\_raw\_ptr}}(\textcolor{keyword}{const}\ winrt::Windows::Foundation::IInspectable\&\ ptr)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00305\ \ \ \ \ \{}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}::IInspectable*\textcolor{keyword}{>}(winrt::get\_abi(ptr));}
+\DoxyCodeLine{00307\ \ \ \ \ \}}
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00309\ \ \ \ \ \textcolor{comment}{//\ Taken\ from\ the\ docs.microsoft.com\ article}}
+\DoxyCodeLine{00310\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00311\ \ \ \ \ T\ \doxymbox{\hyperlink{namespacewil_a464f9668b78e3782612d88125b1cba52}{convert\_from\_abi}}(::IUnknown*\ from)}
+\DoxyCodeLine{00312\ \ \ \ \ \{}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ T\ to\{\ \textcolor{keyword}{nullptr}\ \};\ \textcolor{comment}{//\ \`{}T`\ is\ a\ projected\ type.}}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ winrt::check\_hresult(from-\/>QueryInterface(winrt::guid\_of<T>(),\ winrt::put\_abi(to)));}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ to;}
+\DoxyCodeLine{00316\ \ \ \ \ \}}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{comment}{//\ For\ obtaining\ an\ object\ from\ an\ interop\ method\ on\ the\ factory.\ Example:}}
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{comment}{//\ winrt::InputPane\ inputPane\ =\ wil::capture\_interop<winrt::InputPane>(\&IInputPaneInterop::GetForWindow,\ hwnd);}}
+\DoxyCodeLine{00320\ \ \ \ \ \textcolor{comment}{//\ If\ the\ method\ produces\ something\ different\ from\ the\ factory\ type:}}
+\DoxyCodeLine{00321\ \ \ \ \ \textcolor{comment}{//\ winrt::IAsyncAction\ action\ =\ wil::capture\_interop<winrt::IAsyncAction,\ winrt::AccountsSettingsPane>(\&IAccountsSettingsPaneInterop::ShowAddAccountForWindow,\ hwnd);}}
+\DoxyCodeLine{00322\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ WinRTResult,\ \textcolor{keyword}{typename}\ WinRTFactory\ =\ WinRTResult,\ \textcolor{keyword}{typename}\ Interface,\ \textcolor{keyword}{typename}...\ InterfaceArgs,\ \textcolor{keyword}{typename}...\ Args>}
+\DoxyCodeLine{00323\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_ad10de29b221feb523801e7c916119356}{capture\_interop}}(HRESULT(\_\_stdcall\ Interface::*\ method)(InterfaceArgs...),\ Args\&\&...\ args)}
+\DoxyCodeLine{00324\ \ \ \ \ \{}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ interop\ =\ winrt::get\_activation\_factory<WinRTFactory,\ Interface>();}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ winrt::capture<WinRTResult>(interop,\ method,\ std::forward<Args>(args)...);}
+\DoxyCodeLine{00327\ \ \ \ \ \}}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \ \ \ \ \textcolor{comment}{//\ For\ obtaining\ an\ object\ from\ an\ interop\ method\ on\ an\ instance.\ Example:}}
+\DoxyCodeLine{00330\ \ \ \ \ \textcolor{comment}{//\ winrt::UserActivitySession\ session\ =\ wil::capture\_interop<winrt::UserActivitySession>(activity,\ \&IUserActivityInterop::CreateSessionForWindow,\ hwnd);}}
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ WinRTResult,\ \textcolor{keyword}{typename}\ Interface,\ \textcolor{keyword}{typename}...\ InterfaceArgs,\ \textcolor{keyword}{typename}...\ Args>}
+\DoxyCodeLine{00332\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_ad10de29b221feb523801e7c916119356}{capture\_interop}}(winrt::Windows::Foundation::IUnknown\ \textcolor{keyword}{const}\&\ o,\ HRESULT(\_\_stdcall\ Interface::*\ method)(InterfaceArgs...),\ Args\&\&...\ args)}
+\DoxyCodeLine{00333\ \ \ \ \ \{}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ winrt::capture<WinRTResult>(o.as<Interface>(),\ method,\ std::forward<Args>(args)...);}
+\DoxyCodeLine{00335\ \ \ \ \ \}}
+\DoxyCodeLine{00336\ }
+\DoxyCodeLine{00394\ \ \ \ \ \textcolor{keyword}{struct\ }[[nodiscard]]\ \doxymbox{\hyperlink{structwil_1_1winrt__module__reference_ae073c421091f22a0b8ab86301ecc3eee}{winrt\_module\_reference}}}
+\DoxyCodeLine{00395\ \ \ \ \ \{}
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1winrt__module__reference_ae073c421091f22a0b8ab86301ecc3eee}{winrt\_module\_reference}}()}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ \ \ \ \ ++winrt::get\_module\_lock();}
+\DoxyCodeLine{00399\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1winrt__module__reference_abd3cbf6af798e017e203cc7fe657e045}{winrt\_module\_reference}}(\doxymbox{\hyperlink{structwil_1_1winrt__module__reference_ae073c421091f22a0b8ab86301ecc3eee}{winrt\_module\_reference}}\ \textcolor{keyword}{const}\&)\ :\ \doxymbox{\hyperlink{structwil_1_1winrt__module__reference_ae073c421091f22a0b8ab86301ecc3eee}{winrt\_module\_reference}}()\ \{\}}
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1winrt__module__reference_a872de32a02a782c5d4c5827815321116}{\string~winrt\_module\_reference}}()}
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \ \ \ \ -\/-\/winrt::get\_module\_lock();}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00407\ \ \ \ \ \};}
+\DoxyCodeLine{00408\ \}}
+\DoxyCodeLine{00409\ }
+\DoxyCodeLine{00410\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_CPPWINRT\_INCLUDED}}
+
+\end{DoxyCode}

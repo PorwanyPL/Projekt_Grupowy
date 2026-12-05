@@ -1,0 +1,174 @@
+\doxysection{nt\+\_\+result\+\_\+macros.\+h}
+\hypertarget{nt__result__macros_8h_source}{}\label{nt__result__macros_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/nt\_result\_macros.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/nt\_result\_macros.h}}
+\doxymbox{\hyperlink{nt__result__macros_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_NT\_RESULTMACROS\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_NT\_RESULTMACROS\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result__macros_8h}{result\_macros.h}}"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ Helpers\ for\ return\ macros}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ \_\_NT\_RETURN\_NTSTATUS(status,\ str)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WI\_SUPPRESS\_4127\_S\ do\ \{\ NTSTATUS\ \_\_status\ =\ (status);\ if\ (FAILED\_NTSTATUS(\_\_status))\ \{\ \_\_R\_FN(Return\_NtStatus)(\_\_R\_INFO(str)\ \_\_status);\ \}\ return\ \_\_status;\ \}\ while\ ((void)0,\ 0)}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ \_\_NT\_RETURN\_NTSTATUS\_MSG(status,\ str,\ fmt,\ ...)\ \ \ \ \ \ \_\_WI\_SUPPRESS\_4127\_S\ do\ \{\ NTSTATUS\ \_\_status\ =\ (status);\ if\ (FAILED\_NTSTATUS(\_\_status))\ \{\ \_\_R\_FN(Return\_NtStatusMsg)(\_\_R\_INFO(str)\ \_\_status,\ fmt,\ \#\#\_\_VA\_ARGS\_\_);\ \}\ return\ \_\_status;\ \}\ while\ ((void)0,\ 0)}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{//*****************************************************************************}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ Macros\ for\ returning\ failures\ as\ NTSTATUS}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//*****************************************************************************}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ Always\ returns\ a\ known\ result\ (NTSTATUS)\ -\/\ always\ logs\ failures}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ NT\_RETURN\_NTSTATUS(status)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_NT\_RETURN\_NTSTATUS(wil::verify\_ntstatus(status),\ \#status)}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ Always\ returns\ a\ known\ failure\ (NTSTATUS)\ -\/\ always\ logs\ a\ var-\/arg\ message\ on\ failure}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ NT\_RETURN\_NTSTATUS\_MSG(status,\ fmt,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_NT\_RETURN\_NTSTATUS\_MSG(wil::verify\_ntstatus(status),\ \#status,\ fmt,\ \#\#\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ Conditionally\ returns\ failures\ (NTSTATUS)\ -\/\ always\ logs\ failures}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ NT\_RETURN\_IF\_NTSTATUS\_FAILED(status)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WI\_SUPPRESS\_4127\_S\ do\ \{\ const\ auto\ \_\_statusRet\ =\ wil::verify\_ntstatus(status);\ if\ (FAILED\_NTSTATUS(\_\_statusRet))\ \{\ \_\_NT\_RETURN\_NTSTATUS(\_\_statusRet,\ \#status);\ \}\}\ \_\_WI\_SUPPRESS\_4127\_E\ while\ ((void)0,\ 0)}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ Conditionally\ returns\ failures\ (NTSTATUS)\ -\/\ always\ logs\ a\ var-\/arg\ message\ on\ failure}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ NT\_RETURN\_IF\_NTSTATUS\_FAILED\_MSG(status,\ fmt,\ ...)\ \ \ \ \ \ \_\_WI\_SUPPRESS\_4127\_S\ do\ \{\ const\ auto\ \_\_statusRet\ =\ wil::verify\_ntstatus(status);\ if\ (FAILED\_NTSTATUS(\_\_statusRet))\ \{\ \_\_NT\_RETURN\_NTSTATUS\_MSG(\_\_statusRet,\ \#status,\ fmt,\ \#\#\_\_VA\_ARGS\_\_);\ \}\}\ \_\_WI\_SUPPRESS\_4127\_E\ while((void)0,\ 0)}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{comment}{//*****************************************************************************}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ Macros\ to\ catch\ and\ convert\ exceptions\ on\ failure}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//*****************************************************************************}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{comment}{//\ Use\ these\ macros\ *within*\ a\ catch\ (...)\ block\ to\ handle\ exceptions}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ NT\_RETURN\_CAUGHT\_EXCEPTION()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ return\ \_\_R\_FN(Nt\_Return\_CaughtException)(\_\_R\_INFO\_ONLY(nullptr))}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ NT\_RETURN\_CAUGHT\_EXCEPTION\_MSG(fmt,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ return\ \_\_R\_FN(Nt\_Return\_CaughtExceptionMsg)(\_\_R\_INFO(nullptr)\ fmt,\ \#\#\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ Use\ these\ macros\ in\ place\ of\ a\ catch\ block\ to\ handle\ exceptions}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ NT\_CATCH\_RETURN()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ catch\ (...)\ \{\ NT\_RETURN\_CAUGHT\_EXCEPTION();\ \}}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ NT\_CATCH\_RETURN\_MSG(fmt,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ catch\ (...)\ \{\ NT\_RETURN\_CAUGHT\_EXCEPTION\_MSG(fmt,\ \#\#\_\_VA\_ARGS\_\_);\ \}}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00050\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{//*****************************************************************************}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ Public\ Helpers\ that\ catch\ -\/-\/\ mostly\ only\ enabled\ when\ exceptions\ are\ enabled}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//*****************************************************************************}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{comment}{//\ StatusFromCaughtException\ is\ a\ function\ that\ is\ meant\ to\ be\ called\ from\ within\ a\ catch(...)\ block.\ \ Internally}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ it\ re-\/throws\ and\ catches\ the\ exception\ to\ convert\ it\ to\ an\ NTSTATUS.\ \ If\ an\ exception\ is\ of\ an\ unrecognized\ type}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ the\ function\ will\ fail\ fast.}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{//\ try}}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ \{}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ Code}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{comment}{//\ catch\ (...)}}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{comment}{//\ \{}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ status\ =\ wil::StatusFromCaughtException();}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00067\ \ \ \ \ \doxymbox{\hyperlink{namespacewil_ad6f4cf428df5e45eda3a42bf32ca40cd}{\_Always\_}}(\_Post\_satisfies\_(\textcolor{keywordflow}{return}\ <\ 0))}
+\DoxyCodeLine{00068\ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a3fefb4f4cb65b82749009b7f4d54196b}{\_\_declspec}}(noinline)\ inline\ NTSTATUS\ StatusFromCaughtException()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00069\ \ \ \ \ \{}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ isNormalized\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ NTSTATUS\ status\ =\ STATUS\_SUCCESS;}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (details::g\_pfnResultFromCaughtExceptionInternal)}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ status\ =\ details::g\_pfnResultFromCaughtExceptionInternal(\textcolor{keyword}{nullptr},\ 0,\ \&isNormalized).status;}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (FAILED\_NTSTATUS(status))}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ status;}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Caller\ bug:\ an\ unknown\ exception\ was\ thrown}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_FAIL\_FAST\_HR\_IF(\_\_HRESULT\_FROM\_WIN32(ERROR\_UNHANDLED\_EXCEPTION),\ g\_fResultFailFastUnknownExceptions);}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wil::details::HrToNtStatus(\_\_HRESULT\_FROM\_WIN32(ERROR\_UNHANDLED\_EXCEPTION));}
+\DoxyCodeLine{00084\ \ \ \ \ \}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00087\ \ \ \ \ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<FailureType>}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(noinline)\ \textcolor{keyword}{inline}\ NTSTATUS\ ReportStatus\_CaughtException(\_\_R\_FN\_PARAMS\_FULL,\ SupportedExceptions\ \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}}\ =\ SupportedExceptions::Default);}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<FailureType>}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(noinline)\ \textcolor{keyword}{inline}\ NTSTATUS\ ReportStatus\_CaughtExceptionMsg(\_\_R\_FN\_PARAMS\_FULL,\ \_Printf\_format\_string\_\ PCSTR\ \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{formatString}},\ va\_list\ \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{argList}});}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details_1_1_____r___n_s___n_a_m_e}{\_\_R\_NS\_NAME}}}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_R\_DIRECT\_METHOD(NTSTATUS,\ Nt\_Return\_CaughtException)(\_\_R\_DIRECT\_FN\_PARAMS\_ONLY)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_R\_FN\_LOCALS;}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wil::details::ReportStatus\_CaughtException<FailureType::Return>(\_\_R\_DIRECT\_FN\_CALL\_ONLY);}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_R\_DIRECT\_METHOD(NTSTATUS,\ Nt\_Return\_CaughtExceptionMsg)(\_\_R\_DIRECT\_FN\_PARAMS\ \_Printf\_format\_string\_\ PCSTR\ \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{formatString}},\ ...)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ va\_list\ \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{argList}};}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ va\_start(\doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{argList}},\ \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{formatString}});}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_R\_FN\_LOCALS;}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wil::details::ReportStatus\_CaughtExceptionMsg<FailureType::Return>(\_\_R\_DIRECT\_FN\_CALL\ \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{formatString}},\ \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{argList}});}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<FailureType\ T>}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(noinline)\ \textcolor{keyword}{inline}\ NTSTATUS\ ReportStatus\_CaughtException(\_\_R\_FN\_PARAMS\_FULL,\ SupportedExceptions\ \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}})}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}[2048];}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}[0]\ =\ L\textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_1_1details_a65441bd0c8c46ad01de42a9d5c811df3}{ReportFailure\_CaughtExceptionCommon<T>}}(\_\_R\_FN\_CALL\_FULL,\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}}).status;}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(noinline)\ \textcolor{keyword}{inline}\ NTSTATUS\ ReportStatus\_CaughtException<FailureType::FailFast>(\_\_R\_FN\_PARAMS\_FULL,\ SupportedExceptions\ \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}})}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}[2048];}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}[0]\ =\ L\textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ RESULT\_NORETURN\_RESULT(ReportFailure\_CaughtExceptionCommon<FailureType::FailFast>(\_\_R\_FN\_CALL\_FULL,\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}}).status);}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(noinline)\ \textcolor{keyword}{inline}\ NTSTATUS\ ReportStatus\_CaughtException<FailureType::Exception>(\_\_R\_FN\_PARAMS\_FULL,\ SupportedExceptions\ \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}})}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}[2048];}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}[0]\ =\ L\textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ RESULT\_NORETURN\_RESULT(ReportFailure\_CaughtExceptionCommon<FailureType::Exception>(\_\_R\_FN\_CALL\_FULL,\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}}).status);}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<FailureType\ T>}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a3fefb4f4cb65b82749009b7f4d54196b}{\_\_declspec}}(noinline)\ \textcolor{keyword}{inline}\ NTSTATUS\ ReportStatus\_CaughtExceptionMsg(\_\_R\_FN\_PARAMS\_FULL,\ \_Printf\_format\_string\_\ PCSTR\ \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{formatString}},\ va\_list\ \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{argList}})}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Pre-\/populate\ the\ buffer\ with\ our\ message,\ the\ exception\ message\ will\ be\ added\ to\ it...}}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}[2048];}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a3523d061a39327311703b3bcdd8a365e}{PrintLoggingMessage}}(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{formatString}},\ \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{argList}});}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a20828e563047d08b621ddfe906c94233}{StringCchCatW}}(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ L\textcolor{stringliteral}{"{}\ -\/-\/\ "{}});}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_1_1details_a65441bd0c8c46ad01de42a9d5c811df3}{ReportFailure\_CaughtExceptionCommon<T>}}(\_\_R\_FN\_CALL\_FULL,\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ SupportedExceptions::Default).status;}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(noinline)\ \textcolor{keyword}{inline}\ NTSTATUS\ ReportStatus\_CaughtExceptionMsg<FailureType::FailFast>(\_\_R\_FN\_PARAMS\_FULL,\ \_Printf\_format\_string\_\ PCSTR\ \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{formatString}},\ va\_list\ \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{argList}})}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Pre-\/populate\ the\ buffer\ with\ our\ message,\ the\ exception\ message\ will\ be\ added\ to\ it...}}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}[2048];}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a3523d061a39327311703b3bcdd8a365e}{PrintLoggingMessage}}(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{formatString}},\ \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{argList}});}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a20828e563047d08b621ddfe906c94233}{StringCchCatW}}(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ L\textcolor{stringliteral}{"{}\ -\/-\/\ "{}});}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ RESULT\_NORETURN\_RESULT(ReportFailure\_CaughtExceptionCommon<FailureType::FailFast>(\_\_R\_FN\_CALL\_FULL,\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ SupportedExceptions::Default).status);}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(noinline)\ \textcolor{keyword}{inline}\ NTSTATUS\ ReportStatus\_CaughtExceptionMsg<FailureType::Exception>(\_\_R\_FN\_PARAMS\_FULL,\ \_Printf\_format\_string\_\ PCSTR\ \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{formatString}},\ va\_list\ \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{argList}})}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Pre-\/populate\ the\ buffer\ with\ our\ message,\ the\ exception\ message\ will\ be\ added\ to\ it...}}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}[2048];}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a3523d061a39327311703b3bcdd8a365e}{PrintLoggingMessage}}(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{formatString}},\ \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{argList}});}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a20828e563047d08b621ddfe906c94233}{StringCchCatW}}(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ L\textcolor{stringliteral}{"{}\ -\/-\/\ "{}});}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ RESULT\_NORETURN\_RESULT(ReportFailure\_CaughtExceptionCommon<FailureType::Exception>(\_\_R\_FN\_CALL\_FULL,\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}},\ ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}),\ SupportedExceptions::Default).status);}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00165\ \ \ \ \ \}}
+\DoxyCodeLine{00166\ \}}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_NT\_RESULTMACROS\_INCLUDED}}
+
+\end{DoxyCode}

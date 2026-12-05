@@ -1,0 +1,575 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja klasy SocialContent.Api.Domain.Entities.Conversation</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html','','class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy SocialContent.Api.Domain.Entities.Conversation</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Rozmowa czatu (v8). Rozmowa 1 na 1 ma DirectKey (para uczestników w stałej kolejności), więc dwóch użytkowników ma najwyżej jedną rozmowę. Grupa jest zawsze w obrębie jednej firmy (CompanyId) i ma nazwę. Uczestnicy to osoby z trzech tabel użytkowników, dlatego identyfikuje je para (UserId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c" title="Rola użytkownika zapisywana w tokenie JWT (claim &quot;role&quot;); wartości odpowiadają nazwom encji z diagram...">UserRole</a>), jak w powiadomieniach.  
+ <a href="#details">Więcej...</a></p>
+<div class="dynheader">
+Diagram współpracy dla SocialContent.Api.Domain.Entities.Conversation:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_domain_8_entities_8_conversation_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="a_social_content_8_api_8_domain_8_entities_8_conversation_coll__map" id="a_social_content_8_api_8_domain_8_entities_8_conversation_coll__map">
+<area shape="rect" title="Rozmowa czatu (v8). Rozmowa 1 na 1 ma DirectKey (para uczestników w stałej kolejności),..." alt="" coords="5,5,174,325"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Statyczne metody publiczne</h2></td></tr>
+<tr class="memitem:a045d5a9073318ba7e005dd1caf1b092c" id="r_a045d5a9073318ba7e005dd1caf1b092c"><td class="memItemLeft">static string&#160;</td><td class="memItemRight"><a class="el" href="#a045d5a9073318ba7e005dd1caf1b092c">KeyFor</a> ((Guid <a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a>, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role) a,(Guid <a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a>, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role) b)</td></tr>
+<tr class="memdesc:a045d5a9073318ba7e005dd1caf1b092c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Klucz pary uczestników niezależny od kolejności.  <br /></td></tr>
+<tr class="memitem:ad19e7655eedc650947239def604134ad" id="r_ad19e7655eedc650947239def604134ad"><td class="memItemLeft">static <a class="el" href="#a49f98632d81cd77f1df3f69cbf4639c9">Conversation</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad19e7655eedc650947239def604134ad">CreateDirect</a> ((Guid <a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a>, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role) a,(Guid <a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a>, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role) b)</td></tr>
+<tr class="memitem:aea895219b9cdc837ffb7586ec1367a6e" id="r_aea895219b9cdc837ffb7586ec1367a6e"><td class="memItemLeft">static <a class="el" href="#a49f98632d81cd77f1df3f69cbf4639c9">Conversation</a>&#160;</td><td class="memItemRight"><a class="el" href="#aea895219b9cdc837ffb7586ec1367a6e">CreateGroup</a> (Guid companyId, string name, IEnumerable&lt;(Guid <a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a>, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role)&gt; members)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Statyczne atrybuty publiczne</h2></td></tr>
+<tr class="memitem:abe71b2aa419dcd9f7fd04ab373a6147e" id="r_abe71b2aa419dcd9f7fd04ab373a6147e"><td class="memItemLeft">const int&#160;</td><td class="memItemRight"><a class="el" href="#abe71b2aa419dcd9f7fd04ab373a6147e">MaxNameLength</a> = 100</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
+Właściwości</h2></td></tr>
+<tr class="memitem:aaab250d6e9058562b88a134bc1eb1fd3" id="r_aaab250d6e9058562b88a134bc1eb1fd3"><td class="memItemLeft">Guid&#160;</td><td class="memItemRight"><a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:abe0eebed76538c0026d7211d9474b900" id="r_abe0eebed76538c0026d7211d9474b900"><td class="memItemLeft"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a071cf1d3ef8cdfb9c174800648027695">ConversationKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#abe0eebed76538c0026d7211d9474b900">Kind</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:a4675d82066aa511d1aa61a43f704d123" id="r_a4675d82066aa511d1aa61a43f704d123"><td class="memItemLeft">string?&#160;</td><td class="memItemRight"><a class="el" href="#a4675d82066aa511d1aa61a43f704d123">Name</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:a17ebc77cca3c90556c0ccc3fcf852f38" id="r_a17ebc77cca3c90556c0ccc3fcf852f38"><td class="memItemLeft">Guid?&#160;</td><td class="memItemRight"><a class="el" href="#a17ebc77cca3c90556c0ccc3fcf852f38">CompanyId</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:ac6006a32fdf81f0c0583624f49e4428c" id="r_ac6006a32fdf81f0c0583624f49e4428c"><td class="memItemLeft">string?&#160;</td><td class="memItemRight"><a class="el" href="#ac6006a32fdf81f0c0583624f49e4428c">DirectKey</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:ac37b21d6f7a6be0120651b2f7cc19fbb" id="r_ac37b21d6f7a6be0120651b2f7cc19fbb"><td class="memItemLeft">DateTime&#160;</td><td class="memItemRight"><a class="el" href="#ac37b21d6f7a6be0120651b2f7cc19fbb">CreatedAt</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:ac5e36b57a36550f22f8265e33161e123" id="r_ac5e36b57a36550f22f8265e33161e123"><td class="memItemLeft">List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html">ConversationParticipant</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac5e36b57a36550f22f8265e33161e123">Participants</a> = new()<code> [get, private set]</code></td></tr>
+<tr class="memitem:a62496725a9ac18fddbfe1e04ab715697" id="r_a62496725a9ac18fddbfe1e04ab715697"><td class="memItemLeft">List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message.html">ChatMessage</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a62496725a9ac18fddbfe1e04ab715697">Messages</a> = new()<code> [get, private set]</code></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Metody prywatne</h2></td></tr>
+<tr class="memitem:a49f98632d81cd77f1df3f69cbf4639c9" id="r_a49f98632d81cd77f1df3f69cbf4639c9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a49f98632d81cd77f1df3f69cbf4639c9">Conversation</a> ()</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Rozmowa czatu (v8). Rozmowa 1 na 1 ma DirectKey (para uczestników w stałej kolejności), więc dwóch użytkowników ma najwyżej jedną rozmowę. Grupa jest zawsze w obrębie jednej firmy (CompanyId) i ma nazwę. Uczestnicy to osoby z trzech tabel użytkowników, dlatego identyfikuje je para (UserId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c" title="Rola użytkownika zapisywana w tokenie JWT (claim &quot;role&quot;); wartości odpowiadają nazwom encji z diagram...">UserRole</a>), jak w powiadomieniach. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Dokumentacja konstruktora i destruktora</h2>
+<a id="a49f98632d81cd77f1df3f69cbf4639c9" name="a49f98632d81cd77f1df3f69cbf4639c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49f98632d81cd77f1df3f69cbf4639c9">&#9670;&#160;</a></span>Conversation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">SocialContent.Api.Domain.Entities.Conversation.Conversation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9_icgraph">
+<area shape="rect" title=" " alt="" coords="534,39,761,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#ad19e7655eedc650947239def604134ad" title=" " alt="" coords="262,5,486,48"/>
+<area shape="poly" title=" " alt="" coords="516,44,487,43,487,38,521,44"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#aea895219b9cdc837ffb7586ec1367a6e" title=" " alt="" coords="262,72,486,115"/>
+<area shape="poly" title=" " alt="" coords="521,75,487,82,486,77,516,76"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="9,5,210,48"/>
+<area shape="poly" title=" " alt="" coords="243,27,210,29,210,24,249,26"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c" title=" " alt="" coords="5,72,214,115"/>
+<area shape="poly" title=" " alt="" coords="243,93,214,96,214,91,249,93"/>
+</map>
+</div>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="ad19e7655eedc650947239def604134ad" name="ad19e7655eedc650947239def604134ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad19e7655eedc650947239def604134ad">&#9670;&#160;</a></span>CreateDirect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a49f98632d81cd77f1df3f69cbf4639c9">Conversation</a> SocialContent.Api.Domain.Entities.Conversation.CreateDirect </td>
+          <td>(</td>
+          <td class="paramtype">(Guid <a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a>, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role)</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">(Guid <a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a>, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role)</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad_cgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad_cgraph">
+<area shape="rect" title=" " alt="" coords="5,80,230,123"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#a49f98632d81cd77f1df3f69cbf4639c9" title=" " alt="" coords="278,5,505,48"/>
+<area shape="poly" title=" " alt="" coords="198,77,298,51,293,54,200,82"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html#ad5e4984ad9d1844d53abc964dbcb55e4" title=" " alt="" coords="285,72,498,131"/>
+<area shape="poly" title=" " alt="" coords="230,99,272,101,267,102,231,104"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#a045d5a9073318ba7e005dd1caf1b092c" title="Klucz pary uczestników niezależny od kolejności." alt="" coords="295,155,488,197"/>
+<area shape="poly" title=" " alt="" coords="199,121,298,149,293,151,198,126"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html#a968e3dd490583a55c486228986134937" title=" " alt="" coords="553,72,765,131"/>
+<area shape="poly" title=" " alt="" coords="498,99,540,101,534,102,498,104"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad_icgraph">
+<area shape="rect" title=" " alt="" coords="254,5,478,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="5,5,206,48"/>
+<area shape="poly" title=" " alt="" coords="236,27,206,29,206,24,241,26"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aea895219b9cdc837ffb7586ec1367a6e" name="aea895219b9cdc837ffb7586ec1367a6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea895219b9cdc837ffb7586ec1367a6e">&#9670;&#160;</a></span>CreateGroup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a49f98632d81cd77f1df3f69cbf4639c9">Conversation</a> SocialContent.Api.Domain.Entities.Conversation.CreateGroup </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IEnumerable&lt;(Guid <a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a>, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role)&gt;</td>          <td class="paramname"><span class="paramname"><em>members</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e_cgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e_cgraph">
+<area shape="rect" title=" " alt="" coords="5,43,230,85"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#a49f98632d81cd77f1df3f69cbf4639c9" title=" " alt="" coords="278,5,505,48"/>
+<area shape="poly" title=" " alt="" coords="230,46,265,44,260,45,231,51"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html#ad5e4984ad9d1844d53abc964dbcb55e4" title=" " alt="" coords="285,72,498,131"/>
+<area shape="poly" title=" " alt="" coords="230,77,272,85,267,85,230,82"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html#a968e3dd490583a55c486228986134937" title=" " alt="" coords="553,72,765,131"/>
+<area shape="poly" title=" " alt="" coords="498,99,540,101,534,101,498,104"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e_icgraph">
+<area shape="rect" title=" " alt="" coords="262,5,486,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c" title=" " alt="" coords="5,5,214,48"/>
+<area shape="poly" title=" " alt="" coords="243,27,214,29,214,24,249,27"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a045d5a9073318ba7e005dd1caf1b092c" name="a045d5a9073318ba7e005dd1caf1b092c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a045d5a9073318ba7e005dd1caf1b092c">&#9670;&#160;</a></span>KeyFor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string SocialContent.Api.Domain.Entities.Conversation.KeyFor </td>
+          <td>(</td>
+          <td class="paramtype">(Guid <a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a>, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role)</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">(Guid <a class="el" href="#aaab250d6e9058562b88a134bc1eb1fd3">Id</a>, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role)</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Klucz pary uczestników niezależny od kolejności. </p>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a045d5a9073318ba7e005dd1caf1b092c_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a045d5a9073318ba7e005dd1caf1b092c_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a045d5a9073318ba7e005dd1caf1b092c_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a045d5a9073318ba7e005dd1caf1b092c_icgraph">
+<area shape="rect" title="Klucz pary uczestników niezależny od kolejności." alt="" coords="526,35,718,77"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#ad19e7655eedc650947239def604134ad" title=" " alt="" coords="254,5,478,48"/>
+<area shape="poly" title=" " alt="" coords="508,43,478,42,478,37,513,43"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="5,35,206,77"/>
+<area shape="poly" title=" " alt="" coords="508,59,478,63,254,63,206,62,206,56,254,57,478,57,513,59"/>
+<area shape="poly" title=" " alt="" coords="236,41,207,47,206,42,241,41"/>
+</map>
+</div>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentacja atrybutów składowych</h2>
+<a id="abe71b2aa419dcd9f7fd04ab373a6147e" name="abe71b2aa419dcd9f7fd04ab373a6147e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe71b2aa419dcd9f7fd04ab373a6147e">&#9670;&#160;</a></span>MaxNameLength</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int SocialContent.Api.Domain.Entities.Conversation.MaxNameLength = 100</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="groupheader">Dokumentacja właściwości</h2>
+<a id="a17ebc77cca3c90556c0ccc3fcf852f38" name="a17ebc77cca3c90556c0ccc3fcf852f38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17ebc77cca3c90556c0ccc3fcf852f38">&#9670;&#160;</a></span>CompanyId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Guid? SocialContent.Api.Domain.Entities.Conversation.CompanyId</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac37b21d6f7a6be0120651b2f7cc19fbb" name="ac37b21d6f7a6be0120651b2f7cc19fbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac37b21d6f7a6be0120651b2f7cc19fbb">&#9670;&#160;</a></span>CreatedAt</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DateTime SocialContent.Api.Domain.Entities.Conversation.CreatedAt</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac6006a32fdf81f0c0583624f49e4428c" name="ac6006a32fdf81f0c0583624f49e4428c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6006a32fdf81f0c0583624f49e4428c">&#9670;&#160;</a></span>DirectKey</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string? SocialContent.Api.Domain.Entities.Conversation.DirectKey</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaab250d6e9058562b88a134bc1eb1fd3" name="aaab250d6e9058562b88a134bc1eb1fd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaab250d6e9058562b88a134bc1eb1fd3">&#9670;&#160;</a></span>Id</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Guid SocialContent.Api.Domain.Entities.Conversation.Id</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abe0eebed76538c0026d7211d9474b900" name="abe0eebed76538c0026d7211d9474b900"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe0eebed76538c0026d7211d9474b900">&#9670;&#160;</a></span>Kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a071cf1d3ef8cdfb9c174800648027695">ConversationKind</a> SocialContent.Api.Domain.Entities.Conversation.Kind</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a62496725a9ac18fddbfe1e04ab715697" name="a62496725a9ac18fddbfe1e04ab715697"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62496725a9ac18fddbfe1e04ab715697">&#9670;&#160;</a></span>Messages</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt;<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message.html">ChatMessage</a>&gt; SocialContent.Api.Domain.Entities.Conversation.Messages = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4675d82066aa511d1aa61a43f704d123" name="a4675d82066aa511d1aa61a43f704d123"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4675d82066aa511d1aa61a43f704d123">&#9670;&#160;</a></span>Name</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string? SocialContent.Api.Domain.Entities.Conversation.Name</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac5e36b57a36550f22f8265e33161e123" name="ac5e36b57a36550f22f8265e33161e123"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5e36b57a36550f22f8265e33161e123">&#9670;&#160;</a></span>Participants</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt;<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html">ConversationParticipant</a>&gt; SocialContent.Api.Domain.Entities.Conversation.Participants = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>backend/SocialContent.Api/Domain/Entities/<a class="el" href="_conversation_8cs.html">Conversation.cs</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_social_content.html">SocialContent</a></li><li class="navelem"><a href="namespace_social_content_1_1_api.html">Api</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_domain.html">Domain</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_domain_1_1_entities.html">Entities</a></li><li class="navelem"><a href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html">Conversation</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

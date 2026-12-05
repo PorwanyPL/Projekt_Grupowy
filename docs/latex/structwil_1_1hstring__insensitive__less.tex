@@ -1,0 +1,71 @@
+\doxysection{Dokumentacja struktury wil::hstring\+\_\+insensitive\+\_\+less}
+\hypertarget{structwil_1_1hstring__insensitive__less}{}\label{structwil_1_1hstring__insensitive__less}\index{wil::hstring\_insensitive\_less@{wil::hstring\_insensitive\_less}}
+
+
+{\ttfamily \+\#include $<$winrt.\+h$>$}
+
+
+
+Diagram współpracy dla wil::hstring\+\_\+insensitive\+\_\+less:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=210pt]{structwil_1_1hstring__insensitive__less__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{structwil_1_1hstring__insensitive__less_af2522f4d97c8bf39631d104027d94515}{is\+\_\+transparent}} = \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename LhsT, typename RhsT$>$ }\\auto \doxymbox{\hyperlink{structwil_1_1hstring__insensitive__less_a923a00fcfc30da5dd9615565b6f2cb08}{operator()}} (const LhsT \&lhs, const RhsT \&rhs) const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}} -\/$>$ decltype(details::\+hstring\+\_\+compare$<$ true, true $>$::\+less(lhs, rhs))
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+A transparent less-\/than comparison function object whose behavior is equivalent to that of \doxylink{structwil_1_1hstring__less}{hstring\+\_\+less} with the one difference that comparisons are case-\/insensitive. That is, the following example will correctly find the inserted value: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{std::map<HString,\ int,\ wil::hstring\_insensitive\_less>\ map;}
+\DoxyCodeLine{}
+\DoxyCodeLine{HString\ key;}
+\DoxyCodeLine{THROW\_IF\_FAILED(key.Set(L\textcolor{stringliteral}{"{}foo"{}}));}
+\DoxyCodeLine{map.emplace(std::move(key),\ 42);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ All\ of\ the\ following\ return\ an\ iterator\ to\ the\ pair\ \{\ L"{}foo"{},\ 42\ \}}}
+\DoxyCodeLine{map.find(L\textcolor{stringliteral}{"{}FOo"{}});}
+\DoxyCodeLine{map.find(HStringReference(L\textcolor{stringliteral}{"{}fOo"{}}));}
+\DoxyCodeLine{map.find(HStringReference(L\textcolor{stringliteral}{"{}fOO"{}}).Get());}
+
+\end{DoxyCode}
+ 
+
+\label{structwil_1_1hstring__insensitive__less_doc-typedef-members}
+\Hypertarget{structwil_1_1hstring__insensitive__less_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{structwil_1_1hstring__insensitive__less_af2522f4d97c8bf39631d104027d94515}\index{wil::hstring\_insensitive\_less@{wil::hstring\_insensitive\_less}!is\_transparent@{is\_transparent}}
+\index{is\_transparent@{is\_transparent}!wil::hstring\_insensitive\_less@{wil::hstring\_insensitive\_less}}
+\doxysubsubsection{\texorpdfstring{is\_transparent}{is\_transparent}}
+{\footnotesize\ttfamily \label{structwil_1_1hstring__insensitive__less_af2522f4d97c8bf39631d104027d94515} 
+using \doxymbox{\hyperlink{structwil_1_1hstring__insensitive__less_af2522f4d97c8bf39631d104027d94515}{wil::\+hstring\+\_\+insensitive\+\_\+less::\+is\+\_\+transparent}} = \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}}
+
+
+
+\label{structwil_1_1hstring__insensitive__less_doc-func-members}
+\Hypertarget{structwil_1_1hstring__insensitive__less_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{structwil_1_1hstring__insensitive__less_a923a00fcfc30da5dd9615565b6f2cb08}\index{wil::hstring\_insensitive\_less@{wil::hstring\_insensitive\_less}!operator()@{operator()}}
+\index{operator()@{operator()}!wil::hstring\_insensitive\_less@{wil::hstring\_insensitive\_less}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{structwil_1_1hstring__insensitive__less_a923a00fcfc30da5dd9615565b6f2cb08} 
+template$<$typename LhsT, typename RhsT$>$ \\
+auto wil::\+hstring\+\_\+insensitive\+\_\+less::\+operator() (\begin{DoxyParamCaption}\item[{const LhsT \&}]{lhs}{, }\item[{const RhsT \&}]{rhs}{}\end{DoxyParamCaption}) const -\/$>$ decltype(details::\+hstring\+\_\+compare$<$ true, true $>$::\+less(lhs, rhs))\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Dokumentacja dla tej struktury została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{winrt_8h}{winrt.\+h}}\end{DoxyCompactItemize}

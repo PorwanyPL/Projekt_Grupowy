@@ -1,0 +1,141 @@
+\doxysection{Dokumentacja szablonu klasy wil::vector\+\_\+range\texorpdfstring{$<$}{<} Vector\+Type, err\+\_\+policy \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1vector__range}{}\label{classwil_1_1vector__range}\index{wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}}
+
+
+{\ttfamily \+\#include $<$winrt.\+h$>$}
+
+
+
+Diagram współpracy dla wil::vector\+\_\+range\texorpdfstring{$<$}{<} Vector\+Type, err\+\_\+policy \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=197pt]{classwil_1_1vector__range__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1vector__range_1_1vector__iterator}{vector\+\_\+iterator}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+typedef details::\+\+Map\+Vector\+Result\+Type$<$ Vector\+Type $>$::\+type \doxymbox{\hyperlink{classwil_1_1vector__range_a12204ca175db85ba4fa2b0504a1fb64f}{TResult}}
+\item 
+typedef details::\+\+Map\+To\+Smart\+Type$<$ \doxymbox{\hyperlink{classwil_1_1vector__range_a12204ca175db85ba4fa2b0504a1fb64f}{TResult}} $>$::\+type \doxymbox{\hyperlink{classwil_1_1vector__range_a6dee7b6bb82f23403b52dde51b9b72a6}{TSmart}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range_a515a85a1f841260377d1285a82c2652e}{vector\+\_\+range}} ()=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range_a03440693d4b929f63833b1a5df0606e9}{vector\+\_\+range}} (\+\_\+\+In\_ Vector\+Type \texorpdfstring{$\ast$}{*}vector)
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range_1_1vector__iterator}{vector\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1vector__range_a54320ba4f2ef32e4763ed1920737735b}{begin}} ()
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range_1_1vector__iterator}{vector\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1vector__range_ad41d687e4efaf7eb02c9d8f254f0b055}{end}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+Vector\+Type \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1vector__range_a3f0024fc7d473100ed0001ad4a31f6df}{m\+\_\+v}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+\subsubsection*{template$<$typename Vector\+Type, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$\newline
+class wil::\+vector\+\_\+range$<$ Vector\+Type, err\+\_\+policy $>$}
+Range base for and STL algorithms support for Win\+RT ABI collection types, IVector$<$\+T$>$, IVector\+View$<$\+T$>$, IIterable$<$\+T$>$ similar to support provided by \texorpdfstring{$<$}{<}collection.\+h\texorpdfstring{$>$}{>} for C++ CX. Three error handling policies are supported. \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} Com\+Ptr$<$\+Collection\+Type$>$ collection = Get\+Collection(); /\+/ can be IVector$<$\+HSTRING$>$, IVector\+View$<$\+HSTRING$>$ or IIterable$<$\+HSTRING$>$
+
+for (auto const\& element : wil::\+get\+\_\+range(collection.\+Get())) /\+/ exceptions for (auto const\& element : \doxylink{namespacewil_affdd64b628d0f5008d69bd84d1e79cbd}{wil::\+get\+\_\+range\+\_\+nothrow}(collection.\+Get(), \&hr)) /\+/ error code for (auto const\& element : \doxylink{namespacewil_a5ad93c8fd24554b8bdc6cc0ebd69bc79}{wil::\+get\+\_\+range\+\_\+failfast}(collection.\+Get())) /\+/ fail fast \{ use element \} \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} Standard algorithm example: \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} Com\+Ptr$<$\+IVector\+View$<$\+Storage\+File\texorpdfstring{$\ast$}{*}$>$$>$ files = Get\+Files(); auto file\+Range = \doxylink{namespacewil_affdd64b628d0f5008d69bd84d1e79cbd}{wil::\+get\+\_\+range\+\_\+nothrow}(files.\+Get()); auto it\+Found = std::\+find\+\_\+if(file\+Range.\+begin(), file\+Range.\+end(), \+[](Com\+Ptr$<$\+IStorage\+File$>$ file) -\/\texorpdfstring{$>$}{>} bool \{ return true; /\+/ first element in range \}); \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} 
+
+\label{classwil_1_1vector__range_doc-typedef-members}
+\Hypertarget{classwil_1_1vector__range_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{classwil_1_1vector__range_a12204ca175db85ba4fa2b0504a1fb64f}\index{wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}!TResult@{TResult}}
+\index{TResult@{TResult}!wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{TResult}{TResult}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range_a12204ca175db85ba4fa2b0504a1fb64f} 
+template$<$typename Vector\+Type, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+typedef details::\+\+Map\+Vector\+Result\+Type$<$Vector\+Type$>$::\+type \doxymbox{\hyperlink{classwil_1_1vector__range}{wil::\+vector\+\_\+range}}$<$ Vector\+Type, err\+\_\+policy $>$::\+\+TResult}
+
+\Hypertarget{classwil_1_1vector__range_a6dee7b6bb82f23403b52dde51b9b72a6}\index{wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}!TSmart@{TSmart}}
+\index{TSmart@{TSmart}!wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{TSmart}{TSmart}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range_a6dee7b6bb82f23403b52dde51b9b72a6} 
+template$<$typename Vector\+Type, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+typedef details::\+\+Map\+To\+Smart\+Type$<$\doxymbox{\hyperlink{classwil_1_1vector__range_a12204ca175db85ba4fa2b0504a1fb64f}{TResult}}$>$::\+type \doxymbox{\hyperlink{classwil_1_1vector__range}{wil::\+vector\+\_\+range}}$<$ Vector\+Type, err\+\_\+policy $>$::\+\+TSmart}
+
+
+
+\label{classwil_1_1vector__range_doc-constructors}
+\Hypertarget{classwil_1_1vector__range_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1vector__range_a515a85a1f841260377d1285a82c2652e}\index{wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}!vector\_range@{vector\_range}}
+\index{vector\_range@{vector\_range}!wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{vector\_range()}{vector\_range()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range_a515a85a1f841260377d1285a82c2652e} 
+template$<$typename Vector\+Type, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range}{wil::\+vector\+\_\+range}}$<$ Vector\+Type, err\+\_\+policy $>$::\+vector\+\_\+range (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classwil_1_1vector__range_a03440693d4b929f63833b1a5df0606e9}\index{wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}!vector\_range@{vector\_range}}
+\index{vector\_range@{vector\_range}!wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{vector\_range()}{vector\_range()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range_a03440693d4b929f63833b1a5df0606e9} 
+template$<$typename Vector\+Type, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range}{wil::\+vector\+\_\+range}}$<$ Vector\+Type, err\+\_\+policy $>$::\+vector\+\_\+range (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ Vector\+Type \texorpdfstring{$\ast$}{*}}]{vector}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+\label{classwil_1_1vector__range_doc-func-members}
+\Hypertarget{classwil_1_1vector__range_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1vector__range_a54320ba4f2ef32e4763ed1920737735b}\index{wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}!begin@{begin}}
+\index{begin@{begin}!wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range_a54320ba4f2ef32e4763ed1920737735b} 
+template$<$typename Vector\+Type, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range_1_1vector__iterator}{vector\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1vector__range}{wil::\+vector\+\_\+range}}$<$ Vector\+Type, err\+\_\+policy $>$::\+begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=324pt]{classwil_1_1vector__range_a54320ba4f2ef32e4763ed1920737735b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1vector__range_ad41d687e4efaf7eb02c9d8f254f0b055}\index{wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}!end@{end}}
+\index{end@{end}!wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range_ad41d687e4efaf7eb02c9d8f254f0b055} 
+template$<$typename Vector\+Type, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range_1_1vector__iterator}{vector\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1vector__range}{wil::\+vector\+\_\+range}}$<$ Vector\+Type, err\+\_\+policy $>$::\+end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=339pt]{classwil_1_1vector__range_ad41d687e4efaf7eb02c9d8f254f0b055_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1vector__range_doc-variable-members}
+\Hypertarget{classwil_1_1vector__range_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1vector__range_a3f0024fc7d473100ed0001ad4a31f6df}\index{wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}!m\_v@{m\_v}}
+\index{m\_v@{m\_v}!wil::vector\_range$<$ VectorType, err\_policy $>$@{wil::vector\_range$<$ VectorType, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{m\_v}{m\_v}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range_a3f0024fc7d473100ed0001ad4a31f6df} 
+template$<$typename Vector\+Type, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+Vector\+Type\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1vector__range}{wil::\+vector\+\_\+range}}$<$ Vector\+Type, err\+\_\+policy $>$::\+m\+\_\+v\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{winrt_8h}{winrt.\+h}}\end{DoxyCompactItemize}

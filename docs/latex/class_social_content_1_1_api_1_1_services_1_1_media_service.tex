@@ -30,6 +30,8 @@ async Task$<$(string Path, string Content\+Type)$>$ \doxymbox{\hyperlink{class_s
 \doxysubsubsection*{Metody prywatne}
 \begin{DoxyCompactItemize}
 \item 
+async Task$<$ Guid $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_media_service_a30e22f80ef50aecc5a34348b43d54b74}{Company\+Id\+Of\+Client\+File}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, string storage\+Key, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Klient widzi tylko pliki z postów swoich kont; pliki leżą w magazynie firmy zarządzającej kontem. \end{DoxyCompactList}\item 
 async Task$<$ Guid $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_media_service_afb67d27400ac02c3cdd9a847280293a2}{Company\+Id\+Of}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Cancellation\+Token ct)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Statyczne metody prywatne}
@@ -48,12 +50,36 @@ static string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_media_service_afb67d27400ac02c3cdd9a847280293a2} 
 async Task$<$ Guid $>$ Social\+Content.\+Api.\+Services.\+Media\+Service.\+Company\+Id\+Of (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
 
+Oto graf wywołań dla tej funkcji:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_media_service_afb67d27400ac02c3cdd9a847280293a2_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_media_service_afb67d27400ac02c3cdd9a847280293a2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_media_service_a30e22f80ef50aecc5a34348b43d54b74}\index{SocialContent.Api.Services.MediaService@{SocialContent.Api.Services.MediaService}!CompanyIdOfClientFile@{CompanyIdOfClientFile}}
+\index{CompanyIdOfClientFile@{CompanyIdOfClientFile}!SocialContent.Api.Services.MediaService@{SocialContent.Api.Services.MediaService}}
+\doxysubsubsection{\texorpdfstring{CompanyIdOfClientFile()}{CompanyIdOfClientFile()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_media_service_a30e22f80ef50aecc5a34348b43d54b74} 
+async Task$<$ Guid $>$ Social\+Content.\+Api.\+Services.\+Media\+Service.\+Company\+Id\+Of\+Client\+File (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{string}]{storage\+Key}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Klient widzi tylko pliki z postów swoich kont; pliki leżą w magazynie firmy zarządzającej kontem. 
+
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_media_service_afb67d27400ac02c3cdd9a847280293a2_cgraph}
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_media_service_a30e22f80ef50aecc5a34348b43d54b74_cgraph}
 \end{center}
 \end{figure}
 Oto graf wywoływań tej funkcji:
@@ -61,7 +87,7 @@ Oto graf wywoływań tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_media_service_afb67d27400ac02c3cdd9a847280293a2_icgraph}
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_media_service_a30e22f80ef50aecc5a34348b43d54b74_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{class_social_content_1_1_api_1_1_services_1_1_media_service_a732e84a60f03133e9321794deadbc0e0}\index{SocialContent.Api.Services.MediaService@{SocialContent.Api.Services.MediaService}!ContentTypeOf@{ContentTypeOf}}
@@ -70,8 +96,7 @@ Oto graf wywoływań tej funkcji:
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_media_service_a732e84a60f03133e9321794deadbc0e0} 
 string Social\+Content.\+Api.\+Services.\+Media\+Service.\+Content\+Type\+Of (\begin{DoxyParamCaption}\item[{string}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [private]}}
 
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -110,8 +135,7 @@ async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aa0
 
 Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_media_service_aad6fd198d6d56b6c03de5b5d95dbcb1b}{Social\+Content.\+Api.\+Services.\+IMedia\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

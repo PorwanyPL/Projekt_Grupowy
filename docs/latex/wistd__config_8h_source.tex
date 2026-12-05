@@ -1,0 +1,575 @@
+\doxysection{wistd\+\_\+config.\+h}
+\hypertarget{wistd__config_8h_source}{}\label{wistd__config_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/wistd\_config.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/wistd\_config.h}}
+\doxymbox{\hyperlink{wistd__config_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ -\/*-\/\ C++\ -\/*-\/}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//===-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ \_\_config\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/===//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ The\ LLVM\ Compiler\ Infrastructure}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ This\ file\ is\ dual\ licensed\ under\ the\ MIT\ and\ the\ University\ of\ Illinois\ Open}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Source\ Licenses.\ See\ LICENSE.TXT\ for\ details.}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//===-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/===//}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ STL\ common\ functionality}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ Some\ aspects\ of\ STL\ are\ core\ language\ concepts\ that\ should\ be\ used\ from\ all\ C++\ code,\ regardless}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ of\ whether\ exceptions\ are\ enabled\ in\ the\ component.\ \ Common\ library\ code\ that\ expects\ to\ be\ used}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ from\ exception-\/free\ components\ want\ these\ concepts,\ but\ including\ STL\ headers\ directly\ introduces}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ friction\ as\ it\ requires\ components\ not\ using\ STL\ to\ declare\ their\ STL\ version.\ \ Doing\ so\ creates}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ ambiguity\ around\ whether\ STL\ use\ is\ safe\ in\ a\ particular\ component\ and\ implicitly\ brings\ in}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ a\ long\ list\ of\ headers\ (including\ <new>)\ which\ can\ create\ further\ ambiguity\ around\ throwing\ new}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ support\ (some\ routines\ pulled\ in\ may\ expect\ it).\ \ Secondarily,\ pulling\ in\ these\ headers\ also\ has}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ the\ potential\ to\ create\ naming\ conflicts\ or\ other\ implied\ dependencies.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ To\ promote\ the\ use\ of\ these\ core\ language\ concepts\ outside\ of\ STL-\/based\ binaries,\ this\ file\ is}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ selectively\ pulling\ those\ concepts\ *directly*\ from\ corresponding\ STL\ headers.\ \ The\ corresponding}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ "{}std::"{}\ namespace\ STL\ functions\ and\ types\ should\ be\ preferred\ over\ these\ in\ code\ that\ is\ bound\ to}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ STL.\ \ The\ implementation\ and\ naming\ of\ all\ functions\ are\ taken\ directly\ from\ STL,\ instead\ using}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ "{}wistd"{}\ (Windows\ Implementation\ std)\ as\ the\ namespace.}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ Routines\ in\ this\ namespace\ should\ always\ be\ considered\ a\ reflection\ of\ the\ *current*\ STL\ implementation}}
+\DoxyCodeLine{00029\ \textcolor{comment}{//\ of\ those\ routines.\ \ Updates\ from\ STL\ should\ be\ taken,\ but\ no\ "{}bugs"{}\ should\ be\ fixed\ here.}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ New,\ exception-\/based\ code\ should\ not\ use\ this\ namespace,\ but\ instead\ should\ prefer\ the\ std::\ implementation.}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ Only\ code\ that\ is\ not\ exception-\/based\ and\ libraries\ that\ expect\ to\ be\ utilized\ across\ both\ exception}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ and\ non-\/exception\ based\ code\ should\ utilize\ this\ functionality.}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ This\ header\ mimics\ libc++'s\ '\_\_config'\ header\ to\ the\ extent\ necessary\ to\ get\ the\ wistd::*\ definitions\ compiling.\ Note}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ that\ this\ has\ a\ few\ key\ differences\ since\ libc++'s\ MSVC\ compatability\ is\ currently\ not\ functional\ and\ a\ bit\ behind}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#ifndef\ \_WISTD\_CONFIG\_H\_}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ \_WISTD\_CONFIG\_H\_}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ DO\ NOT\ add\ *any*\ additional\ includes\ to\ this\ file\ -\/-\/\ there\ should\ be\ no\ dependencies\ from\ its\ usage}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#include\ <cstddef>}\ \textcolor{comment}{//\ For\ size\_t\ and\ other\ necessary\ types}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#if\ defined(\_MSC\_VER)\ \&\&\ !defined(\_\_clang\_\_)}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#\ \ if\ !defined(\_\_WI\_LIBCPP\_HAS\_NO\_PRAGMA\_SYSTEM\_HEADER)}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_HAS\_NO\_PRAGMA\_SYSTEM\_HEADER}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#ifndef\ \_\_WI\_LIBCPP\_HAS\_NO\_PRAGMA\_SYSTEM\_HEADER}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#pragma\ GCC\ system\_header}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#ifdef\ \_\_GNUC\_\_}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_GNUC\_VER\ (\_\_GNUC\_\_\ *\ 100\ +\ \_\_GNUC\_MINOR\_\_)}}
+\DoxyCodeLine{00057\ \textcolor{comment}{//\ The\ \_\_WI\_GNUC\_VER\_NEW\ macro\ better\ represents\ the\ new\ GCC\ versioning\ scheme}}
+\DoxyCodeLine{00058\ \textcolor{comment}{//\ introduced\ in\ GCC\ 5.0.}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_GNUC\_VER\_NEW\ (\_\_WI\_GNUC\_VER\ *\ 10\ +\ \_\_GNUC\_PATCHLEVEL\_\_)}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_GNUC\_VER\ 0}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_GNUC\_VER\_NEW\ 0}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{comment}{//\ \_MSVC\_LANG\ is\ the\ more\ accurate\ way\ to\ get\ the\ C++\ version\ in\ MSVC}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#if\ defined(\_MSVC\_LANG)\ \&\&\ (\_MSVC\_LANG\ >\ \_\_cplusplus)}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ \_\_WI\_CPLUSPLUS\ \_MSVC\_LANG}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ \_\_WI\_CPLUSPLUS\ \_\_cplusplus}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#ifndef\ \_\_WI\_LIBCPP\_STD\_VER}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#\ \ if\ \ \_\_WI\_CPLUSPLUS\ <=\ 201103L}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_STD\_VER\ 11}}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#\ \ elif\ \_\_WI\_CPLUSPLUS\ <=\ 201402L}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_STD\_VER\ 14}}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#\ \ elif\ \_\_WI\_CPLUSPLUS\ <=\ 201703L}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_STD\_VER\ 17}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_STD\_VER\ 18\ \ }\textcolor{comment}{//\ current\ year,\ or\ date\ of\ c++2a\ ratification}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \_\_WI\_LIBCPP\_STD\_VER}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#if\ \_\_WI\_CPLUSPLUS\ <\ 201103L}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_CXX03\_LANG}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#if\ defined(\_\_ELF\_\_)}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_OBJECT\_FORMAT\_ELF\ \ \ 1}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#elif\ defined(\_\_MACH\_\_)}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_OBJECT\_FORMAT\_MACHO\ 1}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#elif\ defined(\_WIN32)}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_OBJECT\_FORMAT\_COFF\ \ 1}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#elif\ defined(\_\_wasm\_\_)}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_OBJECT\_FORMAT\_WASM\ \ 1}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#\ \ error\ Unknown\ object\ file\ format}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#if\ defined(\_\_clang\_\_)}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_COMPILER\_CLANG}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#elif\ defined(\_\_GNUC\_\_)}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_COMPILER\_GCC}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#elif\ defined(\_MSC\_VER)}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_COMPILER\_MSVC}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#elif\ defined(\_\_IBMCPP\_\_)}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_COMPILER\_IBM}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#if\ defined(\_\_WI\_LIBCPP\_COMPILER\_MSVC)}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ \_\_WI\_PUSH\_WARNINGS\ \ \_\_pragma(warning(push))}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ \_\_WI\_POP\_WARNINGS\ \ \ \_\_pragma(warning(pop))}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#elif\ defined(\_\_WI\_LIBCPP\_COMPILER\_CLANG)}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ \_\_WI\_PUSH\_WARNINGS\ \ \_\_pragma(clang\ diagnostic\ push)}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ \_\_WI\_POP\_WARNINGS\ \ \ \_\_pragma(clang\ diagnostic\ pop)}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ \_\_WI\_PUSH\_WARNINGS}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ \_\_WI\_POP\_WARNINGS}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#ifdef\ \_\_WI\_LIBCPP\_COMPILER\_MSVC}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ \_\_WI\_MSVC\_DISABLE\_WARNING(id)\ \ \ \_\_pragma(warning(disable:\ id))}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#define\ \_\_WI\_MSVC\_DISABLE\_WARNING(id)}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#ifdef\ \_\_WI\_LIBCPP\_COMPILER\_CLANG}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ \_\_WI\_CLANG\_DISABLE\_WARNING(warning)\ \_\_pragma(clang\ diagnostic\ ignored\ \#warning)}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ \_\_WI\_CLANG\_DISABLE\_WARNING(warning)}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{comment}{//\ NOTE:\ MSVC,\ which\ is\ what\ we\ primarily\ target,\ is\ severly\ underrepresented\ in\ libc++\ and\ checks\ such\ as}}
+\DoxyCodeLine{00134\ \textcolor{comment}{//\ \_\_has\_feature(...)\ are\ always\ false\ for\ MSVC,\ even\ when\ the\ feature\ being\ tested\ \_is\_\ present\ in\ MSVC.\ Therefore,\ we}}
+\DoxyCodeLine{00135\ \textcolor{comment}{//\ instead\ modify\ all\ checks\ to\ be\ \_\_WI\_HAS\_FEATURE\_IS\_UNION,\ etc.,\ which\ provides\ the\ correct\ value\ for\ MSVC\ and\ falls}}
+\DoxyCodeLine{00136\ \textcolor{comment}{//\ back\ to\ the\ \_\_has\_feature(...),\ etc.\ value\ otherwise.\ We\ intentionally\ leave\ '\_\_has\_feature',\ etc.\ undefined\ for\ MSVC}}
+\DoxyCodeLine{00137\ \textcolor{comment}{//\ so\ that\ we\ don't\ accidentally\ use\ the\ incorrect\ behavior}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#ifndef\ \_\_WI\_LIBCPP\_COMPILER\_MSVC}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#ifndef\ \_\_has\_feature}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ \_\_has\_feature(\_\_x)\ 0}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \textcolor{comment}{//\ '\_\_is\_identifier'\ returns\ '0'\ if\ '\_\_x'\ is\ a\ reserved\ identifier\ provided\ by}}
+\DoxyCodeLine{00145\ \textcolor{comment}{//\ the\ compiler\ and\ '1'\ otherwise.}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#ifndef\ \_\_is\_identifier}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ \_\_is\_identifier(\_\_x)\ 1}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#ifndef\ \_\_has\_cpp\_attribute}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#define\ \_\_has\_cpp\_attribute(\_\_x)\ 0}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#ifndef\ \_\_has\_attribute}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ \_\_has\_attribute(\_\_x)\ 0}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#ifndef\ \_\_has\_builtin}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#define\ \_\_has\_builtin(\_\_x)\ 0}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#if\ \_\_has\_feature(cxx\_alignas)}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_ALIGNAS\_TYPE(x)\ alignas(x)}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_ALIGNAS(x)\ alignas(x)}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_ALIGNAS\_TYPE(x)\ \_\_attribute\_\_((\_\_aligned\_\_(\_\_alignof(x))))}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_ALIGNAS(x)\ \_\_attribute\_\_((\_\_aligned\_\_(x)))}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#if\ \_\_has\_feature(cxx\_explicit\_conversions)\ ||\ defined(\_\_IBMCPP\_\_)\ ||\ \(\backslash\)}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\ \ \ \ (!defined(\_\_WI\_LIBCPP\_CXX03\_LANG)\ \&\&\ defined(\_\_GNUC\_\_))\ }\textcolor{comment}{//\ All\ supported\ GCC\ versions}}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_EXPLICIT\ explicit}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_EXPLICIT}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#if\ \_\_has\_feature(cxx\_attributes)}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_NORETURN\ [[noreturn]]}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_NORETURN\ \_\_attribute\_\_\ ((noreturn))}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_SUPPRESS\_NONINIT\_ANALYSIS}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_SUPPRESS\_NOEXCEPT\_ANALYSIS}}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \textcolor{comment}{//\ The\ \_\_WI\_LIBCPP\_NODISCARD\_ATTRIBUTE\ should\ only\ be\ used\ to\ define\ other}}
+\DoxyCodeLine{00187\ \textcolor{comment}{//\ NODISCARD\ macros\ to\ the\ correct\ attribute.}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#if\ \_\_has\_cpp\_attribute(nodiscard)}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_NODISCARD\_ATTRIBUTE\ [[nodiscard]]}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#elif\ defined(\_\_WI\_LIBCPP\_COMPILER\_CLANG)\ \&\&\ !defined(\_\_WI\_LIBCPP\_CXX03\_LANG)}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_NODISCARD\_ATTRIBUTE\ [[clang::warn\_unused\_result]]}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00193\ \textcolor{comment}{//\ We\ can't\ use\ GCC's\ [[gnu::warn\_unused\_result]]\ and}}
+\DoxyCodeLine{00194\ \textcolor{comment}{//\ \_\_attribute\_\_((warn\_unused\_result)),\ because\ GCC\ does\ not\ silence\ them\ via}}
+\DoxyCodeLine{00195\ \textcolor{comment}{//\ (void)\ cast.}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_NODISCARD\_ATTRIBUTE}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_UNION\ \_\_has\_feature(is\_union)}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_CLASS\ \_\_has\_feature(is\_class)}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_ENUM\ \_\_has\_feature(is\_enum)}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_CONVERTIBLE\_TO\ \_\_has\_feature(is\_convertible\_to)}}
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_EMPTY\ \_\_has\_feature(is\_empty)}}
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_POLYMORPHIC\ \_\_has\_feature(is\_polymorphic)}}
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_VIRTUAL\_DESTRUCTOR\ \_\_has\_feature(has\_virtual\_destructor)}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_REFERENCE\_QUALIFIED\_FUNCTIONS\ \_\_has\_feature(cxx\_reference\_qualified\_functions)}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_CONSTRUCTIBLE\ \_\_has\_feature(is\_constructible)}}
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_TRIVIALLY\_CONSTRUCTIBLE\ \_\_has\_feature(is\_trivially\_constructible)}}
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_TRIVIALLY\_ASSIGNABLE\ \_\_has\_feature(is\_trivially\_assignable)}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_TRIVIAL\_DESTRUCTOR\ \_\_has\_feature(has\_trivial\_destructor)}}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_NOEXCEPT\ \_\_has\_feature(cxx\_noexcept)}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_POD\ \_\_has\_feature(is\_pod)}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_STANDARD\_LAYOUT\ \_\_has\_feature(is\_standard\_layout)}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_TRIVIALLY\_COPYABLE\ \_\_has\_feature(is\_trivially\_copyable)}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_TRIVIAL\ \_\_has\_feature(is\_trivial)}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_TRIVIAL\_CONSTRUCTOR\ \_\_has\_feature(has\_trivial\_constructor)\ ||\ (\_\_WI\_GNUC\_VER\ >=\ 403)}}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_NOTHROW\_CONSTRUCTOR\ \_\_has\_feature(has\_nothrow\_constructor)\ ||\ (\_\_WI\_GNUC\_VER\ >=\ 403)}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_NOTHROW\_COPY\ \_\_has\_feature(has\_nothrow\_copy)\ ||\ (\_\_WI\_GNUC\_VER\ >=\ 403)}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_NOTHROW\_ASSIGN\ \_\_has\_feature(has\_nothrow\_assign)\ ||\ (\_\_WI\_GNUC\_VER\ >=\ 403)}}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\#if\ !(\_\_has\_feature(cxx\_noexcept))}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_NOEXCEPT}}
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#if\ !\_\_is\_identifier(\_\_has\_unique\_object\_representations)\ ||\ \_\_WI\_GNUC\_VER\ >=\ 700}}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_UNIQUE\_OBJECT\_REPRESENTATIONS}}
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#if\ !(\_\_has\_feature(cxx\_variadic\_templates))}}
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_VARIADICS}}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\#if\ \_\_has\_feature(is\_literal)\ ||\ \_\_WI\_GNUC\_VER\ >=\ 407}}
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_IS\_LITERAL(T)\ \_\_is\_literal(T)}}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#if\ \_\_has\_feature(underlying\_type)\ ||\ \_\_WI\_GNUC\_VER\ >=\ 407}}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_UNDERLYING\_TYPE(T)\ \_\_underlying\_type(T)}}
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\#if\ \_\_has\_feature(is\_final)\ ||\ \_\_WI\_GNUC\_VER\ >=\ 407}}
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_IS\_FINAL}}
+\DoxyCodeLine{00243\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#if\ \_\_has\_feature(is\_base\_of)\ ||\ defined(\_\_GNUC\_\_)\ \&\&\ \_\_WI\_GNUC\_VER\ >=\ 403}}
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_IS\_BASE\_OF}}
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\#if\ \_\_is\_identifier(\_\_is\_aggregate)\ \&\&\ (\_\_WI\_GNUC\_VER\_NEW\ <\ 7001)}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_IS\_AGGREGATE}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\#if\ !(\_\_has\_feature(cxx\_rtti))\ \&\&\ !defined(\_\_WI\_LIBCPP\_NO\_RTTI)}}
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_NO\_RTTI}}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#if\ !(\_\_has\_feature(cxx\_variable\_templates))}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_VARIABLE\_TEMPLATES}}
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00261\ \textcolor{preprocessor}{\#if\ !(\_\_has\_feature(cxx\_relaxed\_constexpr))}}
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_CXX14\_CONSTEXPR}}
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\#if\ !\_\_has\_builtin(\_\_builtin\_addressof)\ \&\&\ \_GNUC\_VER\ <\ 700}}
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_BUILTIN\_ADDRESSOF}}
+\DoxyCodeLine{00267\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\#if\ \_\_has\_attribute(\_\_no\_sanitize\_\_)\ \&\&\ !defined(\_\_WI\_LIBCPP\_COMPILER\_GCC)}}
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_NO\_CFI\ \_\_attribute\_\_((\_\_no\_sanitize\_\_("{}cfi"{})))}}
+\DoxyCodeLine{00271\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_NO\_CFI}}
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_ALWAYS\_INLINE\ \_\_attribute\_\_\ ((\_\_always\_inline\_\_))}}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\#if\ \_\_has\_attribute(internal\_linkage)}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_INTERNAL\_LINKAGE\ \_\_attribute\_\_\ ((internal\_linkage))}}
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_INTERNAL\_LINKAGE\ \_\_WI\_LIBCPP\_ALWAYS\_INLINE}}
+\DoxyCodeLine{00281\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \textcolor{comment}{//\ NOTE:\ Much\ of\ the\ following\ assumes\ a\ decently\ recent\ version\ of\ MSVC.\ Past\ versions\ can\ be\ supported,\ but\ will\ need}}
+\DoxyCodeLine{00286\ \textcolor{comment}{//\ \ \ \ \ \ \ to\ be\ updated\ to\ contain\ the\ proper\ \_MSC\_VER\ check}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#define\ \_\_WI\_ALIGNAS\_TYPE(x)\ alignas(x)}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#define\ \_\_WI\_ALIGNAS(x)\ alignas(x)}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#define\ \_\_alignof\_\_\ \_\_alignof}}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_EXPLICIT\ explicit}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_NORETURN\ [[noreturn]]}}
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_SUPPRESS\_NONINIT\_ANALYSIS\ \_\_pragma(warning(suppress:26495))}}
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_SUPPRESS\_NOEXCEPT\_ANALYSIS\ \_\_pragma(warning(suppress:26439))}}
+\DoxyCodeLine{00295\ }
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#if\ \_\_WI\_LIBCPP\_STD\_VER\ >\ 14}}
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_NODISCARD\_ATTRIBUTE\ [[nodiscard]]}}
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00300\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_NODISCARD\_ATTRIBUTE\ \_Check\_return\_}}
+\DoxyCodeLine{00301\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00302\ }
+\DoxyCodeLine{00303\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_UNION\ 1}}
+\DoxyCodeLine{00304\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_CLASS\ 1}}
+\DoxyCodeLine{00305\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_ENUM\ 1}}
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_CONVERTIBLE\_TO\ 1}}
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_EMPTY\ 1}}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_POLYMORPHIC\ 1}}
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_VIRTUAL\_DESTRUCTOR\ 1}}
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_UNIQUE\_OBJECT\_REPRESENTATIONS\ 1}}
+\DoxyCodeLine{00311\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_REFERENCE\_QUALIFIED\_FUNCTIONS\ 1}}
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_CONSTRUCTIBLE\ 1}}
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_TRIVIALLY\_CONSTRUCTIBLE\ 1}}
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_TRIVIALLY\_ASSIGNABLE\ 1}}
+\DoxyCodeLine{00315\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_TRIVIAL\_DESTRUCTOR\ 1}}
+\DoxyCodeLine{00316\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_NOEXCEPT\ 1}}
+\DoxyCodeLine{00317\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_POD\ 1}}
+\DoxyCodeLine{00318\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_STANDARD\_LAYOUT\ 1}}
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_TRIVIALLY\_COPYABLE\ 1}}
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_TRIVIAL\ 1}}
+\DoxyCodeLine{00321\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_TRIVIAL\_CONSTRUCTOR\ 1}}
+\DoxyCodeLine{00322\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_NOTHROW\_CONSTRUCTOR\ 1}}
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_NOTHROW\_COPY\ 1}}
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_HAS\_NOTHROW\_ASSIGN\ 1}}
+\DoxyCodeLine{00325\ \textcolor{preprocessor}{\#define\ \_\_WI\_HAS\_FEATURE\_IS\_DESTRUCTIBLE\ 1}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00327\ \textcolor{preprocessor}{\#if\ !defined(\_CPPRTTI)\ \&\&\ !defined(\_\_WI\_LIBCPP\_NO\_RTTI)}}
+\DoxyCodeLine{00328\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_NO\_RTTI}}
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_IS\_LITERAL(T)\ \_\_is\_literal\_type(T)}}
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_UNDERLYING\_TYPE(T)\ \_\_underlying\_type(T)}}
+\DoxyCodeLine{00333\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_IS\_FINAL}}
+\DoxyCodeLine{00334\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_IS\_BASE\_OF}}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \textcolor{preprocessor}{\#if\ \_\_WI\_LIBCPP\_STD\_VER\ <\ 14}}
+\DoxyCodeLine{00337\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_VARIABLE\_TEMPLATES}}
+\DoxyCodeLine{00338\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00339\ }
+\DoxyCodeLine{00340\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_BUILTIN\_ADDRESSOF}}
+\DoxyCodeLine{00341\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_NO\_CFI}}
+\DoxyCodeLine{00342\ }
+\DoxyCodeLine{00343\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_ALWAYS\_INLINE\ \_\_forceinline}}
+\DoxyCodeLine{00344\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_INTERNAL\_LINKAGE}}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00346\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00348\ \textcolor{preprocessor}{\#ifndef\ \_WIN32}}
+\DoxyCodeLine{00349\ }
+\DoxyCodeLine{00350\ \textcolor{preprocessor}{\#ifdef\ \_\_LITTLE\_ENDIAN\_\_}}
+\DoxyCodeLine{00351\ \textcolor{preprocessor}{\#\ \ if\ \_\_LITTLE\_ENDIAN\_\_}}
+\DoxyCodeLine{00352\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_LITTLE\_ENDIAN}}
+\DoxyCodeLine{00353\ \textcolor{preprocessor}{\#\ \ endif\ \ }\textcolor{comment}{//\ \_\_LITTLE\_ENDIAN\_\_}}
+\DoxyCodeLine{00354\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \_\_LITTLE\_ENDIAN\_\_}}
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\#ifdef\ \_\_BIG\_ENDIAN\_\_}}
+\DoxyCodeLine{00357\ \textcolor{preprocessor}{\#\ \ if\ \_\_BIG\_ENDIAN\_\_}}
+\DoxyCodeLine{00358\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_BIG\_ENDIAN}}
+\DoxyCodeLine{00359\ \textcolor{preprocessor}{\#\ \ endif\ \ }\textcolor{comment}{//\ \_\_BIG\_ENDIAN\_\_}}
+\DoxyCodeLine{00360\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \_\_BIG\_ENDIAN\_\_}}
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00362\ \textcolor{preprocessor}{\#ifdef\ \_\_BYTE\_ORDER\_\_}}
+\DoxyCodeLine{00363\ \textcolor{preprocessor}{\#\ \ if\ \_\_BYTE\_ORDER\_\_\ ==\ \_\_ORDER\_LITTLE\_ENDIAN\_\_}}
+\DoxyCodeLine{00364\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_LITTLE\_ENDIAN}}
+\DoxyCodeLine{00365\ \textcolor{preprocessor}{\#\ \ elif\ \_\_BYTE\_ORDER\_\_\ ==\ \_\_ORDER\_BIG\_ENDIAN\_\_}}
+\DoxyCodeLine{00366\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_BIG\_ENDIAN}}
+\DoxyCodeLine{00367\ \textcolor{preprocessor}{\#\ \ endif\ }\textcolor{comment}{//\ \_\_BYTE\_ORDER\_\_\ ==\ \_\_ORDER\_BIG\_ENDIAN\_\_}}
+\DoxyCodeLine{00368\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_BYTE\_ORDER\_\_}}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \textcolor{preprocessor}{\#if\ !defined(\_\_WI\_LIBCPP\_LITTLE\_ENDIAN)\ \&\&\ !defined(\_\_WI\_LIBCPP\_BIG\_ENDIAN)}}
+\DoxyCodeLine{00371\ \textcolor{preprocessor}{\#\ \ include\ <endian.h>}}
+\DoxyCodeLine{00372\ \textcolor{preprocessor}{\#\ \ if\ \_\_BYTE\_ORDER\ ==\ \_\_LITTLE\_ENDIAN}}
+\DoxyCodeLine{00373\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_LITTLE\_ENDIAN}}
+\DoxyCodeLine{00374\ \textcolor{preprocessor}{\#\ \ elif\ \_\_BYTE\_ORDER\ ==\ \_\_BIG\_ENDIAN}}
+\DoxyCodeLine{00375\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_BIG\_ENDIAN}}
+\DoxyCodeLine{00376\ \textcolor{preprocessor}{\#\ \ else\ \ }\textcolor{comment}{//\ \_\_BYTE\_ORDER\ ==\ \_\_BIG\_ENDIAN}}
+\DoxyCodeLine{00377\ \textcolor{preprocessor}{\#\ \ \ \ error\ unable\ to\ determine\ endian}}
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00379\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ !defined(\_\_WI\_LIBCPP\_LITTLE\_ENDIAN)\ \&\&\ !defined(\_\_WI\_LIBCPP\_BIG\_ENDIAN)}}
+\DoxyCodeLine{00380\ }
+\DoxyCodeLine{00381\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ \_WIN32}}
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00383\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_LITTLE\_ENDIAN}}
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00385\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_WIN32}}
+\DoxyCodeLine{00386\ }
+\DoxyCodeLine{00387\ \textcolor{preprocessor}{\#ifdef\ \_\_WI\_LIBCPP\_HAS\_NO\_CONSTEXPR}}
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_CONSTEXPR}}
+\DoxyCodeLine{00389\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00390\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_CONSTEXPR\ constexpr}}
+\DoxyCodeLine{00391\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\#if\ \_\_WI\_LIBCPP\_STD\_VER\ >\ 11\ \&\&\ !defined(\_\_WI\_LIBCPP\_HAS\_NO\_CXX14\_CONSTEXPR)}}
+\DoxyCodeLine{00394\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11\ constexpr}}
+\DoxyCodeLine{00395\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00396\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}}
+\DoxyCodeLine{00397\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ \textcolor{preprocessor}{\#if\ \_\_WI\_LIBCPP\_STD\_VER\ >\ 14\ \&\&\ !defined(\_\_WI\_LIBCPP\_HAS\_NO\_CXX14\_CONSTEXPR)}}
+\DoxyCodeLine{00400\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX14\ constexpr}}
+\DoxyCodeLine{00401\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00402\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX14}}
+\DoxyCodeLine{00403\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00405\ \textcolor{preprocessor}{\#if\ \_\_WI\_LIBCPP\_STD\_VER\ >\ 17\ \&\&\ !defined(\_\_WI\_LIBCPP\_HAS\_NO\_CXX14\_CONSTEXPR)}}
+\DoxyCodeLine{00406\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX17\ constexpr}}
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00408\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX17}}
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\#if\ !defined(\_\_WI\_LIBCPP\_DISABLE\_NODISCARD\_AFTER\_CXX17)\ \&\&\ \(\backslash\)}}
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\ \ \ \ (\_\_WI\_LIBCPP\_STD\_VER\ >\ 17\ ||\ defined(\_\_WI\_LIBCPP\_ENABLE\_NODISCARD))}}
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_NODISCARD\_AFTER\_CXX17\ \_\_WI\_LIBCPP\_NODISCARD\_ATTRIBUTE}}
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00415\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_NODISCARD\_AFTER\_CXX17}}
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\#if\ \_\_WI\_LIBCPP\_STD\_VER\ >\ 14\ \&\&\ defined(\_\_cpp\_inline\_variables)\ \&\&\ (\_\_cpp\_inline\_variables\ >=\ 201606L)}}
+\DoxyCodeLine{00419\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_INLINE\_VAR\ inline}}
+\DoxyCodeLine{00420\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00421\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_LIBCPP\_INLINE\_VAR}}
+\DoxyCodeLine{00422\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00423\ }
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\#ifdef\ \_\_WI\_LIBCPP\_CXX03\_LANG}}
+\DoxyCodeLine{00425\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_UNICODE\_CHARS}}
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_RVALUE\_REFERENCES}}
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00429\ \textcolor{preprocessor}{\#ifndef\ \_\_SIZEOF\_INT128\_\_}}
+\DoxyCodeLine{00430\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_INT128}}
+\DoxyCodeLine{00431\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00432\ }
+\DoxyCodeLine{00433\ \textcolor{preprocessor}{\#if\ !\_\_WI\_HAS\_FEATURE\_NOEXCEPT\ \&\&\ !defined(\_\_WI\_LIBCPP\_HAS\_NO\_NOEXCEPT)}}
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HAS\_NO\_NOEXCEPT}}
+\DoxyCodeLine{00435\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00436\ }
+\DoxyCodeLine{00437\ \textcolor{preprocessor}{\#ifndef\ \_\_WI\_LIBCPP\_HAS\_NO\_NOEXCEPT}}
+\DoxyCodeLine{00438\ \textcolor{preprocessor}{\#\ \ define\ WI\_NOEXCEPT\ noexcept}}
+\DoxyCodeLine{00439\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_NOEXCEPT\_(x)\ noexcept(x)}}
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00441\ \textcolor{preprocessor}{\#\ \ define\ WI\_NOEXCEPT\ throw()}}
+\DoxyCodeLine{00442\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_NOEXCEPT\_(x)}}
+\DoxyCodeLine{00443\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00444\ }
+\DoxyCodeLine{00445\ \textcolor{preprocessor}{\#if\ defined(\_\_WI\_LIBCPP\_OBJECT\_FORMAT\_COFF)}}
+\DoxyCodeLine{00446\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_HIDDEN}}
+\DoxyCodeLine{00447\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_TEMPLATE\_VIS}}
+\DoxyCodeLine{00448\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ defined(\_\_WI\_LIBCPP\_OBJECT\_FORMAT\_COFF)}}
+\DoxyCodeLine{00449\ }
+\DoxyCodeLine{00450\ \textcolor{preprocessor}{\#ifndef\ \_\_WI\_LIBCPP\_HIDDEN}}
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\#\ \ if\ !defined(\_\_WI\_LIBCPP\_DISABLE\_VISIBILITY\_ANNOTATIONS)}}
+\DoxyCodeLine{00452\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_HIDDEN\ \_\_attribute\_\_\ ((\_\_visibility\_\_("{}hidden"{})))}}
+\DoxyCodeLine{00453\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_HIDDEN}}
+\DoxyCodeLine{00455\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00456\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00457\ }
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\#ifndef\ \_\_WI\_LIBCPP\_TEMPLATE\_VIS}}
+\DoxyCodeLine{00459\ \textcolor{preprocessor}{\#\ \ if\ !defined(\_\_WI\_LIBCPP\_DISABLE\_VISIBILITY\_ANNOTATIONS)\ \&\&\ !defined(\_\_WI\_LIBCPP\_COMPILER\_MSVC)}}
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\#\ \ \ \ if\ \_\_has\_attribute(\_\_type\_visibility\_\_)}}
+\DoxyCodeLine{00461\ \textcolor{preprocessor}{\#\ \ \ \ \ \ define\ \_\_WI\_LIBCPP\_TEMPLATE\_VIS\ \_\_attribute\_\_\ ((\_\_type\_visibility\_\_("{}default"{})))}}
+\DoxyCodeLine{00462\ \textcolor{preprocessor}{\#\ \ \ \ else}}
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\#\ \ \ \ \ \ define\ \_\_WI\_LIBCPP\_TEMPLATE\_VIS\ \_\_attribute\_\_\ ((\_\_visibility\_\_("{}default"{})))}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#\ \ \ \ endif}}
+\DoxyCodeLine{00465\ \textcolor{preprocessor}{\#\ \ else}}
+\DoxyCodeLine{00466\ \textcolor{preprocessor}{\#\ \ \ \ define\ \_\_WI\_LIBCPP\_TEMPLATE\_VIS}}
+\DoxyCodeLine{00467\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00468\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00469\ }
+\DoxyCodeLine{00470\ \textcolor{preprocessor}{\#define\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_HIDDEN\ \_\_WI\_LIBCPP\_INTERNAL\_LINKAGE}}
+\DoxyCodeLine{00471\ }
+\DoxyCodeLine{00472\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewistd}{wistd}}\ \ \ \ \ \textcolor{comment}{//\ ("{}Windows\ Implementation"{}\ std)}}
+\DoxyCodeLine{00473\ \{}
+\DoxyCodeLine{00474\ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{decltype}(\_\_nullptr)\ nullptr\_t;}
+\DoxyCodeLine{00475\ }
+\DoxyCodeLine{00476\ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_T1,\ \textcolor{keyword}{class}\ \_T2\ =\ \_T1>}
+\DoxyCodeLine{00477\ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_less}
+\DoxyCodeLine{00478\ \ \ \ \ \ \{}
+\DoxyCodeLine{00479\ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00480\ \ \ \ \ \ \textcolor{keywordtype}{bool}\ operator()(\textcolor{keyword}{const}\ \_T1\&\ \_\_x,\ \textcolor{keyword}{const}\ \_T1\&\ \_\_y)\textcolor{keyword}{\ const\ }\{\textcolor{keywordflow}{return}\ \_\_x\ <\ \_\_y;\}}
+\DoxyCodeLine{00481\ }
+\DoxyCodeLine{00482\ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00483\ \ \ \ \ \ \textcolor{keywordtype}{bool}\ operator()(\textcolor{keyword}{const}\ \_T1\&\ \_\_x,\ \textcolor{keyword}{const}\ \_T2\&\ \_\_y)\textcolor{keyword}{\ const\ }\{\textcolor{keywordflow}{return}\ \_\_x\ <\ \_\_y;\}}
+\DoxyCodeLine{00484\ }
+\DoxyCodeLine{00485\ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00486\ \ \ \ \ \ \textcolor{keywordtype}{bool}\ operator()(\textcolor{keyword}{const}\ \_T2\&\ \_\_x,\ \textcolor{keyword}{const}\ \_T1\&\ \_\_y)\textcolor{keyword}{\ const\ }\{\textcolor{keywordflow}{return}\ \_\_x\ <\ \_\_y;\}}
+\DoxyCodeLine{00487\ }
+\DoxyCodeLine{00488\ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00489\ \ \ \ \ \ \textcolor{keywordtype}{bool}\ operator()(\textcolor{keyword}{const}\ \_T2\&\ \_\_x,\ \textcolor{keyword}{const}\ \_T2\&\ \_\_y)\textcolor{keyword}{\ const\ }\{\textcolor{keywordflow}{return}\ \_\_x\ <\ \_\_y;\}}
+\DoxyCodeLine{00490\ \ \ \ \ \ \};}
+\DoxyCodeLine{00491\ }
+\DoxyCodeLine{00492\ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_T1>}
+\DoxyCodeLine{00493\ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_less<\_T1,\ \_T1>}
+\DoxyCodeLine{00494\ \ \ \ \ \ \{}
+\DoxyCodeLine{00495\ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00496\ \ \ \ \ \ \textcolor{keywordtype}{bool}\ operator()(\textcolor{keyword}{const}\ \_T1\&\ \_\_x,\ \textcolor{keyword}{const}\ \_T1\&\ \_\_y)\textcolor{keyword}{\ const\ }\{\textcolor{keywordflow}{return}\ \_\_x\ <\ \_\_y;\}}
+\DoxyCodeLine{00497\ \ \ \ \ \ \};}
+\DoxyCodeLine{00498\ }
+\DoxyCodeLine{00499\ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_T1>}
+\DoxyCodeLine{00500\ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_less<const\ \_T1,\ \_T1>}
+\DoxyCodeLine{00501\ \ \ \ \ \ \{}
+\DoxyCodeLine{00502\ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00503\ \ \ \ \ \ \textcolor{keywordtype}{bool}\ operator()(\textcolor{keyword}{const}\ \_T1\&\ \_\_x,\ \textcolor{keyword}{const}\ \_T1\&\ \_\_y)\textcolor{keyword}{\ const\ }\{\textcolor{keywordflow}{return}\ \_\_x\ <\ \_\_y;\}}
+\DoxyCodeLine{00504\ \ \ \ \ \ \};}
+\DoxyCodeLine{00505\ }
+\DoxyCodeLine{00506\ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_T1>}
+\DoxyCodeLine{00507\ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_less<\_T1,\ const\ \_T1>}
+\DoxyCodeLine{00508\ \ \ \ \ \ \{}
+\DoxyCodeLine{00509\ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00510\ \ \ \ \ \ \textcolor{keywordtype}{bool}\ operator()(\textcolor{keyword}{const}\ \_T1\&\ \_\_x,\ \textcolor{keyword}{const}\ \_T1\&\ \_\_y)\textcolor{keyword}{\ const\ }\{\textcolor{keywordflow}{return}\ \_\_x\ <\ \_\_y;\}}
+\DoxyCodeLine{00511\ \ \ \ \ \ \};}
+\DoxyCodeLine{00512\ }
+\DoxyCodeLine{00513\ \ \ \ \ \ \textcolor{comment}{//\ These\ are\ added\ to\ wistd\ to\ enable\ use\ of\ min/max\ without\ having\ to\ use\ the\ windows.h\ min/max}}
+\DoxyCodeLine{00514\ \ \ \ \ \ \textcolor{comment}{//\ macros\ that\ some\ clients\ might\ not\ have\ access\ to.\ Note:\ the\ STL\ versions\ of\ these\ have\ debug}}
+\DoxyCodeLine{00515\ \ \ \ \ \ \textcolor{comment}{//\ checking\ for\ the\ less\ than\ operator\ and\ support\ for\ iterators\ that\ these\ implementations\ lack.}}
+\DoxyCodeLine{00516\ \ \ \ \ \ \textcolor{comment}{//\ Use\ the\ STL\ versions\ when\ you\ require\ use\ of\ those\ features.}}
+\DoxyCodeLine{00517\ }
+\DoxyCodeLine{00518\ \ \ \ \ \ \textcolor{comment}{//\ min}}
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00520\ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Tp,\ \textcolor{keyword}{class}\ \_Compare>}
+\DoxyCodeLine{00521\ \ \ \ \ \ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00522\ \ \ \ \ \ \textcolor{keyword}{const}\ \_Tp\&}
+\DoxyCodeLine{00523\ \ \ \ \ \ (min)(\textcolor{keyword}{const}\ \_Tp\&\ \_\_a,\ \textcolor{keyword}{const}\ \_Tp\&\ \_\_b,\ \_Compare\ \_\_comp)}
+\DoxyCodeLine{00524\ \ \ \ \ \ \{}
+\DoxyCodeLine{00525\ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_comp(\_\_b,\ \_\_a)\ ?\ \_\_b\ :\ \_\_a;}
+\DoxyCodeLine{00526\ \ \ \ \ \ \}}
+\DoxyCodeLine{00527\ }
+\DoxyCodeLine{00528\ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Tp>}
+\DoxyCodeLine{00529\ \ \ \ \ \ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00530\ \ \ \ \ \ \textcolor{keyword}{const}\ \_Tp\&}
+\DoxyCodeLine{00531\ \ \ \ \ \ (min)(\textcolor{keyword}{const}\ \_Tp\&\ \_\_a,\ \textcolor{keyword}{const}\ \_Tp\&\ \_\_b)}
+\DoxyCodeLine{00532\ \ \ \ \ \ \{}
+\DoxyCodeLine{00533\ \ \ \ \ \ \textcolor{keywordflow}{return}\ (min)(\_\_a,\ \_\_b,\ \_\_less<\_Tp>());}
+\DoxyCodeLine{00534\ \ \ \ \ \ \}}
+\DoxyCodeLine{00535\ }
+\DoxyCodeLine{00536\ \ \ \ \ \ \textcolor{comment}{//\ max}}
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00538\ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Tp,\ \textcolor{keyword}{class}\ \_Compare>}
+\DoxyCodeLine{00539\ \ \ \ \ \ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00540\ \ \ \ \ \ \textcolor{keyword}{const}\ \_Tp\&}
+\DoxyCodeLine{00541\ \ \ \ \ \ (max)(\textcolor{keyword}{const}\ \_Tp\&\ \_\_a,\ \textcolor{keyword}{const}\ \_Tp\&\ \_\_b,\ \_Compare\ \_\_comp)}
+\DoxyCodeLine{00542\ \ \ \ \ \ \{}
+\DoxyCodeLine{00543\ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_comp(\_\_a,\ \_\_b)\ ?\ \_\_b\ :\ \_\_a;}
+\DoxyCodeLine{00544\ \ \ \ \ \ \}}
+\DoxyCodeLine{00545\ }
+\DoxyCodeLine{00546\ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Tp>}
+\DoxyCodeLine{00547\ \ \ \ \ \ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_CONSTEXPR\_AFTER\_CXX11}
+\DoxyCodeLine{00548\ \ \ \ \ \ \textcolor{keyword}{const}\ \_Tp\&}
+\DoxyCodeLine{00549\ \ \ \ \ \ (max)(\textcolor{keyword}{const}\ \_Tp\&\ \_\_a,\ \textcolor{keyword}{const}\ \_Tp\&\ \_\_b)}
+\DoxyCodeLine{00550\ \ \ \ \ \ \{}
+\DoxyCodeLine{00551\ \ \ \ \ \ \textcolor{keywordflow}{return}\ (max)(\_\_a,\ \_\_b,\ \_\_less<\_Tp>());}
+\DoxyCodeLine{00552\ \ \ \ \ \ \}}
+\DoxyCodeLine{00553\ }
+\DoxyCodeLine{00554\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Arg,\ \textcolor{keyword}{class}\ \_Result>}
+\DoxyCodeLine{00555\ \ \ \ \ \textcolor{keyword}{struct\ }\_\_WI\_LIBCPP\_TEMPLATE\_VIS\ unary\_function}
+\DoxyCodeLine{00556\ \ \ \ \ \{}
+\DoxyCodeLine{00557\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \_Arg\ \ \ \ argument\_type;}
+\DoxyCodeLine{00558\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \_Result\ result\_type;}
+\DoxyCodeLine{00559\ \ \ \ \ \};}
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00561\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Arg1,\ \textcolor{keyword}{class}\ \_Arg2,\ \textcolor{keyword}{class}\ \_Result>}
+\DoxyCodeLine{00562\ \ \ \ \ \textcolor{keyword}{struct\ }\_\_WI\_LIBCPP\_TEMPLATE\_VIS\ binary\_function}
+\DoxyCodeLine{00563\ \ \ \ \ \{}
+\DoxyCodeLine{00564\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \_Arg1\ \ \ first\_argument\_type;}
+\DoxyCodeLine{00565\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \_Arg2\ \ \ second\_argument\_type;}
+\DoxyCodeLine{00566\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \_Result\ result\_type;}
+\DoxyCodeLine{00567\ \ \ \ \ \};}
+\DoxyCodeLine{00568\ \}}
+\DoxyCodeLine{00570\ }
+\DoxyCodeLine{00571\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_WISTD\_CONFIG\_H\_}}
+
+\end{DoxyCode}

@@ -2,7 +2,7 @@
 \hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}{}\label{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}\index{SocialContent.Api.Dtos.SocialAccountWriteDto@{SocialContent.Api.Dtos.SocialAccountWriteDto}}
 
 
-Dane konta społecznościowego przy tworzeniu i pełnej aktualizacji.  
+Dane konta społecznościowego przy tworzeniu (klient) i pełnej aktualizacji. Managerów do konta przypisuje firma osobno.  
 
 
 
@@ -34,12 +34,12 @@ Date\+Time? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_socia
 \begin{DoxyCompactList}\small\item\em \doxylink{namespace_social_content_1_1_api_1_1_data}{Data} wygaśnięcia tokenu dostępu (UTC). \end{DoxyCompactList}\item 
 bool \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_a57abbb9851935dc9461b36c9953a8612}{Is\+Active}} = true\hspace{0.3cm}{\ttfamily  \+[get, set]}
 \item 
-List$<$ Guid $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_a0dff1a80aa8c087866253d67d3d74b50}{Manager\+User\+Ids}} = new()\hspace{0.3cm}{\ttfamily  \+[get, set]}
-\begin{DoxyCompactList}\small\item\em Managerowie konta. Pełna lista: pominięci zostaną odpięci od konta. \end{DoxyCompactList}\end{DoxyCompactItemize}
+string? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_aff43b66405ceabd66280075dece85581}{Company\+Email}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Adres e-\/mail konta firmy, która ma zarządzać profilem (wymagany przy tworzeniu; przy aktualizacji ignorowany -\/ firmę zmienia się zaproszeniem POST /\+api/\+\+Social\+Accounts/\{id\}/\+invite). \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Opis szczegółowy}
-Dane konta społecznościowego przy tworzeniu i pełnej aktualizacji. 
+Dane konta społecznościowego przy tworzeniu (klient) i pełnej aktualizacji. Managerów do konta przypisuje firma osobno. 
 
 \label{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_doc-property-members}
 \Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_doc-property-members}
@@ -70,6 +70,16 @@ Identyfikator konta w systemie, unikalny w obrębie platformy.
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_a827238f7004dd8337c01138e0b2956b4} 
 string Social\+Content.\+Api.\+Dtos.\+Social\+Account\+Write\+Dto.\+Account\+Name = "{}"{}\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
 
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_aff43b66405ceabd66280075dece85581}\index{SocialContent.Api.Dtos.SocialAccountWriteDto@{SocialContent.Api.Dtos.SocialAccountWriteDto}!CompanyEmail@{CompanyEmail}}
+\index{CompanyEmail@{CompanyEmail}!SocialContent.Api.Dtos.SocialAccountWriteDto@{SocialContent.Api.Dtos.SocialAccountWriteDto}}
+\doxysubsubsection{\texorpdfstring{CompanyEmail}{CompanyEmail}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_aff43b66405ceabd66280075dece85581} 
+string? Social\+Content.\+Api.\+Dtos.\+Social\+Account\+Write\+Dto.\+Company\+Email\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Adres e-\/mail konta firmy, która ma zarządzać profilem (wymagany przy tworzeniu; przy aktualizacji ignorowany -\/ firmę zmienia się zaproszeniem POST /\+api/\+\+Social\+Accounts/\{id\}/\+invite). 
+
 \Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_afae4480a962d33a73ff68d6f8d4fbce7}\index{SocialContent.Api.Dtos.SocialAccountWriteDto@{SocialContent.Api.Dtos.SocialAccountWriteDto}!ExternalPlatformId@{ExternalPlatformId}}
 \index{ExternalPlatformId@{ExternalPlatformId}!SocialContent.Api.Dtos.SocialAccountWriteDto@{SocialContent.Api.Dtos.SocialAccountWriteDto}}
 \doxysubsubsection{\texorpdfstring{ExternalPlatformId}{ExternalPlatformId}}
@@ -85,16 +95,6 @@ Identyfikator konta po stronie platformy.
 \doxysubsubsection{\texorpdfstring{IsActive}{IsActive}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_a57abbb9851935dc9461b36c9953a8612} 
 bool Social\+Content.\+Api.\+Dtos.\+Social\+Account\+Write\+Dto.\+Is\+Active = true\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
-
-\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_a0dff1a80aa8c087866253d67d3d74b50}\index{SocialContent.Api.Dtos.SocialAccountWriteDto@{SocialContent.Api.Dtos.SocialAccountWriteDto}!ManagerUserIds@{ManagerUserIds}}
-\index{ManagerUserIds@{ManagerUserIds}!SocialContent.Api.Dtos.SocialAccountWriteDto@{SocialContent.Api.Dtos.SocialAccountWriteDto}}
-\doxysubsubsection{\texorpdfstring{ManagerUserIds}{ManagerUserIds}}
-{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_a0dff1a80aa8c087866253d67d3d74b50} 
-List$<$Guid$>$ Social\+Content.\+Api.\+Dtos.\+Social\+Account\+Write\+Dto.\+Manager\+User\+Ids = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
-
-
-
-Managerowie konta. Pełna lista: pominięci zostaną odpięci od konta. 
 
 \Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto_a26a41d5e8b73567b92dff4915617ac01}\index{SocialContent.Api.Dtos.SocialAccountWriteDto@{SocialContent.Api.Dtos.SocialAccountWriteDto}!Platform@{Platform}}
 \index{Platform@{Platform}!SocialContent.Api.Dtos.SocialAccountWriteDto@{SocialContent.Api.Dtos.SocialAccountWriteDto}}

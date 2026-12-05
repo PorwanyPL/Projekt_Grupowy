@@ -1,0 +1,49 @@
+\doxysection{flutter\+\_\+view.\+h}
+\hypertarget{flutter__view_8h_source}{}\label{flutter__view_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/flutter\_view.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/flutter\_view.h}}
+\doxymbox{\hyperlink{flutter__view_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_FLUTTER\_VIEW\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_FLUTTER\_VIEW\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{flutter__windows_8h}{flutter\_windows.h}}>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ The\ unique\ identifier\ for\ a\ view.}}
+\DoxyCodeLine{00013\ \textcolor{keyword}{typedef}\ int64\_t\ \doxymbox{\hyperlink{namespaceflutter_aa6fc991da83dec3f0308ac1aac075fb1}{FlutterViewId}};}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ A\ view\ displaying\ Flutter\ content.}}
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_flutter_view_a92deca8db8b9591072763d2f115ad237}{FlutterView}}\ \{}
+\DoxyCodeLine{00017\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00018\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_a92deca8db8b9591072763d2f115ad237}{FlutterView}}(\doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{FlutterDesktopViewRef}}\ view)\ :\ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_a750f97755ec9728314a8d24af5b5847e}{view\_}}(view)\ \{\}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \textcolor{comment}{//\ Destroys\ this\ reference\ to\ the\ view.\ The\ underlying\ view\ is\ not\ destroyed.}}
+\DoxyCodeLine{00021\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_ae9d0dcfbb6caf63e186461ae71f08ccc}{\string~FlutterView}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \textcolor{comment}{//\ Prevent\ copying.}}
+\DoxyCodeLine{00024\ \ \ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_a11febe9dd4bf23591e4837f3a63cb230}{FlutterView}}(\doxymbox{\hyperlink{classflutter_1_1_flutter_view_a92deca8db8b9591072763d2f115ad237}{FlutterView}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00025\ \ \ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_a92deca8db8b9591072763d2f115ad237}{FlutterView}}\&\ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_afdc0b4ccad8cb385a7c401e94f1250fd}{operator=}}(\doxymbox{\hyperlink{classflutter_1_1_flutter_view_a92deca8db8b9591072763d2f115ad237}{FlutterView}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \textcolor{comment}{//\ Returns\ the\ backing\ HWND\ for\ the\ view.}}
+\DoxyCodeLine{00028\ \ \ HWND\ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_ad0f54aadb5104b583f24de775181eaed}{GetNativeWindow}}()\ \{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{flutter__windows_8h_a52deb30f9cdd1b5e672206bd802193bb}{FlutterDesktopViewGetHWND}}(\doxymbox{\hyperlink{classflutter_1_1_flutter_view_a750f97755ec9728314a8d24af5b5847e}{view\_}});\ \}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \textcolor{comment}{//\ Returns\ the\ DXGI\ adapter\ used\ for\ rendering\ or\ nullptr\ in\ case\ of\ error.}}
+\DoxyCodeLine{00031\ \ \ \textcolor{comment}{//\ DEPRECATED:\ Use\ |GetGraphicsAdapter|\ on\ |FlutterEngine|\ instead.}}
+\DoxyCodeLine{00032\ \ \ IDXGIAdapter*\ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_ace2492fa201577cf54b6dcd7cc6d04d4}{GetGraphicsAdapter}}()\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{flutter__windows_8h_adc1ff7b590a98d9fafdd1fc31fac086b}{FlutterDesktopViewGetGraphicsAdapter}}(\doxymbox{\hyperlink{classflutter_1_1_flutter_view_a750f97755ec9728314a8d24af5b5847e}{view\_}});}
+\DoxyCodeLine{00034\ \ \ \}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00037\ \ \ \textcolor{comment}{//\ Handle\ for\ interacting\ with\ the\ C\ API's\ view.}}
+\DoxyCodeLine{00038\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{FlutterDesktopViewRef}}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_a750f97755ec9728314a8d24af5b5847e}{view\_}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00039\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_FLUTTER\_VIEW\_H\_}}
+
+\end{DoxyCode}

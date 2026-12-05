@@ -1,0 +1,108 @@
+\doxysection{wrl.\+h}
+\hypertarget{wrl_8h_source}{}\label{wrl_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/wrl.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/wrl.h}}
+\doxymbox{\hyperlink{wrl_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_WRL\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_WRL\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{wrl_8h}{wrl.h}}>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result_8h}{result.h}}"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{common_8h}{common.h}}"{}}\ \textcolor{comment}{//\ wistd\ type\_traits\ helpers}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <libloaderapi.h>}\ \textcolor{comment}{//\ GetModuleHandleW}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00020\ EXTERN\_C\ IMAGE\_DOS\_HEADER\ \doxymbox{\hyperlink{namespacewil_ab9d6e05ca2717d882de5a9b9daa9da2a}{\_\_ImageBase}};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00024\ \{}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#pragma\ region\ Object\ construction\ helpers\ that\ throw\ exceptions}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}...\ TArgs>}
+\DoxyCodeLine{00038\ \ \ \ \ Microsoft::WRL::ComPtr<T>\ MakeAndInitializeOrThrow(TArgs\&\&...\ args)}
+\DoxyCodeLine{00039\ \ \ \ \ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ Microsoft::WRL::ComPtr<T>\ obj;}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(Microsoft::WRL::MakeAndInitialize<T>(\&obj,\ Microsoft::WRL::Details::Forward<TArgs>(args)...));}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ obj;}
+\DoxyCodeLine{00043\ \ \ \ \ \}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}...\ TArgs>}
+\DoxyCodeLine{00053\ \ \ \ \ Microsoft::WRL::ComPtr<T>\ MakeOrThrow(TArgs\&\&...\ args)}
+\DoxyCodeLine{00054\ \ \ \ \ \{}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ is\ how\ you\ can\ detect\ the\ presence\ of\ RuntimeClassInitialize()\ and\ find\ dangerous\ use.}}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Unfortunately\ this\ produces\ false\ positives\ as\ all\ RuntimeClass\ derived\ classes\ have}}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ RuntimeClassInitialize()\ method\ from\ their\ base\ class.}}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ static\_assert(!std::is\_member\_function\_pointer<decltype(\&T::RuntimeClassInitialize)>::value,}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ "{}class\ has\ a\ RuntimeClassInitialize\ member,\ use\ MakeAndInitializeOrThrow\ instead"{});}}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ obj\ =\ Microsoft::WRL::Make<T>(Microsoft::WRL::Details::Forward<TArgs>(args)...);}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ THROW\_IF\_NULL\_ALLOC(obj.Get());}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ obj;}
+\DoxyCodeLine{00063\ \ \ \ \ \}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#pragma\ endregion}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ TDelegateInterface,\ \textcolor{keyword}{typename}\ ...Args>}
+\DoxyCodeLine{00072\ \ \ \ \ ::Microsoft::WRL::ComPtr<TDelegateInterface>\ \doxymbox{\hyperlink{namespacewil_a243d33383369e5f09f34c65d4ce73ada}{MakeAgileCallbackNoThrow}}(Args\&\&...\ args)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00073\ \ \ \ \ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ namespace\ }Microsoft::WRL;}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Callback<Implements<RuntimeClassFlags<ClassicCom>,\ TDelegateInterface,\ FtmBase>>(wistd::forward<Args>(args)...);}
+\DoxyCodeLine{00076\ \ \ \ \ \}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ TDelegateInterface,\ \textcolor{keyword}{typename}\ ...Args>}
+\DoxyCodeLine{00080\ \ \ \ \ ::Microsoft::WRL::ComPtr<TDelegateInterface>\ MakeAgileCallback(Args\&\&...\ args)}
+\DoxyCodeLine{00081\ \ \ \ \ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ result\ =\ \doxymbox{\hyperlink{namespacewil_a243d33383369e5f09f34c65d4ce73ada}{MakeAgileCallbackNoThrow}}<TDelegateInterface,\ Args...>(wistd::forward<Args>(args)...);}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ THROW\_IF\_NULL\_ALLOC(result);}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00085\ \ \ \ \ \}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keyword}{struct\ }[[nodiscard]]\ \doxymbox{\hyperlink{structwil_1_1wrl__module__reference_a3bfd95a2915a641c7452e1f56dc31844}{wrl\_module\_reference}}}
+\DoxyCodeLine{00096\ \ \ \ \ \{}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1wrl__module__reference_a3bfd95a2915a641c7452e1f56dc31844}{wrl\_module\_reference}}()}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{auto}\ modulePtr\ =\ ::Microsoft::WRL::GetModuleBase())}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ modulePtr-\/>IncrementObjectCount();}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#ifdef\ GET\_MODULE\_HANDLE\_EX\_FLAG\_PIN}}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ this\ assertion\ fails,\ then\ you\ are\ using\ wrl\_module\_reference}}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ from\ a\ DLL\ that\ does\ not\ host\ WRL\ objects,\ and\ the\ module\ reference}}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ has\ no\ effect.}}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT(\textcolor{keyword}{reinterpret\_cast<}HMODULE\textcolor{keyword}{>}(\&\doxymbox{\hyperlink{namespacewil_ab9d6e05ca2717d882de5a9b9daa9da2a}{\_\_ImageBase}})\ ==\ GetModuleHandleW(\textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1wrl__module__reference_aa31c68389e8d3fe0762dfd0ac8cc972a}{wrl\_module\_reference}}(\doxymbox{\hyperlink{structwil_1_1wrl__module__reference_a3bfd95a2915a641c7452e1f56dc31844}{wrl\_module\_reference}}\ \textcolor{keyword}{const}\&)\ :\ \doxymbox{\hyperlink{structwil_1_1wrl__module__reference_a3bfd95a2915a641c7452e1f56dc31844}{wrl\_module\_reference}}()\ \{\}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1wrl__module__reference_a87bd0ea9b6bd1ee1aa9ae954e65be7e0}{\string~wrl\_module\_reference}}()}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{auto}\ modulePtr\ =\ ::Microsoft::WRL::GetModuleBase())}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ modulePtr-\/>DecrementObjectCount();}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00123\ \ \ \ \ \};}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \}\ \textcolor{comment}{//\ namespace\ wil}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_WRL\_INCLUDED}}
+
+\end{DoxyCode}

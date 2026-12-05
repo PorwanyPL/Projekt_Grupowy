@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['microsoft_5feventtag_5faggregate_0',['MICROSOFT_EVENTTAG_AGGREGATE',['../traceloggingconfig_8h.html#a9ab714d790f7f4f82e7d30167ee2e6be',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5fcore_5fdata_1',['MICROSOFT_EVENTTAG_CORE_DATA',['../traceloggingconfig_8h.html#a494b5c361b16d8ace81fc3dc33a68fd8',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5fcostdeferred_5flatency_2',['MICROSOFT_EVENTTAG_COSTDEFERRED_LATENCY',['../traceloggingconfig_8h.html#ac52e959490273df21767bc753c1a531a',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5fcritical_5fpersistence_3',['MICROSOFT_EVENTTAG_CRITICAL_PERSISTENCE',['../traceloggingconfig_8h.html#af52ff7ff544c74d491188136d00a2018',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5fdrop_5fpii_4',['MICROSOFT_EVENTTAG_DROP_PII',['../traceloggingconfig_8h.html#af3ace8aca7800a3b9123b03da05de9c1',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5fdrop_5fpii_5fexcept_5fip_5',['MICROSOFT_EVENTTAG_DROP_PII_EXCEPT_IP',['../traceloggingconfig_8h.html#af458c39bf314aaddf3112547481cd907',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5fdrop_5fuser_5fids_6',['MICROSOFT_EVENTTAG_DROP_USER_IDS',['../traceloggingconfig_8h.html#abfae166650cef693fc3c28dbf5bd032d',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5fhash_5fpii_7',['MICROSOFT_EVENTTAG_HASH_PII',['../traceloggingconfig_8h.html#a417e02317b07d396e041629a71465ad5',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5finject_5fxtoken_8',['MICROSOFT_EVENTTAG_INJECT_XTOKEN',['../traceloggingconfig_8h.html#a4705a4438b7a1b89268c5877393ada92',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5fmark_5fpii_9',['MICROSOFT_EVENTTAG_MARK_PII',['../traceloggingconfig_8h.html#a8a49ab12cff50a7edb8241069d5ef9ed',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5fnormal_5flatency_10',['MICROSOFT_EVENTTAG_NORMAL_LATENCY',['../traceloggingconfig_8h.html#a9558f793a131fe155b90c46a7bfcac71',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5fnormal_5fpersistence_11',['MICROSOFT_EVENTTAG_NORMAL_PERSISTENCE',['../traceloggingconfig_8h.html#a8fa74f01f88f83afb68d89d7cb375dbc',1,'traceloggingconfig.h']]],
+  ['microsoft_5feventtag_5frealtime_5flatency_12',['MICROSOFT_EVENTTAG_REALTIME_LATENCY',['../traceloggingconfig_8h.html#a00d8165dff4487a9212593574d0f9a32',1,'traceloggingconfig.h']]],
+  ['microsoft_5ffieldtag_5fdrop_5fpii_13',['MICROSOFT_FIELDTAG_DROP_PII',['../traceloggingconfig_8h.html#a9309f3cbf4f4e02727e1b822536ecc65',1,'traceloggingconfig.h']]],
+  ['microsoft_5ffieldtag_5fhash_5fpii_14',['MICROSOFT_FIELDTAG_HASH_PII',['../traceloggingconfig_8h.html#a03def9f106e5d8103034f5b9751babf8',1,'traceloggingconfig.h']]],
+  ['microsoft_5fkeyword_5fcritical_5fdata_15',['MICROSOFT_KEYWORD_CRITICAL_DATA',['../traceloggingconfig_8h.html#a33e6dbce9c575eb5b69d005f24e3c598',1,'traceloggingconfig.h']]],
+  ['microsoft_5fkeyword_5fmeasures_16',['MICROSOFT_KEYWORD_MEASURES',['../traceloggingconfig_8h.html#a944baeaa44989dad07d549b324211884',1,'traceloggingconfig.h']]],
+  ['microsoft_5fkeyword_5freserved_5f44_17',['MICROSOFT_KEYWORD_RESERVED_44',['../traceloggingconfig_8h.html#a4ab1efe04644ed2f809f10a0f11ee50d',1,'traceloggingconfig.h']]],
+  ['microsoft_5fkeyword_5ftelemetry_18',['MICROSOFT_KEYWORD_TELEMETRY',['../traceloggingconfig_8h.html#a646008e40978a8de149be631aaa6227d',1,'traceloggingconfig.h']]]
+];

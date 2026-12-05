@@ -1,0 +1,33 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+filesystem.h}
+\hypertarget{filesystem_8h}{}\label{filesystem_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/filesystem.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/filesystem.h}}
+{\ttfamily \+\#include $<$new$>$}\newline
+{\ttfamily \+\#include $<$combaseapi.\+h$>$}\newline
+{\ttfamily \+\#include $<$winbase.\+h$>$}\newline
+{\ttfamily \+\#include $<$Path\+Cch.\+h$>$}\newline
+{\ttfamily \+\#include "{}result.\+h"{}}\newline
+{\ttfamily \+\#include "{}win32\+\_\+helpers.\+h"{}}\newline
+{\ttfamily \+\#include "{}resource.\+h"{}}\newline
+Wykres zależności załączania dla filesystem.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{filesystem_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{namespacewil_adc87f9153c15fb81f621326e751fb356}{wil::\+is\+\_\+extended\+\_\+length\+\_\+path}} (\+\_\+\+In\_ PCWSTR path)
+\begin{DoxyCompactList}\small\item\em Determines if a path is an extended length path that can be used to access paths longer than MAX\+\_\+\+PATH. \end{DoxyCompactList}\item 
+PCWSTR \doxymbox{\hyperlink{namespacewil_ae9160e8eca3d8777b448e72305e2f1b2}{wil::\+find\+\_\+last\+\_\+path\+\_\+segment}} (\+\_\+\+In\_ PCWSTR path)
+\item 
+bool \doxymbox{\hyperlink{namespacewil_a0285e9e6f9cc2fdc7d82720d50d8fa9c}{wil::\+path\+\_\+is\+\_\+dot\+\_\+or\+\_\+dotdot}} (\+\_\+\+In\_ PCWSTR file\+Name)
+\begin{DoxyCompactList}\small\item\em Determine if the file name is one of the special "{}."{} or "{}.."{} names. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{namespacewil_a01a4b190cea9396188b05a2d0ad19e9c}{wil::\+try\+\_\+get\+\_\+drive\+\_\+letter\+\_\+number}} (\+\_\+\+In\_ PCWSTR path, \+\_\+\+Out\_ int \texorpdfstring{$\ast$}{*}drive\+Number)
+\begin{DoxyCompactList}\small\item\em Returns the drive number, if it has one. Returns true if there is a drive number, false otherwise. Supports regular and extended length paths. \end{DoxyCompactList}\end{DoxyCompactItemize}

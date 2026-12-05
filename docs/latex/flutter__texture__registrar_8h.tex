@@ -1,0 +1,240 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+flutter\+\_\+texture\+\_\+registrar.h}
+\hypertarget{flutter__texture__registrar_8h}{}\label{flutter__texture__registrar_8h}\index{frontend/social\_content\_app/windows/flutter/ephemeral/flutter\_texture\_registrar.h@{frontend/social\_content\_app/windows/flutter/ephemeral/flutter\_texture\_registrar.h}}
+{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include "{}flutter\+\_\+export.\+h"{}}\newline
+Wykres zależności załączania dla flutter\+\_\+texture\+\_\+registrar.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=297pt]{flutter__texture__registrar_8h__incl}
+\end{center}
+\end{figure}
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__texture__registrar_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{struct_flutter_desktop_pixel_buffer}{Flutter\+Desktop\+Pixel\+Buffer}}
+\item 
+struct \doxymbox{\hyperlink{struct_flutter_desktop_gpu_surface_descriptor}{Flutter\+Desktop\+Gpu\+Surface\+Descriptor}}
+\item 
+struct \doxymbox{\hyperlink{struct_flutter_desktop_pixel_buffer_texture_config}{Flutter\+Desktop\+Pixel\+Buffer\+Texture\+Config}}
+\item 
+struct \doxymbox{\hyperlink{struct_flutter_desktop_gpu_surface_texture_config}{Flutter\+Desktop\+Gpu\+Surface\+Texture\+Config}}
+\item 
+struct \doxymbox{\hyperlink{struct_flutter_desktop_texture_info}{Flutter\+Desktop\+Texture\+Info}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje typów}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct Flutter\+Desktop\+Texture\+Registrar \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}}
+\item 
+typedef const \doxymbox{\hyperlink{struct_flutter_desktop_pixel_buffer}{Flutter\+Desktop\+Pixel\+Buffer}} \texorpdfstring{$\ast$}{*}(\texorpdfstring{$\ast$}{*}) \doxymbox{\hyperlink{flutter__texture__registrar_8h_a83cf1ac18c3b5d9f6aec81c6e9ad4599}{Flutter\+Desktop\+Pixel\+Buffer\+Texture\+Callback}}(size\+\_\+t width, size\+\_\+t height, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)
+\item 
+typedef const \doxymbox{\hyperlink{struct_flutter_desktop_gpu_surface_descriptor}{Flutter\+Desktop\+Gpu\+Surface\+Descriptor}} \texorpdfstring{$\ast$}{*}(\texorpdfstring{$\ast$}{*}) \doxymbox{\hyperlink{flutter__texture__registrar_8h_ada35ef316911bf004b5dc6812a9f7847}{Flutter\+Desktop\+Gpu\+Surface\+Texture\+Callback}}(size\+\_\+t width, size\+\_\+t height, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Wyliczenia}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{flutter__texture__registrar_8h_ab8f41ead7e98867264378c25ab58ba92}{Flutter\+Desktop\+Texture\+Type}} \{ \doxymbox{\hyperlink{flutter__texture__registrar_8h_ab8f41ead7e98867264378c25ab58ba92a3fc17a7a18e34756b69b89058b3652e7}{k\+Flutter\+Desktop\+Pixel\+Buffer\+Texture}}
+, \doxymbox{\hyperlink{flutter__texture__registrar_8h_ab8f41ead7e98867264378c25ab58ba92a00acf48ccd848c5d16ac8f6895f67d1f}{k\+Flutter\+Desktop\+Gpu\+Surface\+Texture}}
+ \}
+\item 
+enum \doxymbox{\hyperlink{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5e}{Flutter\+Desktop\+Gpu\+Surface\+Type}} \{ \doxymbox{\hyperlink{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5eafc8c698b7b32a825fa35b6acd2f8ed97}{k\+Flutter\+Desktop\+Gpu\+Surface\+Type\+None}}
+, \doxymbox{\hyperlink{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5ea3a9017d32319728c5c3bdaf8b368f278}{k\+Flutter\+Desktop\+Gpu\+Surface\+Type\+Dxgi\+Shared\+Handle}}
+, \doxymbox{\hyperlink{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5eaa0dbe820b9f2f411b5ab0c2c171c8021}{k\+Flutter\+Desktop\+Gpu\+Surface\+Type\+D3d11\+Texture2D}}
+ \}
+\item 
+enum \doxymbox{\hyperlink{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1}{Flutter\+Desktop\+Pixel\+Format}} \{ \doxymbox{\hyperlink{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1a9a78739704f744cf35f7b9fd567bfe41}{k\+Flutter\+Desktop\+Pixel\+Format\+None}}
+, \doxymbox{\hyperlink{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1aac60f71be1ffcd37363ba4a50de4e811}{k\+Flutter\+Desktop\+Pixel\+Format\+RGBA8888}}
+, \doxymbox{\hyperlink{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1a536e74bccc996d3c93259ce7cd4f6da3}{k\+Flutter\+Desktop\+Pixel\+Format\+BGRA8888}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} int64\+\_\+t \doxymbox{\hyperlink{flutter__texture__registrar_8h_a6c61d0fa63e4ad0593d08988b6bfb79e}{Flutter\+Desktop\+Texture\+Registrar\+Register\+External\+Texture}} (\doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}} texture\+\_\+registrar, const \doxymbox{\hyperlink{struct_flutter_desktop_texture_info}{Flutter\+Desktop\+Texture\+Info}} \texorpdfstring{$\ast$}{*}info)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__texture__registrar_8h_a3760068673febfb3bb7524749a4f6ccd}{Flutter\+Desktop\+Texture\+Registrar\+Unregister\+External\+Texture}} (\doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}} texture\+\_\+registrar, int64\+\_\+t texture\+\_\+id, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\texorpdfstring{$\ast$}{*}callback)(\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data), \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__texture__registrar_8h_a34e7fcef1fa41fcf51f96298c422d02f}{Flutter\+Desktop\+Texture\+Registrar\+Mark\+External\+Texture\+Frame\+Available}} (\doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}} texture\+\_\+registrar, int64\+\_\+t texture\+\_\+id)
+\end{DoxyCompactItemize}
+
+
+\label{flutter__texture__registrar_8h_doc-typedef-members}
+\Hypertarget{flutter__texture__registrar_8h_doc-typedef-members}
+\doxysubsection{Dokumentacja definicji typów}
+\Hypertarget{flutter__texture__registrar_8h_ada35ef316911bf004b5dc6812a9f7847}\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!FlutterDesktopGpuSurfaceTextureCallback@{FlutterDesktopGpuSurfaceTextureCallback}}
+\index{FlutterDesktopGpuSurfaceTextureCallback@{FlutterDesktopGpuSurfaceTextureCallback}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopGpuSurfaceTextureCallback}{FlutterDesktopGpuSurfaceTextureCallback}}
+{\footnotesize\ttfamily \label{flutter__texture__registrar_8h_ada35ef316911bf004b5dc6812a9f7847} 
+typedef const \doxymbox{\hyperlink{struct_flutter_desktop_gpu_surface_descriptor}{Flutter\+Desktop\+Gpu\+Surface\+Descriptor}} \texorpdfstring{$\ast$}{*}( \texorpdfstring{$\ast$}{*}) Flutter\+Desktop\+Gpu\+Surface\+Texture\+Callback(size\+\_\+t width, size\+\_\+t height, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)}
+
+\Hypertarget{flutter__texture__registrar_8h_a83cf1ac18c3b5d9f6aec81c6e9ad4599}\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!FlutterDesktopPixelBufferTextureCallback@{FlutterDesktopPixelBufferTextureCallback}}
+\index{FlutterDesktopPixelBufferTextureCallback@{FlutterDesktopPixelBufferTextureCallback}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopPixelBufferTextureCallback}{FlutterDesktopPixelBufferTextureCallback}}
+{\footnotesize\ttfamily \label{flutter__texture__registrar_8h_a83cf1ac18c3b5d9f6aec81c6e9ad4599} 
+typedef const \doxymbox{\hyperlink{struct_flutter_desktop_pixel_buffer}{Flutter\+Desktop\+Pixel\+Buffer}} \texorpdfstring{$\ast$}{*}( \texorpdfstring{$\ast$}{*}) Flutter\+Desktop\+Pixel\+Buffer\+Texture\+Callback(size\+\_\+t width, size\+\_\+t height, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)}
+
+\Hypertarget{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!FlutterDesktopTextureRegistrarRef@{FlutterDesktopTextureRegistrarRef}}
+\index{FlutterDesktopTextureRegistrarRef@{FlutterDesktopTextureRegistrarRef}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopTextureRegistrarRef}{FlutterDesktopTextureRegistrarRef}}
+{\footnotesize\ttfamily \label{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e} 
+typedef struct Flutter\+Desktop\+Texture\+Registrar\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}}}
+
+
+
+\label{flutter__texture__registrar_8h_doc-enum-members}
+\Hypertarget{flutter__texture__registrar_8h_doc-enum-members}
+\doxysubsection{Dokumentacja typów wyliczanych}
+\Hypertarget{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5e}\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!FlutterDesktopGpuSurfaceType@{FlutterDesktopGpuSurfaceType}}
+\index{FlutterDesktopGpuSurfaceType@{FlutterDesktopGpuSurfaceType}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopGpuSurfaceType}{FlutterDesktopGpuSurfaceType}}
+{\footnotesize\ttfamily \label{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5e} 
+enum \doxymbox{\hyperlink{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5e}{Flutter\+Desktop\+Gpu\+Surface\+Type}}}
+
+\begin{DoxyEnumFields}[2]{Wartości wyliczeń}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{kFlutterDesktopGpuSurfaceTypeNone@{kFlutterDesktopGpuSurfaceTypeNone}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!kFlutterDesktopGpuSurfaceTypeNone@{kFlutterDesktopGpuSurfaceTypeNone}}
+}\Hypertarget{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5eafc8c698b7b32a825fa35b6acd2f8ed97}\label{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5eafc8c698b7b32a825fa35b6acd2f8ed97} 
+k\+Flutter\+Desktop\+Gpu\+Surface\+Type\+None&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{kFlutterDesktopGpuSurfaceTypeDxgiSharedHandle@{kFlutterDesktopGpuSurfaceTypeDxgiSharedHandle}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!kFlutterDesktopGpuSurfaceTypeDxgiSharedHandle@{kFlutterDesktopGpuSurfaceTypeDxgiSharedHandle}}
+}\Hypertarget{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5ea3a9017d32319728c5c3bdaf8b368f278}\label{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5ea3a9017d32319728c5c3bdaf8b368f278} 
+k\+Flutter\+Desktop\+Gpu\+Surface\+Type\+Dxgi\+Shared\+Handle&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{kFlutterDesktopGpuSurfaceTypeD3d11Texture2D@{kFlutterDesktopGpuSurfaceTypeD3d11Texture2D}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!kFlutterDesktopGpuSurfaceTypeD3d11Texture2D@{kFlutterDesktopGpuSurfaceTypeD3d11Texture2D}}
+}\Hypertarget{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5eaa0dbe820b9f2f411b5ab0c2c171c8021}\label{flutter__texture__registrar_8h_aabb06d8d17577450e4d254025fd51c5eaa0dbe820b9f2f411b5ab0c2c171c8021} 
+k\+Flutter\+Desktop\+Gpu\+Surface\+Type\+D3d11\+Texture2D&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1}\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!FlutterDesktopPixelFormat@{FlutterDesktopPixelFormat}}
+\index{FlutterDesktopPixelFormat@{FlutterDesktopPixelFormat}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopPixelFormat}{FlutterDesktopPixelFormat}}
+{\footnotesize\ttfamily \label{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1} 
+enum \doxymbox{\hyperlink{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1}{Flutter\+Desktop\+Pixel\+Format}}}
+
+\begin{DoxyEnumFields}[2]{Wartości wyliczeń}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{kFlutterDesktopPixelFormatNone@{kFlutterDesktopPixelFormatNone}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!kFlutterDesktopPixelFormatNone@{kFlutterDesktopPixelFormatNone}}
+}\Hypertarget{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1a9a78739704f744cf35f7b9fd567bfe41}\label{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1a9a78739704f744cf35f7b9fd567bfe41} 
+k\+Flutter\+Desktop\+Pixel\+Format\+None&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{kFlutterDesktopPixelFormatRGBA8888@{kFlutterDesktopPixelFormatRGBA8888}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!kFlutterDesktopPixelFormatRGBA8888@{kFlutterDesktopPixelFormatRGBA8888}}
+}\Hypertarget{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1aac60f71be1ffcd37363ba4a50de4e811}\label{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1aac60f71be1ffcd37363ba4a50de4e811} 
+k\+Flutter\+Desktop\+Pixel\+Format\+RGBA8888&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{kFlutterDesktopPixelFormatBGRA8888@{kFlutterDesktopPixelFormatBGRA8888}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!kFlutterDesktopPixelFormatBGRA8888@{kFlutterDesktopPixelFormatBGRA8888}}
+}\Hypertarget{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1a536e74bccc996d3c93259ce7cd4f6da3}\label{flutter__texture__registrar_8h_a8fef66fef4204e323d1904fcadccadb1a536e74bccc996d3c93259ce7cd4f6da3} 
+k\+Flutter\+Desktop\+Pixel\+Format\+BGRA8888&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{flutter__texture__registrar_8h_ab8f41ead7e98867264378c25ab58ba92}\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!FlutterDesktopTextureType@{FlutterDesktopTextureType}}
+\index{FlutterDesktopTextureType@{FlutterDesktopTextureType}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopTextureType}{FlutterDesktopTextureType}}
+{\footnotesize\ttfamily \label{flutter__texture__registrar_8h_ab8f41ead7e98867264378c25ab58ba92} 
+enum \doxymbox{\hyperlink{flutter__texture__registrar_8h_ab8f41ead7e98867264378c25ab58ba92}{Flutter\+Desktop\+Texture\+Type}}}
+
+\begin{DoxyEnumFields}[2]{Wartości wyliczeń}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{kFlutterDesktopPixelBufferTexture@{kFlutterDesktopPixelBufferTexture}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!kFlutterDesktopPixelBufferTexture@{kFlutterDesktopPixelBufferTexture}}
+}\Hypertarget{flutter__texture__registrar_8h_ab8f41ead7e98867264378c25ab58ba92a3fc17a7a18e34756b69b89058b3652e7}\label{flutter__texture__registrar_8h_ab8f41ead7e98867264378c25ab58ba92a3fc17a7a18e34756b69b89058b3652e7} 
+k\+Flutter\+Desktop\+Pixel\+Buffer\+Texture&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{kFlutterDesktopGpuSurfaceTexture@{kFlutterDesktopGpuSurfaceTexture}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!kFlutterDesktopGpuSurfaceTexture@{kFlutterDesktopGpuSurfaceTexture}}
+}\Hypertarget{flutter__texture__registrar_8h_ab8f41ead7e98867264378c25ab58ba92a00acf48ccd848c5d16ac8f6895f67d1f}\label{flutter__texture__registrar_8h_ab8f41ead7e98867264378c25ab58ba92a00acf48ccd848c5d16ac8f6895f67d1f} 
+k\+Flutter\+Desktop\+Gpu\+Surface\+Texture&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{flutter__texture__registrar_8h_doc-func-members}
+\Hypertarget{flutter__texture__registrar_8h_doc-func-members}
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{flutter__texture__registrar_8h_a34e7fcef1fa41fcf51f96298c422d02f}\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!FlutterDesktopTextureRegistrarMarkExternalTextureFrameAvailable@{FlutterDesktopTextureRegistrarMarkExternalTextureFrameAvailable}}
+\index{FlutterDesktopTextureRegistrarMarkExternalTextureFrameAvailable@{FlutterDesktopTextureRegistrarMarkExternalTextureFrameAvailable}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopTextureRegistrarMarkExternalTextureFrameAvailable()}{FlutterDesktopTextureRegistrarMarkExternalTextureFrameAvailable()}}
+{\footnotesize\ttfamily \label{flutter__texture__registrar_8h_a34e7fcef1fa41fcf51f96298c422d02f} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+Texture\+Registrar\+Mark\+External\+Texture\+Frame\+Available (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}}}]{texture\+\_\+registrar}{, }\item[{int64\+\_\+t}]{texture\+\_\+id}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=254pt]{flutter__texture__registrar_8h_a34e7fcef1fa41fcf51f96298c422d02f_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__texture__registrar_8h_a34e7fcef1fa41fcf51f96298c422d02f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__texture__registrar_8h_a6c61d0fa63e4ad0593d08988b6bfb79e}\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!FlutterDesktopTextureRegistrarRegisterExternalTexture@{FlutterDesktopTextureRegistrarRegisterExternalTexture}}
+\index{FlutterDesktopTextureRegistrarRegisterExternalTexture@{FlutterDesktopTextureRegistrarRegisterExternalTexture}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopTextureRegistrarRegisterExternalTexture()}{FlutterDesktopTextureRegistrarRegisterExternalTexture()}}
+{\footnotesize\ttfamily \label{flutter__texture__registrar_8h_a6c61d0fa63e4ad0593d08988b6bfb79e} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} int64\+\_\+t Flutter\+Desktop\+Texture\+Registrar\+Register\+External\+Texture (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}}}]{texture\+\_\+registrar}{, }\item[{const \doxymbox{\hyperlink{struct_flutter_desktop_texture_info}{Flutter\+Desktop\+Texture\+Info}} \texorpdfstring{$\ast$}{*}}]{info}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=233pt]{flutter__texture__registrar_8h_a6c61d0fa63e4ad0593d08988b6bfb79e_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__texture__registrar_8h_a6c61d0fa63e4ad0593d08988b6bfb79e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__texture__registrar_8h_a3760068673febfb3bb7524749a4f6ccd}\index{flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}!FlutterDesktopTextureRegistrarUnregisterExternalTexture@{FlutterDesktopTextureRegistrarUnregisterExternalTexture}}
+\index{FlutterDesktopTextureRegistrarUnregisterExternalTexture@{FlutterDesktopTextureRegistrarUnregisterExternalTexture}!flutter\_texture\_registrar.h@{flutter\_texture\_registrar.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopTextureRegistrarUnregisterExternalTexture()}{FlutterDesktopTextureRegistrarUnregisterExternalTexture()}}
+{\footnotesize\ttfamily \label{flutter__texture__registrar_8h_a3760068673febfb3bb7524749a4f6ccd} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Texture\+Registrar\+Unregister\+External\+Texture (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}}}]{texture\+\_\+registrar}{, }\item[{int64\+\_\+t}]{texture\+\_\+id}{, }\item[{\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\texorpdfstring{$\ast$}{*}}]{callback~}{)(\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data), }\item[{\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}}]{user\+\_\+data}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=233pt]{flutter__texture__registrar_8h_a3760068673febfb3bb7524749a4f6ccd_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__texture__registrar_8h_a3760068673febfb3bb7524749a4f6ccd_icgraph}
+\end{center}
+\end{figure}

@@ -1,0 +1,356 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja klasy SocialContent.Api.Services.TwoFactorService(AppDbContext db, IPasswordHasher hasher, IEmailSender email, TimeProvider time)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_content_1_1_api_1_1_services_1_1_two_factor_service.html','','class_social_content_1_1_api_1_1_services_1_1_two_factor_service-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy SocialContent.Api.Services.TwoFactorService(AppDbContext db, IPasswordHasher hasher, IEmailSender email, TimeProvider time)</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Diagram dziedziczenia dla SocialContent.Api.Services.TwoFactorService</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_two_factor_service__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_two_factor_service_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="a_social_content_8_api_8_services_8_two_factor_service_inherit__map" id="a_social_content_8_api_8_services_8_two_factor_service_inherit__map">
+<area shape="rect" title=" " alt="" coords="5,160,180,331"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service.html" title=" " alt="" coords="5,5,180,112"/>
+<area shape="poly" title=" " alt="" coords="93,124,95,161,90,160,92,129"/>
+</map>
+</div>
+<div class="dynheader">
+Diagram współpracy dla SocialContent.Api.Services.TwoFactorService:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_two_factor_service__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_two_factor_service_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="a_social_content_8_api_8_services_8_two_factor_service_coll__map" id="a_social_content_8_api_8_services_8_two_factor_service_coll__map">
+<area shape="rect" title=" " alt="" coords="5,160,180,331"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service.html" title=" " alt="" coords="5,5,180,112"/>
+<area shape="poly" title=" " alt="" coords="93,124,95,161,90,160,92,129"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:ae0b9bbc8e5166c7581b452214be4cc16" id="r_ae0b9bbc8e5166c7581b452214be4cc16"><td class="memItemLeft">async Task&lt; Guid &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae0b9bbc8e5166c7581b452214be4cc16">StartAsync</a> (Guid userId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> role, string to, CancellationToken ct)</td></tr>
+<tr class="memdesc:ae0b9bbc8e5166c7581b452214be4cc16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tworzy wyzwanie (unieważniając poprzednie), wysyła kod na e-mail i zwraca Id wyzwania.  <br /></td></tr>
+<tr class="memitem:a08afc2fbb063ce6ee4f27efa6c07eb48" id="r_a08afc2fbb063ce6ee4f27efa6c07eb48"><td class="memItemLeft">async Task&lt;(Guid UserId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role)&gt;&#160;</td><td class="memItemRight"><a class="el" href="#a08afc2fbb063ce6ee4f27efa6c07eb48">VerifyAsync</a> (Guid challengeId, string? code, CancellationToken ct)</td></tr>
+<tr class="memdesc:a08afc2fbb063ce6ee4f27efa6c07eb48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sprawdza kod; przy sukcesie zużywa wyzwanie i zwraca konto, którego dotyczyło.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Statyczne atrybuty publiczne</h2></td></tr>
+<tr class="memitem:a3978ab92953b4985e774b862f4dcf868" id="r_a3978ab92953b4985e774b862f4dcf868"><td class="memItemLeft">const int&#160;</td><td class="memItemRight"><a class="el" href="#a3978ab92953b4985e774b862f4dcf868">CodeLength</a> = 6</td></tr>
+<tr class="memitem:a80cf46a1612b20c27a52b7dca4b3d84a" id="r_a80cf46a1612b20c27a52b7dca4b3d84a"><td class="memItemLeft">const int&#160;</td><td class="memItemRight"><a class="el" href="#a80cf46a1612b20c27a52b7dca4b3d84a">ValidMinutes</a> = 5</td></tr>
+<tr class="memitem:adf5cd4f1cfa5de902b0d37552c6949d4" id="r_adf5cd4f1cfa5de902b0d37552c6949d4"><td class="memItemLeft">const int&#160;</td><td class="memItemRight"><a class="el" href="#adf5cd4f1cfa5de902b0d37552c6949d4">MaxAttempts</a> = 5</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Statyczne atrybuty prywatne</h2></td></tr>
+<tr class="memitem:abd2edc711e9f67396d94328c2cb4e97b" id="r_abd2edc711e9f67396d94328c2cb4e97b"><td class="memItemLeft">const string&#160;</td><td class="memItemRight"><a class="el" href="#abd2edc711e9f67396d94328c2cb4e97b">InvalidChallenge</a> = &quot;Kod wygasł lub jest nieprawidłowy. Zaloguj się ponownie.&quot;</td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="ae0b9bbc8e5166c7581b452214be4cc16" name="ae0b9bbc8e5166c7581b452214be4cc16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0b9bbc8e5166c7581b452214be4cc16">&#9670;&#160;</a></span>StartAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; Guid &gt; SocialContent.Api.Services.TwoFactorService.StartAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>userId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>role</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>email</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tworzy wyzwanie (unieważniając poprzednie), wysyła kod na e-mail i zwraca Id wyzwania. </p>
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service.html#a4e0285867e57588ecffadbb329e84a15">SocialContent.Api.Services.ITwoFactorService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_two_factor_service_ae0b9bbc8e5166c7581b452214be4cc16_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_two_factor_service_ae0b9bbc8e5166c7581b452214be4cc16_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_two_factor_service_ae0b9bbc8e5166c7581b452214be4cc16_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_two_factor_service_ae0b9bbc8e5166c7581b452214be4cc16_cgraph">
+<area shape="rect" title="Tworzy wyzwanie (unieważniając poprzednie), wysyła kod na e&#45;mail i zwraca Id wyzwania." alt="" coords="5,13,201,56"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge.html#aa55a85b82c420e0419c5b0f1b3c53570" title=" " alt="" coords="249,13,480,56"/>
+<area shape="poly" title=" " alt="" coords="201,32,236,34,230,35,201,37"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge.html#ac58730f2fa138ed95eba47960a903784" title=" " alt="" coords="528,5,744,64"/>
+<area shape="poly" title=" " alt="" coords="481,32,515,35,510,35,481,37"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a08afc2fbb063ce6ee4f27efa6c07eb48" name="a08afc2fbb063ce6ee4f27efa6c07eb48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08afc2fbb063ce6ee4f27efa6c07eb48">&#9670;&#160;</a></span>VerifyAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt;(Guid UserId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role)&gt; SocialContent.Api.Services.TwoFactorService.VerifyAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>challengeId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>code</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sprawdza kod; przy sukcesie zużywa wyzwanie i zwraca konto, którego dotyczyło. </p>
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service.html#ac74244193a1e9e962187111c058d3cc5">SocialContent.Api.Services.ITwoFactorService</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentacja atrybutów składowych</h2>
+<a id="a3978ab92953b4985e774b862f4dcf868" name="a3978ab92953b4985e774b862f4dcf868"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3978ab92953b4985e774b862f4dcf868">&#9670;&#160;</a></span>CodeLength</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int SocialContent.Api.Services.TwoFactorService.CodeLength = 6</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abd2edc711e9f67396d94328c2cb4e97b" name="abd2edc711e9f67396d94328c2cb4e97b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd2edc711e9f67396d94328c2cb4e97b">&#9670;&#160;</a></span>InvalidChallenge</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const string SocialContent.Api.Services.TwoFactorService.InvalidChallenge = &quot;Kod wygasł lub jest nieprawidłowy. Zaloguj się ponownie.&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adf5cd4f1cfa5de902b0d37552c6949d4" name="adf5cd4f1cfa5de902b0d37552c6949d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf5cd4f1cfa5de902b0d37552c6949d4">&#9670;&#160;</a></span>MaxAttempts</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int SocialContent.Api.Services.TwoFactorService.MaxAttempts = 5</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a80cf46a1612b20c27a52b7dca4b3d84a" name="a80cf46a1612b20c27a52b7dca4b3d84a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80cf46a1612b20c27a52b7dca4b3d84a">&#9670;&#160;</a></span>ValidMinutes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int SocialContent.Api.Services.TwoFactorService.ValidMinutes = 5</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>backend/SocialContent.Api/Services/<a class="el" href="_two_factor_service_8cs.html">TwoFactorService.cs</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_social_content.html">SocialContent</a></li><li class="navelem"><a href="namespace_social_content_1_1_api.html">Api</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_services.html">Services</a></li><li class="navelem"><a href="class_social_content_1_1_api_1_1_services_1_1_two_factor_service.html">TwoFactorService</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+\doxysection{Dokumentacja interfejsu Social\+Content.\+Api.\+Services.\+ITwo\+Factor\+Service}
+\hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service}{}\label{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service}\index{SocialContent.Api.Services.ITwoFactorService@{SocialContent.Api.Services.ITwoFactorService}}
+
+
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Services.\+ITwo\+Factor\+Service
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Services.\+ITwo\+Factor\+Service:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+Task$<$ Guid $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service_a4e0285867e57588ecffadbb329e84a15}{Start\+Async}} (Guid user\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} role, string email, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Tworzy wyzwanie (unieważniając poprzednie), wysyła kod na e-\/mail i zwraca Id wyzwania. \end{DoxyCompactList}\item 
+Task$<$(Guid User\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role)$>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service_ac74244193a1e9e962187111c058d3cc5}{Verify\+Async}} (Guid challenge\+Id, string? code, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Sprawdza kod; przy sukcesie zużywa wyzwanie i zwraca konto, którego dotyczyło. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service_doc-func-members}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service_a4e0285867e57588ecffadbb329e84a15}\index{SocialContent.Api.Services.ITwoFactorService@{SocialContent.Api.Services.ITwoFactorService}!StartAsync@{StartAsync}}
+\index{StartAsync@{StartAsync}!SocialContent.Api.Services.ITwoFactorService@{SocialContent.Api.Services.ITwoFactorService}}
+\doxysubsubsection{\texorpdfstring{StartAsync()}{StartAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service_a4e0285867e57588ecffadbb329e84a15} 
+Task$<$ Guid $>$ Social\+Content.\+Api.\+Services.\+ITwo\+Factor\+Service.\+Start\+Async (\begin{DoxyParamCaption}\item[{Guid}]{user\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{role}{, }\item[{string}]{email}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Tworzy wyzwanie (unieważniając poprzednie), wysyła kod na e-\/mail i zwraca Id wyzwania. 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_ae0b9bbc8e5166c7581b452214be4cc16}{Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service}}.
+
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service_ac74244193a1e9e962187111c058d3cc5}\index{SocialContent.Api.Services.ITwoFactorService@{SocialContent.Api.Services.ITwoFactorService}!VerifyAsync@{VerifyAsync}}
+\index{VerifyAsync@{VerifyAsync}!SocialContent.Api.Services.ITwoFactorService@{SocialContent.Api.Services.ITwoFactorService}}
+\doxysubsubsection{\texorpdfstring{VerifyAsync()}{VerifyAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service_ac74244193a1e9e962187111c058d3cc5} 
+Task$<$(Guid User\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role)$>$ Social\+Content.\+Api.\+Services.\+ITwo\+Factor\+Service.\+Verify\+Async (\begin{DoxyParamCaption}\item[{Guid}]{challenge\+Id}{, }\item[{string?}]{code}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Sprawdza kod; przy sukcesie zużywa wyzwanie i zwraca konto, którego dotyczyło. 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_a08afc2fbb063ce6ee4f27efa6c07eb48}{Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service}}.
+
+
+
+Dokumentacja dla tego interfejsu została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Services/\doxymbox{\hyperlink{_two_factor_service_8cs}{Two\+Factor\+Service.\+cs}}\end{DoxyCompactItemize}

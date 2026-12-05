@@ -1,0 +1,387 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja klasy SocialContent.Api.Dtos.PostFilterDto</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto.html','','class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy SocialContent.Api.Dtos.PostFilterDto</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Filtry listy postów (parametry zapytania GET /api/Posts). Pola różnych kategorii łączą się koniunkcją (I), wartości w obrębie jednej listy - alternatywą (LUB). Filtry działają na logicznych postach (grupach wariantów) i zawsze w zakresie postów widocznych dla zalogowanej roli.  
+ <a href="#details">Więcej...</a></p>
+<div class="dynheader">
+Diagram współpracy dla SocialContent.Api.Dtos.PostFilterDto:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_dtos_8_post_filter_dto_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="a_social_content_8_api_8_dtos_8_post_filter_dto_coll__map" id="a_social_content_8_api_8_dtos_8_post_filter_dto_coll__map">
+<area shape="rect" title="Filtry listy postów (parametry zapytania GET /api/Posts). Pola różnych kategorii łączą się koniunkcją..." alt="" coords="5,5,184,261"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
+Właściwości</h2></td></tr>
+<tr class="memitem:ac4b999e3cb26383d3624f4bee6d8ab74" id="r_ac4b999e3cb26383d3624f4bee6d8ab74"><td class="memItemLeft"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a4804dd0313cdca6c236eba45fffb570e">FacebookPostType</a>?&#160;</td><td class="memItemRight"><a class="el" href="#ac4b999e3cb26383d3624f4bee6d8ab74">Type</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:ac4b999e3cb26383d3624f4bee6d8ab74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typ treści (visibility): Text, Photo, Video.  <br /></td></tr>
+<tr class="memitem:a64a3b118956eaa7ba6dabf8e6cbca9e5" id="r_a64a3b118956eaa7ba6dabf8e6cbca9e5"><td class="memItemLeft">Guid?&#160;</td><td class="memItemRight"><a class="el" href="#a64a3b118956eaa7ba6dabf8e6cbca9e5">AccountId</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a64a3b118956eaa7ba6dabf8e6cbca9e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post ma wariant na tym koncie.  <br /></td></tr>
+<tr class="memitem:ad787548eac786939b5d9e20dc12c5e5f" id="r_ad787548eac786939b5d9e20dc12c5e5f"><td class="memItemLeft">Guid?&#160;</td><td class="memItemRight"><a class="el" href="#ad787548eac786939b5d9e20dc12c5e5f">ManagerId</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:ad787548eac786939b5d9e20dc12c5e5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Przypisana osoba (autor/współautor): id managera.  <br /></td></tr>
+<tr class="memitem:a3c47cd162f68badcf168f4813f21614a" id="r_a3c47cd162f68badcf168f4813f21614a"><td class="memItemLeft">List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af3e3ea6c27a6d6b271f34baf8522450d">PostStatus</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3c47cd162f68badcf168f4813f21614a">Status</a> = new()<code> [get, set]</code></td></tr>
+<tr class="memdesc:a3c47cd162f68badcf168f4813f21614a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status zbiorczy posta; można podać kilka (status=Draft&amp;status=Failed).  <br /></td></tr>
+<tr class="memitem:a359f2fee9f1c36cd36bb5fdbbf26eff3" id="r_a359f2fee9f1c36cd36bb5fdbbf26eff3"><td class="memItemLeft">List&lt; string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a359f2fee9f1c36cd36bb5fdbbf26eff3">Tag</a> = new()<code> [get, set]</code></td></tr>
+<tr class="memdesc:a359f2fee9f1c36cd36bb5fdbbf26eff3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tagi treści: post ma którykolwiek z podanych (bez względu na wielkość liter).  <br /></td></tr>
+<tr class="memitem:aa665d9e3dcfb276a093051abac35d8a1" id="r_aa665d9e3dcfb276a093051abac35d8a1"><td class="memItemLeft">List&lt; Guid &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa665d9e3dcfb276a093051abac35d8a1">AccountIds</a> = new()<code> [get, set]</code></td></tr>
+<tr class="memdesc:aa665d9e3dcfb276a093051abac35d8a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Profile (konta): post ma wariant na którymkolwiek z podanych kont.  <br /></td></tr>
+<tr class="memitem:a72648fc9c24292425c7fd12ef492a562" id="r_a72648fc9c24292425c7fd12ef492a562"><td class="memItemLeft">List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af84d315bd8f627a2df46fda79fa38ff4">SocialPlatform</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a72648fc9c24292425c7fd12ef492a562">Platform</a> = new()<code> [get, set]</code></td></tr>
+<tr class="memdesc:a72648fc9c24292425c7fd12ef492a562"><td class="mdescLeft">&#160;</td><td class="mdescRight">Platformy: post ma wariant na którejkolwiek z podanych platform.  <br /></td></tr>
+<tr class="memitem:a8e349ff4135cca7e9669ddc26da538f3" id="r_a8e349ff4135cca7e9669ddc26da538f3"><td class="memItemLeft">DateTime?&#160;</td><td class="memItemRight"><a class="el" href="#a8e349ff4135cca7e9669ddc26da538f3">From</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a8e349ff4135cca7e9669ddc26da538f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Początek zakresu dat (UTC, włącznie) liczony po dacie publikacji posta (termin, a po publikacji - czas publikacji; dla szkiców - data utworzenia).  <br /></td></tr>
+<tr class="memitem:a51016b9326a4decda40cec0917c32c4f" id="r_a51016b9326a4decda40cec0917c32c4f"><td class="memItemLeft">DateTime?&#160;</td><td class="memItemRight"><a class="el" href="#a51016b9326a4decda40cec0917c32c4f">To</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a51016b9326a4decda40cec0917c32c4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Koniec zakresu dat (UTC, włącznie).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Filtry listy postów (parametry zapytania GET /api/Posts). Pola różnych kategorii łączą się koniunkcją (I), wartości w obrębie jednej listy - alternatywą (LUB). Filtry działają na logicznych postach (grupach wariantów) i zawsze w zakresie postów widocznych dla zalogowanej roli. </p>
+</div><a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="groupheader">Dokumentacja właściwości</h2>
+<a id="a64a3b118956eaa7ba6dabf8e6cbca9e5" name="a64a3b118956eaa7ba6dabf8e6cbca9e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64a3b118956eaa7ba6dabf8e6cbca9e5">&#9670;&#160;</a></span>AccountId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Guid? SocialContent.Api.Dtos.PostFilterDto.AccountId</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Post ma wariant na tym koncie. </p>
+
+</div>
+</div>
+<a id="aa665d9e3dcfb276a093051abac35d8a1" name="aa665d9e3dcfb276a093051abac35d8a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa665d9e3dcfb276a093051abac35d8a1">&#9670;&#160;</a></span>AccountIds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt;Guid&gt; SocialContent.Api.Dtos.PostFilterDto.AccountIds = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Profile (konta): post ma wariant na którymkolwiek z podanych kont. </p>
+
+</div>
+</div>
+<a id="a8e349ff4135cca7e9669ddc26da538f3" name="a8e349ff4135cca7e9669ddc26da538f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e349ff4135cca7e9669ddc26da538f3">&#9670;&#160;</a></span>From</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DateTime? SocialContent.Api.Dtos.PostFilterDto.From</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Początek zakresu dat (UTC, włącznie) liczony po dacie publikacji posta (termin, a po publikacji - czas publikacji; dla szkiców - data utworzenia). </p>
+
+</div>
+</div>
+<a id="ad787548eac786939b5d9e20dc12c5e5f" name="ad787548eac786939b5d9e20dc12c5e5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad787548eac786939b5d9e20dc12c5e5f">&#9670;&#160;</a></span>ManagerId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Guid? SocialContent.Api.Dtos.PostFilterDto.ManagerId</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Przypisana osoba (autor/współautor): id managera. </p>
+
+</div>
+</div>
+<a id="a72648fc9c24292425c7fd12ef492a562" name="a72648fc9c24292425c7fd12ef492a562"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72648fc9c24292425c7fd12ef492a562">&#9670;&#160;</a></span>Platform</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt;<a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af84d315bd8f627a2df46fda79fa38ff4">SocialPlatform</a>&gt; SocialContent.Api.Dtos.PostFilterDto.Platform = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Platformy: post ma wariant na którejkolwiek z podanych platform. </p>
+
+</div>
+</div>
+<a id="a3c47cd162f68badcf168f4813f21614a" name="a3c47cd162f68badcf168f4813f21614a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c47cd162f68badcf168f4813f21614a">&#9670;&#160;</a></span>Status</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt;<a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af3e3ea6c27a6d6b271f34baf8522450d">PostStatus</a>&gt; SocialContent.Api.Dtos.PostFilterDto.Status = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Status zbiorczy posta; można podać kilka (status=Draft&amp;status=Failed). </p>
+
+</div>
+</div>
+<a id="a359f2fee9f1c36cd36bb5fdbbf26eff3" name="a359f2fee9f1c36cd36bb5fdbbf26eff3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a359f2fee9f1c36cd36bb5fdbbf26eff3">&#9670;&#160;</a></span>Tag</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt;string&gt; SocialContent.Api.Dtos.PostFilterDto.Tag = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tagi treści: post ma którykolwiek z podanych (bez względu na wielkość liter). </p>
+
+</div>
+</div>
+<a id="a51016b9326a4decda40cec0917c32c4f" name="a51016b9326a4decda40cec0917c32c4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51016b9326a4decda40cec0917c32c4f">&#9670;&#160;</a></span>To</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DateTime? SocialContent.Api.Dtos.PostFilterDto.To</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Koniec zakresu dat (UTC, włącznie). </p>
+
+</div>
+</div>
+<a id="ac4b999e3cb26383d3624f4bee6d8ab74" name="ac4b999e3cb26383d3624f4bee6d8ab74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4b999e3cb26383d3624f4bee6d8ab74">&#9670;&#160;</a></span>Type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a4804dd0313cdca6c236eba45fffb570e">FacebookPostType</a>? SocialContent.Api.Dtos.PostFilterDto.Type</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Typ treści (visibility): Text, Photo, Video. </p>
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>backend/SocialContent.Api/Dtos/<a class="el" href="_post_filter_dto_8cs.html">PostFilterDto.cs</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_social_content.html">SocialContent</a></li><li class="navelem"><a href="namespace_social_content_1_1_api.html">Api</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_dtos.html">Dtos</a></li><li class="navelem"><a href="class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto.html">PostFilterDto</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

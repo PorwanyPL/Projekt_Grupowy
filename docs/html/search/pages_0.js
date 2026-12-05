@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['getting_20started_0',['Getting Started',['../dir_ad020450540a24c70efa4b074932d3d7.html#autotoc_md1',1,'']]]
+  ['assets_0',['Launch Screen Assets',['../dir_7d56b1a713a03d6f37599a403d4fc758.html#autotoc_md0',1,'']]]
 ];

@@ -1,0 +1,986 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja klasy wil::TraceLoggingProvider</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classwil_1_1_trace_logging_provider.html','','classwil_1_1_trace_logging_provider-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy wil::TraceLoggingProvider</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="_tracelogging_8h_source.html">Tracelogging.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagram dziedziczenia dla wil::TraceLoggingProvider</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider__inherit__graph.png" border="0" usemap="#awil_1_1_trace_logging_provider_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="awil_1_1_trace_logging_provider_inherit__map" id="awil_1_1_trace_logging_provider_inherit__map">
+<area shape="rect" title=" " alt="" coords="5,123,231,640"/>
+<area shape="rect" title=" " alt="" coords="43,5,194,75"/>
+<area shape="poly" title=" " alt="" coords="119,87,121,123,116,123,118,92"/>
+</map>
+</div>
+<div class="dynheader">
+Diagram współpracy dla wil::TraceLoggingProvider:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider__coll__graph.png" border="0" usemap="#awil_1_1_trace_logging_provider_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="awil_1_1_trace_logging_provider_coll__map" id="awil_1_1_trace_logging_provider_coll__map">
+<area shape="rect" title=" " alt="" coords="5,123,231,640"/>
+<area shape="rect" title=" " alt="" coords="43,5,194,75"/>
+<area shape="poly" title=" " alt="" coords="119,87,121,123,116,123,118,92"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:adeac4267e4364013e491444cb5761f8f" id="r_adeac4267e4364013e491444cb5761f8f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adeac4267e4364013e491444cb5761f8f">TraceLoggingProvider</a> (_In_ TraceLoggingProvider const &amp;)=delete</td></tr>
+<tr class="memitem:a2998fcdaa8f2370ef786be265e3ee950" id="r_a2998fcdaa8f2370ef786be265e3ee950"><td class="memItemLeft"><a class="el" href="#adeac4267e4364013e491444cb5761f8f">TraceLoggingProvider</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2998fcdaa8f2370ef786be265e3ee950">operator=</a> (<a class="el" href="#adeac4267e4364013e491444cb5761f8f">TraceLoggingProvider</a> const &amp;)=delete</td></tr>
+<tr class="memitem:a2dc955eb87171a50e72f2921135e1324" id="r_a2dc955eb87171a50e72f2921135e1324"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a2dc955eb87171a50e72f2921135e1324">operator new</a> (size_t)=delete</td></tr>
+<tr class="memitem:acaa2f9fd0df7eba4797346b5b20ab9ad" id="r_acaa2f9fd0df7eba4797346b5b20ab9ad"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> *&#160;</td><td class="memItemRight"><a class="el" href="#acaa2f9fd0df7eba4797346b5b20ab9ad">operator new[]</a> (size_t)=delete</td></tr>
+<tr class="memitem:a34441928bfeac810a1413914de3c7ca3" id="r_a34441928bfeac810a1413914de3c7ca3"><td class="memItemLeft">TraceLoggingHProvider const&#160;</td><td class="memItemRight"><a class="el" href="#a34441928bfeac810a1413914de3c7ca3">Provider_</a> () const <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Metody chronione</h2></td></tr>
+<tr class="memitem:a246cafa5574e45c07c26330a9780077a" id="r_a246cafa5574e45c07c26330a9780077a"><td class="memItemLeft">virtual <a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a246cafa5574e45c07c26330a9780077a">Initialize</a> () <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a0232be59951577bb704794bf93a9f440" id="r_a0232be59951577bb704794bf93a9f440"><td class="memItemLeft">virtual <a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0232be59951577bb704794bf93a9f440">OnErrorReported</a> (bool alreadyReported, FailureInfo const &amp;failure) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a40be6558917d07b35f67573e19641c55" id="r_a40be6558917d07b35f67573e19641c55"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a40be6558917d07b35f67573e19641c55">TraceLoggingProvider</a> () <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:aafcf66a058bacc47bc35fd8f6cdd434a" id="r_aafcf66a058bacc47bc35fd8f6cdd434a"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#aafcf66a058bacc47bc35fd8f6cdd434a">~TraceLoggingProvider</a> () <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:aa07e07526295a87c5ef030e507d0bd30" id="r_aa07e07526295a87c5ef030e507d0bd30"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa07e07526295a87c5ef030e507d0bd30">IsEnabled_</a> (UCHAR eventLevel, ULONGLONG eventKeywords) const <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:ac4c9e36988e9752e7e784bba8e27630a" id="r_ac4c9e36988e9752e7e784bba8e27630a"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac4c9e36988e9752e7e784bba8e27630a">SetErrorReportingType_</a> (<a class="el" href="namespacewil.html#aabb43d1abf254628341581d2298e5a77">ErrorReportingType</a> type)</td></tr>
+<tr class="memitem:a630c964b83baeebec01f650ba9f1421f" id="r_a630c964b83baeebec01f650ba9f1421f"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a630c964b83baeebec01f650ba9f1421f">ReportTelemetryFailure</a> (FailureInfo const &amp;failure) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a0368bab6e46ebbac4c29b87f56454bf6" id="r_a0368bab6e46ebbac4c29b87f56454bf6"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0368bab6e46ebbac4c29b87f56454bf6">ReportTraceLoggingFailure</a> (FailureInfo const &amp;failure) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:ac1248c552908adc7ebac84c7383a5043" id="r_ac1248c552908adc7ebac84c7383a5043"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac1248c552908adc7ebac84c7383a5043">ReportTraceLoggingError</a> (_In_ _Printf_format_string_ PCSTR formatString, va_list argList) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:ab62b4954eea2edf23c882511fd3b62e1" id="r_ab62b4954eea2edf23c882511fd3b62e1"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab62b4954eea2edf23c882511fd3b62e1">ReportTraceLoggingMessage</a> (_In_ _Printf_format_string_ PCSTR formatString, va_list argList) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a2da6f0e93052328aa5592681f270910f" id="r_a2da6f0e93052328aa5592681f270910f"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2da6f0e93052328aa5592681f270910f">Register</a> (TraceLoggingHProvider const providerHandle, TLG_PENABLECALLBACK callback=nullptr) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:aae6d1d47d542d94a6728b4af7761e0db" id="r_aae6d1d47d542d94a6728b4af7761e0db"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#aae6d1d47d542d94a6728b4af7761e0db">AttachProvider</a> (TraceLoggingHProvider const providerHandle) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-static-methods" class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
+Statyczne metody chronione</h2></td></tr>
+<tr class="memitem:afd17c1e969ec00d3a3f47b648e02427e" id="r_afd17c1e969ec00d3a3f47b648e02427e"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#afd17c1e969ec00d3a3f47b648e02427e">WasAlreadyReportedToTelemetry</a> (long failureId) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Metody prywatne</h2></td></tr>
+<tr class="memitem:ab07b117815a9919c22b5146e6cfbb455" id="r_ab07b117815a9919c22b5146e6cfbb455"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab07b117815a9919c22b5146e6cfbb455">NotifyFailure</a> (FailureInfo const &amp;failure) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a> override</td></tr>
+<tr class="memitem:ab1538326b2d2e93871f7a957a5f4bd35" id="r_ab1538326b2d2e93871f7a957a5f4bd35"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab1538326b2d2e93871f7a957a5f4bd35">InternalInitialize</a> ()</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Atrybuty prywatne</h2></td></tr>
+<tr class="memitem:a718b4fbc5d9bafbd4b4e9f4f85197f86" id="r_a718b4fbc5d9bafbd4b4e9f4f85197f86"><td class="memItemLeft">TraceLoggingHProvider&#160;</td><td class="memItemRight"><a class="el" href="#a718b4fbc5d9bafbd4b4e9f4f85197f86">m_providerHandle</a></td></tr>
+<tr class="memitem:a115b55740786caa565cb10bd5a4e3f87" id="r_a115b55740786caa565cb10bd5a4e3f87"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a115b55740786caa565cb10bd5a4e3f87">m_ownsProviderHandle</a></td></tr>
+<tr class="memitem:a988ee7addb0f2b4d336fcc9f6f800a5b" id="r_a988ee7addb0f2b4d336fcc9f6f800a5b"><td class="memItemLeft"><a class="el" href="namespacewil.html#aabb43d1abf254628341581d2298e5a77">ErrorReportingType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a988ee7addb0f2b4d336fcc9f6f800a5b">m_errorReportingType</a></td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Dokumentacja konstruktora i destruktora</h2>
+<a id="adeac4267e4364013e491444cb5761f8f" name="adeac4267e4364013e491444cb5761f8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adeac4267e4364013e491444cb5761f8f">&#9670;&#160;</a></span>TraceLoggingProvider() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wil::TraceLoggingProvider::TraceLoggingProvider </td>
+          <td>(</td>
+          <td class="paramtype">_In_ TraceLoggingProvider const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f_cgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f_cgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f_cgraph" id="aclasswil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,177,72"/>
+<area shape="poly" title=" " alt="" coords="58,28,57,19,62,10,74,5,91,3,110,5,122,14,117,14,108,10,91,8,75,10,66,14,62,20,63,29"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f_icgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f_icgraph" id="aclasswil_1_1_trace_logging_provider_adeac4267e4364013e491444cb5761f8f_icgraph">
+<area shape="rect" title=" " alt="" coords="225,29,396,72"/>
+<area shape="poly" title=" " alt="" coords="344,13,332,10,310,8,290,10,277,15,272,21,273,30,269,27,267,19,274,10,288,5,310,3,334,5,350,14"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a2998fcdaa8f2370ef786be265e3ee950" title=" " alt="" coords="5,29,177,72"/>
+<area shape="poly" title=" " alt="" coords="207,51,177,53,177,48,212,50"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a40be6558917d07b35f67573e19641c55" name="a40be6558917d07b35f67573e19641c55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40be6558917d07b35f67573e19641c55">&#9670;&#160;</a></span>TraceLoggingProvider() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wil::TraceLoggingProvider::TraceLoggingProvider </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aafcf66a058bacc47bc35fd8f6cdd434a" name="aafcf66a058bacc47bc35fd8f6cdd434a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafcf66a058bacc47bc35fd8f6cdd434a">&#9670;&#160;</a></span>~TraceLoggingProvider()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual wil::TraceLoggingProvider::~TraceLoggingProvider </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="aae6d1d47d542d94a6728b4af7761e0db" name="aae6d1d47d542d94a6728b4af7761e0db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae6d1d47d542d94a6728b4af7761e0db">&#9670;&#160;</a></span>AttachProvider()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> wil::TraceLoggingProvider::AttachProvider </td>
+          <td>(</td>
+          <td class="paramtype">TraceLoggingHProvider const</td>          <td class="paramname"><span class="paramname"><em>providerHandle</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_aae6d1d47d542d94a6728b4af7761e0db_cgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_aae6d1d47d542d94a6728b4af7761e0db_cgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_aae6d1d47d542d94a6728b4af7761e0db_cgraph" id="aclasswil_1_1_trace_logging_provider_aae6d1d47d542d94a6728b4af7761e0db_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,177,48"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#ab1538326b2d2e93871f7a957a5f4bd35" title=" " alt="" coords="225,5,396,48"/>
+<area shape="poly" title=" " alt="" coords="177,24,212,26,206,27,177,29"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a246cafa5574e45c07c26330a9780077a" title=" " alt="" coords="444,5,615,48"/>
+<area shape="poly" title=" " alt="" coords="396,24,431,27,426,27,396,29"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a246cafa5574e45c07c26330a9780077a" name="a246cafa5574e45c07c26330a9780077a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a246cafa5574e45c07c26330a9780077a">&#9670;&#160;</a></span>Initialize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> wil::TraceLoggingProvider::Initialize </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_a246cafa5574e45c07c26330a9780077a_icgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_a246cafa5574e45c07c26330a9780077a_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_a246cafa5574e45c07c26330a9780077a_icgraph" id="aclasswil_1_1_trace_logging_provider_a246cafa5574e45c07c26330a9780077a_icgraph">
+<area shape="rect" title=" " alt="" coords="444,39,615,81"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#ab1538326b2d2e93871f7a957a5f4bd35" title=" " alt="" coords="225,39,396,81"/>
+<area shape="poly" title=" " alt="" coords="426,60,397,63,396,57,431,60"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#aae6d1d47d542d94a6728b4af7761e0db" title=" " alt="" coords="5,5,177,48"/>
+<area shape="poly" title=" " alt="" coords="207,45,177,42,177,37,212,44"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a2da6f0e93052328aa5592681f270910f" title=" " alt="" coords="5,72,177,115"/>
+<area shape="poly" title=" " alt="" coords="207,76,178,83,177,78,212,75"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ab1538326b2d2e93871f7a957a5f4bd35" name="ab1538326b2d2e93871f7a957a5f4bd35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1538326b2d2e93871f7a957a5f4bd35">&#9670;&#160;</a></span>InternalInitialize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> wil::TraceLoggingProvider::InternalInitialize </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35_cgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35_cgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35_cgraph" id="aclasswil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,177,48"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a246cafa5574e45c07c26330a9780077a" title=" " alt="" coords="225,5,396,48"/>
+<area shape="poly" title=" " alt="" coords="177,24,212,26,206,27,177,29"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35_icgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35_icgraph" id="aclasswil_1_1_trace_logging_provider_ab1538326b2d2e93871f7a957a5f4bd35_icgraph">
+<area shape="rect" title=" " alt="" coords="225,39,396,81"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#aae6d1d47d542d94a6728b4af7761e0db" title=" " alt="" coords="5,5,177,48"/>
+<area shape="poly" title=" " alt="" coords="207,45,177,42,177,37,212,44"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a2da6f0e93052328aa5592681f270910f" title=" " alt="" coords="5,72,177,115"/>
+<area shape="poly" title=" " alt="" coords="207,76,178,83,177,78,212,75"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aa07e07526295a87c5ef030e507d0bd30" name="aa07e07526295a87c5ef030e507d0bd30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa07e07526295a87c5ef030e507d0bd30">&#9670;&#160;</a></span>IsEnabled_()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool wil::TraceLoggingProvider::IsEnabled_ </td>
+          <td>(</td>
+          <td class="paramtype">UCHAR</td>          <td class="paramname"><span class="paramname"><em>eventLevel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ULONGLONG</td>          <td class="paramname"><span class="paramname"><em>eventKeywords</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_aa07e07526295a87c5ef030e507d0bd30_icgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_aa07e07526295a87c5ef030e507d0bd30_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_aa07e07526295a87c5ef030e507d0bd30_icgraph" id="aclasswil_1_1_trace_logging_provider_aa07e07526295a87c5ef030e507d0bd30_icgraph">
+<area shape="rect" title=" " alt="" coords="253,39,424,81"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#ac1248c552908adc7ebac84c7383a5043" title=" " alt="" coords="18,5,192,48"/>
+<area shape="poly" title=" " alt="" coords="235,46,193,42,192,36,240,45"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#ab62b4954eea2edf23c882511fd3b62e1" title=" " alt="" coords="5,72,205,115"/>
+<area shape="poly" title=" " alt="" coords="235,75,205,82,205,76,240,74"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ab07b117815a9919c22b5146e6cfbb455" name="ab07b117815a9919c22b5146e6cfbb455"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab07b117815a9919c22b5146e6cfbb455">&#9670;&#160;</a></span>NotifyFailure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool wil::TraceLoggingProvider::NotifyFailure </td>
+          <td>(</td>
+          <td class="paramtype">FailureInfo const &amp;</td>          <td class="paramname"><span class="paramname"><em>failure</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_ab07b117815a9919c22b5146e6cfbb455_cgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_ab07b117815a9919c22b5146e6cfbb455_cgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_ab07b117815a9919c22b5146e6cfbb455_cgraph" id="aclasswil_1_1_trace_logging_provider_ab07b117815a9919c22b5146e6cfbb455_cgraph">
+<area shape="rect" title=" " alt="" coords="5,72,177,115"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a0232be59951577bb704794bf93a9f440" title=" " alt="" coords="251,39,422,81"/>
+<area shape="poly" title=" " alt="" coords="177,79,238,73,232,75,178,84"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#afd17c1e969ec00d3a3f47b648e02427e" title=" " alt="" coords="225,105,448,148"/>
+<area shape="poly" title=" " alt="" coords="177,102,212,109,206,110,177,108"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a630c964b83baeebec01f650ba9f1421f" title=" " alt="" coords="503,5,674,48"/>
+<area shape="poly" title=" " alt="" coords="422,46,491,39,485,40,423,51"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a0368bab6e46ebbac4c29b87f56454bf6" title=" " alt="" coords="496,72,681,115"/>
+<area shape="poly" title=" " alt="" coords="423,69,483,79,478,79,423,74"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a0232be59951577bb704794bf93a9f440" name="a0232be59951577bb704794bf93a9f440"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0232be59951577bb704794bf93a9f440">&#9670;&#160;</a></span>OnErrorReported()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> wil::TraceLoggingProvider::OnErrorReported </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>alreadyReported</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FailureInfo const &amp;</td>          <td class="paramname"><span class="paramname"><em>failure</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440_cgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440_cgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440_cgraph" id="aclasswil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440_cgraph">
+<area shape="rect" title=" " alt="" coords="5,39,177,81"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a630c964b83baeebec01f650ba9f1421f" title=" " alt="" coords="232,5,403,48"/>
+<area shape="poly" title=" " alt="" coords="176,45,219,41,214,42,177,50"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a0368bab6e46ebbac4c29b87f56454bf6" title=" " alt="" coords="225,72,410,115"/>
+<area shape="poly" title=" " alt="" coords="177,70,212,77,206,78,177,75"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440_icgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440_icgraph" id="aclasswil_1_1_trace_logging_provider_a0232be59951577bb704794bf93a9f440_icgraph">
+<area shape="rect" title=" " alt="" coords="225,5,396,48"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#ab07b117815a9919c22b5146e6cfbb455" title=" " alt="" coords="5,5,177,48"/>
+<area shape="poly" title=" " alt="" coords="207,27,177,29,177,24,212,26"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a2dc955eb87171a50e72f2921135e1324" name="a2dc955eb87171a50e72f2921135e1324"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dc955eb87171a50e72f2921135e1324">&#9670;&#160;</a></span>operator new()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> * wil::TraceLoggingProvider::operator new </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acaa2f9fd0df7eba4797346b5b20ab9ad" name="acaa2f9fd0df7eba4797346b5b20ab9ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaa2f9fd0df7eba4797346b5b20ab9ad">&#9670;&#160;</a></span>operator new[]()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> * wil::TraceLoggingProvider::operator new[] </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2998fcdaa8f2370ef786be265e3ee950" name="a2998fcdaa8f2370ef786be265e3ee950"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2998fcdaa8f2370ef786be265e3ee950">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#adeac4267e4364013e491444cb5761f8f">TraceLoggingProvider</a> &amp; wil::TraceLoggingProvider::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#adeac4267e4364013e491444cb5761f8f">TraceLoggingProvider</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_a2998fcdaa8f2370ef786be265e3ee950_cgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_a2998fcdaa8f2370ef786be265e3ee950_cgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_a2998fcdaa8f2370ef786be265e3ee950_cgraph" id="aclasswil_1_1_trace_logging_provider_a2998fcdaa8f2370ef786be265e3ee950_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,177,72"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#adeac4267e4364013e491444cb5761f8f" title=" " alt="" coords="225,29,396,72"/>
+<area shape="poly" title=" " alt="" coords="177,48,212,50,206,51,177,53"/>
+<area shape="poly" title=" " alt="" coords="269,27,267,19,274,10,288,5,310,3,334,5,350,14,344,13,332,10,310,8,290,10,277,15,272,21,273,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a34441928bfeac810a1413914de3c7ca3" name="a34441928bfeac810a1413914de3c7ca3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34441928bfeac810a1413914de3c7ca3">&#9670;&#160;</a></span>Provider_()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TraceLoggingHProvider const wil::TraceLoggingProvider::Provider_ </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2da6f0e93052328aa5592681f270910f" name="a2da6f0e93052328aa5592681f270910f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2da6f0e93052328aa5592681f270910f">&#9670;&#160;</a></span>Register()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> wil::TraceLoggingProvider::Register </td>
+          <td>(</td>
+          <td class="paramtype">TraceLoggingHProvider const</td>          <td class="paramname"><span class="paramname"><em>providerHandle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">TLG_PENABLECALLBACK</td>          <td class="paramname"><span class="paramname"><em>callback</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_a2da6f0e93052328aa5592681f270910f_cgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_a2da6f0e93052328aa5592681f270910f_cgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_a2da6f0e93052328aa5592681f270910f_cgraph" id="aclasswil_1_1_trace_logging_provider_a2da6f0e93052328aa5592681f270910f_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,177,48"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#ab1538326b2d2e93871f7a957a5f4bd35" title=" " alt="" coords="225,5,396,48"/>
+<area shape="poly" title=" " alt="" coords="177,24,212,26,206,27,177,29"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a246cafa5574e45c07c26330a9780077a" title=" " alt="" coords="444,5,615,48"/>
+<area shape="poly" title=" " alt="" coords="396,24,431,27,426,27,396,29"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a630c964b83baeebec01f650ba9f1421f" name="a630c964b83baeebec01f650ba9f1421f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a630c964b83baeebec01f650ba9f1421f">&#9670;&#160;</a></span>ReportTelemetryFailure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> wil::TraceLoggingProvider::ReportTelemetryFailure </td>
+          <td>(</td>
+          <td class="paramtype">FailureInfo const &amp;</td>          <td class="paramname"><span class="paramname"><em>failure</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_a630c964b83baeebec01f650ba9f1421f_icgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_a630c964b83baeebec01f650ba9f1421f_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_a630c964b83baeebec01f650ba9f1421f_icgraph" id="aclasswil_1_1_trace_logging_provider_a630c964b83baeebec01f650ba9f1421f_icgraph">
+<area shape="rect" title=" " alt="" coords="444,5,615,48"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a0232be59951577bb704794bf93a9f440" title=" " alt="" coords="225,5,396,48"/>
+<area shape="poly" title=" " alt="" coords="426,27,397,29,396,24,431,27"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#ab07b117815a9919c22b5146e6cfbb455" title=" " alt="" coords="5,5,177,48"/>
+<area shape="poly" title=" " alt="" coords="207,27,177,29,177,24,212,26"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ac1248c552908adc7ebac84c7383a5043" name="ac1248c552908adc7ebac84c7383a5043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1248c552908adc7ebac84c7383a5043">&#9670;&#160;</a></span>ReportTraceLoggingError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> wil::TraceLoggingProvider::ReportTraceLoggingError </td>
+          <td>(</td>
+          <td class="paramtype">_In_ _Printf_format_string_ PCSTR</td>          <td class="paramname"><span class="paramname"><em>formatString</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">va_list</td>          <td class="paramname"><span class="paramname"><em>argList</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_ac1248c552908adc7ebac84c7383a5043_cgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_ac1248c552908adc7ebac84c7383a5043_cgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_ac1248c552908adc7ebac84c7383a5043_cgraph" id="aclasswil_1_1_trace_logging_provider_ac1248c552908adc7ebac84c7383a5043_cgraph">
+<area shape="rect" title=" " alt="" coords="5,51,180,93"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#aa07e07526295a87c5ef030e507d0bd30" title=" " alt="" coords="228,5,399,48"/>
+<area shape="poly" title=" " alt="" coords="179,52,215,47,210,48,181,57"/>
+<area shape="rect" href="namespacewil_1_1details.html#a3523d061a39327311703b3bcdd8a365e" title=" " alt="" coords="232,96,395,139"/>
+<area shape="poly" title=" " alt="" coords="180,87,219,97,213,98,180,93"/>
+<area shape="poly" title=" " alt="" coords="272,94,270,86,277,77,291,71,313,69,337,72,353,81,347,80,336,77,313,75,293,77,280,81,275,87,276,97"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a0368bab6e46ebbac4c29b87f56454bf6" name="a0368bab6e46ebbac4c29b87f56454bf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0368bab6e46ebbac4c29b87f56454bf6">&#9670;&#160;</a></span>ReportTraceLoggingFailure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> wil::TraceLoggingProvider::ReportTraceLoggingFailure </td>
+          <td>(</td>
+          <td class="paramtype">FailureInfo const &amp;</td>          <td class="paramname"><span class="paramname"><em>failure</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_a0368bab6e46ebbac4c29b87f56454bf6_icgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_a0368bab6e46ebbac4c29b87f56454bf6_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_a0368bab6e46ebbac4c29b87f56454bf6_icgraph" id="aclasswil_1_1_trace_logging_provider_a0368bab6e46ebbac4c29b87f56454bf6_icgraph">
+<area shape="rect" title=" " alt="" coords="444,5,629,48"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#a0232be59951577bb704794bf93a9f440" title=" " alt="" coords="225,5,396,48"/>
+<area shape="poly" title=" " alt="" coords="426,27,397,29,397,24,431,27"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#ab07b117815a9919c22b5146e6cfbb455" title=" " alt="" coords="5,5,177,48"/>
+<area shape="poly" title=" " alt="" coords="207,27,177,29,177,24,212,26"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ab62b4954eea2edf23c882511fd3b62e1" name="ab62b4954eea2edf23c882511fd3b62e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab62b4954eea2edf23c882511fd3b62e1">&#9670;&#160;</a></span>ReportTraceLoggingMessage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> wil::TraceLoggingProvider::ReportTraceLoggingMessage </td>
+          <td>(</td>
+          <td class="paramtype">_In_ _Printf_format_string_ PCSTR</td>          <td class="paramname"><span class="paramname"><em>formatString</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">va_list</td>          <td class="paramname"><span class="paramname"><em>argList</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_ab62b4954eea2edf23c882511fd3b62e1_cgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_ab62b4954eea2edf23c882511fd3b62e1_cgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_ab62b4954eea2edf23c882511fd3b62e1_cgraph" id="aclasswil_1_1_trace_logging_provider_ab62b4954eea2edf23c882511fd3b62e1_cgraph">
+<area shape="rect" title=" " alt="" coords="5,51,205,93"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#aa07e07526295a87c5ef030e507d0bd30" title=" " alt="" coords="253,5,424,48"/>
+<area shape="poly" title=" " alt="" coords="204,50,240,45,235,47,206,55"/>
+<area shape="rect" href="namespacewil_1_1details.html#a3523d061a39327311703b3bcdd8a365e" title=" " alt="" coords="257,96,420,139"/>
+<area shape="poly" title=" " alt="" coords="205,89,244,98,239,99,205,94"/>
+<area shape="poly" title=" " alt="" coords="294,94,292,86,300,77,315,71,338,69,363,72,380,81,375,80,362,77,338,75,316,77,303,81,297,87,299,97"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ac4c9e36988e9752e7e784bba8e27630a" name="ac4c9e36988e9752e7e784bba8e27630a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4c9e36988e9752e7e784bba8e27630a">&#9670;&#160;</a></span>SetErrorReportingType_()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> wil::TraceLoggingProvider::SetErrorReportingType_ </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacewil.html#aabb43d1abf254628341581d2298e5a77">ErrorReportingType</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afd17c1e969ec00d3a3f47b648e02427e" name="afd17c1e969ec00d3a3f47b648e02427e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd17c1e969ec00d3a3f47b648e02427e">&#9670;&#160;</a></span>WasAlreadyReportedToTelemetry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool wil::TraceLoggingProvider::WasAlreadyReportedToTelemetry </td>
+          <td>(</td>
+          <td class="paramtype">long</td>          <td class="paramname"><span class="paramname"><em>failureId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="classwil_1_1_trace_logging_provider_afd17c1e969ec00d3a3f47b648e02427e_icgraph.png" border="0" usemap="#aclasswil_1_1_trace_logging_provider_afd17c1e969ec00d3a3f47b648e02427e_icgraph" loading="lazy" alt=""/></div>
+<map name="aclasswil_1_1_trace_logging_provider_afd17c1e969ec00d3a3f47b648e02427e_icgraph" id="aclasswil_1_1_trace_logging_provider_afd17c1e969ec00d3a3f47b648e02427e_icgraph">
+<area shape="rect" title=" " alt="" coords="225,5,448,48"/>
+<area shape="rect" href="classwil_1_1_trace_logging_provider.html#ab07b117815a9919c22b5146e6cfbb455" title=" " alt="" coords="5,5,177,48"/>
+<area shape="poly" title=" " alt="" coords="206,27,177,29,177,24,212,26"/>
+</map>
+</div>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentacja atrybutów składowych</h2>
+<a id="a988ee7addb0f2b4d336fcc9f6f800a5b" name="a988ee7addb0f2b4d336fcc9f6f800a5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a988ee7addb0f2b4d336fcc9f6f800a5b">&#9670;&#160;</a></span>m_errorReportingType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacewil.html#aabb43d1abf254628341581d2298e5a77">ErrorReportingType</a> wil::TraceLoggingProvider::m_errorReportingType</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a115b55740786caa565cb10bd5a4e3f87" name="a115b55740786caa565cb10bd5a4e3f87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a115b55740786caa565cb10bd5a4e3f87">&#9670;&#160;</a></span>m_ownsProviderHandle</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool wil::TraceLoggingProvider::m_ownsProviderHandle</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a718b4fbc5d9bafbd4b4e9f4f85197f86" name="a718b4fbc5d9bafbd4b4e9f4f85197f86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a718b4fbc5d9bafbd4b4e9f4f85197f86">&#9670;&#160;</a></span>m_providerHandle</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TraceLoggingHProvider wil::TraceLoggingProvider::m_providerHandle</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>frontend/social_content_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/<a class="el" href="_tracelogging_8h_source.html">Tracelogging.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacewil.html">wil</a></li><li class="navelem"><a href="classwil_1_1_trace_logging_provider.html">TraceLoggingProvider</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

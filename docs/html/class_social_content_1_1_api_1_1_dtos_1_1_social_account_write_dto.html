@@ -112,14 +112,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_c
 </div><!--header-->
 <div class="contents">
 
-<p>Dane konta społecznościowego przy tworzeniu i pełnej aktualizacji.  
+<p>Dane konta społecznościowego przy tworzeniu (klient) i pełnej aktualizacji. Managerów do konta przypisuje firma osobno.  
  <a href="#details">Więcej...</a></p>
 <div class="dynheader">
 Diagram współpracy dla SocialContent.Api.Dtos.SocialAccountWriteDto:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_dtos_8_social_account_write_dto_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_dtos_8_social_account_write_dto_coll__map" id="a_social_content_8_api_8_dtos_8_social_account_write_dto_coll__map">
-<area shape="rect" title="Dane konta społecznościowego przy tworzeniu i pełnej aktualizacji." alt="" coords="5,5,193,261"/>
+<area shape="rect" title="Dane konta społecznościowego przy tworzeniu (klient) i pełnej aktualizacji. Managerów do konta przypi..." alt="" coords="5,5,193,261"/>
 </map>
 </div>
 <table class="memberdecls">
@@ -138,11 +138,11 @@ Właściwości</h2></td></tr>
 <tr class="memitem:a1e69ae2196764c37e49de1d859454531" id="r_a1e69ae2196764c37e49de1d859454531"><td class="memItemLeft">DateTime?&#160;</td><td class="memItemRight"><a class="el" href="#a1e69ae2196764c37e49de1d859454531">TokenExpiresAt</a><code> [get, set]</code></td></tr>
 <tr class="memdesc:a1e69ae2196764c37e49de1d859454531"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespace_social_content_1_1_api_1_1_data.html">Data</a> wygaśnięcia tokenu dostępu (UTC).  <br /></td></tr>
 <tr class="memitem:a57abbb9851935dc9461b36c9953a8612" id="r_a57abbb9851935dc9461b36c9953a8612"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a57abbb9851935dc9461b36c9953a8612">IsActive</a> = true<code> [get, set]</code></td></tr>
-<tr class="memitem:a0dff1a80aa8c087866253d67d3d74b50" id="r_a0dff1a80aa8c087866253d67d3d74b50"><td class="memItemLeft">List&lt; Guid &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0dff1a80aa8c087866253d67d3d74b50">ManagerUserIds</a> = new()<code> [get, set]</code></td></tr>
-<tr class="memdesc:a0dff1a80aa8c087866253d67d3d74b50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Managerowie konta. Pełna lista: pominięci zostaną odpięci od konta.  <br /></td></tr>
+<tr class="memitem:aff43b66405ceabd66280075dece85581" id="r_aff43b66405ceabd66280075dece85581"><td class="memItemLeft">string?&#160;</td><td class="memItemRight"><a class="el" href="#aff43b66405ceabd66280075dece85581">CompanyEmail</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:aff43b66405ceabd66280075dece85581"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adres e-mail konta firmy, która ma zarządzać profilem (wymagany przy tworzeniu; przy aktualizacji ignorowany - firmę zmienia się zaproszeniem POST /api/SocialAccounts/{id}/invite).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
-<div class="textblock"><p>Dane konta społecznościowego przy tworzeniu i pełnej aktualizacji. </p>
+<div class="textblock"><p>Dane konta społecznościowego przy tworzeniu (klient) i pełnej aktualizacji. Managerów do konta przypisuje firma osobno. </p>
 </div><a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="groupheader">Dokumentacja właściwości</h2>
 <a id="a6db1a93452b7ee9d61b9157e618f82cd" name="a6db1a93452b7ee9d61b9157e618f82cd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6db1a93452b7ee9d61b9157e618f82cd">&#9670;&#160;</a></span>AccessToken</h2>
@@ -214,6 +214,30 @@ Właściwości</h2></td></tr>
 
 </div>
 </div>
+<a id="aff43b66405ceabd66280075dece85581" name="aff43b66405ceabd66280075dece85581"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff43b66405ceabd66280075dece85581">&#9670;&#160;</a></span>CompanyEmail</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string? SocialContent.Api.Dtos.SocialAccountWriteDto.CompanyEmail</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adres e-mail konta firmy, która ma zarządzać profilem (wymagany przy tworzeniu; przy aktualizacji ignorowany - firmę zmienia się zaproszeniem POST /api/SocialAccounts/{id}/invite). </p>
+
+</div>
+</div>
 <a id="afae4480a962d33a73ff68d6f8d4fbce7" name="afae4480a962d33a73ff68d6f8d4fbce7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afae4480a962d33a73ff68d6f8d4fbce7">&#9670;&#160;</a></span>ExternalPlatformId</h2>
 
@@ -257,30 +281,6 @@ Właściwości</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-</div>
-</div>
-<a id="a0dff1a80aa8c087866253d67d3d74b50" name="a0dff1a80aa8c087866253d67d3d74b50"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0dff1a80aa8c087866253d67d3d74b50">&#9670;&#160;</a></span>ManagerUserIds</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">List&lt;Guid&gt; SocialContent.Api.Dtos.SocialAccountWriteDto.ManagerUserIds = new()</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Managerowie konta. Pełna lista: pominięci zostaną odpięci od konta. </p>
 
 </div>
 </div>

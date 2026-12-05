@@ -1,0 +1,170 @@
+\doxysection{Dokumentacja klasy wil::Activity\+Thread\+Watcher}
+\hypertarget{classwil_1_1_activity_thread_watcher}{}\label{classwil_1_1_activity_thread_watcher}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+
+
+{\ttfamily \+\#include $<$Tracelogging.\+h$>$}
+
+
+
+Diagram współpracy dla wil::Activity\+Thread\+Watcher:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=205pt]{classwil_1_1_activity_thread_watcher__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_a9c87394e1ca76dc1cc4927d988951c7a}{Activity\+Thread\+Watcher}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_a8461b8d150672eb47b4533811e277f0f}{Activity\+Thread\+Watcher}} (\+\_\+\+In\_ details::\+\+IFailure\+Callback \texorpdfstring{$\ast$}{*}p\+Callback, PCSTR static\+Context\+Name) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_ac417dc3c79192c92c9afd9e5e7654867}{Activity\+Thread\+Watcher}} (\+\_\+\+In\_ details::\+\+IFailure\+Callback \texorpdfstring{$\ast$}{*}p\+Callback, PCSTR static\+Context\+Name, \+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR format\+String, va\+\_\+list arg\+List) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_ab13b85abf34fd668d44a331abdbd6c1e}{Activity\+Thread\+Watcher}} (\+\_\+\+In\_ details::\+\+IFailure\+Callback \texorpdfstring{$\ast$}{*}p\+Callback, \+\_\+\+In\_ details::\+\+Stored\+Call\+Context\+Info const \&call\+Context) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_af1206f23d6dfaa0254fdecba8f714e68}{Activity\+Thread\+Watcher}} (Activity\+Thread\+Watcher \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_ad6f323e4c70b40592152b47455c57565}{Activity\+Thread\+Watcher}} (Activity\+Thread\+Watcher const \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_a9c87394e1ca76dc1cc4927d988951c7a}{Activity\+Thread\+Watcher}} \& \doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_a1b908ba6a462a25ba5142daf55620a19}{operator=}} (\doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_a9c87394e1ca76dc1cc4927d988951c7a}{Activity\+Thread\+Watcher}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_af71eeeadc2d972dc3e427844744362f1}{Set\+Message}} (\+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR format\+String,...)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_aec81c28442840bc92f4aec248303a993}{Set\+Message}} (\+\_\+\+In\+\_\+opt\_ PCWSTR message)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_a95081ca00ee43e475eb11503fd78447c}{Set\+Message\+Copy}} (\+\_\+\+In\+\_\+opt\_ PCWSTR message)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+details::\+\+Stored\+Call\+Context\+Info \doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_a6f380209a44e5f5137c6c278169fc12b}{m\+\_\+call\+Context}}
+\item 
+details::\+\+Thread\+Failure\+Callback\+Holder \doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_a26cf87faa2dba1f7ff449db7d1f42e5c}{m\+\_\+callback\+Holder}}
+\end{DoxyCompactItemize}
+
+
+\label{classwil_1_1_activity_thread_watcher_doc-constructors}
+\Hypertarget{classwil_1_1_activity_thread_watcher_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1_activity_thread_watcher_a9c87394e1ca76dc1cc4927d988951c7a}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!ActivityThreadWatcher@{ActivityThreadWatcher}}
+\index{ActivityThreadWatcher@{ActivityThreadWatcher}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{ActivityThreadWatcher()}{ActivityThreadWatcher()}\hspace{0.1cm}{\footnotesize\ttfamily [1/6]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_a9c87394e1ca76dc1cc4927d988951c7a} 
+wil::\+\+Activity\+Thread\+Watcher::\+\+Activity\+Thread\+Watcher (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_thread_watcher_a9c87394e1ca76dc1cc4927d988951c7a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_thread_watcher_a8461b8d150672eb47b4533811e277f0f}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!ActivityThreadWatcher@{ActivityThreadWatcher}}
+\index{ActivityThreadWatcher@{ActivityThreadWatcher}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{ActivityThreadWatcher()}{ActivityThreadWatcher()}\hspace{0.1cm}{\footnotesize\ttfamily [2/6]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_a8461b8d150672eb47b4533811e277f0f} 
+wil::\+\+Activity\+Thread\+Watcher::\+\+Activity\+Thread\+Watcher (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ details::\+\+IFailure\+Callback \texorpdfstring{$\ast$}{*}}]{p\+Callback}{, }\item[{PCSTR}]{static\+Context\+Name}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1_activity_thread_watcher_ac417dc3c79192c92c9afd9e5e7654867}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!ActivityThreadWatcher@{ActivityThreadWatcher}}
+\index{ActivityThreadWatcher@{ActivityThreadWatcher}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{ActivityThreadWatcher()}{ActivityThreadWatcher()}\hspace{0.1cm}{\footnotesize\ttfamily [3/6]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_ac417dc3c79192c92c9afd9e5e7654867} 
+wil::\+\+Activity\+Thread\+Watcher::\+\+Activity\+Thread\+Watcher (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ details::\+\+IFailure\+Callback \texorpdfstring{$\ast$}{*}}]{p\+Callback}{, }\item[{PCSTR}]{static\+Context\+Name}{, }\item[{\+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR}]{format\+String}{, }\item[{va\+\_\+list}]{arg\+List}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1_activity_thread_watcher_ab13b85abf34fd668d44a331abdbd6c1e}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!ActivityThreadWatcher@{ActivityThreadWatcher}}
+\index{ActivityThreadWatcher@{ActivityThreadWatcher}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{ActivityThreadWatcher()}{ActivityThreadWatcher()}\hspace{0.1cm}{\footnotesize\ttfamily [4/6]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_ab13b85abf34fd668d44a331abdbd6c1e} 
+wil::\+\+Activity\+Thread\+Watcher::\+\+Activity\+Thread\+Watcher (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ details::\+\+IFailure\+Callback \texorpdfstring{$\ast$}{*}}]{p\+Callback}{, }\item[{\+\_\+\+In\_ details::\+\+Stored\+Call\+Context\+Info const \&}]{call\+Context}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1_activity_thread_watcher_af1206f23d6dfaa0254fdecba8f714e68}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!ActivityThreadWatcher@{ActivityThreadWatcher}}
+\index{ActivityThreadWatcher@{ActivityThreadWatcher}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{ActivityThreadWatcher()}{ActivityThreadWatcher()}\hspace{0.1cm}{\footnotesize\ttfamily [5/6]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_af1206f23d6dfaa0254fdecba8f714e68} 
+wil::\+\+Activity\+Thread\+Watcher::\+\+Activity\+Thread\+Watcher (\begin{DoxyParamCaption}\item[{Activity\+Thread\+Watcher \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_thread_watcher_af1206f23d6dfaa0254fdecba8f714e68_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_thread_watcher_ad6f323e4c70b40592152b47455c57565}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!ActivityThreadWatcher@{ActivityThreadWatcher}}
+\index{ActivityThreadWatcher@{ActivityThreadWatcher}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{ActivityThreadWatcher()}{ActivityThreadWatcher()}\hspace{0.1cm}{\footnotesize\ttfamily [6/6]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_ad6f323e4c70b40592152b47455c57565} 
+wil::\+\+Activity\+Thread\+Watcher::\+\+Activity\+Thread\+Watcher (\begin{DoxyParamCaption}\item[{Activity\+Thread\+Watcher const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_thread_watcher_ad6f323e4c70b40592152b47455c57565_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1_activity_thread_watcher_doc-func-members}
+\Hypertarget{classwil_1_1_activity_thread_watcher_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1_activity_thread_watcher_a1b908ba6a462a25ba5142daf55620a19}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_a1b908ba6a462a25ba5142daf55620a19} 
+\doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_a9c87394e1ca76dc1cc4927d988951c7a}{Activity\+Thread\+Watcher}} \& wil::\+\+Activity\+Thread\+Watcher::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher_a9c87394e1ca76dc1cc4927d988951c7a}{Activity\+Thread\+Watcher}} const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_thread_watcher_a1b908ba6a462a25ba5142daf55620a19_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_thread_watcher_aec81c28442840bc92f4aec248303a993}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!SetMessage@{SetMessage}}
+\index{SetMessage@{SetMessage}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{SetMessage()}{SetMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_aec81c28442840bc92f4aec248303a993} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Activity\+Thread\+Watcher::\+\+Set\+Message (\begin{DoxyParamCaption}\item[{\+\_\+\+In\+\_\+opt\_ PCWSTR}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1_activity_thread_watcher_af71eeeadc2d972dc3e427844744362f1}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!SetMessage@{SetMessage}}
+\index{SetMessage@{SetMessage}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{SetMessage()}{SetMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_af71eeeadc2d972dc3e427844744362f1} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Activity\+Thread\+Watcher::\+\+Set\+Message (\begin{DoxyParamCaption}\item[{\+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR}]{format\+String}{, }\item[{}]{...}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1_activity_thread_watcher_a95081ca00ee43e475eb11503fd78447c}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!SetMessageCopy@{SetMessageCopy}}
+\index{SetMessageCopy@{SetMessageCopy}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{SetMessageCopy()}{SetMessageCopy()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_a95081ca00ee43e475eb11503fd78447c} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Activity\+Thread\+Watcher::\+\+Set\+Message\+Copy (\begin{DoxyParamCaption}\item[{\+\_\+\+In\+\_\+opt\_ PCWSTR}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{classwil_1_1_activity_thread_watcher_doc-variable-members}
+\Hypertarget{classwil_1_1_activity_thread_watcher_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1_activity_thread_watcher_a26cf87faa2dba1f7ff449db7d1f42e5c}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!m\_callbackHolder@{m\_callbackHolder}}
+\index{m\_callbackHolder@{m\_callbackHolder}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{m\_callbackHolder}{m\_callbackHolder}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_a26cf87faa2dba1f7ff449db7d1f42e5c} 
+details::\+\+Thread\+Failure\+Callback\+Holder wil::\+\+Activity\+Thread\+Watcher::\+m\+\_\+callback\+Holder\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1_activity_thread_watcher_a6f380209a44e5f5137c6c278169fc12b}\index{wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}!m\_callContext@{m\_callContext}}
+\index{m\_callContext@{m\_callContext}!wil::ActivityThreadWatcher@{wil::ActivityThreadWatcher}}
+\doxysubsubsection{\texorpdfstring{m\_callContext}{m\_callContext}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_thread_watcher_a6f380209a44e5f5137c6c278169fc12b} 
+details::\+\+Stored\+Call\+Context\+Info wil::\+\+Activity\+Thread\+Watcher::\+m\+\_\+call\+Context\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{_tracelogging_8h}{Tracelogging.\+h}}\end{DoxyCompactItemize}

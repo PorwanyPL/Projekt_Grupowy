@@ -1,0 +1,221 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/include/flutter/standard_codec_serializer.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('standard__codec__serializer_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">standard_codec_serializer.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="standard__codec__serializer_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2013 The Flutter Authors. All rights reserved.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Use of this source code is governed by a BSD-style license that can be</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// found in the LICENSE file.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_STANDARD_CODEC_SERIALIZER_H_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_STANDARD_CODEC_SERIALIZER_H_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="byte__streams_8h.html">byte_streams.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="encodable__value_8h.html">encodable_value.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceflutter.html">flutter</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">// Encapsulates the logic for encoding/decoding EncodableValues to/from the</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">// standard codec binary representation.</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">//</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">// This can be subclassed to extend the standard codec with support for new</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">// types.</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classflutter_1_1_standard_codec_serializer.html">   18</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ac615f7fe3b5923bc84e5c5ad5d64fbe2">StandardCodecSerializer</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classflutter_1_1_standard_codec_serializer.html#a38e8e3f1f52450afe0fa7ad36d82875b">   20</a></span>  <span class="keyword">virtual</span> <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#a38e8e3f1f52450afe0fa7ad36d82875b">~StandardCodecSerializer</a>();</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="comment">// Returns the shared serializer instance.</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="keyword">static</span> <span class="keyword">const</span> <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ac615f7fe3b5923bc84e5c5ad5d64fbe2">StandardCodecSerializer</a>&amp; <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ad4f199cbf70f6dc676840791979509b6">GetInstance</a>();</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="comment">// Prevent copying.</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classflutter_1_1_standard_codec_serializer.html#ac615f7fe3b5923bc84e5c5ad5d64fbe2">   26</a></span>  <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ac615f7fe3b5923bc84e5c5ad5d64fbe2">StandardCodecSerializer</a>(<a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ac615f7fe3b5923bc84e5c5ad5d64fbe2">StandardCodecSerializer</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classflutter_1_1_standard_codec_serializer.html#ab437ee838e363b0e626b25a05d842207">   27</a></span>  <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ac615f7fe3b5923bc84e5c5ad5d64fbe2">StandardCodecSerializer</a>&amp; <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ab437ee838e363b0e626b25a05d842207">operator=</a>(<a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ac615f7fe3b5923bc84e5c5ad5d64fbe2">StandardCodecSerializer</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="comment">// Reads and returns the next value from |stream|.</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <a class="code hl_class" href="classflutter_1_1_encodable_value.html">EncodableValue</a> <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#adc9dd1a79f4d29c5e50e7552da36e8d1">ReadValue</a>(<a class="code hl_class" href="classflutter_1_1_byte_stream_reader.html">ByteStreamReader</a>* stream) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="comment">// Writes the encoding of |value| to |stream|, including the initial type</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  <span class="comment">// discrimination byte.</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="comment">// Can be overridden by a subclass to extend the codec.</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#a0cbf573ca6a0c2e0d178df476dc53e2b">WriteValue</a>(<span class="keyword">const</span> <a class="code hl_class" href="classflutter_1_1_encodable_value.html">EncodableValue</a>&amp; value,</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>                          <a class="code hl_class" href="classflutter_1_1_byte_stream_writer.html">ByteStreamWriter</a>* stream) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <span class="comment">// Codecs require long-lived serializers, so clients should always use</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="comment">// GetInstance().</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classflutter_1_1_standard_codec_serializer.html#ac29f470509e8bb413e80faa113291b05">   42</a></span>  <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ac29f470509e8bb413e80faa113291b05">StandardCodecSerializer</a>();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <span class="comment">// Reads and returns the next value from |stream|, whose discrimination byte</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="comment">// was |type|.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="comment">// The discrimination byte will already have been read from the stream when</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="comment">// this is called.</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="comment">// Can be overridden by a subclass to extend the codec.</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="keyword">virtual</span> <a class="code hl_class" href="classflutter_1_1_encodable_value.html">EncodableValue</a> <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ae3b0b5e0e2a63f07846c288ac772b5ed">ReadValueOfType</a>(uint8_t type,</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                                         <a class="code hl_class" href="classflutter_1_1_byte_stream_reader.html">ByteStreamReader</a>* stream) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="comment">// Reads the variable-length size from the current position in |stream|.</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="keywordtype">size_t</span> <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#aea718566d7935e9f4154be4bfc035f65">ReadSize</a>(<a class="code hl_class" href="classflutter_1_1_byte_stream_reader.html">ByteStreamReader</a>* stream) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="comment">// Writes the variable-length size encoding to |stream|.</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#a8eb71d1dfafe559d64a348dbf4eb6d57">WriteSize</a>(<span class="keywordtype">size_t</span> size, <a class="code hl_class" href="classflutter_1_1_byte_stream_writer.html">ByteStreamWriter</a>* stream) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <span class="comment">// Reads a fixed-type list whose values are of type T from the current</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  <span class="comment">// position in |stream|, and returns it as the corresponding EncodableValue.</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="comment">// |T| must correspond to one of the supported list value types of</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="comment">// EncodableValue.</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <a class="code hl_class" href="classflutter_1_1_encodable_value.html">EncodableValue</a> <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#ace5a1933a43306d1c81037037c84dc7b">ReadVector</a>(<a class="code hl_class" href="classflutter_1_1_byte_stream_reader.html">ByteStreamReader</a>* stream) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="comment">// Writes |vector| to |stream| as a fixed-type list. |T| must correspond to</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  <span class="comment">// one of the supported list value types of EncodableValue.</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_standard_codec_serializer.html#aaaac0e0fb03d8f70478945503e83d66f">WriteVector</a>(<span class="keyword">const</span> std::vector&lt;T&gt; vector, <a class="code hl_class" href="classflutter_1_1_byte_stream_writer.html">ByteStreamWriter</a>* stream) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>};</div>
+</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}  <span class="comment">// namespace flutter</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="preprocessor">#endif  </span><span class="comment">// FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_STANDARD_CODEC_SERIALIZER_H_</span></div>
+<div class="ttc" id="abyte__streams_8h_html"><div class="ttname"><a href="byte__streams_8h.html">byte_streams.h</a></div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_stream_reader_html"><div class="ttname"><a href="classflutter_1_1_byte_stream_reader.html">flutter::ByteStreamReader</a></div><div class="ttdef"><b>Definicja</b> byte_streams.h:13</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_stream_writer_html"><div class="ttname"><a href="classflutter_1_1_byte_stream_writer.html">flutter::ByteStreamWriter</a></div><div class="ttdef"><b>Definicja</b> byte_streams.h:52</div></div>
+<div class="ttc" id="aclassflutter_1_1_encodable_value_html"><div class="ttname"><a href="classflutter_1_1_encodable_value.html">flutter::EncodableValue</a></div><div class="ttdef"><b>Definicja</b> encodable_value.h:166</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_a0cbf573ca6a0c2e0d178df476dc53e2b"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#a0cbf573ca6a0c2e0d178df476dc53e2b">flutter::StandardCodecSerializer::WriteValue</a></div><div class="ttdeci">virtual void WriteValue(const EncodableValue &amp;value, ByteStreamWriter *stream) const</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:98</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_a38e8e3f1f52450afe0fa7ad36d82875b"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#a38e8e3f1f52450afe0fa7ad36d82875b">flutter::StandardCodecSerializer::~StandardCodecSerializer</a></div><div class="ttdeci">virtual ~StandardCodecSerializer()</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_a8eb71d1dfafe559d64a348dbf4eb6d57"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#a8eb71d1dfafe559d64a348dbf4eb6d57">flutter::StandardCodecSerializer::WriteSize</a></div><div class="ttdeci">void WriteSize(size_t size, ByteStreamWriter *stream) const</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:244</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_aaaac0e0fb03d8f70478945503e83d66f"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#aaaac0e0fb03d8f70478945503e83d66f">flutter::StandardCodecSerializer::WriteVector</a></div><div class="ttdeci">void WriteVector(const std::vector&lt; T &gt; vector, ByteStreamWriter *stream) const</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:275</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_ab437ee838e363b0e626b25a05d842207"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#ab437ee838e363b0e626b25a05d842207">flutter::StandardCodecSerializer::operator=</a></div><div class="ttdeci">StandardCodecSerializer &amp; operator=(StandardCodecSerializer const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_ac29f470509e8bb413e80faa113291b05"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#ac29f470509e8bb413e80faa113291b05">flutter::StandardCodecSerializer::StandardCodecSerializer</a></div><div class="ttdeci">StandardCodecSerializer()</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_ac615f7fe3b5923bc84e5c5ad5d64fbe2"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#ac615f7fe3b5923bc84e5c5ad5d64fbe2">flutter::StandardCodecSerializer::StandardCodecSerializer</a></div><div class="ttdeci">StandardCodecSerializer(StandardCodecSerializer const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_ace5a1933a43306d1c81037037c84dc7b"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#ace5a1933a43306d1c81037037c84dc7b">flutter::StandardCodecSerializer::ReadVector</a></div><div class="ttdeci">EncodableValue ReadVector(ByteStreamReader *stream) const</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:260</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_ad4f199cbf70f6dc676840791979509b6"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#ad4f199cbf70f6dc676840791979509b6">flutter::StandardCodecSerializer::GetInstance</a></div><div class="ttdeci">static const StandardCodecSerializer &amp; GetInstance()</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:87</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_adc9dd1a79f4d29c5e50e7552da36e8d1"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#adc9dd1a79f4d29c5e50e7552da36e8d1">flutter::StandardCodecSerializer::ReadValue</a></div><div class="ttdeci">EncodableValue ReadValue(ByteStreamReader *stream) const</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:92</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_ae3b0b5e0e2a63f07846c288ac772b5ed"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#ae3b0b5e0e2a63f07846c288ac772b5ed">flutter::StandardCodecSerializer::ReadValueOfType</a></div><div class="ttdeci">virtual EncodableValue ReadValueOfType(uint8_t type, ByteStreamReader *stream) const</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:168</div></div>
+<div class="ttc" id="aclassflutter_1_1_standard_codec_serializer_html_aea718566d7935e9f4154be4bfc035f65"><div class="ttname"><a href="classflutter_1_1_standard_codec_serializer.html#aea718566d7935e9f4154be4bfc035f65">flutter::StandardCodecSerializer::ReadSize</a></div><div class="ttdeci">size_t ReadSize(ByteStreamReader *stream) const</div><div class="ttdef"><b>Definicja</b> standard_codec.cc:229</div></div>
+<div class="ttc" id="aencodable__value_8h_html"><div class="ttname"><a href="encodable__value_8h.html">encodable_value.h</a></div></div>
+<div class="ttc" id="anamespaceflutter_html"><div class="ttname"><a href="namespaceflutter.html">flutter</a></div><div class="ttdef"><b>Definicja</b> binary_messenger_impl.h:15</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="dir_1f79792809c9a1f2e135da2cca27c4ca.html">include</a></li><li class="navelem"><a href="dir_141e10fab89ee74546cf62f9ec9db89f.html">flutter</a></li><li class="navelem"><a href="standard__codec__serializer_8h.html">standard_codec_serializer.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

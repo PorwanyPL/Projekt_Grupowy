@@ -1,0 +1,424 @@
+\doxysection{com\+\_\+apartment\+\_\+variable.\+h}
+\hypertarget{com__apartment__variable_8h_source}{}\label{com__apartment__variable_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/com\_apartment\_variable.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/com\_apartment\_variable.h}}
+\doxymbox{\hyperlink{com__apartment__variable_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_COM\_APARTMENT\_VARIABLE\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_COM\_APARTMENT\_VARIABLE\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <any>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <type\_traits>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{com_8h}{com.h}}"{}}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{cppwinrt_8h}{cppwinrt.h}}"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <roapi.h>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <objidl.h>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result__macros_8h}{result\_macros.h}}"{}}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <winrt/Windows.Foundation.h>}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#ifndef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#error\ This\ header\ requires\ exceptions}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00029\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{comment}{//\ Determine\ if\ apartment\ variables\ are\ supported\ in\ the\ current\ process\ context.}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//\ Prior\ to\ build\ 22365,\ the\ APIs\ needed\ to\ create\ apartment\ variables\ (e.g.\ RoGetApartmentIdentifier)}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ failed\ for\ unpackaged\ processes.\ For\ MS\ people,\ see\ http://task.ms/31861017\ for\ details.}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ APIs\ needed\ to\ implement\ apartment\ variables\ did\ not\ work\ in\ non-\/packaged\ processes.}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_a362997d91e22af8aea3a71de70246986}{are\_apartment\_variables\_supported}}()}
+\DoxyCodeLine{00035\ \ \ \ \ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ apartmentId\{\};}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ RoGetApartmentIdentifier(\&apartmentId)\ !=\ HRESULT\_FROM\_WIN32(ERROR\_API\_UNAVAILABLE);}
+\DoxyCodeLine{00038\ \ \ \ \ \}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ COM\ will\ implicitly\ rundown\ the\ apartment\ registration\ when\ it\ invokes\ a\ handler}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ and\ blocks\ calling\ unregister\ when\ executing\ the\ callback.\ So\ be\ careful\ to\ release()}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ this\ when\ callback\ is\ invoked\ to\ avoid\ a\ double\ free\ of\ the\ cookie.}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacewil_a5c9a1491360371f0f40b87145a29b373}{unique\_apartment\_shutdown\_registration}}\ =\ \doxymbox{\hyperlink{namespacewil_abb98ea4ebdb876c95c842ea58e7b4429}{unique\_any}}<APARTMENT\_SHUTDOWN\_REGISTRATION\_COOKIE,\ \textcolor{keyword}{decltype}(\&::RoUnregisterForApartmentShutdown),\ ::RoUnregisterForApartmentShutdown>;}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structwil_1_1apartment__variable__platform}{apartment\_variable\_platform}}}
+\DoxyCodeLine{00046\ \ \ \ \ \{}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_a05a0a91e167bc10af9261acf15f024de}{GetApartmentId}}()}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ apartmentId\{\};}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED(RoGetApartmentIdentifier(\&apartmentId));}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ apartmentId;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_aee990a92e50a61fe52359164bf1e6906}{RegisterForApartmentShutdown}}(IApartmentShutdown*\ observer)}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{id}\{\};}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_aa5334b71862e1a6ccd490ee24d3920e9}{shutdown\_type}}\ cookie;}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(RoRegisterForApartmentShutdown(observer,\ \&\textcolor{keywordtype}{id},\ cookie.put()));}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ cookie;}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_a41eb75b55f29f541aae3352591db02d7}{UnRegisterForApartmentShutdown}}(APARTMENT\_SHUTDOWN\_REGISTRATION\_COOKIE\ cookie)}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED(RoUnregisterForApartmentShutdown(cookie));}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_ad6e9d040d6aff9844bda579ff5f11eae}{CoInitializeEx}}(DWORD\ coinitFlags\ =\ 0\ \textcolor{comment}{/*COINIT\_MULTITHREADED*/})}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wil::CoInitializeEx(coinitFlags);}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ disable\ the\ test\ hook}}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_abb166252e27260ba37aefa6dca4ddc07}{AsyncRundownDelayForTestingRaces}}\ =\ INFINITE;}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{structwil_1_1apartment__variable__platform_aa5334b71862e1a6ccd490ee24d3920e9}{shutdown\_type}}\ =\ \doxymbox{\hyperlink{namespacewil_a5c9a1491360371f0f40b87145a29b373}{wil::unique\_apartment\_shutdown\_registration}};}
+\DoxyCodeLine{00076\ \ \ \ \ \};}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00079\ \ \ \ \ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ For\ the\ address\ of\ data,\ you\ can\ detect\ global\ variables\ by\ the\ ability\ to\ resolve\ the\ module\ from\ the\ address.}}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_ab3fae4b0ef3edc82808bd70abd8f4527}{IsGlobalVariable}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ moduleAddress)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_hmodule\ moduleHandle;}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ GetModuleHandleExW(GET\_MODULE\_HANDLE\_EX\_FLAG\_FROM\_ADDRESS,\ \textcolor{keyword}{static\_cast<}PCWSTR\textcolor{keyword}{>}(moduleAddress),\ \&moduleHandle)\ !=\ FALSE;}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base}{any\_maker\_base}}}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ std::any(*\doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base_a49f6c01a880a6cf5bf300324ae4c92d7}{adapter}})(\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base_a723c9d3fec1739ad51b0ca206954332c}{inner}};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ std::any\ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base_af718d0fa46038b5ca16ac1eba52578a8}{operator()}}()}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base_a49f6c01a880a6cf5bf300324ae4c92d7}{adapter}}(\doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base_a723c9d3fec1739ad51b0ca206954332c}{inner}});}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structwil_1_1details_1_1any__maker_a8a6270d9de648ccff49b0def160a6ee1}{any\_maker}}\ :\ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base}{any\_maker\_base}}}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker_a8a6270d9de648ccff49b0def160a6ee1}{any\_maker}}()}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base_a49f6c01a880a6cf5bf300324ae4c92d7}{adapter}}\ =\ [](\textcolor{keyword}{auto})\ -\/>\ std::any\ \{\ \textcolor{keywordflow}{return}\ T\{\};\ \};}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker_ac52654255a22ea00c175c5271ca21f7b}{any\_maker}}(T(*maker)())}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base_a49f6c01a880a6cf5bf300324ae4c92d7}{adapter}}\ =\ [](\textcolor{keyword}{auto}\ maker)\ -\/>\ std::any\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{reinterpret\_cast<}T(*)()\textcolor{keyword}{>}(maker)();\ \};}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base_a723c9d3fec1739ad51b0ca206954332c}{inner}}\ =\ \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{void}*\textcolor{keyword}{>}(maker);}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ F>}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker_a73bbd0e6a41fd91caeb5e0be0559a32e}{any\_maker}}(F\&\&\ f)}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base_a49f6c01a880a6cf5bf300324ae4c92d7}{adapter}}\ =\ [](\textcolor{keyword}{auto}\ maker)\ -\/>\ std::any\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{reinterpret\_cast<}F*\textcolor{keyword}{>}(maker)[0]();\ \};}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base_a723c9d3fec1739ad51b0ca206954332c}{inner}}\ =\ std::addressof(f);}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ test\_hook\ =\ apartment\_variable\_platform>}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a310ac3c516e7a7a6a642169b29220600}{apartment\_variable\_base}}}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{static}\ winrt::slim\_mutex\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ab9f0896d5e4c8e3b51f2817ff222e01a}{s\_lock}};}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_a6da3e453f3047a2e256c6fdb92e73c9d}{apartment\_variable\_storage}}}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_a6da3e453f3047a2e256c6fdb92e73c9d}{apartment\_variable\_storage}}(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_a6da3e453f3047a2e256c6fdb92e73c9d}{apartment\_variable\_storage}}\&\&\ other)\ \textcolor{keyword}{noexcept}\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_ad19ac0ec74205c001f89c6ea14d7ec01}{apartment\_variable\_storage}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_a6da3e453f3047a2e256c6fdb92e73c9d}{apartment\_variable\_storage}}\&\ other)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_addfd56384fe1093a92b2792d5efea55f}{apartment\_variable\_storage}}(\textcolor{keyword}{typename}\ test\_hook::shutdown\_type\&\&\ cookie\_)\ :\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_ae9c3e483c7c27f052cd44fa5de07cbbe}{cookie}}(std::move(cookie\_))}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ winrt::apartment\_context\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_a6ceea797417f3ad30abad8f74ef84be7}{context}};}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ test\_hook::shutdown\_type\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_ae9c3e483c7c27f052cd44fa5de07cbbe}{cookie}};}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::unordered\_map<apartment\_variable\_base<test\_hook>*,\ std::any>\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_a6e20bff25b4483c6a4d5d6c5a4eb9226}{variables}};}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Apartment\ id\ -\/>\ variable\ storage.}}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Variables\ are\ stored\ using\ the\ address\ of\ the\ global\ variable\ as\ the\ key.}}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{static}\ std::unordered\_map<unsigned\ long\ long,\ apartment\_variable\_storage>\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\_apartmentStorage}};}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a310ac3c516e7a7a6a642169b29220600}{apartment\_variable\_base}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a3a9e23f3f362142f1a35edd00869f031}{\string~apartment\_variable\_base}}()}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Global\ variables\ (object\ with\ static\ storage\ duration)}}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ are\ run\ down\ when\ the\ process\ is\ shutting\ down\ or\ when\ the}}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ dll\ is\ unloaded.\ At\ these\ points\ it\ is\ not\ possible\ to\ start}}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ an\ async\ operation\ and\ the\ work\ performed\ is\ not\ needed,}}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ apartments\ with\ variable\ have\ been\ run\ down\ already.}}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{namespacewil_1_1details_ab3fae4b0ef3edc82808bd70abd8f4527}{details::IsGlobalVariable}}(\textcolor{keyword}{this}))}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_af8dc30fb8c4140113aef25b75099a2cd}{clear\_all\_apartments\_async}}();}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ non-\/copyable,\ non-\/assignable}}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ac673a32d43995530c98ead7966aec7de}{apartment\_variable\_base}}(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a310ac3c516e7a7a6a642169b29220600}{apartment\_variable\_base}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a0cdbf46a895c3c491e83332079cfda0f}{operator=}}(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a310ac3c516e7a7a6a642169b29220600}{apartment\_variable\_base}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ get\ current\ value\ or\ throw\ if\ no\ value\ has\ been\ set}}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ std::any\&\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a1bc6f1097df0c3f3d83a0434be048208}{get\_existing}}()}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{auto}\ any\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a9cb00f88b7d17063d4aaeaf6d2cfef1d}{get\_if}}())}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *any;}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ THROW\_HR(E\_NOT\_SET);}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ apartment\_variable\_storage*\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_af189219651bd934c67d1971d1e69063b}{get\_current\_apartment\_variable\_storage}}()}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\_apartmentStorage}}.find(test\_hook::GetApartmentId());}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}\ !=\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\_apartmentStorage}}.end())}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}-\/>second;}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ apartment\_variable\_storage*\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a13aba20880517839f4f0de65adfed7a3}{ensure\_current\_apartment\_variables}}()}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ variables\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_af189219651bd934c67d1971d1e69063b}{get\_current\_apartment\_variable\_storage}}();}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (variables)}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ variables;}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }ApartmentObserver\ :\ \textcolor{keyword}{public}\ winrt::implements<ApartmentObserver,\ IApartmentShutdown>}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ STDMETHODCALLTYPE\ OnUninitialize(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ apartmentId)\ \textcolor{keyword}{noexcept}\ \textcolor{keyword}{override}}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ code\ runs\ at\ apartment\ rundown\ so\ be\ careful\ to\ avoid\ deadlocks\ by}}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ extracting\ the\ variables\ under\ the\ lock\ then\ release\ them\ outside.}}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ variables\ =\ [apartmentId]()}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ winrt::slim\_lock\_guard(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ab9f0896d5e4c8e3b51f2817ff222e01a}{s\_lock}});}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\_apartmentStorage}}.extract(apartmentId);}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}();}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT(variables.key()\ ==\ apartmentId);}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ system\ implicitly\ releases\ the\ shutdown\ observer}}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ after\ invoking\ the\ callback\ and\ does\ not\ allow\ calling\ unregister}}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ in\ the\ callback.\ So\ release\ the\ reference\ to\ the\ registration.}}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ variables.mapped().cookie.release();}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ shutdownRegistration\ =\ test\_hook::RegisterForApartmentShutdown(winrt::make<ApartmentObserver>().get());}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\_apartmentStorage}}.insert(\{\ test\_hook::GetApartmentId(),\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage_a6da3e453f3047a2e256c6fdb92e73c9d}{apartment\_variable\_storage}}(std::move(shutdownRegistration))\ \}).first-\/>second;}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ get\ current\ value\ or\ custom-\/construct\ one\ on\ demand}}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ std::any\&\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a2ac23b60258519deb79a373812d23de2}{get\_or\_create}}(\doxymbox{\hyperlink{structwil_1_1details_1_1any__maker}{any\_maker<T>}}\&\&\ creator)}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ apartment\_variable\_storage*\ variable\_storage\{\};}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ \textcolor{comment}{//\ scope\ for\ lock}}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ winrt::slim\_lock\_guard(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ab9f0896d5e4c8e3b51f2817ff222e01a}{s\_lock}});}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ variable\_storage\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a13aba20880517839f4f0de65adfed7a3}{ensure\_current\_apartment\_variables}}();}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ variable\ =\ variable\_storage-\/>variables.find(\textcolor{keyword}{this});}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (variable\ !=\ variable\_storage-\/>variables.end())}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ variable-\/>second;}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{comment}{//\ drop\ the\ lock}}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ create\ the\ object\ outside\ the\ lock\ to\ avoid\ reentrant\ deadlock}}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ value\ =\ creator();}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ insert\_lock\ =\ winrt::slim\_lock\_guard(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ab9f0896d5e4c8e3b51f2817ff222e01a}{s\_lock}});}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ insertion\ may\ fail\ if\ creator()\ recursively\ caused\ itself\ to\ be\ created,}}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ in\ which\ case\ we\ return\ the\ existing\ object\ and\ the\ falsely-\/created\ one\ is\ discarded.}}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ variable\_storage-\/>variables.insert(\{\ \textcolor{keyword}{this},\ std::move(value)\ \}).first-\/>second;}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ get\ pointer\ to\ current\ value\ or\ nullptr\ if\ no\ value\ has\ been\ set}}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ std::any*\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a9cb00f88b7d17063d4aaeaf6d2cfef1d}{get\_if}}()}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ winrt::slim\_lock\_guard(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ab9f0896d5e4c8e3b51f2817ff222e01a}{s\_lock}});}
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{auto}\ variable\_storage\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_af189219651bd934c67d1971d1e69063b}{get\_current\_apartment\_variable\_storage}}())}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ variable\ =\ variable\_storage-\/>variables.find(\textcolor{keyword}{this});}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (variable\ !=\ variable\_storage-\/>variables.end())}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&(variable-\/>second);}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ replace\ or\ create\ the\ current\ value,\ fail\ fasts\ if\ the\ value\ is\ not\ already\ stored}}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a307ea5ea36023147072eacab7076ea2d}{set}}(std::any\ value)}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ release\ value,\ with\ the\ swapped\ value,\ outside\ of\ the\ lock}}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ winrt::slim\_lock\_guard(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ab9f0896d5e4c8e3b51f2817ff222e01a}{s\_lock}});}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\_apartmentStorage}}.find(test\_hook::GetApartmentId());}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}\ ==\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\_apartmentStorage}}.end());}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\&\ variable\_storage\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}-\/>second;}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ variable\ =\ variable\_storage.variables.find(\textcolor{keyword}{this});}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF(variable\ ==\ variable\_storage.variables.end());}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ variable-\/>second.swap(value);}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ remove\ any\ current\ value}}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a6973ea2eb14175bfa4bc56bb31233900}{clear}}()}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ winrt::slim\_lock\_guard(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ab9f0896d5e4c8e3b51f2817ff222e01a}{s\_lock}});}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{auto}\ variable\_storage\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_af189219651bd934c67d1971d1e69063b}{get\_current\_apartment\_variable\_storage}}())}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ variable\_storage-\/>variables.erase(\textcolor{keyword}{this});}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (variable\_storage-\/>variables.size()\ ==\ 0)}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\_apartmentStorage}}.erase(test\_hook::GetApartmentId());}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ winrt::Windows::Foundation::IAsyncAction\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_af8dc30fb8c4140113aef25b75099a2cd}{clear\_all\_apartments\_async}}()}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ gather\ all\ the\ apartments\ that\ hold\ objects\ we\ need\ to\ destruct}}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ (do\ not\ gather\ the\ objects\ themselves,\ because\ the\ apartment\ might}}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ destruct\ before\ we\ get\ around\ to\ it,\ and\ we\ should\ let\ the\ apartment}}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ destruct\ the\ object\ while\ it\ still\ can).}}
+\DoxyCodeLine{00288\ }
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<winrt::apartment\_context>\ contexts;}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ \textcolor{comment}{//\ scope\ for\ lock}}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ winrt::slim\_lock\_guard(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ab9f0896d5e4c8e3b51f2817ff222e01a}{s\_lock}});}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ [\textcolor{keywordtype}{id},\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}]\ :\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\_apartmentStorage}})}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ variable\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}.variables.find(\textcolor{keyword}{this});}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (variable\ !=\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}.variables.end())}
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ contexts.push\_back(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}.context);}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (contexts.empty())}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{co\_return};}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_mta\_usage\_cookie\ mta\_reference;\ \textcolor{comment}{//\ need\ to\ extend\ the\ MTA\ due\ to\ async\ cleanup}}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED(CoIncrementMTAUsage(mta\_reference.put()));}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ From\ a\ background\ thread\ hop\ into\ each\ apartment\ to\ run\ down\ the\ object}}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ it's\ still\ there.}}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{co\_await}\ winrt::resume\_background();}
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ hook\ enables\ testing\ the\ case\ where\ execution\ of\ this\ method\ loses\ the\ race\ with}}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ apartment\ rundown\ by\ other\ means.}}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keyword}{constexpr}\ (test\_hook::AsyncRundownDelayForTestingRaces\ !=\ INFINITE)}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Sleep(test\_hook::AsyncRundownDelayForTestingRaces);}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\&\ context\ :\ contexts)}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{co\_await}\ context;}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a6973ea2eb14175bfa4bc56bb31233900}{clear}}();}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (winrt::hresult\_error\ \textcolor{keyword}{const}\&\ e)}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Ignore\ failure\ if\ apartment\ ran\ down\ before\ we\ could\ clean\ it\ up.}}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ object\ already\ ran\ down\ as\ part\ of\ apartment\ cleanup.}}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((e.code()\ !=\ RPC\_E\_SERVER\_DIED\_DNE)\ \&\&}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (e.code()\ !=\ RPC\_E\_DISCONNECTED))}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw};}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (...)}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FAIL\_FAST();}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}}()}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\_apartmentStorage}};}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00349\ }
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7f53d36c2f73269fa9b8f632d420231a}{current\_apartment\_variable\_count}}()}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ winrt::slim\_lock\_guard(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ab9f0896d5e4c8e3b51f2817ff222e01a}{s\_lock}});}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{auto}\ variable\_storage\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_af189219651bd934c67d1971d1e69063b}{get\_current\_apartment\_variable\_storage}}())}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ variable\_storage-\/>variables.size();}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00360\ \ \ \ \ \}}
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00362\ \ \ \ \ \textcolor{comment}{//\ Apartment\ variables\ enable\ storing\ COM\ objects\ safely\ in\ globals}}
+\DoxyCodeLine{00363\ \ \ \ \ \textcolor{comment}{//\ (objects\ with\ static\ storage\ duration)\ by\ creating\ a\ unique\ copy}}
+\DoxyCodeLine{00364\ \ \ \ \ \textcolor{comment}{//\ in\ each\ apartment\ and\ managing\ their\ lifetime\ based\ on\ apartment\ rundown}}
+\DoxyCodeLine{00365\ \ \ \ \ \textcolor{comment}{//\ notifications.}}
+\DoxyCodeLine{00366\ \ \ \ \ \textcolor{comment}{//\ They\ can\ also\ be\ used\ for\ automatic\ or\ dynamic\ storage\ duration\ but\ those}}
+\DoxyCodeLine{00367\ \ \ \ \ \textcolor{comment}{//\ cases\ are\ less\ common.}}
+\DoxyCodeLine{00368\ \ \ \ \ \textcolor{comment}{//\ This\ type\ is\ also\ useful\ for\ storing\ references\ to\ apartment\ affine\ objects.}}
+\DoxyCodeLine{00369\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00370\ \ \ \ \ \textcolor{comment}{//\ Note,\ that\ apartment\ variables\ hosted\ in\ a\ COM\ DLL\ need\ to\ integrate\ with}}
+\DoxyCodeLine{00371\ \ \ \ \ \textcolor{comment}{//\ the\ DllCanUnloadNow()\ function\ to\ include\ the\ ref\ counts\ contributed\ by}}
+\DoxyCodeLine{00372\ \ \ \ \ \textcolor{comment}{//\ C++\ WinRT\ objects.\ This\ is\ automatic\ for\ DLLs\ that\ host\ C++\ WinRT\ objects}}
+\DoxyCodeLine{00373\ \ \ \ \ \textcolor{comment}{//\ but\ WRL\ projects\ will\ need\ to\ be\ updated\ to\ call\ winrt::get\_module\_lock().}}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00375\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}\ test\_hook\ =\ wil::apartment\_variable\_platform>}
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structwil_1_1apartment__variable}{apartment\_variable}}\ :\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{details::apartment\_variable\_base}}<test\_hook>}
+\DoxyCodeLine{00377\ \ \ \ \ \{}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{structwil_1_1apartment__variable_a945fd52525e9d914ceaae8decfc13d33}{base}}\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{details::apartment\_variable\_base<test\_hook>}};}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Get\ current\ value\ or\ throw\ if\ no\ value\ has\ been\ set.}}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ T\&\ \doxymbox{\hyperlink{structwil_1_1apartment__variable_adde61a382e7e8639707d55dd8d7abc8e}{get\_existing}}()\ \{\ \textcolor{keywordflow}{return}\ std::any\_cast<T\&>(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a1bc6f1097df0c3f3d83a0434be048208}{base::get\_existing}}());\ \}}
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Get\ current\ value\ or\ default-\/construct\ one\ on\ demand.}}
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ T\&\ \doxymbox{\hyperlink{structwil_1_1apartment__variable_affcd291f4241f37f88e3544872e42542}{get\_or\_create}}()}
+\DoxyCodeLine{00385\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::any\_cast<T\&>(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a2ac23b60258519deb79a373812d23de2}{base::get\_or\_create}}(\doxymbox{\hyperlink{structwil_1_1details_1_1any__maker}{details::any\_maker<T>}}()));}
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00388\ }
+\DoxyCodeLine{00389\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Get\ current\ value\ or\ custom-\/construct\ one\ on\ demand.}}
+\DoxyCodeLine{00390\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ F>}
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ T\&\ \doxymbox{\hyperlink{structwil_1_1apartment__variable_a920e36f6aade8cb039f367333255fde8}{get\_or\_create}}(F\&\&\ f)}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::any\_cast<T\&>(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a2ac23b60258519deb79a373812d23de2}{base::get\_or\_create}}(\doxymbox{\hyperlink{structwil_1_1details_1_1any__maker}{details::any\_maker<T>}}(std::forward<F>(f))));}
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ get\ pointer\ to\ current\ value\ or\ nullptr\ if\ no\ value\ has\ been\ set}}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ T*\ \doxymbox{\hyperlink{structwil_1_1apartment__variable_ab0ff2c013f182e5864f6ca3f95fe6436}{get\_if}}()\ \{\ \textcolor{keywordflow}{return}\ std::any\_cast<T>(\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a9cb00f88b7d17063d4aaeaf6d2cfef1d}{base::get\_if}}());\ \}}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ replace\ or\ create\ the\ current\ value,\ fail\ fasts\ if\ the\ value\ is\ not\ already\ stored}}
+\DoxyCodeLine{00400\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ V>\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structwil_1_1apartment__variable_a4551c250396ed07131a756b640ff5bb0}{set}}(V\&\&\ value)\ \{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a307ea5ea36023147072eacab7076ea2d}{base::set}}(std::forward<V>(value));\ \}}
+\DoxyCodeLine{00401\ }
+\DoxyCodeLine{00402\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Clear\ the\ value\ in\ the\ current\ apartment.}}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a6973ea2eb14175bfa4bc56bb31233900}{base::clear}};}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Asynchronously\ clear\ the\ value\ in\ all\ apartments\ it\ is\ present\ in.}}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_af8dc30fb8c4140113aef25b75099a2cd}{base::clear\_all\_apartments\_async}};}
+\DoxyCodeLine{00407\ }
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ For\ testing\ only.}}
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 1)\ To\ observe\ the\ state\ of\ the\ storage\ in\ the\ debugger\ assign\ this\ to}}
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ temporary\ variable\ (const\&)\ and\ watch\ its\ contents.}}
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 2)\ Use\ this\ to\ test\ the\ implementation.}}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{base::storage}};}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ For\ testing\ only.\ The\ number\ of\ variables\ in\ the\ current\ apartment.}}
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7f53d36c2f73269fa9b8f632d420231a}{base::current\_apartment\_variable\_count}};}
+\DoxyCodeLine{00415\ \ \ \ \ \};}
+\DoxyCodeLine{00416\ \}}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_COM\_APARTMENT\_VARIABLE\_INCLUDED}}
+
+\end{DoxyCode}

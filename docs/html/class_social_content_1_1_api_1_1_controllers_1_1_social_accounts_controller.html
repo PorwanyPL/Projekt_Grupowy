@@ -112,14 +112,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_c
 </div><!--header-->
 <div class="contents">
 
-<p>Konta w mediach społecznościowych (Facebook, Instagram, TikTok). Odczyt: firma i przypisani managerowie; zapis: wyłącznie CompanyUser.  
+<p>Konta w mediach społecznościowych (Facebook, Instagram, TikTok). Tworzy je klient i zaprasza firmę do zarządzania; firma przyjmuje zaproszenie i przypisuje managerów. Odczyt: klient (własne), firma, przypisani managerowie.  
  <a href="#details">Więcej...</a></p>
 <div class="dynheader">
 Diagram dziedziczenia dla SocialContent.Api.Controllers.SocialAccountsController</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_controllers_1_1_social_accounts_controller__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_controllers_8_social_accounts_controller_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="a_social_content_8_api_8_controllers_8_social_accounts_controller_inherit__map" id="a_social_content_8_api_8_controllers_8_social_accounts_controller_inherit__map">
-<area shape="rect" title="Konta w mediach społecznościowych (Facebook, Instagram, TikTok). Odczyt: firma i przypisani managerow..." alt="" coords="5,123,192,315"/>
+<area shape="rect" title="Konta w mediach społecznościowych (Facebook, Instagram, TikTok). Tworzy je klient i zaprasza firmę do..." alt="" coords="5,123,192,379"/>
 <area shape="rect" title=" " alt="" coords="50,5,147,75"/>
 <area shape="poly" title=" " alt="" coords="99,87,101,123,96,122,98,92"/>
 </map>
@@ -129,7 +129,7 @@ Diagram współpracy dla SocialContent.Api.Controllers.SocialAccountsController:
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_controllers_1_1_social_accounts_controller__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_controllers_8_social_accounts_controller_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_controllers_8_social_accounts_controller_coll__map" id="a_social_content_8_api_8_controllers_8_social_accounts_controller_coll__map">
-<area shape="rect" title="Konta w mediach społecznościowych (Facebook, Instagram, TikTok). Odczyt: firma i przypisani managerow..." alt="" coords="5,123,192,315"/>
+<area shape="rect" title="Konta w mediach społecznościowych (Facebook, Instagram, TikTok). Tworzy je klient i zaprasza firmę do..." alt="" coords="5,123,192,379"/>
 <area shape="rect" title=" " alt="" coords="50,5,147,75"/>
 <area shape="poly" title=" " alt="" coords="99,87,101,123,96,122,98,92"/>
 </map>
@@ -137,26 +137,72 @@ Diagram współpracy dla SocialContent.Api.Controllers.SocialAccountsController:
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:aca65d9aa8031b8cd59359dacb5eee285" id="r_aca65d9aa8031b8cd59359dacb5eee285"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aca65d9aa8031b8cd59359dacb5eee285">GetAll</a> (CancellationToken ct)</td></tr>
-<tr class="memdesc:aca65d9aa8031b8cd59359dacb5eee285"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobierz listę kont społecznościowych.  <br /></td></tr>
-<tr class="memitem:ac66a91131d963072d3b163105ce9859b" id="r_ac66a91131d963072d3b163105ce9859b"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac66a91131d963072d3b163105ce9859b">Get</a> (Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:a51e2cc7eaad5842db191bccd93f05a91" id="r_a51e2cc7eaad5842db191bccd93f05a91"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a51e2cc7eaad5842db191bccd93f05a91">GetAll</a> (Guid? clientId, Guid? companyId, CancellationToken ct)</td></tr>
+<tr class="memdesc:a51e2cc7eaad5842db191bccd93f05a91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobierz listę kont społecznościowych.  <br /></td></tr>
+<tr class="memitem:ac66a91131d963072d3b163105ce9859b" id="r_ac66a91131d963072d3b163105ce9859b"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac66a91131d963072d3b163105ce9859b">Get</a> (Guid id, CancellationToken ct)</td></tr>
 <tr class="memdesc:ac66a91131d963072d3b163105ce9859b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobierz konto społecznościowe po identyfikatorze.  <br /></td></tr>
-<tr class="memitem:a52647cc71bf4636fb3670210feda80ce" id="r_a52647cc71bf4636fb3670210feda80ce"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a52647cc71bf4636fb3670210feda80ce">Create</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:a52647cc71bf4636fb3670210feda80ce" id="r_a52647cc71bf4636fb3670210feda80ce"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a52647cc71bf4636fb3670210feda80ce">Create</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
 <tr class="memdesc:a52647cc71bf4636fb3670210feda80ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Utwórz konto społecznościowe.  <br /></td></tr>
-<tr class="memitem:af36efb84517fdd0cfdeb1dfe50f56b84" id="r_af36efb84517fdd0cfdeb1dfe50f56b84"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af36efb84517fdd0cfdeb1dfe50f56b84">Update</a> (Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:af36efb84517fdd0cfdeb1dfe50f56b84" id="r_af36efb84517fdd0cfdeb1dfe50f56b84"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af36efb84517fdd0cfdeb1dfe50f56b84">Update</a> (Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
 <tr class="memdesc:af36efb84517fdd0cfdeb1dfe50f56b84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zaktualizuj konto społecznościowe.  <br /></td></tr>
-<tr class="memitem:ad51bac0dc91a1de18e452911edb2e2f9" id="r_ad51bac0dc91a1de18e452911edb2e2f9"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad51bac0dc91a1de18e452911edb2e2f9">AssignManagers</a> (Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto.html">AssignManagersDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:ad51bac0dc91a1de18e452911edb2e2f9" id="r_ad51bac0dc91a1de18e452911edb2e2f9"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad51bac0dc91a1de18e452911edb2e2f9">AssignManagers</a> (Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto.html">AssignManagersDto</a> dto, CancellationToken ct)</td></tr>
 <tr class="memdesc:ad51bac0dc91a1de18e452911edb2e2f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Przypisz managerów do konta społecznościowego.  <br /></td></tr>
+<tr class="memitem:a86777babc7d4c79f6ccdfd0066e5df79" id="r_a86777babc7d4c79f6ccdfd0066e5df79"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a86777babc7d4c79f6ccdfd0066e5df79">Invite</a> (Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto.html">InviteCompanyDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memdesc:a86777babc7d4c79f6ccdfd0066e5df79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zaproś firmę do zarządzania kontem (klient).  <br /></td></tr>
+<tr class="memitem:a37033b80ac4841553e98fc2c5c5aeeeb" id="r_a37033b80ac4841553e98fc2c5c5aeeeb"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a37033b80ac4841553e98fc2c5c5aeeeb">Accept</a> (Guid id, CancellationToken ct)</td></tr>
+<tr class="memdesc:a37033b80ac4841553e98fc2c5c5aeeeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Przyjmij zaproszenie do zarządzania kontem (firma).  <br /></td></tr>
+<tr class="memitem:aac4dd715c129e386292ce39c30a2ff88" id="r_aac4dd715c129e386292ce39c30a2ff88"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aac4dd715c129e386292ce39c30a2ff88">Decline</a> (Guid id, CancellationToken ct)</td></tr>
+<tr class="memdesc:aac4dd715c129e386292ce39c30a2ff88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Odrzuć zaproszenie do zarządzania kontem (firma).  <br /></td></tr>
 <tr class="memitem:ab109d8bf0908d4ccd9bf6723c275951c" id="r_ab109d8bf0908d4ccd9bf6723c275951c"><td class="memItemLeft">async Task&lt; IActionResult &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab109d8bf0908d4ccd9bf6723c275951c">Delete</a> (Guid id, CancellationToken ct)</td></tr>
 <tr class="memdesc:ab109d8bf0908d4ccd9bf6723c275951c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Usuń konto społecznościowe.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
 Właściwości</h2></td></tr>
-<tr class="memitem:a9cd5e8a6de1138b4130869399d413234" id="r_a9cd5e8a6de1138b4130869399d413234"><td class="memItemLeft">Guid&#160;</td><td class="memItemRight"><a class="el" href="#a9cd5e8a6de1138b4130869399d413234">CompanyId</a><code> [get]</code></td></tr>
+<tr class="memitem:a2ffcb2c6d03f7a2a09a1e9cda8b266ac" id="r_a2ffcb2c6d03f7a2a09a1e9cda8b266ac"><td class="memItemLeft">Guid&#160;</td><td class="memItemRight"><a class="el" href="#a2ffcb2c6d03f7a2a09a1e9cda8b266ac">UserId</a><code> [get]</code></td></tr>
+<tr class="memdesc:a2ffcb2c6d03f7a2a09a1e9cda8b266ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identyfikator zalogowanego użytkownika: klienta (konta własne) albo firmy (zaproszenia, managerowie).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
-<div class="textblock"><p>Konta w mediach społecznościowych (Facebook, Instagram, TikTok). Odczyt: firma i przypisani managerowie; zapis: wyłącznie CompanyUser. </p>
+<div class="textblock"><p>Konta w mediach społecznościowych (Facebook, Instagram, TikTok). Tworzy je klient i zaprasza firmę do zarządzania; firma przyjmuje zaproszenie i przypisuje managerów. Odczyt: klient (własne), firma, przypisani managerowie. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a37033b80ac4841553e98fc2c5c5aeeeb" name="a37033b80ac4841553e98fc2c5c5aeeeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37033b80ac4841553e98fc2c5c5aeeeb">&#9670;&#160;</a></span>Accept()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.Accept </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Przyjmij zaproszenie do zarządzania kontem (firma). </p>
+<p>Firma zaczyna zarządzać kontem klienta (managementStatus = Accepted); powstaje relacja firma - klient (jeśli jej nie było), z domyślnym trybem akceptacji postów Manager.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Identyfikator konta w systemie (GUID).</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;response code="200"&gt;Konto po przyjęciu zaproszenia.&lt;/response&gt; &lt;response code="404"&gt;Nie ma takiego zaproszenia dla tej firmy.&lt;/response&gt; </p>
+
+</div>
+</div>
 <a id="ad51bac0dc91a1de18e452911edb2e2f9" name="ad51bac0dc91a1de18e452911edb2e2f9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad51bac0dc91a1de18e452911edb2e2f9">&#9670;&#160;</a></span>AssignManagers()</h2>
 
@@ -167,7 +213,7 @@ Właściwości</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.AssignManagers </td>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.AssignManagers </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
         </tr>
@@ -190,7 +236,7 @@ Właściwości</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Przypisz managerów do konta społecznościowego. </p>
-<p>Ustawia pełną listę managerów, którzy mogą tworzyć posty na tym koncie (zastępuje dotychczasową). Tylko przypisani managerowie zobaczą konto i dodadzą do niego posty. Wszyscy wskazani managerowie muszą należeć do tej samej firmy co konto. Pusta lista odpina wszystkich.</p>
+<p>Ustawia pełną listę managerów, którzy mogą tworzyć posty na tym koncie (zastępuje dotychczasową). Tylko przypisani managerowie zobaczą konto i dodadzą do niego posty. Wszyscy wskazani managerowie muszą należeć do tej samej firmy co konto, a firma musi wcześniej przyjąć zaproszenie (inaczej 400). Pusta lista odpina wszystkich.</p>
 <p>Relacja jest wiele-do-wielu: jeden manager może obsługiwać kilka kont, a konto - kilku managerów.</p>
 <dl class="params"><dt>Parametry</dt><dd>
   <table class="params">
@@ -213,7 +259,7 @@ Właściwości</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.Create </td>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.Create </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
         </tr>
@@ -231,15 +277,15 @@ Właściwości</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Utwórz konto społecznościowe. </p>
-<p>Rejestruje konto platformy wraz z tokenami dostępu. Wymagane: accountId, platform (Facebook, Instagram, TikTok), externalPlatformId, accountName, accessToken i tokenExpiresAt (UTC). Para platform + accountId musi być unikalna w obrębie firmy. Dostępne tylko dla CompanyUser.</p>
-<p>Listą managerUserIds można od razu przypisać managerów swojej firmy (jeden manager może obsługiwać wiele kont). Tokeny są zapisywane, ale API nigdy ich nie zwraca.</p>
+<p>Klient rejestruje własne konto platformy wraz z tokenami dostępu i podaje adres e-mail firmy (companyEmail), która ma nim zarządzać - firma dostaje zaproszenie (managementStatus = Invited). Wymagane: accountId, platform (Facebook, Instagram, TikTok), externalPlatformId, accountName, accessToken, tokenExpiresAt (UTC) i companyEmail. Para platform + accountId musi być unikalna w obrębie klienta. Dostępne tylko dla ClientUser.</p>
+<p>Docelowo konta będą dodawane przez API platform - ta sama logika (SocialAccount.Create) przyjmie wtedy dane z API zamiast z formularza. Tokeny są zapisywane, ale API nigdy ich nie zwraca.</p>
 <dl class="params"><dt>Parametry</dt><dd>
   <table class="params">
     <tr><td class="paramname">dto</td><td>Dane nowego konta.</td></tr>
   </table>
   </dd>
 </dl>
-<p>&lt;response code="201"&gt;Konto zostało utworzone; w nagłówku Location adres nowego zasobu.&lt;/response&gt; &lt;response code="400"&gt;Dane nie spełniają reguł walidacji (np. brak accessToken).&lt;/response&gt; &lt;response code="404"&gt;Któryś z wskazanych managerów nie istnieje.&lt;/response&gt; &lt;response code="409"&gt;Konto tej platformy o takim accountId już istnieje.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.&lt;/response&gt; </p>
+<p>&lt;response code="201"&gt;Konto zostało utworzone; w nagłówku Location adres nowego zasobu.&lt;/response&gt; &lt;response code="400"&gt;Dane nie spełniają reguł walidacji (np. brak accessToken).&lt;/response&gt; &lt;response code="404"&gt;Firma o podanym adresie e-mail nie istnieje.&lt;/response&gt; &lt;response code="409"&gt;Konto tej platformy o takim accountId już istnieje.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.&lt;/response&gt; </p>
 <div class="dynheader">
 Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
@@ -250,6 +296,45 @@ Oto graf wywołań dla tej funkcji:</div>
 <area shape="poly" title=" " alt="" coords="217,24,252,27,247,27,217,29"/>
 </map>
 </div>
+
+</div>
+</div>
+<a id="aac4dd715c129e386292ce39c30a2ff88" name="aac4dd715c129e386292ce39c30a2ff88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac4dd715c129e386292ce39c30a2ff88">&#9670;&#160;</a></span>Decline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.Decline </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Odrzuć zaproszenie do zarządzania kontem (firma). </p>
+<p>Konto dostaje status Declined i znika z widoków firmy; klient widzi odrzucenie i może zaprosić ponownie.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Identyfikator konta w systemie (GUID).</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;response code="200"&gt;Konto po odrzuceniu zaproszenia.&lt;/response&gt; &lt;response code="404"&gt;Nie ma takiego zaproszenia dla tej firmy.&lt;/response&gt; </p>
 
 </div>
 </div>
@@ -281,7 +366,7 @@ Oto graf wywołań dla tej funkcji:</div>
 </div><div class="memdoc">
 
 <p>Usuń konto społecznościowe. </p>
-<p>Usuwa konto i odpina jego managerów (sami managerowie pozostają). Konta, do którego są przypisane posty, nie można usunąć - najpierw zmień konto docelowe tych postów lub je usuń. Operacji nie można cofnąć.</p>
+<p>Usuwa własne konto klienta i odpina jego managerów (sami managerowie pozostają). Konta, do którego są przypisane posty, nie można usunąć - najpierw zmień konto docelowe tych postów lub je usuń. Operacji nie można cofnąć.</p>
 <dl class="params"><dt>Parametry</dt><dd>
   <table class="params">
     <tr><td class="paramname">id</td><td>Identyfikator konta w systemie (GUID).</td></tr>
@@ -302,7 +387,7 @@ Oto graf wywołań dla tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.Get </td>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.Get </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
         </tr>
@@ -341,8 +426,8 @@ Oto graf wywoływań tej funkcji:</div>
 
 </div>
 </div>
-<a id="aca65d9aa8031b8cd59359dacb5eee285" name="aca65d9aa8031b8cd59359dacb5eee285"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aca65d9aa8031b8cd59359dacb5eee285">&#9670;&#160;</a></span>GetAll()</h2>
+<a id="a51e2cc7eaad5842db191bccd93f05a91" name="a51e2cc7eaad5842db191bccd93f05a91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51e2cc7eaad5842db191bccd93f05a91">&#9670;&#160;</a></span>GetAll()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -351,10 +436,19 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.GetAll </td>
+          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.GetAll </td>
           <td>(</td>
-          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span></td><td>)</td>
+          <td class="paramtype">Guid?</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">Guid?</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -365,9 +459,61 @@ Oto graf wywoływań tej funkcji:</div>
 </div><div class="memdoc">
 
 <p>Pobierz listę kont społecznościowych. </p>
-<p>CompanyUser dostaje wszystkie konta swojej firmy, ManagerUser - tylko konta, do których został przypisany. Wynik jest posortowany po nazwie (accountName). Wymaga tokenu JWT (nagłówek Authorization: Bearer).</p>
+<p>ClientUser dostaje swoje konta (w każdym stanie zaproszenia), CompanyUser - konta, do których został zaproszony lub którymi zarządza (odrzucone znikają), ManagerUser - tylko konta, do których został przypisany. Wynik jest posortowany po nazwie (accountName). Wymaga tokenu JWT (nagłówek Authorization: Bearer).</p>
+<p>Pole ownerName to klient-właściciel: dla firmy i managera jego pseudonim nadany przez firmę (albo imię i nazwisko). Opcjonalne filtry: clientId (konta jednego klienta - widoki firmy i managera) i companyId (konta zarządzane przez daną firmę - widok klienta).</p>
 <p>Odpowiedź nigdy nie zawiera tokenów - pole hasRefreshToken informuje tylko, czy token odświeżania jest zapisany. Pola pictures i videos zawierają media z postów kierowanych na dane konto, a managerUsers - przypisanych managerów.</p>
-<p>&lt;response code="200"&gt;Lista kont; pusta tablica, gdy nic nie dodano.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.&lt;/response&gt; </p>
+<p>&lt;response code="200"&gt;Lista kont; pusta tablica, gdy nic nie dodano.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.&lt;/response&gt; </p><dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">clientId</td><td>Tylko konta tego klienta.</td></tr>
+    <tr><td class="paramname">companyId</td><td>Tylko konta zarządzane przez tę firmę.</td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a86777babc7d4c79f6ccdfd0066e5df79" name="a86777babc7d4c79f6ccdfd0066e5df79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86777babc7d4c79f6ccdfd0066e5df79">&#9670;&#160;</a></span>Invite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.Invite </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto.html">InviteCompanyDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Zaproś firmę do zarządzania kontem (klient). </p>
+<p>Wysyła zaproszenie do firmy o podanym adresie e-mail. Dozwolone dla konta oczekującego (zmiana firmy) lub odrzuconego (ponowne zaproszenie); konta już zarządzanego przez firmę nie można przekazać innej.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Identyfikator konta w systemie (GUID).</td></tr>
+    <tr><td class="paramname">dto</td><td>Adres e-mail konta firmy.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;response code="200"&gt;Konto ze statusem zaproszenia Invited.&lt;/response&gt; &lt;response code="404"&gt;Konto (nie własne) lub firma nie istnieje.&lt;/response&gt; &lt;response code="409"&gt;Konto jest już zarządzane przez firmę.&lt;/response&gt; </p>
 
 </div>
 </div>
@@ -381,7 +527,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.Update </td>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Controllers.SocialAccountsController.Update </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
         </tr>
@@ -404,8 +550,7 @@ Oto graf wywoływań tej funkcji:</div>
 </div><div class="memdoc">
 
 <p>Zaktualizuj konto społecznościowe. </p>
-<p>Pełna aktualizacja danych konta. Pominięcie accessToken lub refreshToken zachowuje dotychczasową wartość tokenu, bo API nigdy nie zwraca tokenów.</p>
-<p>Lista managerUserIds jest pełna: managerowie, których na niej brak, zostaną odpięci od konta, a podani - przypisani (przypisania do innych kont nie są zmieniane).</p>
+<p>Pełna aktualizacja danych własnego konta klienta. Pominięcie accessToken lub refreshToken zachowuje dotychczasową wartość tokenu, bo API nigdy nie zwraca tokenów. Firmy i przypisanych managerów ta operacja nie zmienia (firmę zmienia się zaproszeniem).</p>
 <dl class="params"><dt>Parametry</dt><dd>
   <table class="params">
     <tr><td class="paramname">id</td><td>Identyfikator konta w systemie (GUID).</td></tr>
@@ -418,8 +563,8 @@ Oto graf wywoływań tej funkcji:</div>
 </div>
 </div>
 <a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="groupheader">Dokumentacja właściwości</h2>
-<a id="a9cd5e8a6de1138b4130869399d413234" name="a9cd5e8a6de1138b4130869399d413234"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9cd5e8a6de1138b4130869399d413234">&#9670;&#160;</a></span>CompanyId</h2>
+<a id="a2ffcb2c6d03f7a2a09a1e9cda8b266ac" name="a2ffcb2c6d03f7a2a09a1e9cda8b266ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ffcb2c6d03f7a2a09a1e9cda8b266ac">&#9670;&#160;</a></span>UserId</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -428,7 +573,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Guid SocialContent.Api.Controllers.SocialAccountsController.CompanyId</td>
+          <td class="memname">Guid SocialContent.Api.Controllers.SocialAccountsController.UserId</td>
         </tr>
       </table>
   </td>
@@ -437,6 +582,8 @@ Oto graf wywoływań tej funkcji:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Identyfikator zalogowanego użytkownika: klienta (konta własne) albo firmy (zaproszenia, managerowie). </p>
 
 </div>
 </div>

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['idi_5fapp_5ficon_0',['IDI_APP_ICON',['../resource_8h.html#a5f1df6854dc896a23a7206782d11172c',1,'resource.h']]]
+  ['abi_0',['ABI',['../winrt_8h.html#a0ca880dedeac0678b4e50c8a74338f06',1,'winrt.h']]],
+  ['architecture_5fid_1',['ARCHITECTURE_ID',['../_c_make_c_compiler_id_8c.html#aba35d0d200deaeb06aee95ca297acb28',1,'ARCHITECTURE_ID:&#160;CMakeCCompilerId.c'],['../_c_make_c_x_x_compiler_id_8cpp.html#aba35d0d200deaeb06aee95ca297acb28',1,'ARCHITECTURE_ID:&#160;CMakeCXXCompilerId.cpp']]]
 ];

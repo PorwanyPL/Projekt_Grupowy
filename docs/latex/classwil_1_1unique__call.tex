@@ -1,0 +1,268 @@
+\doxysection{Dokumentacja szablonu klasy wil::unique\+\_\+call\texorpdfstring{$<$}{<} close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1unique__call}{}\label{classwil_1_1unique__call}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+
+
+{\ttfamily \+\#include $<$resource.\+h$>$}
+
+
+
+Diagram współpracy dla wil::unique\+\_\+call\texorpdfstring{$<$}{<} close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=188pt]{classwil_1_1unique__call__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}} ()=default
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__call_aa9b8b72d633952ae0b3129253a996602}{unique\+\_\+call}} (bool call) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__call_a8f4c367589b92a8ae2465a284267b200}{unique\+\_\+call}} (unique\+\_\+call \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}} \& \doxymbox{\hyperlink{classwil_1_1unique__call_ac17ac24a027f32bc42387c6fa295423d}{operator=}} (\doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}} \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__call_a0dfe8a628674a159a3e46852d6f30f20}{\texorpdfstring{$\sim$}{\string~}unique\+\_\+call}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__call_ad51c45f85369d6b29825a1d5df24af10}{reset}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Assigns a new ptr and token. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__call_ada90f8296456d0a401eafa68df9d71d9}{swap}} (\doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}} \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Exchanges values with raii class. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__call_a93021178f9f42e44f9893296b4ddc9ec}{activate}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Make the interface call that was expected of this class. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__call_a722bad718d7c93317e584f6c01e4a192}{release}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Do not make the interface call that was expected of this class. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1unique__call_af13cffaace033c825aae46b423e4bd58}{operator bool}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Returns true if the call that was expected is still outstanding. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1unique__call_a1a3ee2bf6014d374eeafd992f0cb9e10}{unique\+\_\+call}} (const unique\+\_\+call \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}} \& \doxymbox{\hyperlink{classwil_1_1unique__call_a6e486b4d483142d8b37ffaff05f9f531}{operator=}} (const \doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}} \&)=delete
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{classwil_1_1unique__call_a23946968a492e8044d19d3c048fce697}{m\+\_\+call}} = default\+\_\+value
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+\subsubsection*{template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$\newline
+class wil::\+unique\+\_\+call$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$}
+Use \doxylink{classwil_1_1unique__call}{unique\+\_\+call} to define an RAII type that demands a particular parameter-\/less global function be called. This allows implementing a RAII types that can call methods like Co\+Uninitialize.
+
+
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em close\+\_\+fn\+\_\+t} & The type of the function that is called to invoke the call. \\
+\hline
+{\em close\+\_\+fn} & The function used to invoke the call. This function should have the signature \doxylink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void()}. \\
+\hline
+{\em default\+\_\+value} & Determines whether the \doxylink{classwil_1_1unique__call}{unique\+\_\+call} is active or inactive when default-\/constructed or reset.\\
+\hline
+\end{DoxyTemplParams}
+Example 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ \_\_stdcall\ CoUninitializeFunction()}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{::CoUninitialize();}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{\textcolor{keyword}{using\ }unique\_couninitialize\_call\ =\ wil::unique\_call<\textcolor{keyword}{decltype}(CoUninitializeFunction),\ CoUninitializeFunction>;}
+
+\end{DoxyCode}
+ 
+
+\label{classwil_1_1unique__call_doc-constructors}
+\Hypertarget{classwil_1_1unique__call_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!unique\_call@{unique\_call}}
+\index{unique\_call@{unique\_call}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_call()}{unique\_call()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+unique\+\_\+call (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__call_aa9b8b72d633952ae0b3129253a996602}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!unique\_call@{unique\_call}}
+\index{unique\_call@{unique\_call}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_call()}{unique\_call()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_aa9b8b72d633952ae0b3129253a996602} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+unique\+\_\+call (\begin{DoxyParamCaption}\item[{bool}]{call}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+\Hypertarget{classwil_1_1unique__call_a8f4c367589b92a8ae2465a284267b200}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!unique\_call@{unique\_call}}
+\index{unique\_call@{unique\_call}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_call()}{unique\_call()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_a8f4c367589b92a8ae2465a284267b200} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+unique\+\_\+call (\begin{DoxyParamCaption}\item[{unique\+\_\+call$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__call_a8f4c367589b92a8ae2465a284267b200_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__call_a0dfe8a628674a159a3e46852d6f30f20}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!````~unique\_call@{\texorpdfstring{$\sim$}{\string~}unique\_call}}
+\index{````~unique\_call@{\texorpdfstring{$\sim$}{\string~}unique\_call}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}unique\_call()}{\string~unique\_call()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_a0dfe8a628674a159a3e46852d6f30f20} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=315pt]{classwil_1_1unique__call_a0dfe8a628674a159a3e46852d6f30f20_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__call_a1a3ee2bf6014d374eeafd992f0cb9e10}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!unique\_call@{unique\_call}}
+\index{unique\_call@{unique\_call}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_call()}{unique\_call()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_a1a3ee2bf6014d374eeafd992f0cb9e10} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+unique\+\_\+call (\begin{DoxyParamCaption}\item[{const unique\+\_\+call$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__call_a1a3ee2bf6014d374eeafd992f0cb9e10_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1unique__call_doc-func-members}
+\Hypertarget{classwil_1_1unique__call_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1unique__call_a93021178f9f42e44f9893296b4ddc9ec}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!activate@{activate}}
+\index{activate@{activate}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{activate()}{activate()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_a93021178f9f42e44f9893296b4ddc9ec} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+activate (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Make the interface call that was expected of this class. 
+
+\Hypertarget{classwil_1_1unique__call_af13cffaace033c825aae46b423e4bd58}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_af13cffaace033c825aae46b423e4bd58} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Returns true if the call that was expected is still outstanding. 
+
+\Hypertarget{classwil_1_1unique__call_a6e486b4d483142d8b37ffaff05f9f531}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_a6e486b4d483142d8b37ffaff05f9f531} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}} \& \doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__call_a6e486b4d483142d8b37ffaff05f9f531_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__call_ac17ac24a027f32bc42387c6fa295423d}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_ac17ac24a027f32bc42387c6fa295423d} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}} \& \doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__call_ac17ac24a027f32bc42387c6fa295423d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__call_a722bad718d7c93317e584f6c01e4a192}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!release@{release}}
+\index{release@{release}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{release()}{release()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_a722bad718d7c93317e584f6c01e4a192} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+release (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Do not make the interface call that was expected of this class. 
+
+\Hypertarget{classwil_1_1unique__call_ad51c45f85369d6b29825a1d5df24af10}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!reset@{reset}}
+\index{reset@{reset}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_ad51c45f85369d6b29825a1d5df24af10} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assigns a new ptr and token. 
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__call_ad51c45f85369d6b29825a1d5df24af10_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__call_ada90f8296456d0a401eafa68df9d71d9}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!swap@{swap}}
+\index{swap@{swap}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_ada90f8296456d0a401eafa68df9d71d9} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+swap (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__call_adad6a24ead73787b76a166e571b43116}{unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Exchanges values with raii class. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__call_ada90f8296456d0a401eafa68df9d71d9_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1unique__call_doc-variable-members}
+\Hypertarget{classwil_1_1unique__call_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1unique__call_a23946968a492e8044d19d3c048fce697}\index{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}!m\_call@{m\_call}}
+\index{m\_call@{m\_call}!wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$@{wil::unique\_call$<$ close\_fn\_t, close\_fn, default\_value $>$}}
+\doxysubsubsection{\texorpdfstring{m\_call}{m\_call}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__call_a23946968a492e8044d19d3c048fce697} 
+template$<$typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, bool default\+\_\+value = true$>$ \\
+bool \doxymbox{\hyperlink{classwil_1_1unique__call}{wil::\+unique\+\_\+call}}$<$ close\+\_\+fn\+\_\+t, close\+\_\+fn, default\+\_\+value $>$::\+m\+\_\+call = default\+\_\+value\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.\+h}}\end{DoxyCompactItemize}

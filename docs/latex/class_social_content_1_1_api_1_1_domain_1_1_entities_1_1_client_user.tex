@@ -2,7 +2,7 @@
 \hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{}\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}\index{SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}}
 
 
-Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firmami (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}). Diagram nie podaje danych logowania klienta -\/ przyjęto te same pola co w \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} (Email, Password\+Hash).  
+Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zarządzania nimi (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}). Diagram nie podaje danych logowania klienta -\/ przyjęto te same pola co w \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} (Email, Password\+Hash).  
 
 
 
@@ -18,7 +18,9 @@ Diagram współpracy dla Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+Use
 \doxysubsubsection*{Metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_af09e715f2654984f3542c7a69c79d3c2}{Update$<$ T $>$}} (T value)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_aee98719bd2699f3875d40ece49372a80}{Set\+Two\+Factor\+Enabled}} (bool enabled)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_af09e715f2654984f3542c7a69c79d3c2}{Update$<$ T $>$}} (T value)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Statyczne metody publiczne}
 \begin{DoxyCompactItemize}
@@ -42,8 +44,12 @@ string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities
 \begin{DoxyCompactList}\small\item\em Identyfikator logowania: adres e-\/mail w postaci znormalizowanej. \end{DoxyCompactList}\item 
 string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a6729a0a110ba785b7832b5445b4df660}{Password\+Hash}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
 \begin{DoxyCompactList}\small\item\em Hasz PBKDF2 w formacie "{}v1.\+iteracje.\+sól.\+hasz"{}. Nigdy nie opuszcza warstwy serwisów. \end{DoxyCompactList}\item 
-List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_aac7368e48ed7d283fe383238b6757d70}{Company\+Users}} = new()\hspace{0.3cm}{\ttfamily  \+[get, private set]}
-\end{DoxyCompactItemize}
+bool \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a30f33d63584c41bcba5c665d10fc5496}{Two\+Factor\+Enabled}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Weryfikacja dwuetapowa: gdy true, logowanie wymaga dodatkowo kodu wysłanego na adres e-\/mail. \end{DoxyCompactList}\item 
+List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client}{Company\+Client}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a4d28990e0919eee9ab9b235770e22af9}{Companies}} = new()\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Relacje z firmami (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}). \end{DoxyCompactList}\item 
+List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_acad1ca9482727a1e291b7f6e4d43f78c}{Social\+Accounts}} = new()\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Konta społecznościowe klienta (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Metody prywatne}
 \begin{DoxyCompactItemize}
 \item 
@@ -52,7 +58,7 @@ List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entitie
 
 
 \doxysubsection{Opis szczegółowy}
-Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firmami (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}). Diagram nie podaje danych logowania klienta -\/ przyjęto te same pola co w \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} (Email, Password\+Hash). 
+Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zarządzania nimi (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}). Diagram nie podaje danych logowania klienta -\/ przyjęto te same pola co w \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} (Email, Password\+Hash). 
 
 \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_doc-constructors}
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_doc-constructors}
@@ -63,8 +69,7 @@ Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firm
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a2fd9f12afad84917fb423a8213d35f4b} 
 Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Client\+User (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
 
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -82,27 +87,31 @@ Oto graf wywoływań tej funkcji:
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a5f947fa02ec61a6c7a1534043677ac14} 
 \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a2fd9f12afad84917fb423a8213d35f4b}{Client\+User}} Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Create (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a41190adb42d81028f4d65e668b9380db}{First\+Name}}}]{first\+Name}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a6c97af15c64ca396d6560b7052f4d94f}{Last\+Name}}}]{last\+Name}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a84ba6ee1b0c3d03b5354b3a16e5d798e}{Age}}}]{age}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a186337d38932e7e17da86bdd854c8450}{Description}}}]{description}{, }\item[{string}]{normalized\+Email}{, }\item[{string}]{password\+Hash}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a5f947fa02ec61a6c7a1534043677ac14_cgraph}
 \end{center}
 \end{figure}
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a5f947fa02ec61a6c7a1534043677ac14_icgraph}
 \end{center}
 \end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_aee98719bd2699f3875d40ece49372a80}\index{SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}!SetTwoFactorEnabled@{SetTwoFactorEnabled}}
+\index{SetTwoFactorEnabled@{SetTwoFactorEnabled}!SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}}
+\doxysubsubsection{\texorpdfstring{SetTwoFactorEnabled()}{SetTwoFactorEnabled()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_aee98719bd2699f3875d40ece49372a80} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Set\+Two\+Factor\+Enabled (\begin{DoxyParamCaption}\item[{bool}]{enabled}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_af09e715f2654984f3542c7a69c79d3c2}\index{SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}!Update$<$ T $>$@{Update$<$ T $>$}}
 \index{Update$<$ T $>$@{Update$<$ T $>$}!SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}}
 \doxysubsubsection{\texorpdfstring{Update$<$ T $>$()}{Update< T >()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_af09e715f2654984f3542c7a69c79d3c2} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Update$<$ T $>$ (\begin{DoxyParamCaption}\item[{T}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Update$<$ T $>$ (\begin{DoxyParamCaption}\item[{T}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 \begin{Desc}
 \item[Ograniczenia typów]\begin{description}
@@ -119,11 +128,15 @@ void Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Update$<$ T $>$ 
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a84ba6ee1b0c3d03b5354b3a16e5d798e} 
 Age Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Age = null!\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
 
-\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_aac7368e48ed7d283fe383238b6757d70}\index{SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}!CompanyUsers@{CompanyUsers}}
-\index{CompanyUsers@{CompanyUsers}!SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}}
-\doxysubsubsection{\texorpdfstring{CompanyUsers}{CompanyUsers}}
-{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_aac7368e48ed7d283fe383238b6757d70} 
-List$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}}$>$ Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Company\+Users = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a4d28990e0919eee9ab9b235770e22af9}\index{SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}!Companies@{Companies}}
+\index{Companies@{Companies}!SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}}
+\doxysubsubsection{\texorpdfstring{Companies}{Companies}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a4d28990e0919eee9ab9b235770e22af9} 
+List$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client}{Company\+Client}}$>$ Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Companies = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Relacje z firmami (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}). 
 
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a186337d38932e7e17da86bdd854c8450}\index{SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}!Description@{Description}}
 \index{Description@{Description}!SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}}
@@ -168,6 +181,26 @@ string Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Password\+Hash
 
 
 Hasz PBKDF2 w formacie "{}v1.\+iteracje.\+sól.\+hasz"{}. Nigdy nie opuszcza warstwy serwisów. 
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_acad1ca9482727a1e291b7f6e4d43f78c}\index{SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}!SocialAccounts@{SocialAccounts}}
+\index{SocialAccounts@{SocialAccounts}!SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}}
+\doxysubsubsection{\texorpdfstring{SocialAccounts}{SocialAccounts}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_acad1ca9482727a1e291b7f6e4d43f78c} 
+List$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}$>$ Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Social\+Accounts = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Konta społecznościowe klienta (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}). 
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a30f33d63584c41bcba5c665d10fc5496}\index{SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}!TwoFactorEnabled@{TwoFactorEnabled}}
+\index{TwoFactorEnabled@{TwoFactorEnabled}!SocialContent.Api.Domain.Entities.ClientUser@{SocialContent.Api.Domain.Entities.ClientUser}}
+\doxysubsubsection{\texorpdfstring{TwoFactorEnabled}{TwoFactorEnabled}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user_a30f33d63584c41bcba5c665d10fc5496} 
+bool Social\+Content.\+Api.\+Domain.\+Entities.\+Client\+User.\+Two\+Factor\+Enabled\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Weryfikacja dwuetapowa: gdy true, logowanie wymaga dodatkowo kodu wysłanego na adres e-\/mail. 
 
 
 

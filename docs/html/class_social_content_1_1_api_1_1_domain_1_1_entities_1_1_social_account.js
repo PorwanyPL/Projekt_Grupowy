@@ -1,7 +1,10 @@
 var class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account =
 [
     [ "SocialAccount", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a0be8fea432da39ee2a9acbfc6524086a", null ],
+    [ "AcceptInvitation", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#ab875941c349f4f4fa7636a5229f49344", null ],
     [ "Apply", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a1e92fa73af6803f41c886e56e3f00414", null ],
+    [ "DeclineInvitation", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#adf3177aa1ae30b0f0468e64282966097", null ],
+    [ "Invite", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a961f013348ff6a80d0addf22bc7b7351", null ],
     [ "SetConnectionError", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a212049dbff1e506e4101c8fbd13dc22d", null ],
     [ "Update", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a3866e6e82b266ed67626e95817501c47", null ],
     [ "AccessToken", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a1f7d5833e97551df4c835f40831d2ad8", null ],
@@ -13,7 +16,10 @@ var class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account =
     [ "ExternalPlatformId", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a2ed1b6331961b97e5d4ccdadb128dc28", null ],
     [ "Id", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#aa4ab362bd8cbbdbdecd54ae0976822f4", null ],
     [ "IsActive", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a7ea01e57892de445b45ab44fc9fa84bd", null ],
+    [ "ManagementStatus", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a9c9eee5b0354206bd4177cc8127761b3", null ],
     [ "ManagerUsers", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a6cf63390c4e544af6e2876e99e2cf84a", null ],
+    [ "OwnerClient", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a60e3bf4a189139e37538070802ef02e6", null ],
+    [ "OwnerClientId", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a2e742e8caa4eaa880d9c237e388ee651", null ],
     [ "Pictures", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#acadf86e401d498a211592937657472c1", null ],
     [ "Platform", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a597a4b883c44231d1d22aac95d2525e7", null ],
     [ "Posts", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#ad571156eda1358255b404bb433dff91d", null ],

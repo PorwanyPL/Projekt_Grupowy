@@ -1,0 +1,246 @@
+\doxysection{Dokumentacja szablonu klasy wil::vector\+\_\+range\+\_\+nothrow\texorpdfstring{$<$}{<} Vector\+Type \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1vector__range__nothrow}{}\label{classwil_1_1vector__range__nothrow}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+
+
+{\ttfamily \+\#include $<$winrt.\+h$>$}
+
+
+
+Diagram współpracy dla wil::vector\+\_\+range\+\_\+nothrow\texorpdfstring{$<$}{<} Vector\+Type \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=202pt]{classwil_1_1vector__range__nothrow__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_1_1vector__iterator__nothrow}{vector\+\_\+iterator\+\_\+nothrow}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+typedef details::\+\+Map\+Vector\+Result\+Type$<$ Vector\+Type $>$::\+type \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_ab73ce21b5f1468f341acc2c342523719}{TResult}}
+\item 
+typedef details::\+\+Map\+To\+Smart\+Type$<$ \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_ab73ce21b5f1468f341acc2c342523719}{TResult}} $>$::\+type \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a9b5712a27fe2d8794b91b04d44c577de}{TSmart}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a76bfcd324937396fb96c4e4ee419ad48}{vector\+\_\+range\+\_\+nothrow}} ()=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_afde8b0d39a21fdac8e75f66d8517b60f}{vector\+\_\+range\+\_\+nothrow}} (const vector\+\_\+range\+\_\+nothrow \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a76bfcd324937396fb96c4e4ee419ad48}{vector\+\_\+range\+\_\+nothrow}} \& \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a68c70e87086d453d63dedf12be99979a}{operator=}} (const \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a76bfcd324937396fb96c4e4ee419ad48}{vector\+\_\+range\+\_\+nothrow}} \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_aa60313c348f1c17ebd9073b7fa86cc5a}{vector\+\_\+range\+\_\+nothrow}} (vector\+\_\+range\+\_\+nothrow \&\&other)
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a7ae03acbba4b6ade56f21237584517a7}{vector\+\_\+range\+\_\+nothrow}} (\+\_\+\+In\_ Vector\+Type \texorpdfstring{$\ast$}{*}vector, HRESULT \texorpdfstring{$\ast$}{*}result=nullptr)
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_1_1vector__iterator__nothrow}{vector\+\_\+iterator\+\_\+nothrow}} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a44c4b71125e8ef15f230218db7ff724e}{begin}} ()
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_1_1vector__iterator__nothrow}{vector\+\_\+iterator\+\_\+nothrow}} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a83a36b90c7f70f0d57d8fea612490aa7}{end}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a42b7e3aa83a64e2fd5f1429c192e400c}{get\+\_\+at\+\_\+current}} (unsigned int i)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+Vector\+Type \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_aba2d275126464d03ca6aeac5d652a988}{m\+\_\+v}}
+\item 
+unsigned int \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a2082fc95f2bbfb5de12edf11eb44ae15}{m\+\_\+size}}
+\item 
+HRESULT \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a342c376c6af9db6da40c57737c6a28bf}{m\+\_\+result}}
+\item 
+HRESULT \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_ad28d356a37997bae633e9bd2a178781c}{m\+\_\+result\+Storage}} = S\+\_\+\+OK
+\item 
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a9b5712a27fe2d8794b91b04d44c577de}{TSmart}} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_ae71a23f53dfb625f0ab77fc4120e5d92}{m\+\_\+current\+Element}}
+\end{DoxyCompactItemize}
+
+
+\label{classwil_1_1vector__range__nothrow_doc-typedef-members}
+\Hypertarget{classwil_1_1vector__range__nothrow_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{classwil_1_1vector__range__nothrow_ab73ce21b5f1468f341acc2c342523719}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!TResult@{TResult}}
+\index{TResult@{TResult}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{TResult}{TResult}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_ab73ce21b5f1468f341acc2c342523719} 
+template$<$typename Vector\+Type$>$ \\
+typedef details::\+\+Map\+Vector\+Result\+Type$<$Vector\+Type$>$::\+type \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+\+TResult}
+
+\Hypertarget{classwil_1_1vector__range__nothrow_a9b5712a27fe2d8794b91b04d44c577de}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!TSmart@{TSmart}}
+\index{TSmart@{TSmart}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{TSmart}{TSmart}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_a9b5712a27fe2d8794b91b04d44c577de} 
+template$<$typename Vector\+Type$>$ \\
+typedef details::\+\+Map\+To\+Smart\+Type$<$\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_ab73ce21b5f1468f341acc2c342523719}{TResult}}$>$::\+type \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+\+TSmart}
+
+
+
+\label{classwil_1_1vector__range__nothrow_doc-constructors}
+\Hypertarget{classwil_1_1vector__range__nothrow_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1vector__range__nothrow_a76bfcd324937396fb96c4e4ee419ad48}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!vector\_range\_nothrow@{vector\_range\_nothrow}}
+\index{vector\_range\_nothrow@{vector\_range\_nothrow}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{vector\_range\_nothrow()}{vector\_range\_nothrow()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_a76bfcd324937396fb96c4e4ee419ad48} 
+template$<$typename Vector\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+vector\+\_\+range\+\_\+nothrow (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1vector__range__nothrow_a76bfcd324937396fb96c4e4ee419ad48_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1vector__range__nothrow_afde8b0d39a21fdac8e75f66d8517b60f}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!vector\_range\_nothrow@{vector\_range\_nothrow}}
+\index{vector\_range\_nothrow@{vector\_range\_nothrow}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{vector\_range\_nothrow()}{vector\_range\_nothrow()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_afde8b0d39a21fdac8e75f66d8517b60f} 
+template$<$typename Vector\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+vector\+\_\+range\+\_\+nothrow (\begin{DoxyParamCaption}\item[{const vector\+\_\+range\+\_\+nothrow$<$ Vector\+Type $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1vector__range__nothrow_afde8b0d39a21fdac8e75f66d8517b60f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1vector__range__nothrow_aa60313c348f1c17ebd9073b7fa86cc5a}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!vector\_range\_nothrow@{vector\_range\_nothrow}}
+\index{vector\_range\_nothrow@{vector\_range\_nothrow}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{vector\_range\_nothrow()}{vector\_range\_nothrow()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_aa60313c348f1c17ebd9073b7fa86cc5a} 
+template$<$typename Vector\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+vector\+\_\+range\+\_\+nothrow (\begin{DoxyParamCaption}\item[{vector\+\_\+range\+\_\+nothrow$<$ Vector\+Type $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1vector__range__nothrow_aa60313c348f1c17ebd9073b7fa86cc5a_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1vector__range__nothrow_a7ae03acbba4b6ade56f21237584517a7}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!vector\_range\_nothrow@{vector\_range\_nothrow}}
+\index{vector\_range\_nothrow@{vector\_range\_nothrow}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{vector\_range\_nothrow()}{vector\_range\_nothrow()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_a7ae03acbba4b6ade56f21237584517a7} 
+template$<$typename Vector\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+vector\+\_\+range\+\_\+nothrow (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ Vector\+Type \texorpdfstring{$\ast$}{*}}]{vector}{, }\item[{HRESULT \texorpdfstring{$\ast$}{*}}]{result}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{classwil_1_1vector__range__nothrow_doc-func-members}
+\Hypertarget{classwil_1_1vector__range__nothrow_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1vector__range__nothrow_a44c4b71125e8ef15f230218db7ff724e}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!begin@{begin}}
+\index{begin@{begin}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_a44c4b71125e8ef15f230218db7ff724e} 
+template$<$typename Vector\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_1_1vector__iterator__nothrow}{vector\+\_\+iterator\+\_\+nothrow}} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1vector__range__nothrow_a44c4b71125e8ef15f230218db7ff724e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1vector__range__nothrow_a83a36b90c7f70f0d57d8fea612490aa7}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!end@{end}}
+\index{end@{end}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_a83a36b90c7f70f0d57d8fea612490aa7} 
+template$<$typename Vector\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_1_1vector__iterator__nothrow}{vector\+\_\+iterator\+\_\+nothrow}} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1vector__range__nothrow_a83a36b90c7f70f0d57d8fea612490aa7_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1vector__range__nothrow_a42b7e3aa83a64e2fd5f1429c192e400c}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!get\_at\_current@{get\_at\_current}}
+\index{get\_at\_current@{get\_at\_current}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{get\_at\_current()}{get\_at\_current()}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_a42b7e3aa83a64e2fd5f1429c192e400c} 
+template$<$typename Vector\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+get\+\_\+at\+\_\+current (\begin{DoxyParamCaption}\item[{unsigned int}]{i}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1vector__range__nothrow_a42b7e3aa83a64e2fd5f1429c192e400c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1vector__range__nothrow_a68c70e87086d453d63dedf12be99979a}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_a68c70e87086d453d63dedf12be99979a} 
+template$<$typename Vector\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a76bfcd324937396fb96c4e4ee419ad48}{vector\+\_\+range\+\_\+nothrow}} \& \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a76bfcd324937396fb96c4e4ee419ad48}{vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1vector__range__nothrow_a68c70e87086d453d63dedf12be99979a_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1vector__range__nothrow_doc-variable-members}
+\Hypertarget{classwil_1_1vector__range__nothrow_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1vector__range__nothrow_ae71a23f53dfb625f0ab77fc4120e5d92}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!m\_currentElement@{m\_currentElement}}
+\index{m\_currentElement@{m\_currentElement}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{m\_currentElement}{m\_currentElement}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_ae71a23f53dfb625f0ab77fc4120e5d92} 
+template$<$typename Vector\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_a9b5712a27fe2d8794b91b04d44c577de}{TSmart}} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+m\+\_\+current\+Element\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1vector__range__nothrow_a342c376c6af9db6da40c57737c6a28bf}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!m\_result@{m\_result}}
+\index{m\_result@{m\_result}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{m\_result}{m\_result}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_a342c376c6af9db6da40c57737c6a28bf} 
+template$<$typename Vector\+Type$>$ \\
+HRESULT\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+m\+\_\+result\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1vector__range__nothrow_ad28d356a37997bae633e9bd2a178781c}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!m\_resultStorage@{m\_resultStorage}}
+\index{m\_resultStorage@{m\_resultStorage}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{m\_resultStorage}{m\_resultStorage}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_ad28d356a37997bae633e9bd2a178781c} 
+template$<$typename Vector\+Type$>$ \\
+HRESULT \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+m\+\_\+result\+Storage = S\+\_\+\+OK\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1vector__range__nothrow_a2082fc95f2bbfb5de12edf11eb44ae15}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!m\_size@{m\_size}}
+\index{m\_size@{m\_size}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{m\_size}{m\_size}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_a2082fc95f2bbfb5de12edf11eb44ae15} 
+template$<$typename Vector\+Type$>$ \\
+unsigned int \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+m\+\_\+size\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1vector__range__nothrow_aba2d275126464d03ca6aeac5d652a988}\index{wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}!m\_v@{m\_v}}
+\index{m\_v@{m\_v}!wil::vector\_range\_nothrow$<$ VectorType $>$@{wil::vector\_range\_nothrow$<$ VectorType $>$}}
+\doxysubsubsection{\texorpdfstring{m\_v}{m\_v}}
+{\footnotesize\ttfamily \label{classwil_1_1vector__range__nothrow_aba2d275126464d03ca6aeac5d652a988} 
+template$<$typename Vector\+Type$>$ \\
+Vector\+Type\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow}}$<$ Vector\+Type $>$::\+m\+\_\+v\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{winrt_8h}{winrt.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,1306 @@
+\doxysection{Dokumentacja przestrzeni nazw wil::details}
+\hypertarget{namespacewil_1_1details}{}\label{namespacewil_1_1details}\index{wil::details@{wil::details}}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1details_1_1_____r___n_s___n_a_m_e}{\+\_\+\+\_\+\+R\+\_\+\+NS\+\_\+\+NAME}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker}{any\+\_\+maker}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base}{any\+\_\+maker\+\_\+base}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{apartment\+\_\+variable\+\_\+base}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1exclusive__lock__proof}{exclusive\+\_\+lock\+\_\+proof}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1lock__proof__traits}{lock\+\_\+proof\+\_\+traits}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1details_1_1module__count__wrapper}{module\+\_\+count\+\_\+wrapper}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1rpc__closer__t}{rpc\+\_\+closer\+\_\+t}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1shared__lock__proof}{shared\+\_\+lock\+\_\+proof}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t}{static\+\_\+sid\+\_\+t}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1string__maker}{string\+\_\+maker}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_1_1details_aa0db81587e4c910bd7b16a2972b6ac75}{Get\+Weak\+Reference}} (T \texorpdfstring{$\ast$}{*}ptr, \+\_\+\+COM\+\_\+\+Outptr\_ IWeak\+Reference \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}weak\+Reference)
+\item 
+bool \doxymbox{\hyperlink{namespacewil_1_1details_ab3fae4b0ef3edc82808bd70abd8f4527}{Is\+Global\+Variable}} (const \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}module\+Address) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\item 
+{\footnotesize template$<$Failure\+Type$>$ }\\\doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\+\_\+\+\_\+declspec}} (noinline) inline NTSTATUS Report\+Status\+\_\+\+Caught\+Exception(\+\_\+\+\_\+\+R\+\_\+\+FN\+\_\+\+PARAMS\+\_\+\+FULL
+\item 
+return \doxymbox{\hyperlink{namespacewil_1_1details_a65441bd0c8c46ad01de42a9d5c811df3}{Report\+Failure\+\_\+\+Caught\+Exception\+Common$<$ T $>$}} (\+\_\+\+\_\+\+R\+\_\+\+FN\+\_\+\+CALL\+\_\+\+FULL, \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}, ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}), \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}}).status
+\item 
+template$<$$>$ \doxymbox{\hyperlink{namespacewil_1_1details_af56bc5f38f0f8e7998c122e21db5b58e}{\+\_\+\+\_\+declspec}} (noinline) inline NTSTATUS Report\+Status\+\_\+\+Caught\+Exception$<$ Failure\+Type
+\item 
+template$<$$>$ \doxymbox{\hyperlink{namespacewil_1_1details_af56bc5f38f0f8e7998c122e21db5b58e}{\+\_\+\+\_\+declspec}} (noinline) inline NTSTATUS Report\+Status\+\_\+\+Caught\+Exception$<$ Failure\+Type
+\item 
+\doxymbox{\hyperlink{namespacewil_1_1details_a3523d061a39327311703b3bcdd8a365e}{Print\+Logging\+Message}} (\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}, ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}), \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{format\+String}}, \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{arg\+List}})
+\item 
+\doxymbox{\hyperlink{namespacewil_1_1details_a20828e563047d08b621ddfe906c94233}{String\+Cch\+CatW}} (\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}, ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}), L"{} -\/-\/ "{})
+\item 
+return \doxymbox{\hyperlink{namespacewil_1_1details_a5c4628646b6aaf355bc2b5cd54c3ff1f}{Report\+Failure\+\_\+\+Caught\+Exception\+Common$<$ T $>$}} (\+\_\+\+\_\+\+R\+\_\+\+FN\+\_\+\+CALL\+\_\+\+FULL, \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}, ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}), Supported\+Exceptions::\+\+Default).status
+\item 
+template$<$$>$ \doxymbox{\hyperlink{namespacewil_1_1details_a7daad9ac9e95b1bfb4832b6231bed017}{\+\_\+\+\_\+declspec}} (noinline) inline NTSTATUS Report\+Status\+\_\+\+Caught\+Exception\+Msg$<$ Failure\+Type
+\item 
+template$<$$>$ \doxymbox{\hyperlink{namespacewil_1_1details_a7daad9ac9e95b1bfb4832b6231bed017}{\+\_\+\+\_\+declspec}} (noinline) inline NTSTATUS Report\+Status\+\_\+\+Caught\+Exception\+Msg$<$ Failure\+Type
+\item 
+{\footnotesize template$<$typename string\+\_\+type$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_1_1details_ad9929928907f4dd88bd5abe3914c6642}{str\+\_\+build\+\_\+nothrow}} (string\+\_\+type \&result, \+\_\+\+In\+\_\+reads\_(str\+Count) PCWSTR \texorpdfstring{$\ast$}{*}str\+List, size\+\_\+t str\+Count)
+\item 
+{\footnotesize template$<$typename string\+\_\+type, typename... Strings$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_1_1details_a7cc899061eec4d738c8840254753e0c6}{str\+\_\+build\+\_\+nothrow}} (string\+\_\+type \&result, Strings... strings)
+\item 
+{\footnotesize template$<$typename string\+\_\+type$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_1_1details_a1f6fa0fb0dc1d19374717d5eb1e4b0f6}{str\+\_\+vprintf\+\_\+nothrow}} (string\+\_\+type \&result, \+\_\+\+Printf\+\_\+format\+\_\+string\_ PCWSTR psz\+Format, va\+\_\+list \&args\+VL)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \+\_\+\+\_\+stdcall \doxymbox{\hyperlink{namespacewil_1_1details_a58cd96d0c431bd8b13ff48c4b93cc5e1}{Raise\+Ro\+Originate\+On\+Wil\+Exceptions}} (wil::\+\+Failure\+Info const \&failure) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \+\_\+\+\_\+stdcall \doxymbox{\hyperlink{namespacewil_1_1details_aee2c99d4665838395cdd46e5b12685a1}{Failfast\+With\+Context\+Callback}} (wil::\+\+Failure\+Info const \&failure) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename T, typename policy, wistd::\+enable\+\_\+if\+\_\+t$<$!details::\+\+Map\+Token\+Struct\+To\+Info\+Class$<$ T $>$::\+\+Fixed\+Size $>$ \texorpdfstring{$\ast$}{*} = nullptr$>$ }\\wistd::\+unique\+\_\+ptr$<$ T $>$ \doxymbox{\hyperlink{namespacewil_1_1details_a1d5b4e5d941db7326afa6e80454b7e4f}{Get\+Token\+Info\+Wrap}} (HANDLE token=nullptr)
+\item 
+{\footnotesize template$<$typename T, typename policy, wistd::\+enable\+\_\+if\+\_\+t$<$ details::\+\+Map\+Token\+Struct\+To\+Info\+Class$<$ T $>$::\+\+Fixed\+Size $>$ \texorpdfstring{$\ast$}{*} = nullptr$>$ }\\T \doxymbox{\hyperlink{namespacewil_1_1details_a865609ec61ad777ef7119ed198ab8baa}{Get\+Token\+Info\+Wrap}} (HANDLE token=nullptr)
+\item 
+{\footnotesize template$<$typename err\+\_\+policy = wil::\+err\+\_\+returncode\+\_\+policy, typename T, typename addition\+\_\+func, typename removal\+\_\+func, typename handler$>$ }\\auto \doxymbox{\hyperlink{namespacewil_1_1details_ab9aa78f2ec4874535bb26153fdc7ffd1}{make\+\_\+unique\+\_\+winrt\+\_\+event\+\_\+token}} (T \texorpdfstring{$\ast$}{*}sender, addition\+\_\+func addition\+Func, removal\+\_\+func removal\+Func, handler h, \doxymbox{\hyperlink{classwil_1_1unique__winrt__event__token}{wil::\+unique\+\_\+winrt\+\_\+event\+\_\+token}}$<$ T $>$ \texorpdfstring{$\ast$}{*}token\+\_\+reference)
+\item 
+{\footnotesize template$<$typename err\+\_\+policy = wil::\+err\+\_\+returncode\+\_\+policy, typename T, typename addition\+\_\+func, typename removal\+\_\+func, typename handler$>$ }\\wistd::\+enable\+\_\+if$<$!wistd::\+is\+\_\+same$<$ err\+\_\+policy, wil::\+err\+\_\+returncode\+\_\+policy $>$::\+value, \doxymbox{\hyperlink{classwil_1_1unique__winrt__event__token}{wil::\+unique\+\_\+winrt\+\_\+event\+\_\+token}}$<$ T $>$ $>$::\+type \doxymbox{\hyperlink{namespacewil_1_1details_af62eb5b60980d975859ae6375ce4f7bf}{make\+\_\+unique\+\_\+winrt\+\_\+event\+\_\+token}} (T \texorpdfstring{$\ast$}{*}sender, addition\+\_\+func addition\+Func, removal\+\_\+func removal\+Func, handler h)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Zmienne}
+\begin{DoxyCompactItemize}
+\item 
+Supported\+Exceptions \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}} = Supported\+Exceptions::\+\+Default)
+\item 
+\+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{format\+String}}
+\item 
+\+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR va\+\_\+list \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{arg\+List}}
+\item 
+\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}} \+[0] = L\textquotesingle{}\textbackslash{}0\textquotesingle{}
+\item 
+{\footnotesize template$<$typename OldT, typename NewT$>$ }\\constexpr wistd::\+nullptr\+\_\+t \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\+\_\+conversion}} = nullptr
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\+\_\+known\+\_\+safe\+\_\+static\+\_\+cast\+\_\+v}}
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\+\_\+integral\+\_\+v}} = wistd::\+is\+\_\+integral$<$NewT$>$::\+value \&\& wistd::\+is\+\_\+integral$<$OldT$>$::\+value
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_aaba53dac85e2860e772242260d2f7135}{neither\+\_\+native\+\_\+wchar\+\_\+v}} = !wistd::\+is\+\_\+same$<$NewT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value \&\& !wistd::\+is\+\_\+same$<$OldT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_a05d5c0db415864be73ff12af42648458}{is\+\_\+cast\+\_\+to\+\_\+wchar\+\_\+v}} = wistd::\+is\+\_\+same$<$NewT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value \&\& !wistd::\+is\+\_\+same$<$OldT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_a5fcc1b5c404bdc1cef6084e91c36fe10}{is\+\_\+cast\+\_\+from\+\_\+wchar\+\_\+v}} = !wistd::\+is\+\_\+same$<$NewT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value \&\& wistd::\+is\+\_\+same$<$OldT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_a08cdf8223b2a00c0018e8a87b07179d6}{is\+\_\+supported\+\_\+intsafe\+\_\+cast\+\_\+v}} = \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\+\_\+conversion}}$<$OldT, NewT$>$ != nullptr
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_a2da6ed9f6c4218e8ed18976651c16bba}{is\+\_\+supported\+\_\+safe\+\_\+static\+\_\+cast\+\_\+v}} = \doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\+\_\+integral\+\_\+v}}$<$NewT, OldT$>$ \&\& \doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\+\_\+known\+\_\+safe\+\_\+static\+\_\+cast\+\_\+v}}$<$NewT, OldT$>$
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_ae21c3e3317a1624f3604b09c449a8894}{is\+\_\+supported\+\_\+unsafe\+\_\+cast\+\_\+no\+\_\+wchar\+\_\+v}}
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_a612e8b2c56ae6a91d54c182b497599fb}{is\+\_\+supported\+\_\+unsafe\+\_\+cast\+\_\+to\+\_\+wchar\+\_\+v}}
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_a37ab286c6e9a692eb2c2348e215e1c92}{is\+\_\+supported\+\_\+unsafe\+\_\+cast\+\_\+from\+\_\+wchar\+\_\+v}}
+\item 
+{\footnotesize template$<$typename NewT, typename OldT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_abd9d0791e8f5fb7b12e2523bd38d7b9c}{is\+\_\+supported\+\_\+unsafe\+\_\+cast\+\_\+v}}
+\item 
+{\footnotesize template$<$typename T$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_a52e1a61883f674518963fd34f15b4f40}{is\+\_\+potentially\+\_\+variably\+\_\+sized\+\_\+type\+\_\+v}}
+\item 
+{\footnotesize template$<$typename OldT, typename NewT$>$ }\\constexpr bool \doxymbox{\hyperlink{namespacewil_1_1details_a945361bf9d65f280c9c528631126649b}{is\+\_\+potentially\+\_\+variably\+\_\+sized\+\_\+cast\+\_\+v}}
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a889cb513dadd88e13bb7d6ba7ce61058}{intsafe\+\_\+conversion$<$ \+\_\+\+\_\+int64, char $>$}} = Long\+Long\+To\+Char
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_aebdb9c61c739fd462e54bb55b86a4fe6}{intsafe\+\_\+conversion$<$ \+\_\+\+\_\+int64, int $>$}} = Long\+Long\+To\+Int
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a2d6ad0f16fce4d94c3d910a160b11b05}{intsafe\+\_\+conversion$<$ \+\_\+\+\_\+int64, long $>$}} = Long\+Long\+To\+Long
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ac363c8933f5755fe674b1c3c60c008b4}{intsafe\+\_\+conversion$<$ \+\_\+\+\_\+int64, short $>$}} = Long\+Long\+To\+Short
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a26457d741cc4865001f2dbd80f7525da}{intsafe\+\_\+conversion$<$ \+\_\+\+\_\+int64, signed char $>$}} = Long\+Long\+To\+Int8
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a166c8d8f21cff9c86f1f2c3a53f34699}{intsafe\+\_\+conversion$<$ \+\_\+\+\_\+int64, unsigned \+\_\+\+\_\+int64 $>$}} = Long\+Long\+To\+ULong\+Long
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ad783407c3383e3b9d86206a8da67d8d2}{intsafe\+\_\+conversion$<$ \+\_\+\+\_\+int64, unsigned char $>$}} = Long\+Long\+To\+UChar
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ae70c0975d1794b97a20f9c96a3f2ae9b}{intsafe\+\_\+conversion$<$ \+\_\+\+\_\+int64, unsigned int $>$}} = Long\+Long\+To\+UInt
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a4fedcd928a7e2a0962ac69390df060cb}{intsafe\+\_\+conversion$<$ \+\_\+\+\_\+int64, unsigned long $>$}} = Long\+Long\+To\+ULong
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a470f0f8ef9105c034e4409988b3e725d}{intsafe\+\_\+conversion$<$ \+\_\+\+\_\+int64, unsigned short $>$}} = Long\+Long\+To\+UShort
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a58bc1830d8893e3c453a5f1f1e208aec}{intsafe\+\_\+conversion$<$ int, char $>$}} = Int\+To\+Char
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ab26afbdd6362e61bd8acca938adba8a7}{intsafe\+\_\+conversion$<$ int, short $>$}} = Int\+To\+Short
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a8b104add15a72db5acabe064f459f225}{intsafe\+\_\+conversion$<$ int, signed char $>$}} = Int\+To\+Int8
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ad2b78807c5c17b67ea0a20c3ceeec20f}{intsafe\+\_\+conversion$<$ int, unsigned \+\_\+\+\_\+int64 $>$}} = Int\+To\+ULong\+Long
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_accf6ea9e132f05dcf98c6f7f84f9ecc8}{intsafe\+\_\+conversion$<$ int, unsigned char $>$}} = Int\+To\+UChar
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a9c951d24ba6be82dde8bec3eb073a36e}{intsafe\+\_\+conversion$<$ int, unsigned int $>$}} = Int\+To\+UInt
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a416e7221b16c911e9ad49b02d73b8039}{intsafe\+\_\+conversion$<$ int, unsigned long $>$}} = Int\+To\+ULong
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ac107c79cddf883282020774b51de204e}{intsafe\+\_\+conversion$<$ int, unsigned short $>$}} = Int\+To\+UShort
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a0eae9f06ef345382ea6f6c1a65735bcc}{intsafe\+\_\+conversion$<$ long, char $>$}} = Long\+To\+Char
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a157e72abd1586a1108fd9d35b1a7c458}{intsafe\+\_\+conversion$<$ long, int $>$}} = Long\+To\+Int
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a07fd9f8a1d375752eb72122f2203fae4}{intsafe\+\_\+conversion$<$ long, short $>$}} = Long\+To\+Short
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a9cc4bac7d0ae9ee0dc8875fa13abf6a4}{intsafe\+\_\+conversion$<$ long, signed char $>$}} = Long\+To\+Int8
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ab4786c679eac8384549367e31c3b82a9}{intsafe\+\_\+conversion$<$ long, unsigned \+\_\+\+\_\+int64 $>$}} = Long\+To\+ULong\+Long
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_aa6729c13cbdeeed196794df5fac4ee09}{intsafe\+\_\+conversion$<$ long, unsigned char $>$}} = Long\+To\+UChar
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a362208fe189515a4853c7015de6d30ea}{intsafe\+\_\+conversion$<$ long, unsigned int $>$}} = Long\+To\+UInt
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a5c159a10140b46c1a4d36878281a48fc}{intsafe\+\_\+conversion$<$ long, unsigned long $>$}} = Long\+To\+ULong
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_adb8eebfcdb5568c874ab1b2782a25067}{intsafe\+\_\+conversion$<$ long, unsigned short $>$}} = Long\+To\+UShort
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a3fd12f081edd98839e5ced6dcb1360fd}{intsafe\+\_\+conversion$<$ short, char $>$}} = Short\+To\+Char
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a6d25ae213acf9e164a306457556a955d}{intsafe\+\_\+conversion$<$ short, signed char $>$}} = Short\+To\+Int8
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a21dc142b17066def2bdc75a2ab1c9adc}{intsafe\+\_\+conversion$<$ short, unsigned \+\_\+\+\_\+int64 $>$}} = Short\+To\+ULong\+Long
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a4a4cbaaeeee9131794db62632352944f}{intsafe\+\_\+conversion$<$ short, unsigned char $>$}} = Short\+To\+UChar
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_aa4f5648e51554ac2a8b56c10e6606da8}{intsafe\+\_\+conversion$<$ short, unsigned int $>$}} = Short\+To\+UInt
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a64fb962ac3b95b9990629996e6d4131e}{intsafe\+\_\+conversion$<$ short, unsigned long $>$}} = Short\+To\+ULong
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a20e77e55a6323e7f4a8b305500536458}{intsafe\+\_\+conversion$<$ short, unsigned short $>$}} = Short\+To\+UShort
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a09c360f3729a13d1255e9fccdc9fff94}{intsafe\+\_\+conversion$<$ signed char, unsigned \+\_\+\+\_\+int64 $>$}} = Int8\+To\+ULong\+Long
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a9e80d01cd12a220303fd1f5053fa4990}{intsafe\+\_\+conversion$<$ signed char, unsigned char $>$}} = Int8\+To\+UChar
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a3c4f670319f98e11faedf315af7654be}{intsafe\+\_\+conversion$<$ signed char, unsigned int $>$}} = Int8\+To\+UInt
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a24b05e704bec958270f0778264ce9078}{intsafe\+\_\+conversion$<$ signed char, unsigned long $>$}} = Int8\+To\+ULong
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a20d9d50b9832a383b504a64428d98dbc}{intsafe\+\_\+conversion$<$ signed char, unsigned short $>$}} = Int8\+To\+UShort
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a40bdd0bf41373765da873eff4dabaa8d}{intsafe\+\_\+conversion$<$ unsigned \+\_\+\+\_\+int64, \+\_\+\+\_\+int64 $>$}} = ULong\+Long\+To\+Long\+Long
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a6d0ae1129ff52a2c42d53f07b42eef68}{intsafe\+\_\+conversion$<$ unsigned \+\_\+\+\_\+int64, char $>$}} = ULong\+Long\+To\+Char
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a06740903977118934ae66d3f7967e7cd}{intsafe\+\_\+conversion$<$ unsigned \+\_\+\+\_\+int64, int $>$}} = ULong\+Long\+To\+Int
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a0551d496347c4c8ce026f283e3aa89d1}{intsafe\+\_\+conversion$<$ unsigned \+\_\+\+\_\+int64, long $>$}} = ULong\+Long\+To\+Long
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a7b24d69539781d27207b3662f0532f10}{intsafe\+\_\+conversion$<$ unsigned \+\_\+\+\_\+int64, short $>$}} = ULong\+Long\+To\+Short
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a710d3158726544d36871d969420fc068}{intsafe\+\_\+conversion$<$ unsigned \+\_\+\+\_\+int64, signed char $>$}} = ULong\+Long\+To\+Int8
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_aa1e4540ffe63722b40478b7c588d89ee}{intsafe\+\_\+conversion$<$ unsigned \+\_\+\+\_\+int64, unsigned char $>$}} = ULong\+Long\+To\+UChar
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_aa519fe6f9c597032706dce739b58ca81}{intsafe\+\_\+conversion$<$ unsigned \+\_\+\+\_\+int64, unsigned int $>$}} = ULong\+Long\+To\+UInt
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a7126e259a7790075f74793f23817398f}{intsafe\+\_\+conversion$<$ unsigned \+\_\+\+\_\+int64, unsigned long $>$}} = ULong\+Long\+To\+ULong
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ac568bc4b5e15be7afe0ee348e5965e83}{intsafe\+\_\+conversion$<$ unsigned \+\_\+\+\_\+int64, unsigned short $>$}} = ULong\+Long\+To\+UShort
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ab5f7a239e87a82880978a7bce8631a5a}{intsafe\+\_\+conversion$<$ unsigned char, char $>$}} = UInt8\+To\+Char
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a118e6e6d14b18bec9e607b93fd1fbd6f}{intsafe\+\_\+conversion$<$ unsigned char, signed char $>$}} = UInt\+To\+Int8
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a3d8054303becd8358010deb2f18ee299}{intsafe\+\_\+conversion$<$ unsigned int, char $>$}} = UInt\+To\+Char
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_abbda1e3fda2cc03957744b17bc22dccf}{intsafe\+\_\+conversion$<$ unsigned int, int $>$}} = UInt\+To\+Int
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a655050c0d30335c747e14a843409d472}{intsafe\+\_\+conversion$<$ unsigned int, long $>$}} = UInt\+To\+Long
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a8d4e02a6be6432de905465a5528f6043}{intsafe\+\_\+conversion$<$ unsigned int, short $>$}} = UInt\+To\+Short
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a5169dd39c007a9589e928dbade608ca8}{intsafe\+\_\+conversion$<$ unsigned int, signed char $>$}} = UInt\+To\+Int8
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_af22b84ce00371ef2ddb6c4a9ad029c8a}{intsafe\+\_\+conversion$<$ unsigned int, unsigned char $>$}} = UInt\+To\+UChar
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a18e769d8e7aed6af12ad04aa129e1df2}{intsafe\+\_\+conversion$<$ unsigned int, unsigned short $>$}} = UInt\+To\+UShort
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a9a439fdacb736fe33af89dd55e49abd5}{intsafe\+\_\+conversion$<$ unsigned long, char $>$}} = ULong\+To\+Char
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a47f5a130bb3c246ca19caa84bce6ea68}{intsafe\+\_\+conversion$<$ unsigned long, int $>$}} = ULong\+To\+Int
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a186f765c361943685688cec93f634af7}{intsafe\+\_\+conversion$<$ unsigned long, long $>$}} = ULong\+To\+Long
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_af5a906b1f768822796415ad04ee77818}{intsafe\+\_\+conversion$<$ unsigned long, short $>$}} = ULong\+To\+Short
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a2c0a4d65083e55cd46494b7b7a21d870}{intsafe\+\_\+conversion$<$ unsigned long, signed char $>$}} = ULong\+To\+Int8
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ac9bfd233f76e32eef019987da43f140f}{intsafe\+\_\+conversion$<$ unsigned long, unsigned char $>$}} = ULong\+To\+UChar
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ac54c758a820eafdbf48fb33c6b39f9f6}{intsafe\+\_\+conversion$<$ unsigned long, unsigned int $>$}} = ULong\+To\+UInt
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ac82d6e58e32faf2c33b2ba8c8f6ab614}{intsafe\+\_\+conversion$<$ unsigned long, unsigned short $>$}} = ULong\+To\+UShort
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_ac7058e18eed8b089e7108c4bfee517e2}{intsafe\+\_\+conversion$<$ unsigned short, char $>$}} = UShort\+To\+Char
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_abab773ca51ed598a3f635cd5fbf1e597}{intsafe\+\_\+conversion$<$ unsigned short, short $>$}} = UShort\+To\+Short
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_aab2255588636c30dea9d6edafa833a26}{intsafe\+\_\+conversion$<$ unsigned short, signed char $>$}} = UShort\+To\+Int8
+\item 
+template$<$$>$ \+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_adaf9beab9887d625953750d4a8ad7c1c}{intsafe\+\_\+conversion$<$ unsigned short, unsigned char $>$}} = UShort\+To\+UChar
+\end{DoxyCompactItemize}
+
+
+\label{namespacewil_1_1details_doc-func-members}
+\Hypertarget{namespacewil_1_1details_doc-func-members}
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}\index{wil::details@{wil::details}!\_\_declspec@{\_\_declspec}}
+\index{\_\_declspec@{\_\_declspec}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{\_\_declspec()}{\_\_declspec()}\hspace{0.1cm}{\footnotesize\ttfamily [1/5]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28} 
+template$<$Failure\+Type$>$ \\
+wil::\+details::\+\+\_\+\+\_\+declspec (\begin{DoxyParamCaption}\item[{noinline}]{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=198pt]{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_af56bc5f38f0f8e7998c122e21db5b58e}\index{wil::details@{wil::details}!\_\_declspec@{\_\_declspec}}
+\index{\_\_declspec@{\_\_declspec}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{\_\_declspec()}{\_\_declspec()}\hspace{0.1cm}{\footnotesize\ttfamily [2/5]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_af56bc5f38f0f8e7998c122e21db5b58e} 
+template$<$$>$ \\
+wil::\+details::\+\+\_\+\+\_\+declspec (\begin{DoxyParamCaption}\item[{noinline}]{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_af56bc5f38f0f8e7998c122e21db5b58e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_af56bc5f38f0f8e7998c122e21db5b58e}\index{wil::details@{wil::details}!\_\_declspec@{\_\_declspec}}
+\index{\_\_declspec@{\_\_declspec}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{\_\_declspec()}{\_\_declspec()}\hspace{0.1cm}{\footnotesize\ttfamily [3/5]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_af56bc5f38f0f8e7998c122e21db5b58e} 
+template$<$$>$ \\
+wil::\+details::\+\+\_\+\+\_\+declspec (\begin{DoxyParamCaption}\item[{noinline}]{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_af56bc5f38f0f8e7998c122e21db5b58e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_a7daad9ac9e95b1bfb4832b6231bed017}\index{wil::details@{wil::details}!\_\_declspec@{\_\_declspec}}
+\index{\_\_declspec@{\_\_declspec}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{\_\_declspec()}{\_\_declspec()}\hspace{0.1cm}{\footnotesize\ttfamily [4/5]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a7daad9ac9e95b1bfb4832b6231bed017} 
+template$<$$>$ \\
+wil::\+details::\+\+\_\+\+\_\+declspec (\begin{DoxyParamCaption}\item[{noinline}]{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_a7daad9ac9e95b1bfb4832b6231bed017_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_a7daad9ac9e95b1bfb4832b6231bed017}\index{wil::details@{wil::details}!\_\_declspec@{\_\_declspec}}
+\index{\_\_declspec@{\_\_declspec}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{\_\_declspec()}{\_\_declspec()}\hspace{0.1cm}{\footnotesize\ttfamily [5/5]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a7daad9ac9e95b1bfb4832b6231bed017} 
+template$<$$>$ \\
+wil::\+details::\+\+\_\+\+\_\+declspec (\begin{DoxyParamCaption}\item[{noinline}]{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_a7daad9ac9e95b1bfb4832b6231bed017_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_aee2c99d4665838395cdd46e5b12685a1}\index{wil::details@{wil::details}!FailfastWithContextCallback@{FailfastWithContextCallback}}
+\index{FailfastWithContextCallback@{FailfastWithContextCallback}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{FailfastWithContextCallback()}{FailfastWithContextCallback()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_aee2c99d4665838395cdd46e5b12685a1} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \+\_\+\+\_\+stdcall wil::\+details::\+\+Failfast\+With\+Context\+Callback (\begin{DoxyParamCaption}\item[{wil::\+\+Failure\+Info const \&}]{failure}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=334pt]{namespacewil_1_1details_aee2c99d4665838395cdd46e5b12685a1_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_aee2c99d4665838395cdd46e5b12685a1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_a865609ec61ad777ef7119ed198ab8baa}\index{wil::details@{wil::details}!GetTokenInfoWrap@{GetTokenInfoWrap}}
+\index{GetTokenInfoWrap@{GetTokenInfoWrap}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{GetTokenInfoWrap()}{GetTokenInfoWrap()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a865609ec61ad777ef7119ed198ab8baa} 
+template$<$typename T, typename policy, wistd::\+enable\+\_\+if\+\_\+t$<$ details::\+\+Map\+Token\+Struct\+To\+Info\+Class$<$ T $>$::\+\+Fixed\+Size $>$ \texorpdfstring{$\ast$}{*} = nullptr$>$ \\
+T wil::\+details::\+\+Get\+Token\+Info\+Wrap (\begin{DoxyParamCaption}\item[{HANDLE}]{token}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_a865609ec61ad777ef7119ed198ab8baa_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_a1d5b4e5d941db7326afa6e80454b7e4f}\index{wil::details@{wil::details}!GetTokenInfoWrap@{GetTokenInfoWrap}}
+\index{GetTokenInfoWrap@{GetTokenInfoWrap}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{GetTokenInfoWrap()}{GetTokenInfoWrap()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a1d5b4e5d941db7326afa6e80454b7e4f} 
+template$<$typename T, typename policy, wistd::\+enable\+\_\+if\+\_\+t$<$!details::\+\+Map\+Token\+Struct\+To\+Info\+Class$<$ T $>$::\+\+Fixed\+Size $>$ \texorpdfstring{$\ast$}{*} = nullptr$>$ \\
+wistd::\+unique\+\_\+ptr$<$ T $>$ wil::\+details::\+\+Get\+Token\+Info\+Wrap (\begin{DoxyParamCaption}\item[{HANDLE}]{token}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_a1d5b4e5d941db7326afa6e80454b7e4f_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_a1d5b4e5d941db7326afa6e80454b7e4f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_aa0db81587e4c910bd7b16a2972b6ac75}\index{wil::details@{wil::details}!GetWeakReference@{GetWeakReference}}
+\index{GetWeakReference@{GetWeakReference}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{GetWeakReference()}{GetWeakReference()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_aa0db81587e4c910bd7b16a2972b6ac75} 
+template$<$typename T$>$ \\
+HRESULT wil::\+details::\+\+Get\+Weak\+Reference (\begin{DoxyParamCaption}\item[{T \texorpdfstring{$\ast$}{*}}]{ptr}{, }\item[{\+\_\+\+COM\+\_\+\+Outptr\_ IWeak\+Reference \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{weak\+Reference}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{namespacewil_1_1details_aa0db81587e4c910bd7b16a2972b6ac75_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_aa0db81587e4c910bd7b16a2972b6ac75_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_ab3fae4b0ef3edc82808bd70abd8f4527}\index{wil::details@{wil::details}!IsGlobalVariable@{IsGlobalVariable}}
+\index{IsGlobalVariable@{IsGlobalVariable}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{IsGlobalVariable()}{IsGlobalVariable()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ab3fae4b0ef3edc82808bd70abd8f4527} 
+bool wil::\+details::\+\+Is\+Global\+Variable (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}}]{module\+Address}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=219pt]{namespacewil_1_1details_ab3fae4b0ef3edc82808bd70abd8f4527_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_ab3fae4b0ef3edc82808bd70abd8f4527_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_af62eb5b60980d975859ae6375ce4f7bf}\index{wil::details@{wil::details}!make\_unique\_winrt\_event\_token@{make\_unique\_winrt\_event\_token}}
+\index{make\_unique\_winrt\_event\_token@{make\_unique\_winrt\_event\_token}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{make\_unique\_winrt\_event\_token()}{make\_unique\_winrt\_event\_token()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_af62eb5b60980d975859ae6375ce4f7bf} 
+template$<$typename err\+\_\+policy = wil::\+err\+\_\+returncode\+\_\+policy, typename T, typename addition\+\_\+func, typename removal\+\_\+func, typename handler$>$ \\
+wistd::\+enable\+\_\+if$<$!wistd::\+is\+\_\+same$<$ err\+\_\+policy, wil::\+err\+\_\+returncode\+\_\+policy $>$::\+value, \doxymbox{\hyperlink{classwil_1_1unique__winrt__event__token}{wil::\+unique\+\_\+winrt\+\_\+event\+\_\+token}}$<$ T $>$ $>$::\+type wil::\+details::\+make\+\_\+unique\+\_\+winrt\+\_\+event\+\_\+token (\begin{DoxyParamCaption}\item[{T \texorpdfstring{$\ast$}{*}}]{sender}{, }\item[{addition\+\_\+func}]{addition\+Func}{, }\item[{removal\+\_\+func}]{removal\+Func}{, }\item[{handler}]{h}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_af62eb5b60980d975859ae6375ce4f7bf_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_ab9aa78f2ec4874535bb26153fdc7ffd1}\index{wil::details@{wil::details}!make\_unique\_winrt\_event\_token@{make\_unique\_winrt\_event\_token}}
+\index{make\_unique\_winrt\_event\_token@{make\_unique\_winrt\_event\_token}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{make\_unique\_winrt\_event\_token()}{make\_unique\_winrt\_event\_token()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ab9aa78f2ec4874535bb26153fdc7ffd1} 
+template$<$typename err\+\_\+policy = wil::\+err\+\_\+returncode\+\_\+policy, typename T, typename addition\+\_\+func, typename removal\+\_\+func, typename handler$>$ \\
+auto wil::\+details::\+make\+\_\+unique\+\_\+winrt\+\_\+event\+\_\+token (\begin{DoxyParamCaption}\item[{T \texorpdfstring{$\ast$}{*}}]{sender}{, }\item[{addition\+\_\+func}]{addition\+Func}{, }\item[{removal\+\_\+func}]{removal\+Func}{, }\item[{handler}]{h}{, }\item[{\doxymbox{\hyperlink{classwil_1_1unique__winrt__event__token}{wil::\+unique\+\_\+winrt\+\_\+event\+\_\+token}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{token\+\_\+reference}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=215pt]{namespacewil_1_1details_ab9aa78f2ec4874535bb26153fdc7ffd1_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_ab9aa78f2ec4874535bb26153fdc7ffd1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_a3523d061a39327311703b3bcdd8a365e}\index{wil::details@{wil::details}!PrintLoggingMessage@{PrintLoggingMessage}}
+\index{PrintLoggingMessage@{PrintLoggingMessage}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{PrintLoggingMessage()}{PrintLoggingMessage()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a3523d061a39327311703b3bcdd8a365e} 
+wil::\+details::\+\+Print\+Logging\+Message (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}}]{}{, }\item[{ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}})}]{}{, }\item[{\doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{format\+String}}}]{}{, }\item[{\doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{arg\+List}}}]{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=203pt]{namespacewil_1_1details_a3523d061a39327311703b3bcdd8a365e_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_a3523d061a39327311703b3bcdd8a365e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_a58cd96d0c431bd8b13ff48c4b93cc5e1}\index{wil::details@{wil::details}!RaiseRoOriginateOnWilExceptions@{RaiseRoOriginateOnWilExceptions}}
+\index{RaiseRoOriginateOnWilExceptions@{RaiseRoOriginateOnWilExceptions}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{RaiseRoOriginateOnWilExceptions()}{RaiseRoOriginateOnWilExceptions()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a58cd96d0c431bd8b13ff48c4b93cc5e1} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \+\_\+\+\_\+stdcall wil::\+details::\+\+Raise\+Ro\+Originate\+On\+Wil\+Exceptions (\begin{DoxyParamCaption}\item[{wil::\+\+Failure\+Info const \&}]{failure}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_a58cd96d0c431bd8b13ff48c4b93cc5e1_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_a58cd96d0c431bd8b13ff48c4b93cc5e1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_a65441bd0c8c46ad01de42a9d5c811df3}\index{wil::details@{wil::details}!ReportFailure\_CaughtExceptionCommon$<$ T $>$@{ReportFailure\_CaughtExceptionCommon$<$ T $>$}}
+\index{ReportFailure\_CaughtExceptionCommon$<$ T $>$@{ReportFailure\_CaughtExceptionCommon$<$ T $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{ReportFailure\_CaughtExceptionCommon$<$ T $>$()}{ReportFailure\_CaughtExceptionCommon< T >()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a65441bd0c8c46ad01de42a9d5c811df3} 
+return wil::\+details::\+\+Report\+Failure\+\_\+\+Caught\+Exception\+Common$<$ T $>$ (\begin{DoxyParamCaption}\item[{\+\_\+\+\_\+\+R\+\_\+\+FN\+\_\+\+CALL\+\_\+\+FULL}]{}{, }\item[{\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}}]{}{, }\item[{ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}})}]{}{, }\item[{\doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacewil_1_1details_a5c4628646b6aaf355bc2b5cd54c3ff1f}\index{wil::details@{wil::details}!ReportFailure\_CaughtExceptionCommon$<$ T $>$@{ReportFailure\_CaughtExceptionCommon$<$ T $>$}}
+\index{ReportFailure\_CaughtExceptionCommon$<$ T $>$@{ReportFailure\_CaughtExceptionCommon$<$ T $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{ReportFailure\_CaughtExceptionCommon$<$ T $>$()}{ReportFailure\_CaughtExceptionCommon< T >()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a5c4628646b6aaf355bc2b5cd54c3ff1f} 
+return wil::\+details::\+\+Report\+Failure\+\_\+\+Caught\+Exception\+Common$<$ T $>$ (\begin{DoxyParamCaption}\item[{\+\_\+\+\_\+\+R\+\_\+\+FN\+\_\+\+CALL\+\_\+\+FULL}]{}{, }\item[{\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}}]{}{, }\item[{ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}})}]{}{, }\item[{Supported\+Exceptions::\+\+Default}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacewil_1_1details_ad9929928907f4dd88bd5abe3914c6642}\index{wil::details@{wil::details}!str\_build\_nothrow@{str\_build\_nothrow}}
+\index{str\_build\_nothrow@{str\_build\_nothrow}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{str\_build\_nothrow()}{str\_build\_nothrow()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ad9929928907f4dd88bd5abe3914c6642} 
+template$<$typename string\+\_\+type$>$ \\
+HRESULT wil::\+details::\+str\+\_\+build\+\_\+nothrow (\begin{DoxyParamCaption}\item[{string\+\_\+type \&}]{result}{, }\item[{\+\_\+\+In\+\_\+reads\_(str\+Count) PCWSTR \texorpdfstring{$\ast$}{*}}]{str\+List}{, }\item[{size\+\_\+t}]{str\+Count}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=185pt]{namespacewil_1_1details_ad9929928907f4dd88bd5abe3914c6642_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_ad9929928907f4dd88bd5abe3914c6642_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_a7cc899061eec4d738c8840254753e0c6}\index{wil::details@{wil::details}!str\_build\_nothrow@{str\_build\_nothrow}}
+\index{str\_build\_nothrow@{str\_build\_nothrow}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{str\_build\_nothrow()}{str\_build\_nothrow()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a7cc899061eec4d738c8840254753e0c6} 
+template$<$typename string\+\_\+type, typename... Strings$>$ \\
+HRESULT wil::\+details::\+str\+\_\+build\+\_\+nothrow (\begin{DoxyParamCaption}\item[{string\+\_\+type \&}]{result}{, }\item[{Strings...}]{strings}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=327pt]{namespacewil_1_1details_a7cc899061eec4d738c8840254753e0c6_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_a1f6fa0fb0dc1d19374717d5eb1e4b0f6}\index{wil::details@{wil::details}!str\_vprintf\_nothrow@{str\_vprintf\_nothrow}}
+\index{str\_vprintf\_nothrow@{str\_vprintf\_nothrow}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{str\_vprintf\_nothrow()}{str\_vprintf\_nothrow()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a1f6fa0fb0dc1d19374717d5eb1e4b0f6} 
+template$<$typename string\+\_\+type$>$ \\
+HRESULT wil::\+details::\+str\+\_\+vprintf\+\_\+nothrow (\begin{DoxyParamCaption}\item[{string\+\_\+type \&}]{result}{, }\item[{\+\_\+\+Printf\+\_\+format\+\_\+string\_ PCWSTR}]{psz\+Format}{, }\item[{va\+\_\+list \&}]{args\+VL}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=192pt]{namespacewil_1_1details_a1f6fa0fb0dc1d19374717d5eb1e4b0f6_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=340pt]{namespacewil_1_1details_a1f6fa0fb0dc1d19374717d5eb1e4b0f6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1details_a20828e563047d08b621ddfe906c94233}\index{wil::details@{wil::details}!StringCchCatW@{StringCchCatW}}
+\index{StringCchCatW@{StringCchCatW}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{StringCchCatW()}{StringCchCatW()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a20828e563047d08b621ddfe906c94233} 
+wil::\+details::\+\+String\+Cch\+CatW (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}}]{}{, }\item[{ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}})}]{}{, }\item[{L"{} -\/-\/ "{}}]{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=218pt]{namespacewil_1_1details_a20828e563047d08b621ddfe906c94233_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{namespacewil_1_1details_a20828e563047d08b621ddfe906c94233_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{namespacewil_1_1details_doc-var-members}
+\Hypertarget{namespacewil_1_1details_doc-var-members}
+\doxysubsection{Dokumentacja zmiennych}
+\Hypertarget{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}\index{wil::details@{wil::details}!argList@{argList}}
+\index{argList@{argList}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{argList}{argList}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44} 
+\+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR va\+\_\+list wil::\+details::\+arg\+List}
+
+{\bfseries Wartość początkowa:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}[2048]}
+
+\end{DoxyCode}
+\Hypertarget{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}\index{wil::details@{wil::details}!both\_integral\_v@{both\_integral\_v}}
+\index{both\_integral\_v@{both\_integral\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{both\_integral\_v}{both\_integral\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+both\+\_\+integral\+\_\+v = wistd::\+is\+\_\+integral$<$NewT$>$::\+value \&\& wistd::\+is\+\_\+integral$<$OldT$>$::\+value\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}\index{wil::details@{wil::details}!formatString@{formatString}}
+\index{formatString@{formatString}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{formatString}{formatString}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5} 
+\+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR wil::\+details::\+format\+String}
+
+\Hypertarget{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}\index{wil::details@{wil::details}!intsafe\_conversion@{intsafe\_conversion}}
+\index{intsafe\_conversion@{intsafe\_conversion}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion}{intsafe\_conversion}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca} 
+template$<$typename OldT, typename NewT$>$ \\
+wistd::\+nullptr\+\_\+t wil::\+details::\+intsafe\+\_\+conversion = nullptr\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a889cb513dadd88e13bb7d6ba7ce61058}\index{wil::details@{wil::details}!intsafe\_conversion$<$ \_\_int64, char $>$@{intsafe\_conversion$<$ \_\_int64, char $>$}}
+\index{intsafe\_conversion$<$ \_\_int64, char $>$@{intsafe\_conversion$<$ \_\_int64, char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ \_\_int64, char $>$}{intsafe\_conversion< \_\_int64, char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a889cb513dadd88e13bb7d6ba7ce61058} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ \+\_\+\+\_\+int64, char $>$ = Long\+Long\+To\+Char\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_aebdb9c61c739fd462e54bb55b86a4fe6}\index{wil::details@{wil::details}!intsafe\_conversion$<$ \_\_int64, int $>$@{intsafe\_conversion$<$ \_\_int64, int $>$}}
+\index{intsafe\_conversion$<$ \_\_int64, int $>$@{intsafe\_conversion$<$ \_\_int64, int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ \_\_int64, int $>$}{intsafe\_conversion< \_\_int64, int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_aebdb9c61c739fd462e54bb55b86a4fe6} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ \+\_\+\+\_\+int64, int $>$ = Long\+Long\+To\+Int\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a2d6ad0f16fce4d94c3d910a160b11b05}\index{wil::details@{wil::details}!intsafe\_conversion$<$ \_\_int64, long $>$@{intsafe\_conversion$<$ \_\_int64, long $>$}}
+\index{intsafe\_conversion$<$ \_\_int64, long $>$@{intsafe\_conversion$<$ \_\_int64, long $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ \_\_int64, long $>$}{intsafe\_conversion< \_\_int64, long >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a2d6ad0f16fce4d94c3d910a160b11b05} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ \+\_\+\+\_\+int64, long $>$ = Long\+Long\+To\+Long\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ac363c8933f5755fe674b1c3c60c008b4}\index{wil::details@{wil::details}!intsafe\_conversion$<$ \_\_int64, short $>$@{intsafe\_conversion$<$ \_\_int64, short $>$}}
+\index{intsafe\_conversion$<$ \_\_int64, short $>$@{intsafe\_conversion$<$ \_\_int64, short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ \_\_int64, short $>$}{intsafe\_conversion< \_\_int64, short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ac363c8933f5755fe674b1c3c60c008b4} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ \+\_\+\+\_\+int64, short $>$ = Long\+Long\+To\+Short\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a26457d741cc4865001f2dbd80f7525da}\index{wil::details@{wil::details}!intsafe\_conversion$<$ \_\_int64, signed char $>$@{intsafe\_conversion$<$ \_\_int64, signed char $>$}}
+\index{intsafe\_conversion$<$ \_\_int64, signed char $>$@{intsafe\_conversion$<$ \_\_int64, signed char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ \_\_int64, signed char $>$}{intsafe\_conversion< \_\_int64, signed char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a26457d741cc4865001f2dbd80f7525da} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ \+\_\+\+\_\+int64, signed char $>$ = Long\+Long\+To\+Int8\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a166c8d8f21cff9c86f1f2c3a53f34699}\index{wil::details@{wil::details}!intsafe\_conversion$<$ \_\_int64, unsigned \_\_int64 $>$@{intsafe\_conversion$<$ \_\_int64, unsigned \_\_int64 $>$}}
+\index{intsafe\_conversion$<$ \_\_int64, unsigned \_\_int64 $>$@{intsafe\_conversion$<$ \_\_int64, unsigned \_\_int64 $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ \_\_int64, unsigned \_\_int64 $>$}{intsafe\_conversion< \_\_int64, unsigned \_\_int64 >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a166c8d8f21cff9c86f1f2c3a53f34699} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ \+\_\+\+\_\+int64, unsigned \+\_\+\+\_\+int64 $>$ = Long\+Long\+To\+ULong\+Long\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ad783407c3383e3b9d86206a8da67d8d2}\index{wil::details@{wil::details}!intsafe\_conversion$<$ \_\_int64, unsigned char $>$@{intsafe\_conversion$<$ \_\_int64, unsigned char $>$}}
+\index{intsafe\_conversion$<$ \_\_int64, unsigned char $>$@{intsafe\_conversion$<$ \_\_int64, unsigned char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ \_\_int64, unsigned char $>$}{intsafe\_conversion< \_\_int64, unsigned char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ad783407c3383e3b9d86206a8da67d8d2} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ \+\_\+\+\_\+int64, unsigned char $>$ = Long\+Long\+To\+UChar\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ae70c0975d1794b97a20f9c96a3f2ae9b}\index{wil::details@{wil::details}!intsafe\_conversion$<$ \_\_int64, unsigned int $>$@{intsafe\_conversion$<$ \_\_int64, unsigned int $>$}}
+\index{intsafe\_conversion$<$ \_\_int64, unsigned int $>$@{intsafe\_conversion$<$ \_\_int64, unsigned int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ \_\_int64, unsigned int $>$}{intsafe\_conversion< \_\_int64, unsigned int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ae70c0975d1794b97a20f9c96a3f2ae9b} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ \+\_\+\+\_\+int64, unsigned int $>$ = Long\+Long\+To\+UInt\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a4fedcd928a7e2a0962ac69390df060cb}\index{wil::details@{wil::details}!intsafe\_conversion$<$ \_\_int64, unsigned long $>$@{intsafe\_conversion$<$ \_\_int64, unsigned long $>$}}
+\index{intsafe\_conversion$<$ \_\_int64, unsigned long $>$@{intsafe\_conversion$<$ \_\_int64, unsigned long $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ \_\_int64, unsigned long $>$}{intsafe\_conversion< \_\_int64, unsigned long >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a4fedcd928a7e2a0962ac69390df060cb} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ \+\_\+\+\_\+int64, unsigned long $>$ = Long\+Long\+To\+ULong\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a470f0f8ef9105c034e4409988b3e725d}\index{wil::details@{wil::details}!intsafe\_conversion$<$ \_\_int64, unsigned short $>$@{intsafe\_conversion$<$ \_\_int64, unsigned short $>$}}
+\index{intsafe\_conversion$<$ \_\_int64, unsigned short $>$@{intsafe\_conversion$<$ \_\_int64, unsigned short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ \_\_int64, unsigned short $>$}{intsafe\_conversion< \_\_int64, unsigned short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a470f0f8ef9105c034e4409988b3e725d} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ \+\_\+\+\_\+int64, unsigned short $>$ = Long\+Long\+To\+UShort\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a58bc1830d8893e3c453a5f1f1e208aec}\index{wil::details@{wil::details}!intsafe\_conversion$<$ int, char $>$@{intsafe\_conversion$<$ int, char $>$}}
+\index{intsafe\_conversion$<$ int, char $>$@{intsafe\_conversion$<$ int, char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ int, char $>$}{intsafe\_conversion< int, char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a58bc1830d8893e3c453a5f1f1e208aec} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ int, char $>$ = Int\+To\+Char\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ab26afbdd6362e61bd8acca938adba8a7}\index{wil::details@{wil::details}!intsafe\_conversion$<$ int, short $>$@{intsafe\_conversion$<$ int, short $>$}}
+\index{intsafe\_conversion$<$ int, short $>$@{intsafe\_conversion$<$ int, short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ int, short $>$}{intsafe\_conversion< int, short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ab26afbdd6362e61bd8acca938adba8a7} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ int, short $>$ = Int\+To\+Short\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a8b104add15a72db5acabe064f459f225}\index{wil::details@{wil::details}!intsafe\_conversion$<$ int, signed char $>$@{intsafe\_conversion$<$ int, signed char $>$}}
+\index{intsafe\_conversion$<$ int, signed char $>$@{intsafe\_conversion$<$ int, signed char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ int, signed char $>$}{intsafe\_conversion< int, signed char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a8b104add15a72db5acabe064f459f225} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ int, signed char $>$ = Int\+To\+Int8\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ad2b78807c5c17b67ea0a20c3ceeec20f}\index{wil::details@{wil::details}!intsafe\_conversion$<$ int, unsigned \_\_int64 $>$@{intsafe\_conversion$<$ int, unsigned \_\_int64 $>$}}
+\index{intsafe\_conversion$<$ int, unsigned \_\_int64 $>$@{intsafe\_conversion$<$ int, unsigned \_\_int64 $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ int, unsigned \_\_int64 $>$}{intsafe\_conversion< int, unsigned \_\_int64 >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ad2b78807c5c17b67ea0a20c3ceeec20f} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ int, unsigned \+\_\+\+\_\+int64 $>$ = Int\+To\+ULong\+Long\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_accf6ea9e132f05dcf98c6f7f84f9ecc8}\index{wil::details@{wil::details}!intsafe\_conversion$<$ int, unsigned char $>$@{intsafe\_conversion$<$ int, unsigned char $>$}}
+\index{intsafe\_conversion$<$ int, unsigned char $>$@{intsafe\_conversion$<$ int, unsigned char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ int, unsigned char $>$}{intsafe\_conversion< int, unsigned char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_accf6ea9e132f05dcf98c6f7f84f9ecc8} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ int, unsigned char $>$ = Int\+To\+UChar\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a9c951d24ba6be82dde8bec3eb073a36e}\index{wil::details@{wil::details}!intsafe\_conversion$<$ int, unsigned int $>$@{intsafe\_conversion$<$ int, unsigned int $>$}}
+\index{intsafe\_conversion$<$ int, unsigned int $>$@{intsafe\_conversion$<$ int, unsigned int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ int, unsigned int $>$}{intsafe\_conversion< int, unsigned int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a9c951d24ba6be82dde8bec3eb073a36e} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ int, unsigned int $>$ = Int\+To\+UInt\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a416e7221b16c911e9ad49b02d73b8039}\index{wil::details@{wil::details}!intsafe\_conversion$<$ int, unsigned long $>$@{intsafe\_conversion$<$ int, unsigned long $>$}}
+\index{intsafe\_conversion$<$ int, unsigned long $>$@{intsafe\_conversion$<$ int, unsigned long $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ int, unsigned long $>$}{intsafe\_conversion< int, unsigned long >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a416e7221b16c911e9ad49b02d73b8039} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ int, unsigned long $>$ = Int\+To\+ULong\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ac107c79cddf883282020774b51de204e}\index{wil::details@{wil::details}!intsafe\_conversion$<$ int, unsigned short $>$@{intsafe\_conversion$<$ int, unsigned short $>$}}
+\index{intsafe\_conversion$<$ int, unsigned short $>$@{intsafe\_conversion$<$ int, unsigned short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ int, unsigned short $>$}{intsafe\_conversion< int, unsigned short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ac107c79cddf883282020774b51de204e} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ int, unsigned short $>$ = Int\+To\+UShort\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a0eae9f06ef345382ea6f6c1a65735bcc}\index{wil::details@{wil::details}!intsafe\_conversion$<$ long, char $>$@{intsafe\_conversion$<$ long, char $>$}}
+\index{intsafe\_conversion$<$ long, char $>$@{intsafe\_conversion$<$ long, char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ long, char $>$}{intsafe\_conversion< long, char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a0eae9f06ef345382ea6f6c1a65735bcc} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ long, char $>$ = Long\+To\+Char\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a157e72abd1586a1108fd9d35b1a7c458}\index{wil::details@{wil::details}!intsafe\_conversion$<$ long, int $>$@{intsafe\_conversion$<$ long, int $>$}}
+\index{intsafe\_conversion$<$ long, int $>$@{intsafe\_conversion$<$ long, int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ long, int $>$}{intsafe\_conversion< long, int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a157e72abd1586a1108fd9d35b1a7c458} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ long, int $>$ = Long\+To\+Int\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a07fd9f8a1d375752eb72122f2203fae4}\index{wil::details@{wil::details}!intsafe\_conversion$<$ long, short $>$@{intsafe\_conversion$<$ long, short $>$}}
+\index{intsafe\_conversion$<$ long, short $>$@{intsafe\_conversion$<$ long, short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ long, short $>$}{intsafe\_conversion< long, short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a07fd9f8a1d375752eb72122f2203fae4} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ long, short $>$ = Long\+To\+Short\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a9cc4bac7d0ae9ee0dc8875fa13abf6a4}\index{wil::details@{wil::details}!intsafe\_conversion$<$ long, signed char $>$@{intsafe\_conversion$<$ long, signed char $>$}}
+\index{intsafe\_conversion$<$ long, signed char $>$@{intsafe\_conversion$<$ long, signed char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ long, signed char $>$}{intsafe\_conversion< long, signed char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a9cc4bac7d0ae9ee0dc8875fa13abf6a4} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ long, signed char $>$ = Long\+To\+Int8\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ab4786c679eac8384549367e31c3b82a9}\index{wil::details@{wil::details}!intsafe\_conversion$<$ long, unsigned \_\_int64 $>$@{intsafe\_conversion$<$ long, unsigned \_\_int64 $>$}}
+\index{intsafe\_conversion$<$ long, unsigned \_\_int64 $>$@{intsafe\_conversion$<$ long, unsigned \_\_int64 $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ long, unsigned \_\_int64 $>$}{intsafe\_conversion< long, unsigned \_\_int64 >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ab4786c679eac8384549367e31c3b82a9} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ long, unsigned \+\_\+\+\_\+int64 $>$ = Long\+To\+ULong\+Long\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_aa6729c13cbdeeed196794df5fac4ee09}\index{wil::details@{wil::details}!intsafe\_conversion$<$ long, unsigned char $>$@{intsafe\_conversion$<$ long, unsigned char $>$}}
+\index{intsafe\_conversion$<$ long, unsigned char $>$@{intsafe\_conversion$<$ long, unsigned char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ long, unsigned char $>$}{intsafe\_conversion< long, unsigned char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_aa6729c13cbdeeed196794df5fac4ee09} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ long, unsigned char $>$ = Long\+To\+UChar\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a362208fe189515a4853c7015de6d30ea}\index{wil::details@{wil::details}!intsafe\_conversion$<$ long, unsigned int $>$@{intsafe\_conversion$<$ long, unsigned int $>$}}
+\index{intsafe\_conversion$<$ long, unsigned int $>$@{intsafe\_conversion$<$ long, unsigned int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ long, unsigned int $>$}{intsafe\_conversion< long, unsigned int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a362208fe189515a4853c7015de6d30ea} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ long, unsigned int $>$ = Long\+To\+UInt\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a5c159a10140b46c1a4d36878281a48fc}\index{wil::details@{wil::details}!intsafe\_conversion$<$ long, unsigned long $>$@{intsafe\_conversion$<$ long, unsigned long $>$}}
+\index{intsafe\_conversion$<$ long, unsigned long $>$@{intsafe\_conversion$<$ long, unsigned long $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ long, unsigned long $>$}{intsafe\_conversion< long, unsigned long >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a5c159a10140b46c1a4d36878281a48fc} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ long, unsigned long $>$ = Long\+To\+ULong\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_adb8eebfcdb5568c874ab1b2782a25067}\index{wil::details@{wil::details}!intsafe\_conversion$<$ long, unsigned short $>$@{intsafe\_conversion$<$ long, unsigned short $>$}}
+\index{intsafe\_conversion$<$ long, unsigned short $>$@{intsafe\_conversion$<$ long, unsigned short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ long, unsigned short $>$}{intsafe\_conversion< long, unsigned short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_adb8eebfcdb5568c874ab1b2782a25067} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ long, unsigned short $>$ = Long\+To\+UShort\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a3fd12f081edd98839e5ced6dcb1360fd}\index{wil::details@{wil::details}!intsafe\_conversion$<$ short, char $>$@{intsafe\_conversion$<$ short, char $>$}}
+\index{intsafe\_conversion$<$ short, char $>$@{intsafe\_conversion$<$ short, char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ short, char $>$}{intsafe\_conversion< short, char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a3fd12f081edd98839e5ced6dcb1360fd} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ short, char $>$ = Short\+To\+Char\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a6d25ae213acf9e164a306457556a955d}\index{wil::details@{wil::details}!intsafe\_conversion$<$ short, signed char $>$@{intsafe\_conversion$<$ short, signed char $>$}}
+\index{intsafe\_conversion$<$ short, signed char $>$@{intsafe\_conversion$<$ short, signed char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ short, signed char $>$}{intsafe\_conversion< short, signed char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a6d25ae213acf9e164a306457556a955d} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ short, signed char $>$ = Short\+To\+Int8\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a21dc142b17066def2bdc75a2ab1c9adc}\index{wil::details@{wil::details}!intsafe\_conversion$<$ short, unsigned \_\_int64 $>$@{intsafe\_conversion$<$ short, unsigned \_\_int64 $>$}}
+\index{intsafe\_conversion$<$ short, unsigned \_\_int64 $>$@{intsafe\_conversion$<$ short, unsigned \_\_int64 $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ short, unsigned \_\_int64 $>$}{intsafe\_conversion< short, unsigned \_\_int64 >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a21dc142b17066def2bdc75a2ab1c9adc} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ short, unsigned \+\_\+\+\_\+int64 $>$ = Short\+To\+ULong\+Long\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a4a4cbaaeeee9131794db62632352944f}\index{wil::details@{wil::details}!intsafe\_conversion$<$ short, unsigned char $>$@{intsafe\_conversion$<$ short, unsigned char $>$}}
+\index{intsafe\_conversion$<$ short, unsigned char $>$@{intsafe\_conversion$<$ short, unsigned char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ short, unsigned char $>$}{intsafe\_conversion< short, unsigned char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a4a4cbaaeeee9131794db62632352944f} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ short, unsigned char $>$ = Short\+To\+UChar\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_aa4f5648e51554ac2a8b56c10e6606da8}\index{wil::details@{wil::details}!intsafe\_conversion$<$ short, unsigned int $>$@{intsafe\_conversion$<$ short, unsigned int $>$}}
+\index{intsafe\_conversion$<$ short, unsigned int $>$@{intsafe\_conversion$<$ short, unsigned int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ short, unsigned int $>$}{intsafe\_conversion< short, unsigned int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_aa4f5648e51554ac2a8b56c10e6606da8} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ short, unsigned int $>$ = Short\+To\+UInt\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a64fb962ac3b95b9990629996e6d4131e}\index{wil::details@{wil::details}!intsafe\_conversion$<$ short, unsigned long $>$@{intsafe\_conversion$<$ short, unsigned long $>$}}
+\index{intsafe\_conversion$<$ short, unsigned long $>$@{intsafe\_conversion$<$ short, unsigned long $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ short, unsigned long $>$}{intsafe\_conversion< short, unsigned long >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a64fb962ac3b95b9990629996e6d4131e} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ short, unsigned long $>$ = Short\+To\+ULong\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a20e77e55a6323e7f4a8b305500536458}\index{wil::details@{wil::details}!intsafe\_conversion$<$ short, unsigned short $>$@{intsafe\_conversion$<$ short, unsigned short $>$}}
+\index{intsafe\_conversion$<$ short, unsigned short $>$@{intsafe\_conversion$<$ short, unsigned short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ short, unsigned short $>$}{intsafe\_conversion< short, unsigned short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a20e77e55a6323e7f4a8b305500536458} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ short, unsigned short $>$ = Short\+To\+UShort\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a09c360f3729a13d1255e9fccdc9fff94}\index{wil::details@{wil::details}!intsafe\_conversion$<$ signed char, unsigned \_\_int64 $>$@{intsafe\_conversion$<$ signed char, unsigned \_\_int64 $>$}}
+\index{intsafe\_conversion$<$ signed char, unsigned \_\_int64 $>$@{intsafe\_conversion$<$ signed char, unsigned \_\_int64 $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ signed char, unsigned \_\_int64 $>$}{intsafe\_conversion< signed char, unsigned \_\_int64 >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a09c360f3729a13d1255e9fccdc9fff94} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ signed char, unsigned \+\_\+\+\_\+int64 $>$ = Int8\+To\+ULong\+Long\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a9e80d01cd12a220303fd1f5053fa4990}\index{wil::details@{wil::details}!intsafe\_conversion$<$ signed char, unsigned char $>$@{intsafe\_conversion$<$ signed char, unsigned char $>$}}
+\index{intsafe\_conversion$<$ signed char, unsigned char $>$@{intsafe\_conversion$<$ signed char, unsigned char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ signed char, unsigned char $>$}{intsafe\_conversion< signed char, unsigned char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a9e80d01cd12a220303fd1f5053fa4990} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ signed char, unsigned char $>$ = Int8\+To\+UChar\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a3c4f670319f98e11faedf315af7654be}\index{wil::details@{wil::details}!intsafe\_conversion$<$ signed char, unsigned int $>$@{intsafe\_conversion$<$ signed char, unsigned int $>$}}
+\index{intsafe\_conversion$<$ signed char, unsigned int $>$@{intsafe\_conversion$<$ signed char, unsigned int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ signed char, unsigned int $>$}{intsafe\_conversion< signed char, unsigned int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a3c4f670319f98e11faedf315af7654be} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ signed char, unsigned int $>$ = Int8\+To\+UInt\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a24b05e704bec958270f0778264ce9078}\index{wil::details@{wil::details}!intsafe\_conversion$<$ signed char, unsigned long $>$@{intsafe\_conversion$<$ signed char, unsigned long $>$}}
+\index{intsafe\_conversion$<$ signed char, unsigned long $>$@{intsafe\_conversion$<$ signed char, unsigned long $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ signed char, unsigned long $>$}{intsafe\_conversion< signed char, unsigned long >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a24b05e704bec958270f0778264ce9078} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ signed char, unsigned long $>$ = Int8\+To\+ULong\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a20d9d50b9832a383b504a64428d98dbc}\index{wil::details@{wil::details}!intsafe\_conversion$<$ signed char, unsigned short $>$@{intsafe\_conversion$<$ signed char, unsigned short $>$}}
+\index{intsafe\_conversion$<$ signed char, unsigned short $>$@{intsafe\_conversion$<$ signed char, unsigned short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ signed char, unsigned short $>$}{intsafe\_conversion< signed char, unsigned short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a20d9d50b9832a383b504a64428d98dbc} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ signed char, unsigned short $>$ = Int8\+To\+UShort\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a40bdd0bf41373765da873eff4dabaa8d}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned \_\_int64, \_\_int64 $>$@{intsafe\_conversion$<$ unsigned \_\_int64, \_\_int64 $>$}}
+\index{intsafe\_conversion$<$ unsigned \_\_int64, \_\_int64 $>$@{intsafe\_conversion$<$ unsigned \_\_int64, \_\_int64 $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned \_\_int64, \_\_int64 $>$}{intsafe\_conversion< unsigned \_\_int64, \_\_int64 >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a40bdd0bf41373765da873eff4dabaa8d} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned \+\_\+\+\_\+int64, \+\_\+\+\_\+int64 $>$ = ULong\+Long\+To\+Long\+Long\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a6d0ae1129ff52a2c42d53f07b42eef68}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned \_\_int64, char $>$@{intsafe\_conversion$<$ unsigned \_\_int64, char $>$}}
+\index{intsafe\_conversion$<$ unsigned \_\_int64, char $>$@{intsafe\_conversion$<$ unsigned \_\_int64, char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned \_\_int64, char $>$}{intsafe\_conversion< unsigned \_\_int64, char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a6d0ae1129ff52a2c42d53f07b42eef68} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned \+\_\+\+\_\+int64, char $>$ = ULong\+Long\+To\+Char\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a06740903977118934ae66d3f7967e7cd}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned \_\_int64, int $>$@{intsafe\_conversion$<$ unsigned \_\_int64, int $>$}}
+\index{intsafe\_conversion$<$ unsigned \_\_int64, int $>$@{intsafe\_conversion$<$ unsigned \_\_int64, int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned \_\_int64, int $>$}{intsafe\_conversion< unsigned \_\_int64, int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a06740903977118934ae66d3f7967e7cd} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned \+\_\+\+\_\+int64, int $>$ = ULong\+Long\+To\+Int\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a0551d496347c4c8ce026f283e3aa89d1}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned \_\_int64, long $>$@{intsafe\_conversion$<$ unsigned \_\_int64, long $>$}}
+\index{intsafe\_conversion$<$ unsigned \_\_int64, long $>$@{intsafe\_conversion$<$ unsigned \_\_int64, long $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned \_\_int64, long $>$}{intsafe\_conversion< unsigned \_\_int64, long >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a0551d496347c4c8ce026f283e3aa89d1} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned \+\_\+\+\_\+int64, long $>$ = ULong\+Long\+To\+Long\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a7b24d69539781d27207b3662f0532f10}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned \_\_int64, short $>$@{intsafe\_conversion$<$ unsigned \_\_int64, short $>$}}
+\index{intsafe\_conversion$<$ unsigned \_\_int64, short $>$@{intsafe\_conversion$<$ unsigned \_\_int64, short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned \_\_int64, short $>$}{intsafe\_conversion< unsigned \_\_int64, short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a7b24d69539781d27207b3662f0532f10} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned \+\_\+\+\_\+int64, short $>$ = ULong\+Long\+To\+Short\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a710d3158726544d36871d969420fc068}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned \_\_int64, signed char $>$@{intsafe\_conversion$<$ unsigned \_\_int64, signed char $>$}}
+\index{intsafe\_conversion$<$ unsigned \_\_int64, signed char $>$@{intsafe\_conversion$<$ unsigned \_\_int64, signed char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned \_\_int64, signed char $>$}{intsafe\_conversion< unsigned \_\_int64, signed char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a710d3158726544d36871d969420fc068} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned \+\_\+\+\_\+int64, signed char $>$ = ULong\+Long\+To\+Int8\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_aa1e4540ffe63722b40478b7c588d89ee}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned \_\_int64, unsigned char $>$@{intsafe\_conversion$<$ unsigned \_\_int64, unsigned char $>$}}
+\index{intsafe\_conversion$<$ unsigned \_\_int64, unsigned char $>$@{intsafe\_conversion$<$ unsigned \_\_int64, unsigned char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned \_\_int64, unsigned char $>$}{intsafe\_conversion< unsigned \_\_int64, unsigned char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_aa1e4540ffe63722b40478b7c588d89ee} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned \+\_\+\+\_\+int64, unsigned char $>$ = ULong\+Long\+To\+UChar\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_aa519fe6f9c597032706dce739b58ca81}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned \_\_int64, unsigned int $>$@{intsafe\_conversion$<$ unsigned \_\_int64, unsigned int $>$}}
+\index{intsafe\_conversion$<$ unsigned \_\_int64, unsigned int $>$@{intsafe\_conversion$<$ unsigned \_\_int64, unsigned int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned \_\_int64, unsigned int $>$}{intsafe\_conversion< unsigned \_\_int64, unsigned int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_aa519fe6f9c597032706dce739b58ca81} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned \+\_\+\+\_\+int64, unsigned int $>$ = ULong\+Long\+To\+UInt\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a7126e259a7790075f74793f23817398f}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned \_\_int64, unsigned long $>$@{intsafe\_conversion$<$ unsigned \_\_int64, unsigned long $>$}}
+\index{intsafe\_conversion$<$ unsigned \_\_int64, unsigned long $>$@{intsafe\_conversion$<$ unsigned \_\_int64, unsigned long $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned \_\_int64, unsigned long $>$}{intsafe\_conversion< unsigned \_\_int64, unsigned long >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a7126e259a7790075f74793f23817398f} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned \+\_\+\+\_\+int64, unsigned long $>$ = ULong\+Long\+To\+ULong\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ac568bc4b5e15be7afe0ee348e5965e83}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned \_\_int64, unsigned short $>$@{intsafe\_conversion$<$ unsigned \_\_int64, unsigned short $>$}}
+\index{intsafe\_conversion$<$ unsigned \_\_int64, unsigned short $>$@{intsafe\_conversion$<$ unsigned \_\_int64, unsigned short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned \_\_int64, unsigned short $>$}{intsafe\_conversion< unsigned \_\_int64, unsigned short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ac568bc4b5e15be7afe0ee348e5965e83} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned \+\_\+\+\_\+int64, unsigned short $>$ = ULong\+Long\+To\+UShort\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ab5f7a239e87a82880978a7bce8631a5a}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned char, char $>$@{intsafe\_conversion$<$ unsigned char, char $>$}}
+\index{intsafe\_conversion$<$ unsigned char, char $>$@{intsafe\_conversion$<$ unsigned char, char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned char, char $>$}{intsafe\_conversion< unsigned char, char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ab5f7a239e87a82880978a7bce8631a5a} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned char, char $>$ = UInt8\+To\+Char\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a118e6e6d14b18bec9e607b93fd1fbd6f}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned char, signed char $>$@{intsafe\_conversion$<$ unsigned char, signed char $>$}}
+\index{intsafe\_conversion$<$ unsigned char, signed char $>$@{intsafe\_conversion$<$ unsigned char, signed char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned char, signed char $>$}{intsafe\_conversion< unsigned char, signed char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a118e6e6d14b18bec9e607b93fd1fbd6f} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned char, signed char $>$ = UInt\+To\+Int8\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a3d8054303becd8358010deb2f18ee299}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned int, char $>$@{intsafe\_conversion$<$ unsigned int, char $>$}}
+\index{intsafe\_conversion$<$ unsigned int, char $>$@{intsafe\_conversion$<$ unsigned int, char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned int, char $>$}{intsafe\_conversion< unsigned int, char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a3d8054303becd8358010deb2f18ee299} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned int, char $>$ = UInt\+To\+Char\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_abbda1e3fda2cc03957744b17bc22dccf}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned int, int $>$@{intsafe\_conversion$<$ unsigned int, int $>$}}
+\index{intsafe\_conversion$<$ unsigned int, int $>$@{intsafe\_conversion$<$ unsigned int, int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned int, int $>$}{intsafe\_conversion< unsigned int, int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_abbda1e3fda2cc03957744b17bc22dccf} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned int, int $>$ = UInt\+To\+Int\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a655050c0d30335c747e14a843409d472}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned int, long $>$@{intsafe\_conversion$<$ unsigned int, long $>$}}
+\index{intsafe\_conversion$<$ unsigned int, long $>$@{intsafe\_conversion$<$ unsigned int, long $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned int, long $>$}{intsafe\_conversion< unsigned int, long >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a655050c0d30335c747e14a843409d472} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned int, long $>$ = UInt\+To\+Long\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a8d4e02a6be6432de905465a5528f6043}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned int, short $>$@{intsafe\_conversion$<$ unsigned int, short $>$}}
+\index{intsafe\_conversion$<$ unsigned int, short $>$@{intsafe\_conversion$<$ unsigned int, short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned int, short $>$}{intsafe\_conversion< unsigned int, short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a8d4e02a6be6432de905465a5528f6043} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned int, short $>$ = UInt\+To\+Short\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a5169dd39c007a9589e928dbade608ca8}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned int, signed char $>$@{intsafe\_conversion$<$ unsigned int, signed char $>$}}
+\index{intsafe\_conversion$<$ unsigned int, signed char $>$@{intsafe\_conversion$<$ unsigned int, signed char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned int, signed char $>$}{intsafe\_conversion< unsigned int, signed char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a5169dd39c007a9589e928dbade608ca8} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned int, signed char $>$ = UInt\+To\+Int8\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_af22b84ce00371ef2ddb6c4a9ad029c8a}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned int, unsigned char $>$@{intsafe\_conversion$<$ unsigned int, unsigned char $>$}}
+\index{intsafe\_conversion$<$ unsigned int, unsigned char $>$@{intsafe\_conversion$<$ unsigned int, unsigned char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned int, unsigned char $>$}{intsafe\_conversion< unsigned int, unsigned char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_af22b84ce00371ef2ddb6c4a9ad029c8a} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned int, unsigned char $>$ = UInt\+To\+UChar\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a18e769d8e7aed6af12ad04aa129e1df2}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned int, unsigned short $>$@{intsafe\_conversion$<$ unsigned int, unsigned short $>$}}
+\index{intsafe\_conversion$<$ unsigned int, unsigned short $>$@{intsafe\_conversion$<$ unsigned int, unsigned short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned int, unsigned short $>$}{intsafe\_conversion< unsigned int, unsigned short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a18e769d8e7aed6af12ad04aa129e1df2} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned int, unsigned short $>$ = UInt\+To\+UShort\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a9a439fdacb736fe33af89dd55e49abd5}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned long, char $>$@{intsafe\_conversion$<$ unsigned long, char $>$}}
+\index{intsafe\_conversion$<$ unsigned long, char $>$@{intsafe\_conversion$<$ unsigned long, char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned long, char $>$}{intsafe\_conversion< unsigned long, char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a9a439fdacb736fe33af89dd55e49abd5} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned long, char $>$ = ULong\+To\+Char\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a47f5a130bb3c246ca19caa84bce6ea68}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned long, int $>$@{intsafe\_conversion$<$ unsigned long, int $>$}}
+\index{intsafe\_conversion$<$ unsigned long, int $>$@{intsafe\_conversion$<$ unsigned long, int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned long, int $>$}{intsafe\_conversion< unsigned long, int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a47f5a130bb3c246ca19caa84bce6ea68} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned long, int $>$ = ULong\+To\+Int\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a186f765c361943685688cec93f634af7}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned long, long $>$@{intsafe\_conversion$<$ unsigned long, long $>$}}
+\index{intsafe\_conversion$<$ unsigned long, long $>$@{intsafe\_conversion$<$ unsigned long, long $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned long, long $>$}{intsafe\_conversion< unsigned long, long >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a186f765c361943685688cec93f634af7} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned long, long $>$ = ULong\+To\+Long\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_af5a906b1f768822796415ad04ee77818}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned long, short $>$@{intsafe\_conversion$<$ unsigned long, short $>$}}
+\index{intsafe\_conversion$<$ unsigned long, short $>$@{intsafe\_conversion$<$ unsigned long, short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned long, short $>$}{intsafe\_conversion< unsigned long, short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_af5a906b1f768822796415ad04ee77818} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned long, short $>$ = ULong\+To\+Short\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a2c0a4d65083e55cd46494b7b7a21d870}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned long, signed char $>$@{intsafe\_conversion$<$ unsigned long, signed char $>$}}
+\index{intsafe\_conversion$<$ unsigned long, signed char $>$@{intsafe\_conversion$<$ unsigned long, signed char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned long, signed char $>$}{intsafe\_conversion< unsigned long, signed char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a2c0a4d65083e55cd46494b7b7a21d870} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned long, signed char $>$ = ULong\+To\+Int8\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ac9bfd233f76e32eef019987da43f140f}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned long, unsigned char $>$@{intsafe\_conversion$<$ unsigned long, unsigned char $>$}}
+\index{intsafe\_conversion$<$ unsigned long, unsigned char $>$@{intsafe\_conversion$<$ unsigned long, unsigned char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned long, unsigned char $>$}{intsafe\_conversion< unsigned long, unsigned char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ac9bfd233f76e32eef019987da43f140f} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned long, unsigned char $>$ = ULong\+To\+UChar\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ac54c758a820eafdbf48fb33c6b39f9f6}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned long, unsigned int $>$@{intsafe\_conversion$<$ unsigned long, unsigned int $>$}}
+\index{intsafe\_conversion$<$ unsigned long, unsigned int $>$@{intsafe\_conversion$<$ unsigned long, unsigned int $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned long, unsigned int $>$}{intsafe\_conversion< unsigned long, unsigned int >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ac54c758a820eafdbf48fb33c6b39f9f6} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned long, unsigned int $>$ = ULong\+To\+UInt\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ac82d6e58e32faf2c33b2ba8c8f6ab614}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned long, unsigned short $>$@{intsafe\_conversion$<$ unsigned long, unsigned short $>$}}
+\index{intsafe\_conversion$<$ unsigned long, unsigned short $>$@{intsafe\_conversion$<$ unsigned long, unsigned short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned long, unsigned short $>$}{intsafe\_conversion< unsigned long, unsigned short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ac82d6e58e32faf2c33b2ba8c8f6ab614} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned long, unsigned short $>$ = ULong\+To\+UShort\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_ac7058e18eed8b089e7108c4bfee517e2}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned short, char $>$@{intsafe\_conversion$<$ unsigned short, char $>$}}
+\index{intsafe\_conversion$<$ unsigned short, char $>$@{intsafe\_conversion$<$ unsigned short, char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned short, char $>$}{intsafe\_conversion< unsigned short, char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ac7058e18eed8b089e7108c4bfee517e2} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned short, char $>$ = UShort\+To\+Char\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_abab773ca51ed598a3f635cd5fbf1e597}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned short, short $>$@{intsafe\_conversion$<$ unsigned short, short $>$}}
+\index{intsafe\_conversion$<$ unsigned short, short $>$@{intsafe\_conversion$<$ unsigned short, short $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned short, short $>$}{intsafe\_conversion< unsigned short, short >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_abab773ca51ed598a3f635cd5fbf1e597} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned short, short $>$ = UShort\+To\+Short\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_aab2255588636c30dea9d6edafa833a26}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned short, signed char $>$@{intsafe\_conversion$<$ unsigned short, signed char $>$}}
+\index{intsafe\_conversion$<$ unsigned short, signed char $>$@{intsafe\_conversion$<$ unsigned short, signed char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned short, signed char $>$}{intsafe\_conversion< unsigned short, signed char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_aab2255588636c30dea9d6edafa833a26} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned short, signed char $>$ = UShort\+To\+Int8\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_adaf9beab9887d625953750d4a8ad7c1c}\index{wil::details@{wil::details}!intsafe\_conversion$<$ unsigned short, unsigned char $>$@{intsafe\_conversion$<$ unsigned short, unsigned char $>$}}
+\index{intsafe\_conversion$<$ unsigned short, unsigned char $>$@{intsafe\_conversion$<$ unsigned short, unsigned char $>$}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{intsafe\_conversion$<$ unsigned short, unsigned char $>$}{intsafe\_conversion< unsigned short, unsigned char >}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_adaf9beab9887d625953750d4a8ad7c1c} 
+template$<$$>$ \\
+\+\_\+\+\_\+\+WI\+\_\+\+LIBCPP\+\_\+\+INLINE\+\_\+\+VAR constexpr auto \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{wil::\+details::\+intsafe\+\_\+conversion}}$<$ unsigned short, unsigned char $>$ = UShort\+To\+UChar\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a5fcc1b5c404bdc1cef6084e91c36fe10}\index{wil::details@{wil::details}!is\_cast\_from\_wchar\_v@{is\_cast\_from\_wchar\_v}}
+\index{is\_cast\_from\_wchar\_v@{is\_cast\_from\_wchar\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_cast\_from\_wchar\_v}{is\_cast\_from\_wchar\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a5fcc1b5c404bdc1cef6084e91c36fe10} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+is\+\_\+cast\+\_\+from\+\_\+wchar\+\_\+v = !wistd::\+is\+\_\+same$<$NewT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value \&\& wistd::\+is\+\_\+same$<$OldT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a05d5c0db415864be73ff12af42648458}\index{wil::details@{wil::details}!is\_cast\_to\_wchar\_v@{is\_cast\_to\_wchar\_v}}
+\index{is\_cast\_to\_wchar\_v@{is\_cast\_to\_wchar\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_cast\_to\_wchar\_v}{is\_cast\_to\_wchar\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a05d5c0db415864be73ff12af42648458} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+is\+\_\+cast\+\_\+to\+\_\+wchar\+\_\+v = wistd::\+is\+\_\+same$<$NewT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value \&\& !wistd::\+is\+\_\+same$<$OldT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}\index{wil::details@{wil::details}!is\_known\_safe\_static\_cast\_v@{is\_known\_safe\_static\_cast\_v}}
+\index{is\_known\_safe\_static\_cast\_v@{is\_known\_safe\_static\_cast\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_known\_safe\_static\_cast\_v}{is\_known\_safe\_static\_cast\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+is\+\_\+known\+\_\+safe\+\_\+static\+\_\+cast\+\_\+v\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+{\bfseries Wartość początkowa:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{(\textcolor{keyword}{sizeof}(NewT)\ >\ \textcolor{keyword}{sizeof}(OldT)\ \&\&\ !(wistd::is\_signed\_v<OldT>\ \&\&\ wistd::is\_unsigned\_v<NewT>))\ ||}
+\DoxyCodeLine{(\textcolor{keyword}{sizeof}(NewT)\ ==\ \textcolor{keyword}{sizeof}(OldT)\ \&\&\ ((wistd::is\_signed\_v<NewT>\ \&\&\ wistd::is\_signed\_v<OldT>)\ ||\ (wistd::is\_unsigned\_v<NewT>\ \&\&\ wistd::is\_unsigned\_v<OldT>)))}
+
+\end{DoxyCode}
+\Hypertarget{namespacewil_1_1details_a945361bf9d65f280c9c528631126649b}\index{wil::details@{wil::details}!is\_potentially\_variably\_sized\_cast\_v@{is\_potentially\_variably\_sized\_cast\_v}}
+\index{is\_potentially\_variably\_sized\_cast\_v@{is\_potentially\_variably\_sized\_cast\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_potentially\_variably\_sized\_cast\_v}{is\_potentially\_variably\_sized\_cast\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a945361bf9d65f280c9c528631126649b} 
+template$<$typename OldT, typename NewT$>$ \\
+bool wil::\+details::\+is\+\_\+potentially\+\_\+variably\+\_\+sized\+\_\+cast\+\_\+v\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+{\bfseries Wartość początkowa:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a52e1a61883f674518963fd34f15b4f40}{is\_potentially\_variably\_sized\_type\_v<OldT>}}\ ||}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a52e1a61883f674518963fd34f15b4f40}{is\_potentially\_variably\_sized\_type\_v<NewT>}}}
+
+\end{DoxyCode}
+\Hypertarget{namespacewil_1_1details_a52e1a61883f674518963fd34f15b4f40}\index{wil::details@{wil::details}!is\_potentially\_variably\_sized\_type\_v@{is\_potentially\_variably\_sized\_type\_v}}
+\index{is\_potentially\_variably\_sized\_type\_v@{is\_potentially\_variably\_sized\_type\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_potentially\_variably\_sized\_type\_v}{is\_potentially\_variably\_sized\_type\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a52e1a61883f674518963fd34f15b4f40} 
+template$<$typename T$>$ \\
+bool wil::\+details::\+is\+\_\+potentially\+\_\+variably\+\_\+sized\+\_\+type\+\_\+v\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+{\bfseries Wartość początkowa:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{wistd::is\_same<T,\ int>::value\ ||}
+\DoxyCodeLine{wistd::is\_same<T,\ unsigned\ int>::value\ ||}
+\DoxyCodeLine{wistd::is\_same<T,\ long>::value\ ||}
+\DoxyCodeLine{wistd::is\_same<T,\ unsigned\ long>::value\ ||}
+\DoxyCodeLine{wistd::is\_same<T,\ \_\_int64>::value\ ||}
+\DoxyCodeLine{wistd::is\_same<T,\ unsigned\ \_\_int64>::value}
+
+\end{DoxyCode}
+\Hypertarget{namespacewil_1_1details_a08cdf8223b2a00c0018e8a87b07179d6}\index{wil::details@{wil::details}!is\_supported\_intsafe\_cast\_v@{is\_supported\_intsafe\_cast\_v}}
+\index{is\_supported\_intsafe\_cast\_v@{is\_supported\_intsafe\_cast\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_supported\_intsafe\_cast\_v}{is\_supported\_intsafe\_cast\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a08cdf8223b2a00c0018e8a87b07179d6} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+is\+\_\+supported\+\_\+intsafe\+\_\+cast\+\_\+v = \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\+\_\+conversion}}$<$OldT, NewT$>$ != nullptr\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a2da6ed9f6c4218e8ed18976651c16bba}\index{wil::details@{wil::details}!is\_supported\_safe\_static\_cast\_v@{is\_supported\_safe\_static\_cast\_v}}
+\index{is\_supported\_safe\_static\_cast\_v@{is\_supported\_safe\_static\_cast\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_supported\_safe\_static\_cast\_v}{is\_supported\_safe\_static\_cast\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a2da6ed9f6c4218e8ed18976651c16bba} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+is\+\_\+supported\+\_\+safe\+\_\+static\+\_\+cast\+\_\+v = \doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\+\_\+integral\+\_\+v}}$<$NewT, OldT$>$ \&\& \doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\+\_\+known\+\_\+safe\+\_\+static\+\_\+cast\+\_\+v}}$<$NewT, OldT$>$\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a37ab286c6e9a692eb2c2348e215e1c92}\index{wil::details@{wil::details}!is\_supported\_unsafe\_cast\_from\_wchar\_v@{is\_supported\_unsafe\_cast\_from\_wchar\_v}}
+\index{is\_supported\_unsafe\_cast\_from\_wchar\_v@{is\_supported\_unsafe\_cast\_from\_wchar\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_supported\_unsafe\_cast\_from\_wchar\_v}{is\_supported\_unsafe\_cast\_from\_wchar\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a37ab286c6e9a692eb2c2348e215e1c92} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+is\+\_\+supported\+\_\+unsafe\+\_\+cast\+\_\+from\+\_\+wchar\+\_\+v\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+{\bfseries Wartość początkowa:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\_integral\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{!\doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\_known\_safe\_static\_cast\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a5fcc1b5c404bdc1cef6084e91c36fe10}{is\_cast\_from\_wchar\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a08cdf8223b2a00c0018e8a87b07179d6}{is\_supported\_intsafe\_cast\_v<NewT,\ unsigned\ short>}}}
+
+\end{DoxyCode}
+\Hypertarget{namespacewil_1_1details_ae21c3e3317a1624f3604b09c449a8894}\index{wil::details@{wil::details}!is\_supported\_unsafe\_cast\_no\_wchar\_v@{is\_supported\_unsafe\_cast\_no\_wchar\_v}}
+\index{is\_supported\_unsafe\_cast\_no\_wchar\_v@{is\_supported\_unsafe\_cast\_no\_wchar\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_supported\_unsafe\_cast\_no\_wchar\_v}{is\_supported\_unsafe\_cast\_no\_wchar\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_ae21c3e3317a1624f3604b09c449a8894} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+is\+\_\+supported\+\_\+unsafe\+\_\+cast\+\_\+no\+\_\+wchar\+\_\+v\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+{\bfseries Wartość początkowa:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\_integral\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{!\doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\_known\_safe\_static\_cast\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_aaba53dac85e2860e772242260d2f7135}{neither\_native\_wchar\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a08cdf8223b2a00c0018e8a87b07179d6}{is\_supported\_intsafe\_cast\_v<NewT,\ OldT>}}}
+
+\end{DoxyCode}
+\Hypertarget{namespacewil_1_1details_a612e8b2c56ae6a91d54c182b497599fb}\index{wil::details@{wil::details}!is\_supported\_unsafe\_cast\_to\_wchar\_v@{is\_supported\_unsafe\_cast\_to\_wchar\_v}}
+\index{is\_supported\_unsafe\_cast\_to\_wchar\_v@{is\_supported\_unsafe\_cast\_to\_wchar\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_supported\_unsafe\_cast\_to\_wchar\_v}{is\_supported\_unsafe\_cast\_to\_wchar\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a612e8b2c56ae6a91d54c182b497599fb} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+is\+\_\+supported\+\_\+unsafe\+\_\+cast\+\_\+to\+\_\+wchar\+\_\+v\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+{\bfseries Wartość początkowa:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\_integral\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{!\doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\_known\_safe\_static\_cast\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a05d5c0db415864be73ff12af42648458}{is\_cast\_to\_wchar\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a08cdf8223b2a00c0018e8a87b07179d6}{is\_supported\_intsafe\_cast\_v<unsigned\ short,\ OldT>}}}
+
+\end{DoxyCode}
+\Hypertarget{namespacewil_1_1details_abd9d0791e8f5fb7b12e2523bd38d7b9c}\index{wil::details@{wil::details}!is\_supported\_unsafe\_cast\_v@{is\_supported\_unsafe\_cast\_v}}
+\index{is\_supported\_unsafe\_cast\_v@{is\_supported\_unsafe\_cast\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{is\_supported\_unsafe\_cast\_v}{is\_supported\_unsafe\_cast\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_abd9d0791e8f5fb7b12e2523bd38d7b9c} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+is\+\_\+supported\+\_\+unsafe\+\_\+cast\+\_\+v\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+{\bfseries Wartość początkowa:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_ae21c3e3317a1624f3604b09c449a8894}{is\_supported\_unsafe\_cast\_no\_wchar\_v<NewT,\ OldT>}}\ ||}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a612e8b2c56ae6a91d54c182b497599fb}{is\_supported\_unsafe\_cast\_to\_wchar\_v<NewT,\ OldT>}}\ ||}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_a37ab286c6e9a692eb2c2348e215e1c92}{is\_supported\_unsafe\_cast\_from\_wchar\_v<NewT,\ OldT>}}}
+
+\end{DoxyCode}
+\Hypertarget{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}\index{wil::details@{wil::details}!message@{message}}
+\index{message@{message}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{message}{message}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a} 
+wil::\+details::\+message\+[0] = L\textquotesingle{}\textbackslash{}0\textquotesingle{}}
+
+\Hypertarget{namespacewil_1_1details_aaba53dac85e2860e772242260d2f7135}\index{wil::details@{wil::details}!neither\_native\_wchar\_v@{neither\_native\_wchar\_v}}
+\index{neither\_native\_wchar\_v@{neither\_native\_wchar\_v}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{neither\_native\_wchar\_v}{neither\_native\_wchar\_v}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_aaba53dac85e2860e772242260d2f7135} 
+template$<$typename NewT, typename OldT$>$ \\
+bool wil::\+details::\+neither\+\_\+native\+\_\+wchar\+\_\+v = !wistd::\+is\+\_\+same$<$NewT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value \&\& !wistd::\+is\+\_\+same$<$OldT, \+\_\+\+\_\+wchar\+\_\+t$>$::\+value\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}\index{wil::details@{wil::details}!supported@{supported}}
+\index{supported@{supported}!wil::details@{wil::details}}
+\doxysubsubsection{\texorpdfstring{supported}{supported}}
+{\footnotesize\ttfamily \label{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8} 
+Supported\+Exceptions wil::\+details::\+supported = Supported\+Exceptions::\+\+Default)}
+

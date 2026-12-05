@@ -112,14 +112,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_c
 </div><!--header-->
 <div class="contents">
 
-<p>Posty do mediów społecznościowych. Odczyt: firma (wszystkie posty) i manager (tylko własne); zapis: CompanyUser (każde konto firmy) i ManagerUser przypisany do konta.  
+<p>Posty do mediów społecznościowych. Odczyt: firma (wszystkie posty), manager (tylko własne) i klient (posty własnych kont, bez edycji); zapis: CompanyUser (każde konto firmy) i ManagerUser przypisany do konta.  
  <a href="#details">Więcej...</a></p>
 <div class="dynheader">
 Diagram dziedziczenia dla SocialContent.Api.Controllers.PostsController</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_controllers_1_1_posts_controller__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_controllers_8_posts_controller_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="a_social_content_8_api_8_controllers_8_posts_controller_inherit__map" id="a_social_content_8_api_8_controllers_8_posts_controller_inherit__map">
-<area shape="rect" title="Posty do mediów społecznościowych. Odczyt: firma (wszystkie posty) i manager (tylko własne); zapis: C..." alt="" coords="5,123,192,336"/>
+<area shape="rect" title="Posty do mediów społecznościowych. Odczyt: firma (wszystkie posty), manager (tylko własne) i klient (..." alt="" coords="5,123,192,379"/>
 <area shape="rect" title=" " alt="" coords="50,5,147,75"/>
 <area shape="poly" title=" " alt="" coords="99,87,101,123,96,122,98,92"/>
 </map>
@@ -129,7 +129,7 @@ Diagram współpracy dla SocialContent.Api.Controllers.PostsController:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_controllers_1_1_posts_controller__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_controllers_8_posts_controller_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_controllers_8_posts_controller_coll__map" id="a_social_content_8_api_8_controllers_8_posts_controller_coll__map">
-<area shape="rect" title="Posty do mediów społecznościowych. Odczyt: firma (wszystkie posty) i manager (tylko własne); zapis: C..." alt="" coords="5,123,192,336"/>
+<area shape="rect" title="Posty do mediów społecznościowych. Odczyt: firma (wszystkie posty), manager (tylko własne) i klient (..." alt="" coords="5,123,192,379"/>
 <area shape="rect" title=" " alt="" coords="50,5,147,75"/>
 <area shape="poly" title=" " alt="" coords="99,87,101,123,96,122,98,92"/>
 </map>
@@ -137,13 +137,13 @@ Diagram współpracy dla SocialContent.Api.Controllers.PostsController:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:a8c381a7d425cf4705b8709ebb1129677" id="r_a8c381a7d425cf4705b8709ebb1129677"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8c381a7d425cf4705b8709ebb1129677">GetAll</a> ([FromQuery] <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a4804dd0313cdca6c236eba45fffb570e">FacebookPostType</a>? type, [FromQuery] Guid? accountId, [FromQuery] Guid? managerId, CancellationToken ct)</td></tr>
-<tr class="memdesc:a8c381a7d425cf4705b8709ebb1129677"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobierz listę postów.  <br /></td></tr>
-<tr class="memitem:a9958bf29d315dff787626ed682e8384b" id="r_a9958bf29d315dff787626ed682e8384b"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9958bf29d315dff787626ed682e8384b">Get</a> (Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:ae996bd73c5a607bdeb7cc58fdaf7862e" id="r_ae996bd73c5a607bdeb7cc58fdaf7862e"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae996bd73c5a607bdeb7cc58fdaf7862e">GetAll</a> ([FromQuery] <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto.html">PostFilterDto</a> filter, CancellationToken ct)</td></tr>
+<tr class="memdesc:ae996bd73c5a607bdeb7cc58fdaf7862e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobierz listę postów (z filtrami).  <br /></td></tr>
+<tr class="memitem:a9958bf29d315dff787626ed682e8384b" id="r_a9958bf29d315dff787626ed682e8384b"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9958bf29d315dff787626ed682e8384b">Get</a> (Guid id, CancellationToken ct)</td></tr>
 <tr class="memdesc:a9958bf29d315dff787626ed682e8384b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobierz post po identyfikatorze.  <br /></td></tr>
-<tr class="memitem:a347d4904f8ed4472d121382affe9ecb6" id="r_a347d4904f8ed4472d121382affe9ecb6"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a347d4904f8ed4472d121382affe9ecb6">Create</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto.html">PostWriteDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:a347d4904f8ed4472d121382affe9ecb6" id="r_a347d4904f8ed4472d121382affe9ecb6"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a347d4904f8ed4472d121382affe9ecb6">Create</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto.html">PostWriteDto</a> dto, CancellationToken ct)</td></tr>
 <tr class="memdesc:a347d4904f8ed4472d121382affe9ecb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Utwórz post.  <br /></td></tr>
-<tr class="memitem:aca1edf9878e794cfa9003d4fe2b47ec3" id="r_aca1edf9878e794cfa9003d4fe2b47ec3"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aca1edf9878e794cfa9003d4fe2b47ec3">Update</a> (Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto.html">PostWriteDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:aca1edf9878e794cfa9003d4fe2b47ec3" id="r_aca1edf9878e794cfa9003d4fe2b47ec3"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aca1edf9878e794cfa9003d4fe2b47ec3">Update</a> (Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto.html">PostWriteDto</a> dto, CancellationToken ct)</td></tr>
 <tr class="memdesc:aca1edf9878e794cfa9003d4fe2b47ec3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zaktualizuj post.  <br /></td></tr>
 <tr class="memitem:adec1a1469c653c1999f7f2638fef69d8" id="r_adec1a1469c653c1999f7f2638fef69d8"><td class="memItemLeft">async Task&lt; IActionResult &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adec1a1469c653c1999f7f2638fef69d8">Delete</a> (Guid id, CancellationToken ct)</td></tr>
 <tr class="memdesc:adec1a1469c653c1999f7f2638fef69d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Usuń post.  <br /></td></tr>
@@ -151,9 +151,13 @@ Metody publiczne</h2></td></tr>
 <tr class="memdesc:a72888c2257406c7bb2e36855ec791f35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zajmij lub odnów blokadę edycji posta.  <br /></td></tr>
 <tr class="memitem:a48f6492e8e7f193fa811a69898a75a82" id="r_a48f6492e8e7f193fa811a69898a75a82"><td class="memItemLeft">async Task&lt; IActionResult &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a48f6492e8e7f193fa811a69898a75a82">ReleaseLock</a> (Guid id, CancellationToken ct)</td></tr>
 <tr class="memdesc:a48f6492e8e7f193fa811a69898a75a82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zwolnij blokadę edycji posta.  <br /></td></tr>
+<tr class="memitem:a6da66b8e5ccbd5bc6e4b569a49789846" id="r_a6da66b8e5ccbd5bc6e4b569a49789846"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6da66b8e5ccbd5bc6e4b569a49789846">Approve</a> (Guid id, CancellationToken ct)</td></tr>
+<tr class="memdesc:a6da66b8e5ccbd5bc6e4b569a49789846"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zaakceptuj post (klient).  <br /></td></tr>
+<tr class="memitem:a7d2632247586ce31ab9f11892bbd1904" id="r_a7d2632247586ce31ab9f11892bbd1904"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7d2632247586ce31ab9f11892bbd1904">Reject</a> (Guid id, [FromBody] <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_reject_post_dto.html">RejectPostDto</a>? dto, CancellationToken ct)</td></tr>
+<tr class="memdesc:a7d2632247586ce31ab9f11892bbd1904"><td class="mdescLeft">&#160;</td><td class="mdescRight">Odrzuć post (klient).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
-<div class="textblock"><p>Posty do mediów społecznościowych. Odczyt: firma (wszystkie posty) i manager (tylko własne); zapis: CompanyUser (każde konto firmy) i ManagerUser przypisany do konta. </p>
+<div class="textblock"><p>Posty do mediów społecznościowych. Odczyt: firma (wszystkie posty), manager (tylko własne) i klient (posty własnych kont, bez edycji); zapis: CompanyUser (każde konto firmy) i ManagerUser przypisany do konta. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
 <a id="a72888c2257406c7bb2e36855ec791f35" name="a72888c2257406c7bb2e36855ec791f35"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a72888c2257406c7bb2e36855ec791f35">&#9670;&#160;</a></span>AcquireLock()</h2>
@@ -194,6 +198,45 @@ Metody publiczne</h2></td></tr>
 
 </div>
 </div>
+<a id="a6da66b8e5ccbd5bc6e4b569a49789846" name="a6da66b8e5ccbd5bc6e4b569a49789846"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6da66b8e5ccbd5bc6e4b569a49789846">&#9670;&#160;</a></span>Approve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt; SocialContent.Api.Controllers.PostsController.Approve </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Zaakceptuj post (klient). </p>
+<p>Dla klienta, który sam akceptuje posty (PostApprovalMode.Client). Post w statusie AwaitingApproval jest publikowany od razu albo, gdy ma termin w przyszłości, zaplanowany. Firma i autorzy dostają powiadomienie.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Identyfikator posta (GUID).</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;response code="200"&gt;Post po akceptacji.&lt;/response&gt; &lt;response code="404"&gt;Post nie istnieje albo nie jest postem konta zalogowanego klienta.&lt;/response&gt; &lt;response code="409"&gt;Post nie oczekuje na akceptację.&lt;/response&gt; </p>
+
+</div>
+</div>
 <a id="a347d4904f8ed4472d121382affe9ecb6" name="a347d4904f8ed4472d121382affe9ecb6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a347d4904f8ed4472d121382affe9ecb6">&#9670;&#160;</a></span>Create()</h2>
 
@@ -204,7 +247,7 @@ Metody publiczne</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; &gt; SocialContent.Api.Controllers.PostsController.Create </td>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt; SocialContent.Api.Controllers.PostsController.Create </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto.html">PostWriteDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
         </tr>
@@ -225,7 +268,7 @@ Metody publiczne</h2></td></tr>
 <p>Tworzy post ogólny albo post platformy. Aby utworzyć post platformy, wypełnij dokładnie jeden blok: facebook, instagram lub tikTok. Bez bloku powstaje post ogólny. Rodzaju posta nie da się później zmienić.</p>
 <p>Reguły mediów zależą od pola visibility: Text nie może mieć zdjęć ani wideo, Photo wymaga co najmniej jednego zdjęcia i nie dopuszcza wideo, Video wymaga co najmniej jednego wideo. Pliki najpierw przesyła się przez POST /api/Media (multipart), a w poście podaje się zwrócony storageKey i nazwę pliku; format i rozmiar ustala serwer.</p>
 <p>Status ustawia serwer: bez scheduledAt post jest szkicem (Draft), z terminem w przyszłości (UTC) - zaplanowanym (Scheduled), a z publishNow=true publikowany jest od razu (Published albo Failed z komunikatem; o błędzie dostają powiadomienie firma i autorzy). Publikacja jest symulowana. Pole createdAt nadaje serwer.</p>
-<p>CompanyUser tworzy posty na każdym koncie swojej firmy (bez względu na przypisanych managerów), ManagerUser tylko na koncie, do którego jest przypisany. targetAccountId jest wymagane; dla posta platformy musi to być konto tej samej platformy. Autorami są od razu wszyscy managerowie przypisani do konta (współautorzy) - lista nie jest podawana w żądaniu.</p>
+<p>CompanyUser tworzy posty na każdym koncie swojej firmy (bez względu na przypisanych managerów), ManagerUser tylko na koncie, do którego jest przypisany. Konto podaje się w targetAccountId (jedno) albo targetAccountIds (kilka): jeden post na kilka platform powstaje jako grupa wariantów (po jednym na konto) i w API jest jednym postem. Dla jednego konta blok platformy musi być zgodny z kontem; przy wielu kontach blok dotyczy kont swojej platformy, a pozostałe dostają posty ogólne. Tagi treści (tags) służą do filtrowania. Autorami są od razu wszyscy managerowie przypisani do konta (współautorzy) - lista nie jest podawana w żądaniu.</p>
 <dl class="params"><dt>Parametry</dt><dd>
   <table class="params">
     <tr><td class="paramname">dto</td><td>Dane nowego posta.</td></tr>
@@ -295,7 +338,7 @@ Oto graf wywołań dla tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; &gt; SocialContent.Api.Controllers.PostsController.Get </td>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt; SocialContent.Api.Controllers.PostsController.Get </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
         </tr>
@@ -334,8 +377,8 @@ Oto graf wywoływań tej funkcji:</div>
 
 </div>
 </div>
-<a id="a8c381a7d425cf4705b8709ebb1129677" name="a8c381a7d425cf4705b8709ebb1129677"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8c381a7d425cf4705b8709ebb1129677">&#9670;&#160;</a></span>GetAll()</h2>
+<a id="ae996bd73c5a607bdeb7cc58fdaf7862e" name="ae996bd73c5a607bdeb7cc58fdaf7862e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae996bd73c5a607bdeb7cc58fdaf7862e">&#9670;&#160;</a></span>GetAll()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -344,19 +387,9 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.PostsController.GetAll </td>
+          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.PostsController.GetAll </td>
           <td>(</td>
-          <td class="paramtype">[FromQuery] <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a4804dd0313cdca6c236eba45fffb570e">FacebookPostType</a>?</td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">[FromQuery] Guid?</td>          <td class="paramname"><span class="paramname"><em>accountId</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">[FromQuery] Guid?</td>          <td class="paramname"><span class="paramname"><em>managerId</em></span>, </td>
+          <td class="paramtype">[FromQuery] <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto.html">PostFilterDto</a></td>          <td class="paramname"><span class="paramname"><em>filter</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -371,18 +404,62 @@ Oto graf wywoływań tej funkcji:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Pobierz listę postów. </p>
-<p>Zwraca posty od najnowszego (createdAt malejąco) wraz ze zdjęciami, wideo i autorami. CompanyUser widzi posty całej firmy, ManagerUser - wyłącznie posty, których jest autorem. Wymaga tokenu JWT (nagłówek Authorization: Bearer).</p>
-<p>Parametry accountId (konto docelowe) i managerId (autor) zawężają wynik; manager może podać wyłącznie własny identyfikator (inny kończy się odpowiedzią 403). Opcjonalny parametr type zawęża wynik do postów o danym polu visibility (Text, Photo, Video). Pole platform wskazuje rodzaj posta (Facebook, Instagram, TikTok; null dla posta ogólnego), a odpowiedni blok facebook, instagram lub tikTok zawiera dane platformy.</p>
+<p>Pobierz listę postów (z filtrami). </p>
+<p>Zwraca posty od najnowszego (createdAt malejąco) wraz ze zdjęciami, wideo i autorami. CompanyUser widzi posty całej firmy, ManagerUser - wyłącznie posty, których jest autorem, ClientUser - posty swoich kont (bez edycji). Wymaga tokenu JWT (nagłówek Authorization: Bearer).</p>
+<p>Post przeznaczony na kilka platform jest jednym wpisem (id = identyfikator grupy), a jego konta i statusy poszczególnych platform są w polu targets; status zbiorczy to najpilniejszy ze statusów wariantów.</p>
+<p>Filtry (parametry zapytania) łączą się koniunkcją, a wartości jednej listy alternatywą: status (powtarzany: status=Draft&amp;status=Failed), managerId (przypisana osoba; manager może podać tylko siebie, inaczej 403), tag (powtarzany), accountIds (profile), platform (powtarzany: Facebook, Instagram, TikTok), from i to (zakres dat: termin publikacji, a bez niego czas publikacji lub data utworzenia; UTC, włącznie), type (visibility: Text, Photo, Video) oraz accountId (post ma wariant na tym koncie). Filtry działają zawsze w zakresie postów widocznych dla roli.</p>
 <dl class="params"><dt>Parametry</dt><dd>
   <table class="params">
-    <tr><td class="paramname">type</td><td>Filtr po typie treści (visibility); pominięty = wszystkie posty.</td></tr>
-    <tr><td class="paramname">accountId</td><td>Filtr po koncie społecznościowym (id w systemie).</td></tr>
-    <tr><td class="paramname">managerId</td><td>Filtr po autorze (id managera); używane przez firmę do podglądu postów danego managera.</td></tr>
+    <tr><td class="paramname">filter</td><td>Filtry listy.</td></tr>
   </table>
   </dd>
 </dl>
 <p>&lt;response code="200"&gt;Lista postów; pusta tablica, gdy nic nie pasuje.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.&lt;/response&gt; &lt;response code="403"&gt;Manager próbuje przeglądać posty innego managera.&lt;/response&gt; </p>
+
+</div>
+</div>
+<a id="a7d2632247586ce31ab9f11892bbd1904" name="a7d2632247586ce31ab9f11892bbd1904"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d2632247586ce31ab9f11892bbd1904">&#9670;&#160;</a></span>Reject()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt; SocialContent.Api.Controllers.PostsController.Reject </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">[FromBody] <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_reject_post_dto.html">RejectPostDto</a>?</td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Odrzuć post (klient). </p>
+<p>Post w statusie AwaitingApproval dostaje status Rejected (zwrot do poprawy). Opcjonalne uwagi klienta (body: <code>{ "comment": "..." }</code>, do 1000 znaków) są zapisane przy poście (pole rejectionComment). Firma i autorzy dostają powiadomienie na żywo z uwagami (kliknięcie prowadzi do posta), mogą poprawić post oraz wysłać go ponownie. Body jest opcjonalne.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Identyfikator posta (GUID).</td></tr>
+    <tr><td class="paramname">dto</td><td>Uwagi z poprawkami (opcjonalne).</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;response code="200"&gt;Post po odrzuceniu.&lt;/response&gt; &lt;response code="400"&gt;Uwagi dłuższe niż 1000 znaków.&lt;/response&gt; &lt;response code="404"&gt;Post nie istnieje albo nie jest postem konta zalogowanego klienta.&lt;/response&gt; &lt;response code="409"&gt;Post nie oczekuje na akceptację.&lt;/response&gt; </p>
 
 </div>
 </div>
@@ -435,7 +512,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; &gt; SocialContent.Api.Controllers.PostsController.Update </td>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt; SocialContent.Api.Controllers.PostsController.Update </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
         </tr>
@@ -459,8 +536,8 @@ Oto graf wywoływań tej funkcji:</div>
 
 <p>Zaktualizuj post. </p>
 <p>Pełna aktualizacja: zastępuje treść, media, termin i konto docelowe wartościami z żądania; dotychczasowe media są usuwane i zastępowane nowymi.</p>
-<p>Żądanie musi mieć blok platformy zgodny z rodzajem posta (post Facebooka - blok facebook, i tak dalej; post ogólny - żadnego). Tych samych reguł mediów, terminu i konta co przy tworzeniu pilnuje walidacja.</p>
-<p>Status jest wyliczany od nowa: bez scheduledAt - Draft, z terminem - Scheduled; ewentualny komunikat błędu po nieudanej publikacji jest czyszczony. Posta w statusie Publishing lub Published nie można edytować. Zapis wymaga blokady edycji: gdy post edytuje ktoś inny, odpowiedź to 409 z imieniem edytującego. Dotychczasowi autorzy zostają, a managerowie przypisani do konta są dopisywani.</p>
+<p>Dla posta na wiele platform lista targetAccountIds wyznacza docelowe konta: brakujące warianty są dodawane, a te, których nie ma na liście - usuwane. Żądanie musi mieć blok platformy zgodny z rodzajem wariantu (post Facebooka - blok facebook, i tak dalej; post ogólny - żadnego). Tych samych reguł mediów, terminu i konta co przy tworzeniu pilnuje walidacja.</p>
+<p>Status jest wyliczany od nowa: bez scheduledAt - Draft, z terminem - Scheduled; ewentualny komunikat błędu po nieudanej publikacji jest czyszczony. Posta w statusie Publishing nie można edytować; opublikowany można (bez ponownej publikacji i terminu). Edycja posta, który był już zaplanowany lub opublikowany, nie wraca do akceptacji klienta. Zapis wymaga blokady edycji: gdy post edytuje ktoś inny, odpowiedź to 409 z imieniem edytującego. Dotychczasowi autorzy zostają, a managerowie przypisani do konta są dopisywani.</p>
 <dl class="params"><dt>Parametry</dt><dd>
   <table class="params">
     <tr><td class="paramname">id</td><td>Identyfikator posta (GUID).</td></tr>

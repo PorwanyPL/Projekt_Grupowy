@@ -1,0 +1,68 @@
+\doxysection{event\+\_\+sink.\+h}
+\hypertarget{event__sink_8h_source}{}\label{event__sink_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/event\_sink.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/event\_sink.h}}
+\doxymbox{\hyperlink{event__sink_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_EVENT\_SINK\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_EVENT\_SINK\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value}{EncodableValue}};}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ Event\ callback.\ Events\ to\ be\ sent\ to\ Flutter\ application}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ act\ as\ clients\ of\ this\ interface\ for\ sending\ events.}}
+\DoxyCodeLine{00014\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T\ =\ EncodableValue>}
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{EventSink}}\ \{}
+\DoxyCodeLine{00016\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00017\ \ \ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{EventSink}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00018\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a62fa7b459185584582cbfcb74e05fa67}{\string~EventSink}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \textcolor{comment}{//\ Prevent\ copying.}}
+\DoxyCodeLine{00021\ \ \ \doxymbox{\hyperlink{classflutter_1_1_event_sink_ac2290557223134915e3e896a03a89e74}{EventSink}}(\doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{EventSink}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00022\ \ \ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{EventSink}}\&\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a2ee9cea7a14c94bdb888ec43eddd029d}{operator=}}(\doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{EventSink}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \textcolor{comment}{//\ Consumes\ a\ successful\ event}}
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_ad1d5edb0ddfe213449c40e43c3946fb7}{Success}}(\textcolor{keyword}{const}\ T\&\ event)\ \{\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_ab8820dcf6dd52564184253f04b394013}{SuccessInternal}}(\&event);\ \}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \textcolor{comment}{//\ Consumes\ a\ successful\ event.}}
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a7b5089c479c31c495753e86810a3152c}{Success}}()\ \{\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_ab8820dcf6dd52564184253f04b394013}{SuccessInternal}}(\textcolor{keyword}{nullptr});\ \}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \textcolor{comment}{//\ Consumes\ an\ error\ event.}}
+\DoxyCodeLine{00031\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_aa1fc3b344f5804b603af87589b54bbc0}{Error}}(\textcolor{keyword}{const}\ std::string\&\ error\_code,}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ error\_message,}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ T\&\ error\_details)\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a59c377c740c05409c30e2730f7c3c3a2}{ErrorInternal}}(error\_code,\ error\_message,\ \&error\_details);}
+\DoxyCodeLine{00035\ \ \ \}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \textcolor{comment}{//\ Consumes\ an\ error\ event.}}
+\DoxyCodeLine{00038\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a51e1e40d5a1677af8fed8fb06d8872eb}{Error}}(\textcolor{keyword}{const}\ std::string\&\ error\_code,}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ error\_message\ =\ \textcolor{stringliteral}{"{}"{}})\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a59c377c740c05409c30e2730f7c3c3a2}{ErrorInternal}}(error\_code,\ error\_message,\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00041\ \ \ \}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \textcolor{comment}{//\ Consumes\ end\ of\ stream.\ Ensuing\ calls\ to\ Success()\ or}}
+\DoxyCodeLine{00044\ \ \ \textcolor{comment}{//\ Error(),\ if\ any,\ are\ ignored.}}
+\DoxyCodeLine{00045\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_ade5974022b351876e87ade781cd10500}{EndOfStream}}()\ \{\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a1d06f9d2d40ebd2993cf3587eac9d26e}{EndOfStreamInternal}}();\ \}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00048\ \ \ \textcolor{comment}{//\ Implementation\ of\ the\ public\ interface,\ to\ be\ provided\ by\ subclasses.}}
+\DoxyCodeLine{00049\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_ab8820dcf6dd52564184253f04b394013}{SuccessInternal}}(\textcolor{keyword}{const}\ T*\ event\ =\ \textcolor{keyword}{nullptr})\ =\ 0;}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \textcolor{comment}{//\ Implementation\ of\ the\ public\ interface,\ to\ be\ provided\ by\ subclasses.}}
+\DoxyCodeLine{00052\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a59c377c740c05409c30e2730f7c3c3a2}{ErrorInternal}}(\textcolor{keyword}{const}\ std::string\&\ error\_code,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ error\_message,}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ T*\ error\_details)\ =\ 0;}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \textcolor{comment}{//\ Implementation\ of\ the\ public\ interface,\ to\ be\ provided\ by\ subclasses.}}
+\DoxyCodeLine{00057\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_event_sink_a1d06f9d2d40ebd2993cf3587eac9d26e}{EndOfStreamInternal}}()\ =\ 0;}
+\DoxyCodeLine{00058\ \};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_EVENT\_SINK\_H\_}}
+
+\end{DoxyCode}

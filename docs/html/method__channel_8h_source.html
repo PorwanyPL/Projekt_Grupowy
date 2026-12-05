@@ -1,0 +1,319 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/include/flutter/method_channel.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('method__channel_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">method_channel.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="method__channel_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2013 The Flutter Authors. All rights reserved.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Use of this source code is governed by a BSD-style license that can be</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// found in the LICENSE file.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_METHOD_CHANNEL_H_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_METHOD_CHANNEL_H_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="basic__message__channel_8h.html">basic_message_channel.h</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="binary__messenger_8h.html">binary_messenger.h</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="engine__method__result_8h.html">engine_method_result.h</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="method__call_8h.html">method_call.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="method__codec_8h.html">method_codec.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="method__result_8h.html">method_result.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceflutter.html">flutter</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">class </span><a class="code hl_class" href="classflutter_1_1_encodable_value.html">EncodableValue</a>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// A handler for receiving a method call from the Flutter engine.</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">//</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">// Implementations must asynchronously call exactly one of the methods on</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">// |result| to indicate the result of the method call.</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="namespaceflutter.html#a7061647133357a17c2c4a35bf962312d">   27</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespaceflutter.html#a7061647133357a17c2c4a35bf962312d">MethodCallHandler</a> =</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    std::function&lt;<a class="code hl_function" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>(<span class="keyword">const</span> <a class="code hl_class" href="classflutter_1_1_method_call.html">MethodCall&lt;T&gt;</a>&amp; call,</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                       std::unique_ptr&lt;<a class="code hl_class" href="classflutter_1_1_method_result.html">MethodResult&lt;T&gt;</a>&gt; result)&gt;;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">// A channel for communicating with the Flutter engine using invocation of</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">// asynchronous methods.</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T = EncodableValue&gt;</div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html">   34</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_method_channel.html#a5341b4a82e8385b67a2cfd447d506d55">MethodChannel</a> {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  <span class="comment">// Creates an instance that sends and receives method calls on the channel</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  <span class="comment">// named |name|, encoded with |codec| and dispatched via |messenger|.</span></div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="}">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#a5341b4a82e8385b67a2cfd447d506d55">   38</a></span>  <a class="code hl_function" href="classflutter_1_1_method_channel.html#a5341b4a82e8385b67a2cfd447d506d55">MethodChannel</a>(<a class="code hl_class" href="classflutter_1_1_binary_messenger.html">BinaryMessenger</a>* messenger,</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>                <span class="keyword">const</span> std::string&amp; name,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                <span class="keyword">const</span> <a class="code hl_class" href="classflutter_1_1_method_codec.html">MethodCodec&lt;T&gt;</a>* codec)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>      : <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a39e56b09f92db0d9db23475655f52258">messenger_</a>(messenger), <a class="code hl_variable" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">name_</a>(name), <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a0ec7d0b85a9c552c9e61a190cf47cba7">codec_</a>(codec) {}</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#a3a8836dc20f8c29b926b890bd214e9e4">   43</a></span>  <a class="code hl_function" href="classflutter_1_1_method_channel.html#a3a8836dc20f8c29b926b890bd214e9e4">~MethodChannel</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="comment">// Prevent copying.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#ae6078ef757c817c81895f40d2ffa0429">   46</a></span>  <a class="code hl_function" href="classflutter_1_1_method_channel.html#ae6078ef757c817c81895f40d2ffa0429">MethodChannel</a>(<a class="code hl_function" href="classflutter_1_1_method_channel.html#a5341b4a82e8385b67a2cfd447d506d55">MethodChannel</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#a3579c380ef7cbecf15a1618ad0c1af4b">   47</a></span>  <a class="code hl_function" href="classflutter_1_1_method_channel.html#a5341b4a82e8385b67a2cfd447d506d55">MethodChannel</a>&amp; <a class="code hl_function" href="classflutter_1_1_method_channel.html#a3579c380ef7cbecf15a1618ad0c1af4b">operator=</a>(<a class="code hl_function" href="classflutter_1_1_method_channel.html#a5341b4a82e8385b67a2cfd447d506d55">MethodChannel</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="comment">// Sends a message to the Flutter engine on this channel.</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="comment">// If |result| is provided, one of its methods will be invoked with the</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="comment">// response from the engine.</span></div>
+<div class="foldopen" id="foldopen00053" data-start="{" data-end="}">
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#a56653356a5553e5ae7b050abe3c50c00">   53</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_method_channel.html#a56653356a5553e5ae7b050abe3c50c00">InvokeMethod</a>(<span class="keyword">const</span> std::string&amp; method,</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                    std::unique_ptr&lt;T&gt; arguments,</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                    std::unique_ptr&lt;<a class="code hl_class" href="classflutter_1_1_method_result.html">MethodResult&lt;T&gt;</a>&gt; result = <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_class" href="classflutter_1_1_method_call.html">MethodCall&lt;T&gt;</a> method_call(method, std::move(arguments));</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    std::unique_ptr&lt;std::vector&lt;uint8_t&gt;&gt; message =</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a0ec7d0b85a9c552c9e61a190cf47cba7">codec_</a>-&gt;EncodeMethodCall(method_call);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">if</span> (!result) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>      <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a39e56b09f92db0d9db23475655f52258">messenger_</a>-&gt;<a class="code hl_function" href="classflutter_1_1_binary_messenger.html#adc3c50a7c22c43b17e0a9d263ddc854a">Send</a>(<a class="code hl_variable" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">name_</a>, message-&gt;data(), message-&gt;size(), <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>      <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="comment">// std::function requires a copyable lambda, so convert to a shared pointer.</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="comment">// This is safe since only one copy of the shared_pointer will ever be</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="comment">// accessed.</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    std::shared_ptr&lt;MethodResult&lt;T&gt;&gt; shared_result(result.release());</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">const</span> <span class="keyword">auto</span>* codec = <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a0ec7d0b85a9c552c9e61a190cf47cba7">codec_</a>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    std::string channel_name = <a class="code hl_variable" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">name_</a>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <a class="code hl_typedef" href="namespaceflutter.html#a6a5e50ed6280614eb3711a0acf379973">BinaryReply</a> reply_handler = [shared_result, codec, channel_name](</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                                    <span class="keyword">const</span> uint8_t* reply, <span class="keywordtype">size_t</span> reply_size) {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>      <span class="keywordflow">if</span> (reply_size == 0) {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        shared_result-&gt;NotImplemented();</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>      }</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>      <span class="comment">// Use this channel&#39;s codec to decode and handle the</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>      <span class="comment">// reply.</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>      <span class="keywordtype">bool</span> decoded = codec-&gt;DecodeAndProcessResponseEnvelope(</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>          reply, reply_size, shared_result.get());</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>      <span class="keywordflow">if</span> (!decoded) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;Unable to decode reply to method &quot;</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                     <span class="stringliteral">&quot;invocation on channel &quot;</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                  &lt;&lt; channel_name &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        shared_result-&gt;NotImplemented();</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>      }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    };</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a39e56b09f92db0d9db23475655f52258">messenger_</a>-&gt;<a class="code hl_function" href="classflutter_1_1_binary_messenger.html#adc3c50a7c22c43b17e0a9d263ddc854a">Send</a>(<a class="code hl_variable" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">name_</a>, message-&gt;data(), message-&gt;size(),</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                     std::move(reply_handler));</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  }</div>
+</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  <span class="comment">// Registers a handler that should be called any time a method call is</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  <span class="comment">// received on this channel. A null handler will remove any previous handler.</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <span class="comment">// The handler will be owned by the underlying BinaryMessageHandler.</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <span class="comment">// Destroying the MethodChannel will not unregister the handler, so</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  <span class="comment">// the caller is responsible for unregistering explicitly if the handler</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  <span class="comment">// stops being valid before the engine is destroyed.</span></div>
+<div class="foldopen" id="foldopen00099" data-start="{" data-end="}">
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#a8c171d02e5ac7336d147c184abfb7d16">   99</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_method_channel.html#a8c171d02e5ac7336d147c184abfb7d16">SetMethodCallHandler</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespaceflutter.html#a7061647133357a17c2c4a35bf962312d">MethodCallHandler&lt;T&gt;</a>&amp; handler)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordflow">if</span> (!handler) {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a39e56b09f92db0d9db23475655f52258">messenger_</a>-&gt;<a class="code hl_function" href="classflutter_1_1_binary_messenger.html#ae2183e1f481e789d7fd83b74f563f3c7">SetMessageHandler</a>(<a class="code hl_variable" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">name_</a>, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>      <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keyword">const</span> <span class="keyword">auto</span>* codec = <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a0ec7d0b85a9c552c9e61a190cf47cba7">codec_</a>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    std::string channel_name = <a class="code hl_variable" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">name_</a>;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <a class="code hl_typedef" href="namespaceflutter.html#a273b50adfdcf6d05ebd06bde2e4facb7">BinaryMessageHandler</a> binary_handler = [handler, codec, channel_name](</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                                              <span class="keyword">const</span> uint8_t* message,</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>                                              <span class="keywordtype">size_t</span> message_size,</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                                              <a class="code hl_typedef" href="namespaceflutter.html#a6a5e50ed6280614eb3711a0acf379973">BinaryReply</a> reply) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>      <span class="comment">// Use this channel&#39;s codec to decode the call and build a result handler.</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>      <span class="keyword">auto</span> result =</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>          std::make_unique&lt;EngineMethodResult&lt;T&gt;&gt;(std::move(reply), codec);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>      std::unique_ptr&lt;MethodCall&lt;T&gt;&gt; method_call =</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>          codec-&gt;DecodeMethodCall(message, message_size);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>      <span class="keywordflow">if</span> (!method_call) {</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;Unable to construct method call from message on channel &quot;</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>                  &lt;&lt; channel_name &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        result-&gt;NotImplemented();</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>      }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>      handler(*method_call, std::move(result));</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    };</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a39e56b09f92db0d9db23475655f52258">messenger_</a>-&gt;<a class="code hl_function" href="classflutter_1_1_binary_messenger.html#ae2183e1f481e789d7fd83b74f563f3c7">SetMessageHandler</a>(<a class="code hl_variable" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">name_</a>, std::move(binary_handler));</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>  }</div>
+</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>  <span class="comment">// Adjusts the number of messages that will get buffered when sending messages</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>  <span class="comment">// to channels that aren&#39;t fully set up yet. For example, the engine isn&#39;t</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  <span class="comment">// running yet or the channel&#39;s message handler isn&#39;t set up on the Dart side</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>  <span class="comment">// yet.</span></div>
+<div class="foldopen" id="foldopen00130" data-start="{" data-end="}">
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#a4ecf552a20bebd8aae78b329184e5dbf">  130</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_method_channel.html#a4ecf552a20bebd8aae78b329184e5dbf">Resize</a>(<span class="keywordtype">int</span> new_size) {</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <a class="code hl_function" href="namespaceflutter_1_1internal.html#abe66e13e53ee8b219c0f02fce1f8d106">internal::ResizeChannel</a>(<a class="code hl_variable" href="classflutter_1_1_method_channel.html#a39e56b09f92db0d9db23475655f52258">messenger_</a>, <a class="code hl_variable" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">name_</a>, new_size);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>  }</div>
+</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>  <span class="comment">// Defines whether the channel should show warning messages when discarding</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>  <span class="comment">// messages due to overflow.</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>  <span class="comment">// When |warns| is false, the channel is expected to overflow and warning</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>  <span class="comment">// messages will not be shown.</span></div>
+<div class="foldopen" id="foldopen00139" data-start="{" data-end="}">
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#ad2ed053b2f19b148b4563eb376b56383">  139</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_method_channel.html#ad2ed053b2f19b148b4563eb376b56383">SetWarnsOnOverflow</a>(<span class="keywordtype">bool</span> warns) {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <a class="code hl_function" href="namespaceflutter_1_1internal.html#a4a1e158d84021dad9fc7bf1eeea6d6b4">internal::SetChannelWarnsOnOverflow</a>(<a class="code hl_variable" href="classflutter_1_1_method_channel.html#a39e56b09f92db0d9db23475655f52258">messenger_</a>, <a class="code hl_variable" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">name_</a>, warns);</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>  }</div>
+</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#a39e56b09f92db0d9db23475655f52258">  144</a></span>  <a class="code hl_class" href="classflutter_1_1_binary_messenger.html">BinaryMessenger</a>* <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a39e56b09f92db0d9db23475655f52258">messenger_</a>;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">  145</a></span>  std::string <a class="code hl_variable" href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">name_</a>;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="classflutter_1_1_method_channel.html#a0ec7d0b85a9c552c9e61a190cf47cba7">  146</a></span>  <span class="keyword">const</span> <a class="code hl_class" href="classflutter_1_1_method_codec.html">MethodCodec&lt;T&gt;</a>* <a class="code hl_variable" href="classflutter_1_1_method_channel.html#a0ec7d0b85a9c552c9e61a190cf47cba7">codec_</a>;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>};</div>
+</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>}  <span class="comment">// namespace flutter</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="preprocessor">#endif  </span><span class="comment">// FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_INCLUDE_FLUTTER_METHOD_CHANNEL_H_</span></div>
+<div class="ttc" id="abasic__message__channel_8h_html"><div class="ttname"><a href="basic__message__channel_8h.html">basic_message_channel.h</a></div></div>
+<div class="ttc" id="abinary__messenger_8h_html"><div class="ttname"><a href="binary__messenger_8h.html">binary_messenger.h</a></div></div>
+<div class="ttc" id="aclassflutter_1_1_binary_messenger_html"><div class="ttname"><a href="classflutter_1_1_binary_messenger.html">flutter::BinaryMessenger</a></div><div class="ttdef"><b>Definicja</b> binary_messenger.h:29</div></div>
+<div class="ttc" id="aclassflutter_1_1_binary_messenger_html_adc3c50a7c22c43b17e0a9d263ddc854a"><div class="ttname"><a href="classflutter_1_1_binary_messenger.html#adc3c50a7c22c43b17e0a9d263ddc854a">flutter::BinaryMessenger::Send</a></div><div class="ttdeci">virtual void Send(const std::string &amp;channel, const uint8_t *message, size_t message_size, BinaryReply reply=nullptr) const =0</div></div>
+<div class="ttc" id="aclassflutter_1_1_binary_messenger_html_ae2183e1f481e789d7fd83b74f563f3c7"><div class="ttname"><a href="classflutter_1_1_binary_messenger.html#ae2183e1f481e789d7fd83b74f563f3c7">flutter::BinaryMessenger::SetMessageHandler</a></div><div class="ttdeci">virtual void SetMessageHandler(const std::string &amp;channel, BinaryMessageHandler handler)=0</div></div>
+<div class="ttc" id="aclassflutter_1_1_encodable_value_html"><div class="ttname"><a href="classflutter_1_1_encodable_value.html">flutter::EncodableValue</a></div><div class="ttdef"><b>Definicja</b> encodable_value.h:166</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_call_html"><div class="ttname"><a href="classflutter_1_1_method_call.html">flutter::MethodCall</a></div><div class="ttdef"><b>Definicja</b> method_call.h:18</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_a0ec7d0b85a9c552c9e61a190cf47cba7"><div class="ttname"><a href="classflutter_1_1_method_channel.html#a0ec7d0b85a9c552c9e61a190cf47cba7">flutter::MethodChannel::codec_</a></div><div class="ttdeci">const MethodCodec&lt; T &gt; * codec_</div><div class="ttdef"><b>Definicja</b> method_channel.h:146</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_a3579c380ef7cbecf15a1618ad0c1af4b"><div class="ttname"><a href="classflutter_1_1_method_channel.html#a3579c380ef7cbecf15a1618ad0c1af4b">flutter::MethodChannel::operator=</a></div><div class="ttdeci">MethodChannel &amp; operator=(MethodChannel const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_a39e56b09f92db0d9db23475655f52258"><div class="ttname"><a href="classflutter_1_1_method_channel.html#a39e56b09f92db0d9db23475655f52258">flutter::MethodChannel::messenger_</a></div><div class="ttdeci">BinaryMessenger * messenger_</div><div class="ttdef"><b>Definicja</b> method_channel.h:144</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_a3a8836dc20f8c29b926b890bd214e9e4"><div class="ttname"><a href="classflutter_1_1_method_channel.html#a3a8836dc20f8c29b926b890bd214e9e4">flutter::MethodChannel::~MethodChannel</a></div><div class="ttdeci">~MethodChannel()=default</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_a4ecf552a20bebd8aae78b329184e5dbf"><div class="ttname"><a href="classflutter_1_1_method_channel.html#a4ecf552a20bebd8aae78b329184e5dbf">flutter::MethodChannel::Resize</a></div><div class="ttdeci">void Resize(int new_size)</div><div class="ttdef"><b>Definicja</b> method_channel.h:130</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_a5341b4a82e8385b67a2cfd447d506d55"><div class="ttname"><a href="classflutter_1_1_method_channel.html#a5341b4a82e8385b67a2cfd447d506d55">flutter::MethodChannel::MethodChannel</a></div><div class="ttdeci">MethodChannel(BinaryMessenger *messenger, const std::string &amp;name, const MethodCodec&lt; T &gt; *codec)</div><div class="ttdef"><b>Definicja</b> method_channel.h:38</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_a56653356a5553e5ae7b050abe3c50c00"><div class="ttname"><a href="classflutter_1_1_method_channel.html#a56653356a5553e5ae7b050abe3c50c00">flutter::MethodChannel::InvokeMethod</a></div><div class="ttdeci">void InvokeMethod(const std::string &amp;method, std::unique_ptr&lt; T &gt; arguments, std::unique_ptr&lt; MethodResult&lt; T &gt; &gt; result=nullptr)</div><div class="ttdef"><b>Definicja</b> method_channel.h:53</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_a8c171d02e5ac7336d147c184abfb7d16"><div class="ttname"><a href="classflutter_1_1_method_channel.html#a8c171d02e5ac7336d147c184abfb7d16">flutter::MethodChannel::SetMethodCallHandler</a></div><div class="ttdeci">void SetMethodCallHandler(const MethodCallHandler&lt; T &gt; &amp;handler) const</div><div class="ttdef"><b>Definicja</b> method_channel.h:99</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_ad2ed053b2f19b148b4563eb376b56383"><div class="ttname"><a href="classflutter_1_1_method_channel.html#ad2ed053b2f19b148b4563eb376b56383">flutter::MethodChannel::SetWarnsOnOverflow</a></div><div class="ttdeci">void SetWarnsOnOverflow(bool warns)</div><div class="ttdef"><b>Definicja</b> method_channel.h:139</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_add7b44265faf0113e0656e2c6746f19f"><div class="ttname"><a href="classflutter_1_1_method_channel.html#add7b44265faf0113e0656e2c6746f19f">flutter::MethodChannel::name_</a></div><div class="ttdeci">std::string name_</div><div class="ttdef"><b>Definicja</b> method_channel.h:145</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_channel_html_ae6078ef757c817c81895f40d2ffa0429"><div class="ttname"><a href="classflutter_1_1_method_channel.html#ae6078ef757c817c81895f40d2ffa0429">flutter::MethodChannel::MethodChannel</a></div><div class="ttdeci">MethodChannel(MethodChannel const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_codec_html"><div class="ttname"><a href="classflutter_1_1_method_codec.html">flutter::MethodCodec</a></div><div class="ttdef"><b>Definicja</b> method_codec.h:20</div></div>
+<div class="ttc" id="aclassflutter_1_1_method_result_html"><div class="ttname"><a href="classflutter_1_1_method_result.html">flutter::MethodResult</a></div><div class="ttdef"><b>Definicja</b> method_result.h:17</div></div>
+<div class="ttc" id="acppwinrt_8h_html_a1d70f717c61bf0b3eb27a9bf628a9355"><div class="ttname"><a href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a></div><div class="ttdeci">void(__stdcall *winrt_throw_hresult_handler)(uint32_t</div></div>
+<div class="ttc" id="aengine__method__result_8h_html"><div class="ttname"><a href="engine__method__result_8h.html">engine_method_result.h</a></div></div>
+<div class="ttc" id="amethod__call_8h_html"><div class="ttname"><a href="method__call_8h.html">method_call.h</a></div></div>
+<div class="ttc" id="amethod__codec_8h_html"><div class="ttname"><a href="method__codec_8h.html">method_codec.h</a></div></div>
+<div class="ttc" id="amethod__result_8h_html"><div class="ttname"><a href="method__result_8h.html">method_result.h</a></div></div>
+<div class="ttc" id="anamespaceflutter_1_1internal_html_a4a1e158d84021dad9fc7bf1eeea6d6b4"><div class="ttname"><a href="namespaceflutter_1_1internal.html#a4a1e158d84021dad9fc7bf1eeea6d6b4">flutter::internal::SetChannelWarnsOnOverflow</a></div><div class="ttdeci">void SetChannelWarnsOnOverflow(BinaryMessenger *messenger, std::string name, bool warns)</div><div class="ttdef"><b>Definicja</b> core_implementations.cc:194</div></div>
+<div class="ttc" id="anamespaceflutter_1_1internal_html_abe66e13e53ee8b219c0f02fce1f8d106"><div class="ttname"><a href="namespaceflutter_1_1internal.html#abe66e13e53ee8b219c0f02fce1f8d106">flutter::internal::ResizeChannel</a></div><div class="ttdeci">void ResizeChannel(BinaryMessenger *messenger, std::string name, int new_size)</div><div class="ttdef"><b>Definicja</b> core_implementations.cc:181</div></div>
+<div class="ttc" id="anamespaceflutter_html"><div class="ttname"><a href="namespaceflutter.html">flutter</a></div><div class="ttdef"><b>Definicja</b> binary_messenger_impl.h:15</div></div>
+<div class="ttc" id="anamespaceflutter_html_a273b50adfdcf6d05ebd06bde2e4facb7"><div class="ttname"><a href="namespaceflutter.html#a273b50adfdcf6d05ebd06bde2e4facb7">flutter::BinaryMessageHandler</a></div><div class="ttdeci">std::function&lt; void(const uint8_t *message, size_t message_size, BinaryReply reply)&gt; BinaryMessageHandler</div><div class="ttdef"><b>Definicja</b> binary_messenger.h:25</div></div>
+<div class="ttc" id="anamespaceflutter_html_a6a5e50ed6280614eb3711a0acf379973"><div class="ttname"><a href="namespaceflutter.html#a6a5e50ed6280614eb3711a0acf379973">flutter::BinaryReply</a></div><div class="ttdeci">std::function&lt; void(const uint8_t *reply, size_t reply_size)&gt; BinaryReply</div><div class="ttdef"><b>Definicja</b> binary_messenger.h:18</div></div>
+<div class="ttc" id="anamespaceflutter_html_a7061647133357a17c2c4a35bf962312d"><div class="ttname"><a href="namespaceflutter.html#a7061647133357a17c2c4a35bf962312d">flutter::MethodCallHandler</a></div><div class="ttdeci">std::function&lt; void(const MethodCall&lt; T &gt; &amp;call, std::unique_ptr&lt; MethodResult&lt; T &gt; &gt; result)&gt; MethodCallHandler</div><div class="ttdef"><b>Definicja</b> method_channel.h:27</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="dir_1f79792809c9a1f2e135da2cca27c4ca.html">include</a></li><li class="navelem"><a href="dir_141e10fab89ee74546cf62f9ec9db89f.html">flutter</a></li><li class="navelem"><a href="method__channel_8h.html">method_channel.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

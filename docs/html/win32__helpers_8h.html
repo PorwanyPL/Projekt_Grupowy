@@ -1,0 +1,305 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja pliku frontend/social_content_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/win32_helpers.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('win32__helpers_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja pliku win32_helpers.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;minwindef.h&gt;</code><br />
+<code>#include &lt;sysinfoapi.h&gt;</code><br />
+<code>#include &lt;libloaderapi.h&gt;</code><br />
+<code>#include &lt;Psapi.h&gt;</code><br />
+<code>#include &lt;winreg.h&gt;</code><br />
+<code>#include &lt;objbase.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="result_8h_source.html">result.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h_source.html">resource.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="wistd__functional_8h_source.html">wistd_functional.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="wistd__type__traits_8h_source.html">wistd_type_traits.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Wykres zależności załączania dla win32_helpers.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="win32__helpers_8h__incl.png" border="0" usemap="#afrontend_2social__content__app_2build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2win32__helpers_8h" loading="lazy" alt=""/></div>
+<map name="afrontend_2social__content__app_2build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2win32__helpers_8h" id="afrontend_2social__content__app_2build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2win32__helpers_8h">
+<area shape="rect" title=" " alt="" coords="386,5,676,80"/>
+<area shape="rect" title=" " alt="" coords="5,128,97,155"/>
+<area shape="poly" title=" " alt="" coords="384,75,113,130,111,125,386,71"/>
+<area shape="rect" title=" " alt="" coords="121,128,213,155"/>
+<area shape="poly" title=" " alt="" coords="391,83,229,126,226,122,394,79"/>
+<area shape="rect" title=" " alt="" coords="237,128,334,155"/>
+<area shape="poly" title=" " alt="" coords="436,82,333,124,330,120,440,79"/>
+<area shape="rect" title=" " alt="" coords="358,128,424,155"/>
+<area shape="poly" title=" " alt="" coords="476,82,424,121,420,117,480,79"/>
+<area shape="rect" title=" " alt="" coords="448,128,518,155"/>
+<area shape="poly" title=" " alt="" coords="514,78,498,115,494,112,511,82"/>
+<area shape="rect" title=" " alt="" coords="542,128,619,155"/>
+<area shape="poly" title=" " alt="" coords="550,78,569,114,564,113,549,83"/>
+<area shape="rect" href="result_8h.html" title=" " alt="" coords="643,128,707,155"/>
+<area shape="poly" title=" " alt="" coords="586,78,646,119,641,119,586,83"/>
+<area shape="rect" href="build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h.html" title=" " alt="" coords="647,203,730,229"/>
+<area shape="poly" title=" " alt="" coords="665,78,697,99,721,127,727,143,725,160,710,192,706,188,720,159,722,144,717,129,693,103,665,83"/>
+<area shape="rect" href="wistd__functional_8h.html" title=" " alt="" coords="732,277,858,304"/>
+<area shape="poly" title=" " alt="" coords="671,78,710,99,742,126,765,158,781,195,790,231,795,263,790,261,785,232,776,197,761,161,738,130,707,103,671,83"/>
+<area shape="rect" href="wistd__type__traits_8h.html" title=" " alt="" coords="752,427,883,453"/>
+<area shape="poly" title=" " alt="" coords="676,72,770,99,858,131,894,150,923,170,943,191,950,214,950,292,946,339,938,359,924,380,898,404,868,422,866,417,895,400,920,377,934,356,941,338,944,292,944,215,938,194,920,174,892,154,856,136,769,104,677,78"/>
+<area shape="rect" href="result__macros_8h.html" title=" " alt="" coords="518,277,632,304"/>
+<area shape="poly" title=" " alt="" coords="669,153,594,266,590,263,664,157"/>
+<area shape="poly" title=" " alt="" coords="678,153,686,188,681,186,676,158"/>
+<area shape="rect" href="common_8h.html" title=" " alt="" coords="414,352,496,379"/>
+<area shape="poly" title=" " alt="" coords="556,303,490,346,488,341,552,306"/>
+<area shape="rect" title=" " alt="" coords="520,352,606,379"/>
+<area shape="poly" title=" " alt="" coords="575,302,570,338,565,335,571,307"/>
+<area shape="rect" title=" " alt="" coords="430,427,480,453"/>
+<area shape="poly" title=" " alt="" coords="457,377,457,412,453,410,453,381"/>
+<area shape="poly" title=" " alt="" coords="671,229,609,271,606,266,666,231"/>
+<area shape="poly" title=" " alt="" coords="707,227,766,268,761,268,707,233"/>
+<area shape="rect" href="wistd__memory_8h.html" title=" " alt="" coords="630,352,746,379"/>
+<area shape="poly" title=" " alt="" coords="690,228,691,338,686,335,687,232"/>
+<area shape="poly" title=" " alt="" coords="779,303,721,345,718,341,774,306"/>
+<area shape="rect" title=" " alt="" coords="770,352,830,379"/>
+<area shape="poly" title=" " alt="" coords="797,302,801,338,796,335,794,307"/>
+<area shape="rect" title=" " alt="" coords="854,352,909,379"/>
+<area shape="poly" title=" " alt="" coords="811,302,858,342,853,342,810,307"/>
+<area shape="poly" title=" " alt="" coords="711,377,784,419,779,419,710,382"/>
+<area shape="rect" href="wistd__config_8h.html" title=" " alt="" coords="765,501,870,528"/>
+<area shape="poly" title=" " alt="" coords="819,452,820,487,816,484,816,456"/>
+<area shape="rect" title=" " alt="" coords="786,576,850,603"/>
+<area shape="poly" title=" " alt="" coords="820,527,820,562,816,559,816,530"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:</div>
+<div class="dyncontent">
+<div class="center"><img src="win32__helpers_8h__dep__incl.png" border="0" usemap="#afrontend_2social__content__app_2build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2win32__helpers_8hdep" loading="lazy" alt=""/></div>
+<map name="afrontend_2social__content__app_2build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2win32__helpers_8hdep" id="afrontend_2social__content__app_2build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2win32__helpers_8hdep">
+<area shape="rect" title=" " alt="" coords="5,5,296,80"/>
+<area shape="rect" href="filesystem_8h.html" title=" " alt="" coords="5,128,296,203"/>
+<area shape="poly" title=" " alt="" coords="152,94,153,129,148,127,149,98"/>
+</map>
+</div>
+</div>
+<p><a href="win32__helpers_8h_source.html">Idź do kodu źródłowego tego pliku.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Przestrzenie nazw</h2></td></tr>
+<tr class="memitem:wistd" id="r_wistd"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacewistd.html">wistd</a></td></tr>
+<tr class="memitem:wil" id="r_wil"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html">wil</a></td></tr>
+<tr class="memitem:wil_3A_3Afiletime_5Fduration" id="r_wil_3A_3Afiletime_5Fduration"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime__duration.html">wil::filetime_duration</a></td></tr>
+<tr class="memitem:wil_3A_3Afiletime" id="r_wil_3A_3Afiletime"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime.html">wil::filetime</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definicje</h2></td></tr>
+<tr class="memitem:a23d6eb9c1d828fca27fdaf3e07fa0a13" id="r_a23d6eb9c1d828fca27fdaf3e07fa0a13"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a23d6eb9c1d828fca27fdaf3e07fa0a13">__WI_CONSTEXPR_BIT_CAST</a>&#160;&#160;&#160;inline</td></tr>
+<tr class="memitem:a555a83140bf9e01c4580e0e0ecc8d660" id="r_a555a83140bf9e01c4580e0e0ecc8d660"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a555a83140bf9e01c4580e0e0ecc8d660">GetProcAddressByFunctionDeclaration</a>(hinst,  fn)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funkcje</h2></td></tr>
+<tr class="memitem:a8369766921762184a668ee607abb42b2" id="r_a8369766921762184a668ee607abb42b2"><td class="memItemLeft">constexpr unsigned long long&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime.html#a8369766921762184a668ee607abb42b2">wil::filetime::to_int64</a> (const FILETIME &amp;ft) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a5f6d45661459d46b9ca88c5a7a6f11c8" id="r_a5f6d45661459d46b9ca88c5a7a6f11c8"><td class="memItemLeft"><a class="el" href="#a23d6eb9c1d828fca27fdaf3e07fa0a13">__WI_CONSTEXPR_BIT_CAST</a> FILETIME&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime.html#a5f6d45661459d46b9ca88c5a7a6f11c8">wil::filetime::from_int64</a> (unsigned long long i64) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a6dde8e0f54b28ca0c3ef2da0958acd16" id="r_a6dde8e0f54b28ca0c3ef2da0958acd16"><td class="memItemLeft"><a class="el" href="#a23d6eb9c1d828fca27fdaf3e07fa0a13">__WI_CONSTEXPR_BIT_CAST</a> FILETIME&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime.html#a6dde8e0f54b28ca0c3ef2da0958acd16">wil::filetime::add</a> (_In_ FILETIME const &amp;ft, long long delta100ns) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:af84e083943434c7e0469ab32509f0e35" id="r_af84e083943434c7e0469ab32509f0e35"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime.html#af84e083943434c7e0469ab32509f0e35">wil::filetime::is_empty</a> (const FILETIME &amp;ft) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a7281209b2bf206845e35c4903480e3fd" id="r_a7281209b2bf206845e35c4903480e3fd"><td class="memItemLeft">FILETIME&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime.html#a7281209b2bf206845e35c4903480e3fd">wil::filetime::get_system_time</a> () <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a4757380580f8722c7477ab4bfcaa669c" id="r_a4757380580f8722c7477ab4bfcaa669c"><td class="memItemLeft">constexpr unsigned long long&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime.html#a4757380580f8722c7477ab4bfcaa669c">wil::filetime::convert_100ns_to_msec</a> (unsigned long long time100ns) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memdesc:a4757380580f8722c7477ab4bfcaa669c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert time as units of 100 nanoseconds to milliseconds. Fractional milliseconds are truncated.  <br /></td></tr>
+<tr class="memitem:a5f282d83308a35523650000f208c09ff" id="r_a5f282d83308a35523650000f208c09ff"><td class="memItemLeft">constexpr unsigned long long&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime.html#a5f282d83308a35523650000f208c09ff">wil::filetime::convert_msec_to_100ns</a> (unsigned long long timeMsec) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memdesc:a5f282d83308a35523650000f208c09ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert time as milliseconds to units of 100 nanoseconds.  <br /></td></tr>
+<tr class="memitem:a228ba5140c7ed58b5ee6ad0c251d1133" id="r_a228ba5140c7ed58b5ee6ad0c251d1133"><td class="memTemplParams" colspan="2">template&lt;typename string_type, size_t stackBufferLength = 256&gt; </td></tr>
+<tr class="memitem:a228ba5140c7ed58b5ee6ad0c251d1133 template"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a228ba5140c7ed58b5ee6ad0c251d1133">wil::AdaptFixedSizeToAllocatedResult</a> (string_type &amp;result, wistd::function&lt; HRESULT(PWSTR, size_t, size_t *)&gt; callback) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a4cb46563197e79223f3ad998b2ba3105" id="r_a4cb46563197e79223f3ad998b2ba3105"><td class="memTemplParams" colspan="2">template&lt;typename string_type, size_t stackBufferLength = 256&gt; </td></tr>
+<tr class="memitem:a4cb46563197e79223f3ad998b2ba3105 template"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a4cb46563197e79223f3ad998b2ba3105">wil::ExpandEnvironmentStringsW</a> (_In_ PCWSTR input, string_type &amp;result) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a09b81f7bfc77623420c1d1b2f9c59560" id="r_a09b81f7bfc77623420c1d1b2f9c59560"><td class="memTemplParams" colspan="2">template&lt;typename string_type, size_t initialBufferLength = 128&gt; </td></tr>
+<tr class="memitem:a09b81f7bfc77623420c1d1b2f9c59560 template"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a09b81f7bfc77623420c1d1b2f9c59560">wil::GetEnvironmentVariableW</a> (_In_ PCWSTR key, string_type &amp;result) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a1574b65679dddc7d5a501da3e7292cf4" id="r_a1574b65679dddc7d5a501da3e7292cf4"><td class="memTemplParams" colspan="2">template&lt;typename string_type, size_t initialBufferLength = 128&gt; </td></tr>
+<tr class="memitem:a1574b65679dddc7d5a501da3e7292cf4 template"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a1574b65679dddc7d5a501da3e7292cf4">wil::TryGetEnvironmentVariableW</a> (_In_ PCWSTR key, string_type &amp;result) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a2f58731013f77a38fa5af5c90d2b378c" id="r_a2f58731013f77a38fa5af5c90d2b378c"><td class="memTemplParams" colspan="2">template&lt;typename string_type, size_t initialBufferLength = 128&gt; </td></tr>
+<tr class="memitem:a2f58731013f77a38fa5af5c90d2b378c template"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a2f58731013f77a38fa5af5c90d2b378c">wil::GetModuleFileNameExW</a> (_In_opt_ HANDLE process, _In_opt_ HMODULE module, string_type &amp;path) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a95d7fae22a4ebce63059bff0e3dc846c" id="r_a95d7fae22a4ebce63059bff0e3dc846c"><td class="memTemplParams" colspan="2">template&lt;typename string_type, size_t initialBufferLength = 128&gt; </td></tr>
+<tr class="memitem:a95d7fae22a4ebce63059bff0e3dc846c template"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a95d7fae22a4ebce63059bff0e3dc846c">wil::GetModuleFileNameW</a> (HMODULE module, string_type &amp;path) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a1e2c150f9c4de638df3f76f8df67cc9c" id="r_a1e2c150f9c4de638df3f76f8df67cc9c"><td class="memTemplParams" colspan="2">template&lt;typename string_type, size_t stackBufferLength = 256&gt; </td></tr>
+<tr class="memitem:a1e2c150f9c4de638df3f76f8df67cc9c template"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a1e2c150f9c4de638df3f76f8df67cc9c">wil::GetSystemDirectoryW</a> (string_type &amp;result) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:ae892ee585dd9fb96a6c5dbdb9ce2e92b" id="r_ae892ee585dd9fb96a6c5dbdb9ce2e92b"><td class="memItemLeft">HINSTANCE&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#ae892ee585dd9fb96a6c5dbdb9ce2e92b">wil::GetModuleInstanceHandle</a> () <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a52c3237c24893e353c8a222243f8f5f1" id="r_a52c3237c24893e353c8a222243f8f5f1"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a52c3237c24893e353c8a222243f8f5f1 template"><td class="memItemLeft">HRESULT&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a52c3237c24893e353c8a222243f8f5f1">wil::init_once_nothrow</a> (_Inout_ INIT_ONCE &amp;initOnce, T func, _Out_opt_ bool *callerCompleted=nullptr) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:ac48991ced601989266b8e96cb58ae50d" id="r_ac48991ced601989266b8e96cb58ae50d"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ac48991ced601989266b8e96cb58ae50d template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#ac48991ced601989266b8e96cb58ae50d">wil::init_once_failfast</a> (_Inout_ INIT_ONCE &amp;initOnce, T &amp;&amp;func) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memitem:a3277dc99dd630bcce330e28d220f291a" id="r_a3277dc99dd630bcce330e28d220f291a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a3277dc99dd630bcce330e28d220f291a">wil::init_once_initialized</a> (_Inout_ INIT_ONCE &amp;initOnce) <a class="el" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></td></tr>
+<tr class="memdesc:a3277dc99dd630bcce330e28d220f291a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns 'true' if this <span class="tt">init_once</span> structure has finished initialization, false otherwise.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Zmienne</h2></td></tr>
+<tr class="memitem:a4ca9fa93e4ca2651c786cfd0a3731cc5" id="r_a4ca9fa93e4ca2651c786cfd0a3731cc5"><td class="memItemLeft">size_t const&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a4ca9fa93e4ca2651c786cfd0a3731cc5">wil::max_path_segment_length</a> = 255</td></tr>
+<tr class="memitem:a5be854b5b6ab48308deefa15314005a9" id="r_a5be854b5b6ab48308deefa15314005a9"><td class="memItemLeft">size_t const&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a5be854b5b6ab48308deefa15314005a9">wil::max_path_length</a> = 259</td></tr>
+<tr class="memdesc:a5be854b5b6ab48308deefa15314005a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Character length not including the null, MAX_PATH (260) includes the null.  <br /></td></tr>
+<tr class="memitem:aabb5ae69db157e4ea452834951746ee9" id="r_aabb5ae69db157e4ea452834951746ee9"><td class="memItemLeft">size_t const&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#aabb5ae69db157e4ea452834951746ee9">wil::max_extended_path_length</a> = 0x7FFF - 24</td></tr>
+<tr class="memitem:a983e1d7291436a7db05056f5aa6a7e87" id="r_a983e1d7291436a7db05056f5aa6a7e87"><td class="memItemLeft">size_t const&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a983e1d7291436a7db05056f5aa6a7e87">wil::guid_string_buffer_length</a> = 39</td></tr>
+<tr class="memdesc:a983e1d7291436a7db05056f5aa6a7e87"><td class="mdescLeft">&#160;</td><td class="mdescRight">For {guid} string form. Includes space for the null terminator.  <br /></td></tr>
+<tr class="memitem:a5ccac101888810d2c9a1911d814f18dc" id="r_a5ccac101888810d2c9a1911d814f18dc"><td class="memItemLeft">size_t const&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#a5ccac101888810d2c9a1911d814f18dc">wil::guid_string_length</a> = 38</td></tr>
+<tr class="memdesc:a5ccac101888810d2c9a1911d814f18dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">For {guid} string form. Not including the null terminator.  <br /></td></tr>
+<tr class="memitem:ae9719a58b5d82670ceab0bea7e786ccf" id="r_ae9719a58b5d82670ceab0bea7e786ccf"><td class="memItemLeft">long long const&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime__duration.html#ae9719a58b5d82670ceab0bea7e786ccf">wil::filetime_duration::one_millisecond</a> = 10000LL</td></tr>
+<tr class="memitem:a82eb5fcce057361cbc7244a9b60f9966" id="r_a82eb5fcce057361cbc7244a9b60f9966"><td class="memItemLeft">long long const&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime__duration.html#a82eb5fcce057361cbc7244a9b60f9966">wil::filetime_duration::one_second</a> = 10000000LL</td></tr>
+<tr class="memitem:a9b1c0f7442635cda2959409cc53cea06" id="r_a9b1c0f7442635cda2959409cc53cea06"><td class="memItemLeft">long long const&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime__duration.html#a9b1c0f7442635cda2959409cc53cea06">wil::filetime_duration::one_minute</a> = 10000000LL * 60</td></tr>
+<tr class="memitem:a725ca593012682364ec624abebf80606" id="r_a725ca593012682364ec624abebf80606"><td class="memItemLeft">long long const&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime__duration.html#a725ca593012682364ec624abebf80606">wil::filetime_duration::one_hour</a> = 10000000LL * 60 * 60</td></tr>
+<tr class="memitem:ac79b57d562c1000e0a9070db30caa73d" id="r_ac79b57d562c1000e0a9070db30caa73d"><td class="memItemLeft">long long const&#160;</td><td class="memItemRight"><a class="el" href="namespacewil_1_1filetime__duration.html#ac79b57d562c1000e0a9070db30caa73d">wil::filetime_duration::one_day</a> = 10000000LL * 60 * 60 * 24</td></tr>
+<tr class="memitem:ab9d6e05ca2717d882de5a9b9daa9da2a" id="r_ab9d6e05ca2717d882de5a9b9daa9da2a"><td class="memItemLeft">EXTERN_C IMAGE_DOS_HEADER&#160;</td><td class="memItemRight"><a class="el" href="namespacewil.html#ab9d6e05ca2717d882de5a9b9daa9da2a">wil::__ImageBase</a></td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Dokumentacja definicji</h2>
+<a id="a23d6eb9c1d828fca27fdaf3e07fa0a13" name="a23d6eb9c1d828fca27fdaf3e07fa0a13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23d6eb9c1d828fca27fdaf3e07fa0a13">&#9670;&#160;</a></span>__WI_CONSTEXPR_BIT_CAST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define __WI_CONSTEXPR_BIT_CAST&#160;&#160;&#160;inline</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a555a83140bf9e01c4580e0e0ecc8d660" name="a555a83140bf9e01c4580e0e0ecc8d660"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a555a83140bf9e01c4580e0e0ecc8d660">&#9670;&#160;</a></span>GetProcAddressByFunctionDeclaration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GetProcAddressByFunctionDeclaration</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>hinst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>fn</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Wartość:</b><div class="fragment"><div class="line"><span class="keyword">reinterpret_cast&lt;</span>decltype(::fn)*<span class="keyword">&gt;</span>(GetProcAddress(hinst, #fn))</div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_b4215c49f8c219dcaeafab53151982b0.html">build</a></li><li class="navelem"><a href="dir_141d15ec1282fe3d2af18ff3d391ea5c.html">windows</a></li><li class="navelem"><a href="dir_736ca63bad218723bef57df1b943be4f.html">x64</a></li><li class="navelem"><a href="dir_63ee30e14b5a59c7f2b2667c4171b684.html">packages</a></li><li class="navelem"><a href="dir_f257c9e37607b9b6686fdb9bf652fe95.html">Microsoft.Windows.ImplementationLibrary</a></li><li class="navelem"><a href="dir_db00352d8ddd04073db4ec0099316f00.html">include</a></li><li class="navelem"><a href="dir_2460e4ee8518f21343078b535f02a3e4.html">wil</a></li><li class="navelem"><a href="win32__helpers_8h.html">win32_helpers.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

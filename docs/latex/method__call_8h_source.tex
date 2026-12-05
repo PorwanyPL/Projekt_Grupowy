@@ -1,0 +1,49 @@
+\doxysection{method\+\_\+call.\+h}
+\hypertarget{method__call_8h_source}{}\label{method__call_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/method\_call.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/method\_call.h}}
+\doxymbox{\hyperlink{method__call_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_METHOD\_CALL\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_METHOD\_CALL\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value}{EncodableValue}};}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ An\ object\ encapsulating\ a\ method\ call\ from\ Flutter\ whose\ arguments\ are\ of}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ type\ T.}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T\ =\ EncodableValue>}
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_method_call_afa060635bce634b59c62683d63de0e55}{MethodCall}}\ \{}
+\DoxyCodeLine{00019\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00020\ \ \ \textcolor{comment}{//\ Creates\ a\ MethodCall\ with\ the\ given\ name\ and\ arguments.}}
+\DoxyCodeLine{00021\ \ \ \doxymbox{\hyperlink{classflutter_1_1_method_call_afa060635bce634b59c62683d63de0e55}{MethodCall}}(\textcolor{keyword}{const}\ std::string\&\ \doxymbox{\hyperlink{classflutter_1_1_method_call_a25ab2831c59e0f57dda39d420da9e486}{method\_name}},\ std::unique\_ptr<T>\ \doxymbox{\hyperlink{classflutter_1_1_method_call_ae6ed5b699d39fe096835d17c7b974e4f}{arguments}})}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{classflutter_1_1_method_call_acfd319d969801a14ac87880551ce4255}{method\_name\_}}(\doxymbox{\hyperlink{classflutter_1_1_method_call_a25ab2831c59e0f57dda39d420da9e486}{method\_name}}),\ \doxymbox{\hyperlink{classflutter_1_1_method_call_a33a011e5e2141efac81b0ca5ef51d981}{arguments\_}}(std::move(\doxymbox{\hyperlink{classflutter_1_1_method_call_ae6ed5b699d39fe096835d17c7b974e4f}{arguments}}))\ \{\}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{classflutter_1_1_method_call_ad6f5cd2922e8d319724edac219ead527}{\string~MethodCall}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \textcolor{comment}{//\ Prevent\ copying.}}
+\DoxyCodeLine{00027\ \ \ \doxymbox{\hyperlink{classflutter_1_1_method_call_aac5e78b723d07c2ab4363ddbf1de6596}{MethodCall}}(\doxymbox{\hyperlink{classflutter_1_1_method_call_afa060635bce634b59c62683d63de0e55}{MethodCall<T>}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00028\ \ \ \doxymbox{\hyperlink{classflutter_1_1_method_call_afa060635bce634b59c62683d63de0e55}{MethodCall}}\&\ \doxymbox{\hyperlink{classflutter_1_1_method_call_aab1f4bb3507c5e85f897ef4f2fe07585}{operator=}}(\doxymbox{\hyperlink{classflutter_1_1_method_call_afa060635bce634b59c62683d63de0e55}{MethodCall<T>}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \textcolor{comment}{//\ The\ name\ of\ the\ method\ being\ called.}}
+\DoxyCodeLine{00031\ \ \ \textcolor{keyword}{const}\ std::string\&\ \doxymbox{\hyperlink{classflutter_1_1_method_call_a25ab2831c59e0f57dda39d420da9e486}{method\_name}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_method_call_acfd319d969801a14ac87880551ce4255}{method\_name\_}};\ \}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \textcolor{comment}{//\ The\ arguments\ to\ the\ method\ call,\ or\ NULL\ if\ there\ are\ none.}}
+\DoxyCodeLine{00034\ \ \ \textcolor{keyword}{const}\ T*\ \doxymbox{\hyperlink{classflutter_1_1_method_call_ae6ed5b699d39fe096835d17c7b974e4f}{arguments}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_method_call_a33a011e5e2141efac81b0ca5ef51d981}{arguments\_}}.get();\ \}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00037\ \ \ std::string\ \doxymbox{\hyperlink{classflutter_1_1_method_call_acfd319d969801a14ac87880551ce4255}{method\_name\_}};}
+\DoxyCodeLine{00038\ \ \ std::unique\_ptr<T>\ \doxymbox{\hyperlink{classflutter_1_1_method_call_a33a011e5e2141efac81b0ca5ef51d981}{arguments\_}};}
+\DoxyCodeLine{00039\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_METHOD\_CALL\_H\_}}
+
+\end{DoxyCode}

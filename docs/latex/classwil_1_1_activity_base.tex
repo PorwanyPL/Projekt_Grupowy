@@ -1,0 +1,728 @@
+\doxysection{Dokumentacja szablonu klasy wil::Activity\+Base\texorpdfstring{$<$}{<} Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1_activity_base}{}\label{classwil_1_1_activity_base}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+
+
+{\ttfamily \+\#include $<$Tracelogging.\+h$>$}
+
+
+
+Diagram dziedziczenia dla wil::Activity\+Base\texorpdfstring{$<$}{<} Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag \texorpdfstring{$>$}{>}
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classwil_1_1_activity_base__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla wil::Activity\+Base\texorpdfstring{$<$}{<} Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classwil_1_1_activity_base__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1_activity_base_1_1_activity_data}{Activity\+Data}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+typedef Activity\+Trace\+Logging\+Type \doxymbox{\hyperlink{classwil_1_1_activity_base_a20623efead8044df56d4f9df92b15e0e}{Trace\+Logging\+Type}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f}{Activity\+Base}} (PCSTR context\+Name, bool should\+Watch\+Errors=false) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_base_a397845b8747b15fd70313716ce4c75dc}{Activity\+Base}} (Activity\+Base \&\&other, bool should\+Watch\+Errors) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_base_ac09733b951e2453a6ea428d3efabbbca}{Activity\+Base}} (Activity\+Base \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_base_a1bb77d4e93f9bf8875f7c1b671fa46fa}{Activity\+Base}} (Activity\+Base const \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f}{Activity\+Base}} \& \doxymbox{\hyperlink{classwil_1_1_activity_base_aade0864fa5c99fa3d3262f54a2cc3163}{operator=}} (\doxymbox{\hyperlink{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f}{Activity\+Base}} \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f}{Activity\+Base}} \& \doxymbox{\hyperlink{classwil_1_1_activity_base_ad66ee23f9cd00b6cf7ea190b7206917e}{operator=}} (\doxymbox{\hyperlink{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f}{Activity\+Base}} const \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_aa7d080b49f500db0a39a1d23025abc08}{Set\+Message}} (\+\_\+\+In\_ \+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR format\+String,...)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_a9498b5843e446a3482d90bd1db34194c}{Set\+Message}} (\+\_\+\+In\+\_\+opt\_ PCWSTR message)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_a6b9f2c107b7a26288f41645a6820c8b2}{Set\+Message\+Copy}} (\+\_\+\+In\+\_\+opt\_ PCWSTR message)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_aee3309cceae6844d34af364bef277fd3}{Ignore\+Current\+Thread}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+WI\+\_\+\+NODISCARD \doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher}{Activity\+Thread\+Watcher}} \doxymbox{\hyperlink{classwil_1_1_activity_base_a38be81c5325902602e9db0414cb64d2d}{Continue\+On\+Current\+Thread}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_ad5000f68b8f2442e056d38e0def2d40c}{Stop}} (HRESULT hr=S\+\_\+\+OK) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+bool \doxymbox{\hyperlink{classwil_1_1_activity_base_aaadafde4864df6734cc276eddd52339b}{Notify\+Failure}} (Failure\+Info const \&failure) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}} override
+\item 
+GUID const \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base_a0b7b766c553da56791603a9ce0e430f2}{z\+Internal\+Related\+Id}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_aaead3eed18cacf202f7af727ee71a3d3}{z\+Internal\+Start}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_a91f2884a8edf436f6c3517ad67a3cdd8}{z\+Internal\+Stop}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+GUID const \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base_a1b4c475c0a8e53cf4b3f96266ba7edea}{Id}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+GUID const \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base_a769baa1d2adf53f600ea38cbb083ab8e}{provider\+Guid}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$class Other\+Ty$>$ }\\\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_af19b8d02136dbe6eec2b83a59c04a7ae}{Set\+Related\+Activity}} (Other\+Ty const \&related\+Activity) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_a7955095ac57ce24ac4d95bb94477e2b6}{Set\+Related\+Activity\+Id}} (\+\_\+\+In\_ const GUID \&related\+Activity\+Id) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_a13277a532786962e2da1462d5cf025c1}{Set\+Related\+Activity\+Id}} (\+\_\+\+In\_ const GUID \texorpdfstring{$\ast$}{*}related\+Activity\+Id) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+bool \doxymbox{\hyperlink{classwil_1_1_activity_base_ae5b3c89de8347e1c5bbe61749017dcd3}{Is\+Running}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static Trace\+Logging\+HProvider const \doxymbox{\hyperlink{classwil_1_1_activity_base_a34cfbe490cfbfb0f24a5dc0ce028aee8}{Provider}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne atrybuty publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static UINT64 const \doxymbox{\hyperlink{classwil_1_1_activity_base_adb909ee25050fe5f0f59d47d8afbe43a}{Keyword}} = keyword
+\item 
+static UINT8 const \doxymbox{\hyperlink{classwil_1_1_activity_base_aba699725c062685a38edfefb2701414a}{Level}} = level
+\item 
+static UINT64 const \doxymbox{\hyperlink{classwil_1_1_activity_base_a8e08f925d411226b50f40cbc3ff46fc8}{Privacy\+Tag}} = privacy\+Tag
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_a20c140b49a231ae6899777c261e10bbe}{Stop\+Activity}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}=0
+\item 
+virtual bool \doxymbox{\hyperlink{classwil_1_1_activity_base_acaae61b3980379427984308759879b94}{Was\+Already\+Reported\+To\+Telemetry}} (long failure\+Id) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}=0
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_ac9b635d184a251132b7926cedc10d043}{Ensure\+Watching\+Current\+Thread}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_af0929b989ba904ca8adf00178027da38}{Set\+Stop\+Result}} (HRESULT hr, \+\_\+\+Out\+\_\+opt\_ HRESULT \texorpdfstring{$\ast$}{*}phr=nullptr) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_a7829d421b4c6a86fc49176ca149fedc6}{Increment\+Expected\+Stop\+Count}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+Failure\+Info const \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base_a9f3aea3c0e3714e60b63c73005b1658a}{Get\+Failure\+Info}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+HRESULT \doxymbox{\hyperlink{classwil_1_1_activity_base_a65511138a8f6f89be5c8d87d87ff9432}{Get\+Result}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+details::\+\+Stored\+Call\+Context\+Info \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base_a116b33a6fa1cad279460e07622930ab1}{Get\+Call\+Context}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_ad6b685906404b8e67c863342a3cc3c8c}{Destroy}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base_a6746af9bd731beaa9bcfe10836295c7c}{Report\+Stop\+Activity}} (HRESULT hr) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+rwlock\+\_\+release\+\_\+exclusive\+\_\+scope\+\_\+exit \doxymbox{\hyperlink{classwil_1_1_activity_base_a8d810aa93c378c2616702cf7b31f1568}{Lock\+Exclusive}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+details::\+\+Thread\+Failure\+Callback\+Holder \doxymbox{\hyperlink{classwil_1_1_activity_base_a421652f267eb361130350e447cf8dd48}{m\+\_\+callback\+Holder}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_base_1_1_activity_data}{Activity\+Data}}$<$ Activity\+Trace\+Logging\+Type, Tlg\+Reflector\+Tag $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base_adc3ffd82383ffec74112dfc066ec22fa}{m\+\_\+p\+Activity\+Data}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1_activity_base_1_1_activity_data}{Activity\+Data}}$<$ Activity\+Trace\+Logging\+Type, Tlg\+Reflector\+Tag $>$ \doxymbox{\hyperlink{classwil_1_1_activity_base_a3ca52dd5a558d7285cc3c2bdb1c6a25a}{m\+\_\+activity\+Data}}
+\item 
+details::\+shared\+\_\+object$<$ \doxymbox{\hyperlink{classwil_1_1_activity_base_1_1_activity_data}{Activity\+Data}}$<$ Activity\+Trace\+Logging\+Type, Tlg\+Reflector\+Tag $>$ $>$ \doxymbox{\hyperlink{classwil_1_1_activity_base_a136fd7f156c23e89061fcbc11f82174a}{m\+\_\+shared\+Activity\+Data}}
+\end{DoxyCompactItemize}
+
+
+\label{classwil_1_1_activity_base_doc-typedef-members}
+\Hypertarget{classwil_1_1_activity_base_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{classwil_1_1_activity_base_a20623efead8044df56d4f9df92b15e0e}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!TraceLoggingType@{TraceLoggingType}}
+\index{TraceLoggingType@{TraceLoggingType}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{TraceLoggingType}{TraceLoggingType}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a20623efead8044df56d4f9df92b15e0e} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+typedef Activity\+Trace\+Logging\+Type \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Trace\+Logging\+Type}
+
+
+
+\label{classwil_1_1_activity_base_doc-constructors}
+\Hypertarget{classwil_1_1_activity_base_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!ActivityBase@{ActivityBase}}
+\index{ActivityBase@{ActivityBase}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{ActivityBase()}{ActivityBase()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Activity\+Base (\begin{DoxyParamCaption}\item[{PCSTR}]{context\+Name}{, }\item[{bool}]{should\+Watch\+Errors}{ = {\ttfamily false}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a397845b8747b15fd70313716ce4c75dc}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!ActivityBase@{ActivityBase}}
+\index{ActivityBase@{ActivityBase}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{ActivityBase()}{ActivityBase()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a397845b8747b15fd70313716ce4c75dc} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Activity\+Base (\begin{DoxyParamCaption}\item[{Activity\+Base$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$ \&\&}]{other}{, }\item[{bool}]{should\+Watch\+Errors}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_a397845b8747b15fd70313716ce4c75dc_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_ac09733b951e2453a6ea428d3efabbbca}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!ActivityBase@{ActivityBase}}
+\index{ActivityBase@{ActivityBase}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{ActivityBase()}{ActivityBase()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_ac09733b951e2453a6ea428d3efabbbca} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Activity\+Base (\begin{DoxyParamCaption}\item[{Activity\+Base$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_ac09733b951e2453a6ea428d3efabbbca_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a1bb77d4e93f9bf8875f7c1b671fa46fa}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!ActivityBase@{ActivityBase}}
+\index{ActivityBase@{ActivityBase}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{ActivityBase()}{ActivityBase()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a1bb77d4e93f9bf8875f7c1b671fa46fa} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Activity\+Base (\begin{DoxyParamCaption}\item[{Activity\+Base$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$ const \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_a1bb77d4e93f9bf8875f7c1b671fa46fa_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1_activity_base_doc-func-members}
+\Hypertarget{classwil_1_1_activity_base_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1_activity_base_a38be81c5325902602e9db0414cb64d2d}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!ContinueOnCurrentThread@{ContinueOnCurrentThread}}
+\index{ContinueOnCurrentThread@{ContinueOnCurrentThread}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{ContinueOnCurrentThread()}{ContinueOnCurrentThread()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a38be81c5325902602e9db0414cb64d2d} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+WI\+\_\+\+NODISCARD \doxymbox{\hyperlink{classwil_1_1_activity_thread_watcher}{Activity\+Thread\+Watcher}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Continue\+On\+Current\+Thread (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_a38be81c5325902602e9db0414cb64d2d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_ad6b685906404b8e67c863342a3cc3c8c}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!Destroy@{Destroy}}
+\index{Destroy@{Destroy}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{Destroy()}{Destroy()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_ad6b685906404b8e67c863342a3cc3c8c} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Destroy (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_ad6b685906404b8e67c863342a3cc3c8c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_ac9b635d184a251132b7926cedc10d043}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!EnsureWatchingCurrentThread@{EnsureWatchingCurrentThread}}
+\index{EnsureWatchingCurrentThread@{EnsureWatchingCurrentThread}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{EnsureWatchingCurrentThread()}{EnsureWatchingCurrentThread()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_ac9b635d184a251132b7926cedc10d043} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Ensure\+Watching\+Current\+Thread (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{classwil_1_1_activity_base_ac9b635d184a251132b7926cedc10d043_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{classwil_1_1_activity_base_ac9b635d184a251132b7926cedc10d043_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a116b33a6fa1cad279460e07622930ab1}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!GetCallContext@{GetCallContext}}
+\index{GetCallContext@{GetCallContext}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{GetCallContext()}{GetCallContext()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a116b33a6fa1cad279460e07622930ab1} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+details::\+\+Stored\+Call\+Context\+Info \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Get\+Call\+Context (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_a116b33a6fa1cad279460e07622930ab1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a9f3aea3c0e3714e60b63c73005b1658a}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!GetFailureInfo@{GetFailureInfo}}
+\index{GetFailureInfo@{GetFailureInfo}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{GetFailureInfo()}{GetFailureInfo()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a9f3aea3c0e3714e60b63c73005b1658a} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+Failure\+Info const  \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Get\+Failure\+Info (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_a9f3aea3c0e3714e60b63c73005b1658a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a65511138a8f6f89be5c8d87d87ff9432}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!GetResult@{GetResult}}
+\index{GetResult@{GetResult}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{GetResult()}{GetResult()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a65511138a8f6f89be5c8d87d87ff9432} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+HRESULT \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Get\+Result (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+\Hypertarget{classwil_1_1_activity_base_a1b4c475c0a8e53cf4b3f96266ba7edea}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!Id@{Id}}
+\index{Id@{Id}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{Id()}{Id()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a1b4c475c0a8e53cf4b3f96266ba7edea} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+GUID const  \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1_activity_base_aee3309cceae6844d34af364bef277fd3}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!IgnoreCurrentThread@{IgnoreCurrentThread}}
+\index{IgnoreCurrentThread@{IgnoreCurrentThread}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{IgnoreCurrentThread()}{IgnoreCurrentThread()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_aee3309cceae6844d34af364bef277fd3} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Ignore\+Current\+Thread (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=337pt]{classwil_1_1_activity_base_aee3309cceae6844d34af364bef277fd3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a7829d421b4c6a86fc49176ca149fedc6}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!IncrementExpectedStopCount@{IncrementExpectedStopCount}}
+\index{IncrementExpectedStopCount@{IncrementExpectedStopCount}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{IncrementExpectedStopCount()}{IncrementExpectedStopCount()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a7829d421b4c6a86fc49176ca149fedc6} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Increment\+Expected\+Stop\+Count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_a7829d421b4c6a86fc49176ca149fedc6_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_ae5b3c89de8347e1c5bbe61749017dcd3}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!IsRunning@{IsRunning}}
+\index{IsRunning@{IsRunning}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{IsRunning()}{IsRunning()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_ae5b3c89de8347e1c5bbe61749017dcd3} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+bool \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Is\+Running (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=342pt]{classwil_1_1_activity_base_ae5b3c89de8347e1c5bbe61749017dcd3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a8d810aa93c378c2616702cf7b31f1568}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!LockExclusive@{LockExclusive}}
+\index{LockExclusive@{LockExclusive}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{LockExclusive()}{LockExclusive()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a8d810aa93c378c2616702cf7b31f1568} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+rwlock\+\_\+release\+\_\+exclusive\+\_\+scope\+\_\+exit \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Lock\+Exclusive (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classwil_1_1_activity_base_a8d810aa93c378c2616702cf7b31f1568_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_aaadafde4864df6734cc276eddd52339b}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!NotifyFailure@{NotifyFailure}}
+\index{NotifyFailure@{NotifyFailure}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{NotifyFailure()}{NotifyFailure()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_aaadafde4864df6734cc276eddd52339b} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+bool \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Notify\+Failure (\begin{DoxyParamCaption}\item[{Failure\+Info const \&}]{failure}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_aaadafde4864df6734cc276eddd52339b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_aade0864fa5c99fa3d3262f54a2cc3163}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_aade0864fa5c99fa3d3262f54a2cc3163} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f}{Activity\+Base}} \& \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f}{Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_aade0864fa5c99fa3d3262f54a2cc3163_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{classwil_1_1_activity_base_aade0864fa5c99fa3d3262f54a2cc3163_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_ad66ee23f9cd00b6cf7ea190b7206917e}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_ad66ee23f9cd00b6cf7ea190b7206917e} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f}{Activity\+Base}} \& \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1_activity_base_abda547e8e80c28fc5d284dcef18e460f}{Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$ const \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_ad66ee23f9cd00b6cf7ea190b7206917e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a34cfbe490cfbfb0f24a5dc0ce028aee8}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!Provider@{Provider}}
+\index{Provider@{Provider}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{Provider()}{Provider()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a34cfbe490cfbfb0f24a5dc0ce028aee8} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+Trace\+Logging\+HProvider const \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Provider (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{classwil_1_1_activity_base_a769baa1d2adf53f600ea38cbb083ab8e}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!providerGuid@{providerGuid}}
+\index{providerGuid@{providerGuid}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{providerGuid()}{providerGuid()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a769baa1d2adf53f600ea38cbb083ab8e} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+GUID const  \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+provider\+Guid (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1_activity_base_a6746af9bd731beaa9bcfe10836295c7c}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!ReportStopActivity@{ReportStopActivity}}
+\index{ReportStopActivity@{ReportStopActivity}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{ReportStopActivity()}{ReportStopActivity()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a6746af9bd731beaa9bcfe10836295c7c} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Report\+Stop\+Activity (\begin{DoxyParamCaption}\item[{HRESULT}]{hr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=310pt]{classwil_1_1_activity_base_a6746af9bd731beaa9bcfe10836295c7c_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=330pt]{classwil_1_1_activity_base_a6746af9bd731beaa9bcfe10836295c7c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_aa7d080b49f500db0a39a1d23025abc08}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!SetMessage@{SetMessage}}
+\index{SetMessage@{SetMessage}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{SetMessage()}{SetMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_aa7d080b49f500db0a39a1d23025abc08} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Set\+Message (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ \+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR}]{format\+String}{, }\item[{}]{...}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{classwil_1_1_activity_base_aa7d080b49f500db0a39a1d23025abc08_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a9498b5843e446a3482d90bd1db34194c}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!SetMessage@{SetMessage}}
+\index{SetMessage@{SetMessage}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{SetMessage()}{SetMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a9498b5843e446a3482d90bd1db34194c} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Set\+Message (\begin{DoxyParamCaption}\item[{\+\_\+\+In\+\_\+opt\_ PCWSTR}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{classwil_1_1_activity_base_a9498b5843e446a3482d90bd1db34194c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a6b9f2c107b7a26288f41645a6820c8b2}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!SetMessageCopy@{SetMessageCopy}}
+\index{SetMessageCopy@{SetMessageCopy}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{SetMessageCopy()}{SetMessageCopy()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a6b9f2c107b7a26288f41645a6820c8b2} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Set\+Message\+Copy (\begin{DoxyParamCaption}\item[{\+\_\+\+In\+\_\+opt\_ PCWSTR}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{classwil_1_1_activity_base_a6b9f2c107b7a26288f41645a6820c8b2_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_af19b8d02136dbe6eec2b83a59c04a7ae}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!SetRelatedActivity@{SetRelatedActivity}}
+\index{SetRelatedActivity@{SetRelatedActivity}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{SetRelatedActivity()}{SetRelatedActivity()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_af19b8d02136dbe6eec2b83a59c04a7ae} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+template$<$class Other\+Ty$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Set\+Related\+Activity (\begin{DoxyParamCaption}\item[{Other\+Ty const \&}]{related\+Activity}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=309pt]{classwil_1_1_activity_base_af19b8d02136dbe6eec2b83a59c04a7ae_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a7955095ac57ce24ac4d95bb94477e2b6}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!SetRelatedActivityId@{SetRelatedActivityId}}
+\index{SetRelatedActivityId@{SetRelatedActivityId}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{SetRelatedActivityId()}{SetRelatedActivityId()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a7955095ac57ce24ac4d95bb94477e2b6} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Set\+Related\+Activity\+Id (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ const GUID \&}]{related\+Activity\+Id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=318pt]{classwil_1_1_activity_base_a7955095ac57ce24ac4d95bb94477e2b6_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a13277a532786962e2da1462d5cf025c1}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!SetRelatedActivityId@{SetRelatedActivityId}}
+\index{SetRelatedActivityId@{SetRelatedActivityId}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{SetRelatedActivityId()}{SetRelatedActivityId()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a13277a532786962e2da1462d5cf025c1} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Set\+Related\+Activity\+Id (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ const GUID \texorpdfstring{$\ast$}{*}}]{related\+Activity\+Id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=318pt]{classwil_1_1_activity_base_a13277a532786962e2da1462d5cf025c1_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_af0929b989ba904ca8adf00178027da38}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!SetStopResult@{SetStopResult}}
+\index{SetStopResult@{SetStopResult}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{SetStopResult()}{SetStopResult()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_af0929b989ba904ca8adf00178027da38} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Set\+Stop\+Result (\begin{DoxyParamCaption}\item[{HRESULT}]{hr}{, }\item[{\+\_\+\+Out\+\_\+opt\_ HRESULT \texorpdfstring{$\ast$}{*}}]{phr}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{classwil_1_1_activity_base_af0929b989ba904ca8adf00178027da38_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_ad5000f68b8f2442e056d38e0def2d40c}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!Stop@{Stop}}
+\index{Stop@{Stop}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{Stop()}{Stop()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_ad5000f68b8f2442e056d38e0def2d40c} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Stop (\begin{DoxyParamCaption}\item[{HRESULT}]{hr}{ = {\ttfamily S\_OK}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_ad5000f68b8f2442e056d38e0def2d40c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a20c140b49a231ae6899777c261e10bbe}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!StopActivity@{StopActivity}}
+\index{StopActivity@{StopActivity}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{StopActivity()}{StopActivity()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a20c140b49a231ae6899777c261e10bbe} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Stop\+Activity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_a20c140b49a231ae6899777c261e10bbe_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_acaae61b3980379427984308759879b94}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!WasAlreadyReportedToTelemetry@{WasAlreadyReportedToTelemetry}}
+\index{WasAlreadyReportedToTelemetry@{WasAlreadyReportedToTelemetry}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{WasAlreadyReportedToTelemetry()}{WasAlreadyReportedToTelemetry()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_acaae61b3980379427984308759879b94} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+virtual bool \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Was\+Already\+Reported\+To\+Telemetry (\begin{DoxyParamCaption}\item[{long}]{failure\+Id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=242pt]{classwil_1_1_activity_base_acaae61b3980379427984308759879b94_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1_activity_base_acaae61b3980379427984308759879b94_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a0b7b766c553da56791603a9ce0e430f2}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!zInternalRelatedId@{zInternalRelatedId}}
+\index{zInternalRelatedId@{zInternalRelatedId}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{zInternalRelatedId()}{zInternalRelatedId()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a0b7b766c553da56791603a9ce0e430f2} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+GUID const  \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+z\+Internal\+Related\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1_activity_base_aaead3eed18cacf202f7af727ee71a3d3}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!zInternalStart@{zInternalStart}}
+\index{zInternalStart@{zInternalStart}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{zInternalStart()}{zInternalStart()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_aaead3eed18cacf202f7af727ee71a3d3} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+z\+Internal\+Start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{classwil_1_1_activity_base_aaead3eed18cacf202f7af727ee71a3d3_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1_activity_base_a91f2884a8edf436f6c3517ad67a3cdd8}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!zInternalStop@{zInternalStop}}
+\index{zInternalStop@{zInternalStop}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{zInternalStop()}{zInternalStop()}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a91f2884a8edf436f6c3517ad67a3cdd8} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+z\+Internal\+Stop (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=307pt]{classwil_1_1_activity_base_a91f2884a8edf436f6c3517ad67a3cdd8_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1_activity_base_doc-variable-members}
+\Hypertarget{classwil_1_1_activity_base_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1_activity_base_adb909ee25050fe5f0f59d47d8afbe43a}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!Keyword@{Keyword}}
+\index{Keyword@{Keyword}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{Keyword}{Keyword}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_adb909ee25050fe5f0f59d47d8afbe43a} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+UINT64 const \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Keyword = keyword\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classwil_1_1_activity_base_aba699725c062685a38edfefb2701414a}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!Level@{Level}}
+\index{Level@{Level}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{Level}{Level}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_aba699725c062685a38edfefb2701414a} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+UINT8 const \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Level = level\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{classwil_1_1_activity_base_a3ca52dd5a558d7285cc3c2bdb1c6a25a}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!m\_activityData@{m\_activityData}}
+\index{m\_activityData@{m\_activityData}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{m\_activityData}{m\_activityData}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a3ca52dd5a558d7285cc3c2bdb1c6a25a} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1_activity_base_1_1_activity_data}{Activity\+Data}}$<$Activity\+Trace\+Logging\+Type, Tlg\+Reflector\+Tag$>$ \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+m\+\_\+activity\+Data\hspace{0.3cm}{\ttfamily [mutable]}, {\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1_activity_base_a421652f267eb361130350e447cf8dd48}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!m\_callbackHolder@{m\_callbackHolder}}
+\index{m\_callbackHolder@{m\_callbackHolder}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{m\_callbackHolder}{m\_callbackHolder}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a421652f267eb361130350e447cf8dd48} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+details::\+\+Thread\+Failure\+Callback\+Holder \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+m\+\_\+callback\+Holder\hspace{0.3cm}{\ttfamily [mutable]}, {\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1_activity_base_adc3ffd82383ffec74112dfc066ec22fa}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!m\_pActivityData@{m\_pActivityData}}
+\index{m\_pActivityData@{m\_pActivityData}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{m\_pActivityData}{m\_pActivityData}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_adc3ffd82383ffec74112dfc066ec22fa} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+\doxymbox{\hyperlink{classwil_1_1_activity_base_1_1_activity_data}{Activity\+Data}}$<$Activity\+Trace\+Logging\+Type, Tlg\+Reflector\+Tag$>$\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+m\+\_\+p\+Activity\+Data\hspace{0.3cm}{\ttfamily [mutable]}, {\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1_activity_base_a136fd7f156c23e89061fcbc11f82174a}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!m\_sharedActivityData@{m\_sharedActivityData}}
+\index{m\_sharedActivityData@{m\_sharedActivityData}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{m\_sharedActivityData}{m\_sharedActivityData}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a136fd7f156c23e89061fcbc11f82174a} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+details::\+shared\+\_\+object$<$\doxymbox{\hyperlink{classwil_1_1_activity_base_1_1_activity_data}{Activity\+Data}}$<$Activity\+Trace\+Logging\+Type, Tlg\+Reflector\+Tag$>$ $>$ \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+m\+\_\+shared\+Activity\+Data\hspace{0.3cm}{\ttfamily [mutable]}, {\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1_activity_base_a8e08f925d411226b50f40cbc3ff46fc8}\index{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}!PrivacyTag@{PrivacyTag}}
+\index{PrivacyTag@{PrivacyTag}!wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$@{wil::ActivityBase$<$ ActivityTraceLoggingType, options, keyword, level, privacyTag, TlgReflectorTag $>$}}
+\doxysubsubsection{\texorpdfstring{PrivacyTag}{PrivacyTag}}
+{\footnotesize\ttfamily \label{classwil_1_1_activity_base_a8e08f925d411226b50f40cbc3ff46fc8} 
+template$<$typename Activity\+Trace\+Logging\+Type, \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274f}{Activity\+Options}} options = Activity\+Options::\+\+None, UINT64 keyword = 0, UINT8 level = WINEVENT\+\_\+\+LEVEL\+\_\+\+VERBOSE, UINT64 privacy\+Tag = 0, typename Tlg\+Reflector\+Tag = \+\_\+\+Tlg\+Reflector\+Tag\+\_\+\+Param0\+Is\+Provider\+Type$>$ \\
+UINT64 const \doxymbox{\hyperlink{classwil_1_1_activity_base}{wil::\+\+Activity\+Base}}$<$ Activity\+Trace\+Logging\+Type, options, keyword, level, privacy\+Tag, Tlg\+Reflector\+Tag $>$::\+\+Privacy\+Tag = privacy\+Tag\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{_tracelogging_8h}{Tracelogging.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,151 @@
+\doxysection{flutter\+\_\+engine.\+h}
+\hypertarget{flutter__engine_8h_source}{}\label{flutter__engine_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/flutter\_engine.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/flutter\_engine.h}}
+\doxymbox{\hyperlink{flutter__engine_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_FLUTTER\_ENGINE\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_FLUTTER\_ENGINE\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{flutter__windows_8h}{flutter\_windows.h}}>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <chrono>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <optional>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{binary__messenger_8h}{binary\_messenger.h}}"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{dart__project_8h}{dart\_project.h}}"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{plugin__registrar_8h}{plugin\_registrar.h}}"{}}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{plugin__registry_8h}{plugin\_registry.h}}"{}}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ An\ instance\ of\ a\ Flutter\ engine.}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ In\ the\ future,\ this\ will\ be\ the\ API\ surface\ used\ for\ all\ interactions\ with}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ the\ engine,\ rather\ than\ having\ them\ duplicated\ on\ FlutterViewController.}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ For\ now\ it\ is\ only\ used\ in\ the\ rare\ case\ where\ you\ need\ a\ headless\ Flutter}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ engine.}}
+\DoxyCodeLine{00028\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{FlutterEngine}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registry_aca6e5e593b41bfac11ca268f5d15415d}{PluginRegistry}}\ \{}
+\DoxyCodeLine{00029\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ \ \ \textcolor{comment}{//\ Creates\ a\ new\ engine\ for\ running\ the\ given\ project.}}
+\DoxyCodeLine{00031\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{FlutterEngine}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project}{DartProject}}\&\ project);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{\string~FlutterEngine}}();}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \textcolor{comment}{//\ Prevent\ copying.}}
+\DoxyCodeLine{00036\ \ \ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a041a48478b618b30570801247583ac2f}{FlutterEngine}}(\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{FlutterEngine}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00037\ \ \ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{FlutterEngine}}\&\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_ac8a0b7ab286c382c9732141fba827c13}{operator=}}(\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{FlutterEngine}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \textcolor{comment}{//\ Starts\ running\ the\ engine\ at\ the\ entrypoint\ function\ specified\ in\ the}}
+\DoxyCodeLine{00040\ \ \ \textcolor{comment}{//\ DartProject\ used\ to\ configure\ the\ engine,\ or\ main()\ by\ default.}}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a4bab5f6796bdd0bd5c5d692adbd61d18}{Run}}();}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \textcolor{comment}{//\ Starts\ running\ the\ engine,\ with\ an\ optional\ entry\ point.}}
+\DoxyCodeLine{00044\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00045\ \ \ \textcolor{comment}{//\ If\ provided,\ entry\_point\ must\ be\ the\ name\ of\ a\ top-\/level\ function\ from\ the}}
+\DoxyCodeLine{00046\ \ \ \textcolor{comment}{//\ same\ Dart\ library\ that\ contains\ the\ app's\ main()\ function,\ and\ must\ be}}
+\DoxyCodeLine{00047\ \ \ \textcolor{comment}{//\ decorated\ with\ \`{}@pragma(vm:entry-\/point)`\ to\ ensure\ the\ method\ is\ not}}
+\DoxyCodeLine{00048\ \ \ \textcolor{comment}{//\ tree-\/shaken\ by\ the\ Dart\ compiler.\ If\ not\ provided,\ defaults\ to\ main().}}
+\DoxyCodeLine{00049\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a4bab5f6796bdd0bd5c5d692adbd61d18}{Run}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ entry\_point);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \textcolor{comment}{//\ Terminates\ the\ running\ engine.}}
+\DoxyCodeLine{00052\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_adae4fc975ccd429fff95e78f91cb5788}{ShutDown}}();}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \textcolor{comment}{//\ Processes\ any\ pending\ events\ in\ the\ Flutter\ engine,\ and\ returns\ the}}
+\DoxyCodeLine{00055\ \ \ \textcolor{comment}{//\ nanosecond\ delay\ until\ the\ next\ scheduled\ event\ (or\ \ max,\ if\ none).}}
+\DoxyCodeLine{00056\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00057\ \ \ \textcolor{comment}{//\ This\ should\ be\ called\ on\ every\ run\ of\ the\ application-\/level\ runloop,\ and}}
+\DoxyCodeLine{00058\ \ \ \textcolor{comment}{//\ a\ wait\ for\ native\ events\ in\ the\ runloop\ should\ never\ be\ longer\ than\ the}}
+\DoxyCodeLine{00059\ \ \ \textcolor{comment}{//\ last\ return\ value\ from\ this\ function.}}
+\DoxyCodeLine{00060\ \ \ std::chrono::nanoseconds\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a10c543c2520648dc937dc585c0b55a3d}{ProcessMessages}}();}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \textcolor{comment}{//\ Tells\ the\ engine\ that\ the\ system\ font\ list\ has\ changed.\ Should\ be\ called}}
+\DoxyCodeLine{00063\ \ \ \textcolor{comment}{//\ by\ clients\ when\ OS-\/level\ font\ changes\ happen\ (e.g.,\ WM\_FONTCHANGE\ in\ a}}
+\DoxyCodeLine{00064\ \ \ \textcolor{comment}{//\ Win32\ application).}}
+\DoxyCodeLine{00065\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a83823ade266a2c767ba59886fad0da46}{ReloadSystemFonts}}();}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \textcolor{comment}{//\ Tells\ the\ engine\ that\ the\ platform\ brightness\ value\ has\ changed.\ Should\ be}}
+\DoxyCodeLine{00068\ \ \ \textcolor{comment}{//\ called\ by\ clients\ when\ OS-\/level\ theme\ changes\ happen\ (e.g.,}}
+\DoxyCodeLine{00069\ \ \ \textcolor{comment}{//\ WM\_DWMCOLORIZATIONCOLORCHANGED\ in\ a\ Win32\ application).}}
+\DoxyCodeLine{00070\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_aa0e9f03107e8379a3a572e2b5a75466f}{ReloadPlatformBrightness}}();}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \textcolor{comment}{//\ flutter::PluginRegistry:}}
+\DoxyCodeLine{00073\ \ \ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{FlutterDesktopPluginRegistrarRef}}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a1db4544111ae446d105025c09c99f764}{GetRegistrarForPlugin}}(}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ plugin\_name)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \textcolor{comment}{//\ Returns\ the\ messenger\ to\ use\ for\ creating\ channels\ to\ communicate\ with\ the}}
+\DoxyCodeLine{00077\ \ \ \textcolor{comment}{//\ Flutter\ engine.}}
+\DoxyCodeLine{00078\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00079\ \ \ \textcolor{comment}{//\ This\ pointer\ will\ remain\ valid\ for\ the\ lifetime\ of\ this\ instance.}}
+\DoxyCodeLine{00080\ \ \ \doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{BinaryMessenger}}*\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a69b49479da1cdcb174ea27bbb08df8cc}{messenger}}()\ \{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_afaa4ce79cb3fcf3b438a51b6c612aef0}{messenger\_}}.get();\ \}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \textcolor{comment}{//\ Schedule\ a\ callback\ to\ be\ called\ after\ the\ next\ frame\ is\ drawn.}}
+\DoxyCodeLine{00083\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00084\ \ \ \textcolor{comment}{//\ This\ must\ be\ called\ from\ the\ platform\ thread.\ The\ callback\ is\ executed\ only}}
+\DoxyCodeLine{00085\ \ \ \textcolor{comment}{//\ once\ on\ the\ platform\ thread.}}
+\DoxyCodeLine{00086\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acc7ae579961544b75dc36bacec1d0e29}{SetNextFrameCallback}}(std::function<\textcolor{keywordtype}{void}()>\ callback);}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \textcolor{comment}{//\ Returns\ true\ if\ the\ current\ thread\ is\ the\ platform\ thread.}}
+\DoxyCodeLine{00089\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a3ac673fa173e1e43122d78db8dfa543f}{IsPlatformThread}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \textcolor{comment}{//\ Schedule\ a\ callback\ to\ be\ called\ on\ the\ platform\ thread.}}
+\DoxyCodeLine{00092\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00093\ \ \ \textcolor{comment}{//\ This\ can\ be\ called\ on\ any\ thread.\ The\ callback\ is\ executed\ only}}
+\DoxyCodeLine{00094\ \ \ \textcolor{comment}{//\ once\ on\ the\ platform\ thread.}}
+\DoxyCodeLine{00095\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a238f18e30cfb933f305d5e1d830901da}{PostPlatformThreadTask}}(std::function<\textcolor{keywordtype}{void}()>\ callback);}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \textcolor{comment}{//\ Called\ to\ pass\ an\ external\ window\ message\ to\ the\ engine\ for\ lifecycle}}
+\DoxyCodeLine{00098\ \ \ \textcolor{comment}{//\ state\ updates.\ Non-\/Flutter\ windows\ must\ call\ this\ method\ in\ their\ WndProc}}
+\DoxyCodeLine{00099\ \ \ \textcolor{comment}{//\ in\ order\ to\ be\ included\ in\ the\ logic\ for\ application\ lifecycle\ state}}
+\DoxyCodeLine{00100\ \ \ \textcolor{comment}{//\ updates.\ Returns\ a\ result\ if\ the\ message\ should\ be\ consumed.}}
+\DoxyCodeLine{00101\ \ \ std::optional<LRESULT>\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a0308ff81d9908d7e258eba50bec78e10}{ProcessExternalWindowMessage}}(HWND\ hwnd,}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ UINT\ message,}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WPARAM\ wparam,}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LPARAM\ lparam);}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \textcolor{comment}{//\ Retrieves\ the\ DXGI\ adapter\ used\ for\ rendering.\ Returns\ true\ if\ the\ adapter}}
+\DoxyCodeLine{00107\ \ \ \textcolor{comment}{//\ was\ successfully\ retrieved,\ or\ false\ if\ an\ error\ occured.}}
+\DoxyCodeLine{00108\ \ \ \textcolor{comment}{//\ The\ caller\ must\ provide\ a\ valid\ pointer\ to\ an\ IDXGIAdapter*\ and\ is}}
+\DoxyCodeLine{00109\ \ \ \textcolor{comment}{//\ responsible\ for\ releasing\ the\ adapter.}}
+\DoxyCodeLine{00110\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_ab58b8384c5f469124b5d8655cc0c32ea}{GetGraphicsAdapter}}(IDXGIAdapter**\ adapter\_out)\ \{}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{flutter__windows_8h_ac328cfd6c3f02a153df8ddf6fcb8950a}{FlutterDesktopEngineGetGraphicsAdapter}}(\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a976f6c16935afd32812e073e9e73b7ef}{engine\_}},\ adapter\_out);}
+\DoxyCodeLine{00112\ \ \ \}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00115\ \ \ \textcolor{comment}{//\ For\ access\ to\ the\ engine\ handle.}}
+\DoxyCodeLine{00116\ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a3203bbad71b58c2f78b32e948aa76073}{FlutterViewController}};}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \ \ \textcolor{comment}{//\ Gives\ up\ ownership\ of\ |engine\_|,\ but\ keeps\ a\ weak\ reference\ to\ it.}}
+\DoxyCodeLine{00119\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00120\ \ \ \textcolor{comment}{//\ This\ is\ intended\ to\ be\ used\ by\ FlutterViewController,\ since\ the\ underlying}}
+\DoxyCodeLine{00121\ \ \ \textcolor{comment}{//\ C\ API\ for\ view\ controllers\ takes\ over\ engine\ ownership.}}
+\DoxyCodeLine{00122\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{FlutterDesktopEngineRef}}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a73d9e77eaf0b4eec80cc6d94746acfc4}{RelinquishEngine}}();}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \textcolor{comment}{//\ Handle\ for\ interacting\ with\ the\ C\ API's\ engine\ reference.}}
+\DoxyCodeLine{00125\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{FlutterDesktopEngineRef}}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a976f6c16935afd32812e073e9e73b7ef}{engine\_}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \textcolor{comment}{//\ Messenger\ for\ communicating\ with\ the\ engine.}}
+\DoxyCodeLine{00128\ \ \ std::unique\_ptr<BinaryMessenger>\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_afaa4ce79cb3fcf3b438a51b6c612aef0}{messenger\_}};}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \textcolor{comment}{//\ Whether\ or\ not\ this\ wrapper\ owns\ |engine\_|.}}
+\DoxyCodeLine{00131\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a7a541be562e11b347a07658d2cd9e7a3}{owns\_engine\_}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \textcolor{comment}{//\ Whether\ |Run|\ has\ been\ called\ successfully.}}
+\DoxyCodeLine{00134\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00135\ \ \ \textcolor{comment}{//\ This\ is\ used\ to\ improve\ error\ messages.\ This\ can\ be\ false\ while\ the\ engine}}
+\DoxyCodeLine{00136\ \ \ \textcolor{comment}{//\ is\ running\ if\ the\ engine\ was\ started\ by\ creating\ a\ view.}}
+\DoxyCodeLine{00137\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_addc10be98abcb7b9bab46ea4c2758abe}{run\_succeeded\_}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \textcolor{comment}{//\ The\ callback\ to\ execute\ once\ the\ next\ frame\ is\ drawn.}}
+\DoxyCodeLine{00140\ \ \ std::function<\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}()>\ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_ae306b62e467f16b02cff548ba91a9f98}{next\_frame\_callback\_}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00141\ \};}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_FLUTTER\_ENGINE\_H\_}}
+
+\end{DoxyCode}

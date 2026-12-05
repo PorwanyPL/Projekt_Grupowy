@@ -7,8 +7,7 @@ Pliki mediów (zdjęcia, wideo) przesyłane do posta. Pliki są prywatne dla fir
 
 
 
-Diagram dziedziczenia dla Social\+Content.\+Api.\+Controllers.\+Media\+Controller
-\nopagebreak
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Controllers.\+Media\+Controller\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -17,8 +16,7 @@ Diagram dziedziczenia dla Social\+Content.\+Api.\+Controllers.\+Media\+Controlle
 \end{figure}
 
 
-Diagram współpracy dla Social\+Content.\+Api.\+Controllers.\+Media\+Controller:
-\nopagebreak
+Diagram współpracy dla Social\+Content.\+Api.\+Controllers.\+Media\+Controller:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -50,7 +48,7 @@ async Task$<$ IAction\+Result $>$ Social\+Content.\+Api.\+Controllers.\+Media\+C
 
 Pobierz plik medium. 
 
-Dostępne dla użytkowników firmy, do której należy plik (do podglądu w formularzu i na liście postów).
+Dostępne dla użytkowników firmy, do której należy plik, oraz dla klienta -\/ tylko dla plików z postów jego kont (podgląd i odtwarzanie). Obsługuje żądania zakresowe (przewijanie nagrań). Dla odtwarzaczy token można przekazać w query: ?access\+\_\+token=.
 
 
 \begin{DoxyParams}{Parametry}

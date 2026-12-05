@@ -1,0 +1,210 @@
+\doxysection{dart\+\_\+project.\+h}
+\hypertarget{dart__project_8h_source}{}\label{dart__project_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/dart\_project.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/dart\_project.h}}
+\doxymbox{\hyperlink{dart__project_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_DART\_PROJECT\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_DART\_PROJECT\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ Configures\ how\ the\ Flutter\ engine\ selects\ a\ GPU.}}
+\DoxyCodeLine{00014\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{namespaceflutter_a8637c3741bf5574832c3616388d99a86}{GpuPreference}}\ \{}
+\DoxyCodeLine{00015\ \ \ \textcolor{comment}{//\ No\ preference.}}
+\DoxyCodeLine{00016\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a86fc304072fcf968fedb8a7bba3e7cef}{NoPreference}},}
+\DoxyCodeLine{00017\ \ \ \textcolor{comment}{//\ Prefer\ energy\ efficiency\ over\ performance,\ such\ as\ an\ integrated\ GPU.}}
+\DoxyCodeLine{00018\ \ \ \textcolor{comment}{//\ This\ falls\ back\ to\ a\ high\ performance\ GPU\ if\ no\ low\ power\ GPU\ is}}
+\DoxyCodeLine{00019\ \ \ \textcolor{comment}{//\ available.}}
+\DoxyCodeLine{00020\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a0fb9ebfee627933f61180e0e186d1d75}{LowPowerPreference}},}
+\DoxyCodeLine{00021\ \ \ \textcolor{comment}{//\ Prefer\ performance\ over\ energy\ efficiency,\ such\ as\ a\ discrete\ GPU\ or}}
+\DoxyCodeLine{00022\ \ \ \textcolor{comment}{//\ dedicated\ GPU.}}
+\DoxyCodeLine{00023\ \ \ \textcolor{comment}{//\ This\ falls\ back\ to\ a\ low\ power\ GPU\ if\ no\ high\ performance\ GPU\ is\ available.}}
+\DoxyCodeLine{00024\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a187f9704114feaa552f2969904e45bbf}{HighPerformancePreference}},}
+\DoxyCodeLine{00025\ \};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ Configures\ the\ thread\ policy\ for\ running\ the\ UI\ isolate.}}
+\DoxyCodeLine{00028\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{namespaceflutter_aa01e816ee743cb3b2e84a5aa6efeb524}{UIThreadPolicy}}\ \{}
+\DoxyCodeLine{00029\ \ \ \textcolor{comment}{//\ Default\ value.\ Currently\ will\ run\ the\ UI\ isolate\ on\ separate\ thread,}}
+\DoxyCodeLine{00030\ \ \ \textcolor{comment}{//\ later\ will\ be\ changed\ to\ running\ the\ UI\ isolate\ on\ platform\ thread.}}
+\DoxyCodeLine{00031\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051}{Default}},}
+\DoxyCodeLine{00032\ \ \ \textcolor{comment}{//\ Run\ the\ UI\ isolate\ on\ platform\ thread.}}
+\DoxyCodeLine{00033\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea02144584a73ac14808b9ea58a766c087}{RunOnPlatformThread}},}
+\DoxyCodeLine{00034\ \ \ \textcolor{comment}{//\ Run\ the\ UI\ isolate\ on\ a\ separate\ thread.}}
+\DoxyCodeLine{00035\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea5b0fe69c6b229334fa8292d16c4a1f85}{RunOnSeparateThread}},}
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ Configures\ the\ accessibility\ implementation\ used\ by\ Flutter.}}
+\DoxyCodeLine{00039\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{namespaceflutter_af8692935f34b2ae67964ac54b5caacc4}{AccessibilityMode}}\ \{}
+\DoxyCodeLine{00040\ \ \ \textcolor{comment}{//\ Default\ value.\ Flutter\ will\ automatically\ select\ the\ best\ available}}
+\DoxyCodeLine{00041\ \ \ \textcolor{comment}{//\ implementation.}}
+\DoxyCodeLine{00042\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051}{Default}},}
+\DoxyCodeLine{00043\ \ \ \textcolor{comment}{//\ Use\ the\ IAccessible\ implementation.}}
+\DoxyCodeLine{00044\ \ \ \doxymbox{\hyperlink{namespaceflutter_af8692935f34b2ae67964ac54b5caacc4a7301e50fad200fda5e6948e7986eb248}{IAccessible}},}
+\DoxyCodeLine{00045\ \ \ \textcolor{comment}{//\ Use\ the\ experimental\ IAccessibleEx\ implementation.}}
+\DoxyCodeLine{00046\ \ \ \doxymbox{\hyperlink{namespaceflutter_af8692935f34b2ae67964ac54b5caacc4a1cc532a447dce83ecd36104ec1d1a68e}{IAccessibleEx}},}
+\DoxyCodeLine{00047\ \};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ Configures\ the\ Impeller\ enablement\ switch.}}
+\DoxyCodeLine{00050\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{namespaceflutter_a2919b74ed2f2f4d951917a560e3a8c0d}{ImpellerSwitch}}\ \{}
+\DoxyCodeLine{00051\ \ \ \textcolor{comment}{//\ Use\ the\ default\ Impeller\ enablement\ behavior.}}
+\DoxyCodeLine{00052\ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051}{Default}},}
+\DoxyCodeLine{00053\ \ \ \textcolor{comment}{//\ Enable\ Impeller.}}
+\DoxyCodeLine{00054\ \ \ \doxymbox{\hyperlink{namespaceflutter_a2919b74ed2f2f4d951917a560e3a8c0da00d23a76e43b46dae9ec7aa9dcbebb32}{Enabled}},}
+\DoxyCodeLine{00055\ \ \ \textcolor{comment}{//\ Disable\ Impeller.}}
+\DoxyCodeLine{00056\ \ \ \doxymbox{\hyperlink{namespaceflutter_a2919b74ed2f2f4d951917a560e3a8c0dab9f5c797ebbf55adccdd8539a65a0241}{Disabled}},}
+\DoxyCodeLine{00057\ \};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{comment}{//\ A\ set\ of\ Flutter\ and\ Dart\ assets\ used\ to\ initialize\ a\ Flutter\ engine.}}
+\DoxyCodeLine{00060\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_dart_project_a4f98323cf18a1decd37cebb6c0eb454c}{DartProject}}\ \{}
+\DoxyCodeLine{00061\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00062\ \ \ \textcolor{comment}{//\ Creates\ a\ DartProject\ from\ a\ series\ of\ absolute\ paths.}}
+\DoxyCodeLine{00063\ \ \ \textcolor{comment}{//\ The\ three\ paths\ are:}}
+\DoxyCodeLine{00064\ \ \ \textcolor{comment}{//\ -\/\ assets\_path:\ Path\ to\ the\ assets\ directory\ as\ built\ by\ the\ Flutter\ tool.}}
+\DoxyCodeLine{00065\ \ \ \textcolor{comment}{//\ -\/\ icu\_data\_path:\ Path\ to\ the\ icudtl.dat\ file.}}
+\DoxyCodeLine{00066\ \ \ \textcolor{comment}{//\ -\/\ aot\_library\_path:\ Path\ to\ the\ AOT\ snapshot\ file.}}
+\DoxyCodeLine{00067\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00068\ \ \ \textcolor{comment}{//\ The\ paths\ may\ either\ be\ absolute\ or\ relative\ to\ the\ directory\ containing}}
+\DoxyCodeLine{00069\ \ \ \textcolor{comment}{//\ the\ running\ executable.}}
+\DoxyCodeLine{00070\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a4f98323cf18a1decd37cebb6c0eb454c}{DartProject}}(\textcolor{keyword}{const}\ std::wstring\&\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_aad1aeb4d73caa2cdef20fb5f57b92549}{assets\_path}},}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::wstring\&\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_afda0f48f3bb74b2eefb42035338fc1d1}{icu\_data\_path}},}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::wstring\&\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_ac3355df759eeb8d6c6aee970b3b8131e}{aot\_library\_path}})\ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a90ee4789edb816e269f4503960bcfb10}{assets\_path\_}}\ =\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_aad1aeb4d73caa2cdef20fb5f57b92549}{assets\_path}};}
+\DoxyCodeLine{00074\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a4e79dd9aff2ac31a38bf71c37330297a}{icu\_data\_path\_}}\ =\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_afda0f48f3bb74b2eefb42035338fc1d1}{icu\_data\_path}};}
+\DoxyCodeLine{00075\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a4bcdb3865bb20d8c8d92daaba3225f49}{aot\_library\_path\_}}\ =\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_ac3355df759eeb8d6c6aee970b3b8131e}{aot\_library\_path}};}
+\DoxyCodeLine{00076\ \ \ \}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \textcolor{comment}{//\ Creates\ a\ DartProject\ from\ a\ directory\ path.\ The\ directory\ should\ contain}}
+\DoxyCodeLine{00079\ \ \ \textcolor{comment}{//\ the\ following\ top-\/level\ items:}}
+\DoxyCodeLine{00080\ \ \ \textcolor{comment}{//\ -\/\ icudtl.dat\ (provided\ as\ a\ resource\ by\ the\ Flutter\ tool)}}
+\DoxyCodeLine{00081\ \ \ \textcolor{comment}{//\ -\/\ flutter\_assets\ (as\ built\ by\ the\ Flutter\ tool)}}
+\DoxyCodeLine{00082\ \ \ \textcolor{comment}{//\ -\/\ app.so,\ for\ an\ AOT\ build\ (as\ built\ by\ the\ Flutter\ tool)}}
+\DoxyCodeLine{00083\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00084\ \ \ \textcolor{comment}{//\ The\ path\ can\ either\ be\ absolute,\ or\ relative\ to\ the\ directory\ containing}}
+\DoxyCodeLine{00085\ \ \ \textcolor{comment}{//\ the\ running\ executable.}}
+\DoxyCodeLine{00086\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a83f20ebd4f95e2e8ba1230b7f58a7055}{DartProject}}(\textcolor{keyword}{const}\ std::wstring\&\ path)\ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a90ee4789edb816e269f4503960bcfb10}{assets\_path\_}}\ =\ path\ +\ L\textcolor{stringliteral}{"{}\(\backslash\)\(\backslash\)flutter\_assets"{}};}
+\DoxyCodeLine{00088\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a4e79dd9aff2ac31a38bf71c37330297a}{icu\_data\_path\_}}\ =\ path\ +\ L\textcolor{stringliteral}{"{}\(\backslash\)\(\backslash\)icudtl.dat"{}};}
+\DoxyCodeLine{00089\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a4bcdb3865bb20d8c8d92daaba3225f49}{aot\_library\_path\_}}\ =\ path\ +\ L\textcolor{stringliteral}{"{}\(\backslash\)\(\backslash\)app.so"{}};}
+\DoxyCodeLine{00090\ \ \ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_aca08a1f8f9bfb7eb11c5e49b5e06dca7}{\string~DartProject}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \textcolor{comment}{//\ Sets\ the\ Dart\ entrypoint\ to\ the\ specified\ value.}}
+\DoxyCodeLine{00095\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00096\ \ \ \textcolor{comment}{//\ If\ not\ set,\ the\ default\ entrypoint\ (main)\ is\ used.\ Custom\ Dart\ entrypoints}}
+\DoxyCodeLine{00097\ \ \ \textcolor{comment}{//\ must\ be\ decorated\ with\ \`{}@pragma('vm:entry-\/point')`.}}
+\DoxyCodeLine{00098\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a00b78dd36e6938d63ab6bbce0ef28312}{set\_dart\_entrypoint}}(\textcolor{keyword}{const}\ std::string\&\ entrypoint)\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordflow}{if}\ (entrypoint.empty())\ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00101\ \ \ \ \ \}}
+\DoxyCodeLine{00102\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a36d5d0adc79129667dfca83c28035a5d}{dart\_entrypoint\_}}\ =\ entrypoint;}
+\DoxyCodeLine{00103\ \ \ \}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \textcolor{comment}{//\ Returns\ the\ Dart\ entrypoint.}}
+\DoxyCodeLine{00106\ \ \ \textcolor{keyword}{const}\ std::string\&\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a70654c948d625a0e8fc056d544032efa}{dart\_entrypoint}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a36d5d0adc79129667dfca83c28035a5d}{dart\_entrypoint\_}};\ \}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \textcolor{comment}{//\ Sets\ the\ command\ line\ arguments\ that\ should\ be\ passed\ to\ the\ Dart}}
+\DoxyCodeLine{00109\ \ \ \textcolor{comment}{//\ entrypoint.}}
+\DoxyCodeLine{00110\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a9c6df85160fa0a8f9985245b681b5ec3}{set\_dart\_entrypoint\_arguments}}(std::vector<std::string>\ arguments)\ \{}
+\DoxyCodeLine{00111\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a501791a79622eede22d3835a492f7cb2}{dart\_entrypoint\_arguments\_}}\ =\ std::move(arguments);}
+\DoxyCodeLine{00112\ \ \ \}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \textcolor{comment}{//\ Returns\ any\ command\ line\ arguments\ that\ should\ be\ passed\ to\ the\ Dart}}
+\DoxyCodeLine{00115\ \ \ \textcolor{comment}{//\ entrypoint.}}
+\DoxyCodeLine{00116\ \ \ \textcolor{keyword}{const}\ std::vector<std::string>\&\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a5f8d339ed2962ca07ea1f4d7815dfd7a}{dart\_entrypoint\_arguments}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a501791a79622eede22d3835a492f7cb2}{dart\_entrypoint\_arguments\_}};}
+\DoxyCodeLine{00118\ \ \ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \textcolor{comment}{//\ Sets\ the\ GPU\ usage\ preference\ for\ flutter\ engine.}}
+\DoxyCodeLine{00121\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a46a33d1f578da5d2e141fd00f21c4cee}{set\_gpu\_preference}}(\doxymbox{\hyperlink{namespaceflutter_a8637c3741bf5574832c3616388d99a86}{GpuPreference}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_aec9123d52323eb3d3735814dc0fdd4ab}{gpu\_preference}})\ \{}
+\DoxyCodeLine{00122\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a5971afbf868155ecf0f381a3adad9a36}{gpu\_preference\_}}\ =\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_aec9123d52323eb3d3735814dc0fdd4ab}{gpu\_preference}};}
+\DoxyCodeLine{00123\ \ \ \}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \ \ \textcolor{comment}{//\ Returns\ the\ project's\ GPU\ preference.}}
+\DoxyCodeLine{00126\ \ \ \textcolor{comment}{//\ Defaults\ to\ NoPreference.}}
+\DoxyCodeLine{00127\ \ \ \doxymbox{\hyperlink{namespaceflutter_a8637c3741bf5574832c3616388d99a86}{GpuPreference}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_aec9123d52323eb3d3735814dc0fdd4ab}{gpu\_preference}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a5971afbf868155ecf0f381a3adad9a36}{gpu\_preference\_}};\ \}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \textcolor{comment}{//\ Sets\ the\ thread\ policy\ for\ UI\ isolate.}}
+\DoxyCodeLine{00130\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a4072a0af983fe5875b946121781ec9d1}{set\_ui\_thread\_policy}}(\doxymbox{\hyperlink{namespaceflutter_aa01e816ee743cb3b2e84a5aa6efeb524}{UIThreadPolicy}}\ policy)\ \{}
+\DoxyCodeLine{00131\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a9554f57e79a8f79177d7cf036df7cf60}{ui\_thread\_policy\_}}\ =\ policy;}
+\DoxyCodeLine{00132\ \ \ \}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \textcolor{comment}{//\ Returns\ the\ policy\ for\ UI\ isolate.}}
+\DoxyCodeLine{00135\ \ \ \textcolor{comment}{//\ Defaults\ to\ UIThreadPolicy::Default.}}
+\DoxyCodeLine{00136\ \ \ \doxymbox{\hyperlink{namespaceflutter_aa01e816ee743cb3b2e84a5aa6efeb524}{UIThreadPolicy}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_aa7caeafd2eb7cb5c95086c425ca569a5}{ui\_thread\_policy}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a9554f57e79a8f79177d7cf036df7cf60}{ui\_thread\_policy\_}};\ \}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \textcolor{comment}{//\ Sets\ the\ accessibility\ implementation\ used\ by\ Flutter.}}
+\DoxyCodeLine{00139\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_aec18cb3878fb74103f152710e33ea391}{set\_accessibility\_mode}}(\doxymbox{\hyperlink{namespaceflutter_af8692935f34b2ae67964ac54b5caacc4}{AccessibilityMode}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a8d42a30d374fae8e248d904befa14960}{accessibility\_mode}})\ \{}
+\DoxyCodeLine{00140\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a7a669e71ea287bb87e869abddc23a4b6}{accessibility\_mode\_}}\ =\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a8d42a30d374fae8e248d904befa14960}{accessibility\_mode}};}
+\DoxyCodeLine{00141\ \ \ \}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \ \ \textcolor{comment}{//\ Returns\ the\ accessibility\ implementation\ used\ by\ Flutter.}}
+\DoxyCodeLine{00144\ \ \ \textcolor{comment}{//\ Defaults\ to\ AccessibilityMode::Defaults.}}
+\DoxyCodeLine{00145\ \ \ \doxymbox{\hyperlink{namespaceflutter_af8692935f34b2ae67964ac54b5caacc4}{AccessibilityMode}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a8d42a30d374fae8e248d904befa14960}{accessibility\_mode}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a7a669e71ea287bb87e869abddc23a4b6}{accessibility\_mode\_}};\ \}}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \textcolor{comment}{//\ Sets\ the\ Impeller\ enablement\ switch.}}
+\DoxyCodeLine{00148\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_aba6c12e6bb56a88e5741c24d7699fdb7}{set\_impeller\_switch}}(\doxymbox{\hyperlink{namespaceflutter_a2919b74ed2f2f4d951917a560e3a8c0d}{ImpellerSwitch}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_af451cde89d161caa5907abc4987b3e4c}{impeller\_switch}})\ \{}
+\DoxyCodeLine{00149\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a50d1b3259c9a7bd83a815cd65ce3c442}{impeller\_switch\_}}\ =\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_af451cde89d161caa5907abc4987b3e4c}{impeller\_switch}};}
+\DoxyCodeLine{00150\ \ \ \}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \ \ \textcolor{comment}{//\ Returns\ the\ Impeller\ enablement\ switch.}}
+\DoxyCodeLine{00153\ \ \ \textcolor{comment}{//\ Defaults\ to\ ImpellerSwitch::Default.}}
+\DoxyCodeLine{00154\ \ \ \doxymbox{\hyperlink{namespaceflutter_a2919b74ed2f2f4d951917a560e3a8c0d}{ImpellerSwitch}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_af451cde89d161caa5907abc4987b3e4c}{impeller\_switch}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a50d1b3259c9a7bd83a815cd65ce3c442}{impeller\_switch\_}};\ \}}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \ \ \textcolor{comment}{//\ Sets\ whether\ the\ Flutter\ GPU\ API\ (package:flutter\_gpu)\ is\ enabled.}}
+\DoxyCodeLine{00157\ \ \ \textcolor{comment}{//\ Flutter\ GPU\ requires\ the\ Impeller\ renderer.}}
+\DoxyCodeLine{00158\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a2fc426d55ba8594cf0f7fe36431f0a86}{set\_enable\_flutter\_gpu}}(\textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a3d32e7b19df583241b08f0cf22c3acfe}{enable\_flutter\_gpu}})\ \{}
+\DoxyCodeLine{00159\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_dart_project_afcff9d6ad5986115ab795282372c238c}{enable\_flutter\_gpu\_}}\ =\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a3d32e7b19df583241b08f0cf22c3acfe}{enable\_flutter\_gpu}};}
+\DoxyCodeLine{00160\ \ \ \}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \ \ \textcolor{comment}{//\ Returns\ whether\ the\ Flutter\ GPU\ API\ is\ enabled.}}
+\DoxyCodeLine{00163\ \ \ \textcolor{comment}{//\ Defaults\ to\ false.}}
+\DoxyCodeLine{00164\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a3d32e7b19df583241b08f0cf22c3acfe}{enable\_flutter\_gpu}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_afcff9d6ad5986115ab795282372c238c}{enable\_flutter\_gpu\_}};\ \}}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00167\ \ \ \textcolor{comment}{//\ Accessors\ for\ internals\ are\ private,\ so\ that\ they\ can\ be\ changed\ if\ more}}
+\DoxyCodeLine{00168\ \ \ \textcolor{comment}{//\ flexible\ options\ for\ project\ structures\ are\ needed\ later\ without\ it}}
+\DoxyCodeLine{00169\ \ \ \textcolor{comment}{//\ being\ a\ breaking\ change.\ Provide\ access\ to\ internal\ classes\ that\ need}}
+\DoxyCodeLine{00170\ \ \ \textcolor{comment}{//\ them.}}
+\DoxyCodeLine{00171\ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_dart_project_a1cda424deb190620c156278715bfbabc}{FlutterEngine}};}
+\DoxyCodeLine{00172\ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_dart_project_a3203bbad71b58c2f78b32e948aa76073}{FlutterViewController}};}
+\DoxyCodeLine{00173\ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_dart_project_af4e7666345fdc9d3b65fc9e41bc6d0eb}{DartProjectTest}};}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \ \ \textcolor{keyword}{const}\ std::wstring\&\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_aad1aeb4d73caa2cdef20fb5f57b92549}{assets\_path}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a90ee4789edb816e269f4503960bcfb10}{assets\_path\_}};\ \}}
+\DoxyCodeLine{00176\ \ \ \textcolor{keyword}{const}\ std::wstring\&\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_afda0f48f3bb74b2eefb42035338fc1d1}{icu\_data\_path}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a4e79dd9aff2ac31a38bf71c37330297a}{icu\_data\_path\_}};\ \}}
+\DoxyCodeLine{00177\ \ \ \textcolor{keyword}{const}\ std::wstring\&\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_ac3355df759eeb8d6c6aee970b3b8131e}{aot\_library\_path}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a4bcdb3865bb20d8c8d92daaba3225f49}{aot\_library\_path\_}};\ \}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \ \ \textcolor{comment}{//\ The\ path\ to\ the\ assets\ directory.}}
+\DoxyCodeLine{00180\ \ \ std::wstring\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a90ee4789edb816e269f4503960bcfb10}{assets\_path\_}};}
+\DoxyCodeLine{00181\ \ \ \textcolor{comment}{//\ The\ path\ to\ the\ ICU\ data.}}
+\DoxyCodeLine{00182\ \ \ std::wstring\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a4e79dd9aff2ac31a38bf71c37330297a}{icu\_data\_path\_}};}
+\DoxyCodeLine{00183\ \ \ \textcolor{comment}{//\ The\ path\ to\ the\ AOT\ library.\ This\ will\ always\ return\ a\ path,\ but\ non-\/AOT}}
+\DoxyCodeLine{00184\ \ \ \textcolor{comment}{//\ builds\ will\ not\ be\ expected\ to\ actually\ have\ a\ library\ at\ that\ path.}}
+\DoxyCodeLine{00185\ \ \ std::wstring\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a4bcdb3865bb20d8c8d92daaba3225f49}{aot\_library\_path\_}};}
+\DoxyCodeLine{00186\ \ \ \textcolor{comment}{//\ The\ Dart\ entrypoint\ to\ launch.}}
+\DoxyCodeLine{00187\ \ \ std::string\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a36d5d0adc79129667dfca83c28035a5d}{dart\_entrypoint\_}};}
+\DoxyCodeLine{00188\ \ \ \textcolor{comment}{//\ The\ list\ of\ arguments\ to\ pass\ through\ to\ the\ Dart\ entrypoint.}}
+\DoxyCodeLine{00189\ \ \ std::vector<std::string>\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a501791a79622eede22d3835a492f7cb2}{dart\_entrypoint\_arguments\_}};}
+\DoxyCodeLine{00190\ \ \ \textcolor{comment}{//\ The\ preference\ for\ GPU\ to\ be\ used\ by\ flutter\ engine.}}
+\DoxyCodeLine{00191\ \ \ \doxymbox{\hyperlink{namespaceflutter_a8637c3741bf5574832c3616388d99a86}{GpuPreference}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a5971afbf868155ecf0f381a3adad9a36}{gpu\_preference\_}}\ =\ \doxymbox{\hyperlink{namespaceflutter_a8637c3741bf5574832c3616388d99a86a9c66f2227b4dc7054e34ea7bb3d1e010}{GpuPreference::NoPreference}};}
+\DoxyCodeLine{00192\ \ \ \textcolor{comment}{//\ Thread\ policy\ for\ UI\ isolate.}}
+\DoxyCodeLine{00193\ \ \ \doxymbox{\hyperlink{namespaceflutter_aa01e816ee743cb3b2e84a5aa6efeb524}{UIThreadPolicy}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a9554f57e79a8f79177d7cf036df7cf60}{ui\_thread\_policy\_}}\ =\ \doxymbox{\hyperlink{namespaceflutter_aa01e816ee743cb3b2e84a5aa6efeb524a7a1920d61156abc05a60135aefe8bc67}{UIThreadPolicy::Default}};}
+\DoxyCodeLine{00194\ \ \ \textcolor{comment}{//\ The\ accessibility\ implementation\ used\ by\ Flutter.}}
+\DoxyCodeLine{00195\ \ \ \doxymbox{\hyperlink{namespaceflutter_af8692935f34b2ae67964ac54b5caacc4}{AccessibilityMode}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a7a669e71ea287bb87e869abddc23a4b6}{accessibility\_mode\_}}\ =\ \doxymbox{\hyperlink{namespaceflutter_af8692935f34b2ae67964ac54b5caacc4a7a1920d61156abc05a60135aefe8bc67}{AccessibilityMode::Default}};}
+\DoxyCodeLine{00196\ \ \ \textcolor{comment}{//\ The\ Impeller\ enablement\ switch.}}
+\DoxyCodeLine{00197\ \ \ \doxymbox{\hyperlink{namespaceflutter_a2919b74ed2f2f4d951917a560e3a8c0d}{ImpellerSwitch}}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_a50d1b3259c9a7bd83a815cd65ce3c442}{impeller\_switch\_}}\ =\ \doxymbox{\hyperlink{namespaceflutter_a2919b74ed2f2f4d951917a560e3a8c0da7a1920d61156abc05a60135aefe8bc67}{ImpellerSwitch::Default}};}
+\DoxyCodeLine{00198\ \ \ \textcolor{comment}{//\ Whether\ the\ Flutter\ GPU\ API\ is\ enabled.}}
+\DoxyCodeLine{00199\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_dart_project_afcff9d6ad5986115ab795282372c238c}{enable\_flutter\_gpu\_}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00200\ \};}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_DART\_PROJECT\_H\_}}
+
+\end{DoxyCode}

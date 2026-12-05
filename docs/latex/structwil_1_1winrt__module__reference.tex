@@ -1,0 +1,90 @@
+\doxysection{Dokumentacja struktury wil::winrt\+\_\+module\+\_\+reference}
+\hypertarget{structwil_1_1winrt__module__reference}{}\label{structwil_1_1winrt__module__reference}\index{wil::winrt\_module\_reference@{wil::winrt\_module\_reference}}
+
+
+{\ttfamily \+\#include $<$cppwinrt.\+h$>$}
+
+
+
+Diagram współpracy dla wil::winrt\+\_\+module\+\_\+reference:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=214pt]{structwil_1_1winrt__module__reference__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{structwil_1_1winrt__module__reference_ae073c421091f22a0b8ab86301ecc3eee}{winrt\+\_\+module\+\_\+reference}} ()
+\item 
+\doxymbox{\hyperlink{structwil_1_1winrt__module__reference_abd3cbf6af798e017e203cc7fe657e045}{winrt\+\_\+module\+\_\+reference}} (winrt\+\_\+module\+\_\+reference const \&)
+\item 
+\doxymbox{\hyperlink{structwil_1_1winrt__module__reference_a872de32a02a782c5d4c5827815321116}{\texorpdfstring{$\sim$}{\string~}winrt\+\_\+module\+\_\+reference}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Holds a reference to the host C++/\+\+Win\+RT module to prevent it from being unloaded. Normally, this is done by being in an IAsync\+Operation coroutine or by holding a strong reference to a C++/\+\+Win\+RT object hosted in the same module, but if you have neither, you will need to hold a reference explicitly. For the WRL equivalent, see \doxylink{structwil_1_1wrl__module__reference}{wrl\+\_\+module\+\_\+reference}.
+
+This can be used as a base, which permits EBO: \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} struct Non\+Winrt\+Object : \doxylink{structwil_1_1winrt__module__reference}{wil::\+winrt\+\_\+module\+\_\+reference} \{ int value; \};
+
+DLL will not be unloaded as long as Non\+Winrt\+Object is still alive. auto p = std::\+make\+\_\+unique$<$\+Non\+Winrt\+Object$>$(); \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}
+
+Or it can be used as a member (with \+[\+[no\+\_\+unique\+\_\+address]] to avoid occupying any memory): \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} struct Non\+Winrt\+Object \{ int value;
+
+\+[\+[no\+\_\+unique\+\_\+address]] \doxylink{structwil_1_1winrt__module__reference}{wil::\+winrt\+\_\+module\+\_\+reference} module\+\_\+ref; \};
+
+DLL will not be unloaded as long as Non\+Winrt\+Object is still alive. auto p = std::\+make\+\_\+unique$<$\+Non\+Winrt\+Object$>$(); \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}
+
+If using it to prevent the host DLL from unloading while a thread or threadpool work item is still running, create the object before starting the thread, and pass it to the thread. This avoids a race condition where the host DLL could get unloaded before the thread starts. \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} std::\+thread(\+[module\+\_\+ref = \doxylink{structwil_1_1winrt__module__reference}{wil::\+winrt\+\_\+module\+\_\+reference()}]() \{ do\+\_\+background\+\_\+work(); \});
+
+Don\textquotesingle{}t do this (race condition) std::\+thread(\+[]() \{ \doxylink{structwil_1_1winrt__module__reference}{wil::\+winrt\+\_\+module\+\_\+reference} module\+\_\+ref; do\+\_\+background\+\_\+work(); \}); /\+/ WRONG \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}
+
+Also useful in coroutines that neither capture DLL-\/hosted COM objects, nor are themselves DLL-\/hosted COM objects. (If the coroutine returns IAsync\+Action or captures a get\+\_\+strong() of its containing Win\+RT class, then the IAsync\+Action or strong reference will itself keep a strong reference to the host module.) \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} winrt::\+fire\+\_\+and\+\_\+forget Continue\+Background\+Work() \{ prevent DLL from unloading while we are running on a background thread. Do this before switching to the background thread. \doxylink{structwil_1_1winrt__module__reference}{wil::\+winrt\+\_\+module\+\_\+reference} module\+\_\+ref;
+
+co\+\_\+await winrt::\+resume\+\_\+background(); do\+\_\+background\+\_\+work(); \}; \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} 
+
+\label{structwil_1_1winrt__module__reference_doc-constructors}
+\Hypertarget{structwil_1_1winrt__module__reference_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{structwil_1_1winrt__module__reference_ae073c421091f22a0b8ab86301ecc3eee}\index{wil::winrt\_module\_reference@{wil::winrt\_module\_reference}!winrt\_module\_reference@{winrt\_module\_reference}}
+\index{winrt\_module\_reference@{winrt\_module\_reference}!wil::winrt\_module\_reference@{wil::winrt\_module\_reference}}
+\doxysubsubsection{\texorpdfstring{winrt\_module\_reference()}{winrt\_module\_reference()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structwil_1_1winrt__module__reference_ae073c421091f22a0b8ab86301ecc3eee} 
+wil::\+winrt\+\_\+module\+\_\+reference::\+winrt\+\_\+module\+\_\+reference (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1winrt__module__reference_ae073c421091f22a0b8ab86301ecc3eee_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1winrt__module__reference_abd3cbf6af798e017e203cc7fe657e045}\index{wil::winrt\_module\_reference@{wil::winrt\_module\_reference}!winrt\_module\_reference@{winrt\_module\_reference}}
+\index{winrt\_module\_reference@{winrt\_module\_reference}!wil::winrt\_module\_reference@{wil::winrt\_module\_reference}}
+\doxysubsubsection{\texorpdfstring{winrt\_module\_reference()}{winrt\_module\_reference()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structwil_1_1winrt__module__reference_abd3cbf6af798e017e203cc7fe657e045} 
+wil::\+winrt\+\_\+module\+\_\+reference::\+winrt\+\_\+module\+\_\+reference (\begin{DoxyParamCaption}\item[{winrt\+\_\+module\+\_\+reference const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1winrt__module__reference_abd3cbf6af798e017e203cc7fe657e045_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1winrt__module__reference_a872de32a02a782c5d4c5827815321116}\index{wil::winrt\_module\_reference@{wil::winrt\_module\_reference}!````~winrt\_module\_reference@{\texorpdfstring{$\sim$}{\string~}winrt\_module\_reference}}
+\index{````~winrt\_module\_reference@{\texorpdfstring{$\sim$}{\string~}winrt\_module\_reference}!wil::winrt\_module\_reference@{wil::winrt\_module\_reference}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}winrt\_module\_reference()}{\string~winrt\_module\_reference()}}
+{\footnotesize\ttfamily \label{structwil_1_1winrt__module__reference_a872de32a02a782c5d4c5827815321116} 
+wil::\+winrt\+\_\+module\+\_\+reference::\+\texorpdfstring{$\sim$}{\string~}winrt\+\_\+module\+\_\+reference (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Dokumentacja dla tej struktury została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{cppwinrt_8h}{cppwinrt.\+h}}\end{DoxyCompactItemize}

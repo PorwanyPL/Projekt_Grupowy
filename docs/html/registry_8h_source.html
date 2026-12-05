@@ -1,0 +1,444 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/registry.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('registry_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">registry.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="registry_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//*********************************************************</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">//</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">//    Copyright (c) Microsoft. All rights reserved.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">//    This code is licensed under the MIT License.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">//    THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//    ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//    TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//    PARTICULAR PURPOSE AND NONINFRINGEMENT.</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">//</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">//*********************************************************</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#ifndef __WIL_REGISTRY_INCLUDED</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define __WIL_REGISTRY_INCLUDED</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#ifdef _KERNEL_MODE</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#error This header is not supported in kernel-mode.</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;winreg.h&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;new.h&gt;</span> <span class="comment">// new(std::nothrow)</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h.html">resource.h</a>&quot;</span> <span class="comment">// unique_hkey</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacewil.html">wil</a></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="namespacewil.html#ae5f676db31ec12abcbf4da8f0f05971f">   26</a></span>    <span class="keywordtype">size_t</span> <span class="keyword">const</span> <a class="code hl_variable" href="namespacewil.html#ae5f676db31ec12abcbf4da8f0f05971f">max_registry_key_name_length</a> = 255;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="namespacewil.html#ae086c7f39e2feb13fc37cd3bb7d8f0af">   29</a></span>    <span class="keywordtype">size_t</span> <span class="keyword">const</span> <a class="code hl_variable" href="namespacewil.html#ae086c7f39e2feb13fc37cd3bb7d8f0af">max_registry_value_name_length</a> = 16383;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="comment">// unique_registry_watcher/unique_registry_watcher_nothrow/unique_registry_watcher_failfast</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="comment">// These classes make it easy to execute a provided function when a</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="comment">// registry key changes (optionally recursively). Specify the key</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="comment">// either as a root key + path, or an open registry handle as wil::unique_hkey</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="comment">// or a raw HKEY value (that will be duplicated).</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="comment">// Example use with exceptions base error handling:</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="comment">// auto watcher = wil::make_registry_watcher(HKEY_CURRENT_USER, L&quot;Software\\MyApp&quot;, true, wil::RegistryChangeKind changeKind[]</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="comment">//     {</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="comment">//          if (changeKind == RegistryChangeKind::Delete)</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="comment">//          {</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="comment">//              watcher.reset();</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="comment">//          }</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">//         // invalidate cached registry data here</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="comment">//     });</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="comment">// Example use with error code base error handling:</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="comment">// auto watcher = wil::make_registry_watcher_nothrow(HKEY_CURRENT_USER, L&quot;Software\\MyApp&quot;, true, wil::RegistryChangeKind[]</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="comment">//     {</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="comment">//         // invalidate cached registry data here</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="comment">//     });</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="comment">// RETURN_IF_NULL_ALLOC(watcher);</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="};">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">   54</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203da7f090bbab1cc7f9c08bf4e54d932d3c0">   56</a></span>        <a class="code hl_enumvalue" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203da7f090bbab1cc7f9c08bf4e54d932d3c0">Modify</a> = 0,</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203daf2a6c498fb90ee345d997f888fce3b18">   57</a></span>        <a class="code hl_enumvalue" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203daf2a6c498fb90ee345d997f888fce3b18">Delete</a> = 1,</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    };</div>
+</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keyword">namespace </span>details</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keyword">struct </span>registry_watcher_state</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            registry_watcher_state(unique_hkey &amp;&amp;keyToWatch, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(RegistryChangeKind)&gt; &amp;&amp;callback)</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                : m_callback(wistd::move(callback)), m_keyToWatch(wistd::move(keyToWatch)), m_isRecursive(isRecursive)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            wistd::function&lt;<a class="code hl_function" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>(RegistryChangeKind)&gt; m_callback;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            unique_hkey m_keyToWatch;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            unique_event_nothrow m_eventHandle;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <span class="comment">// While not strictly needed since this is ref counted the thread pool wait</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            <span class="comment">// should be last to ensure that the other members are valid</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            <span class="comment">// when it is destructed as it will reference them.</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            unique_threadpool_wait m_threadPoolWait;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            <span class="keywordtype">bool</span> m_isRecursive;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            <span class="keyword">volatile</span> <span class="keywordtype">long</span> m_refCount = 1;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            srwlock m_lock;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            <span class="comment">// Returns true if the refcount can be increased from a non zero value,</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            <span class="comment">// false it was zero impling that the object is in or on the way to the destructor.</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            <span class="comment">// In this case ReleaseFromCallback() should not be called.</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <span class="keywordtype">bool</span> TryAddRef()</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>                return ::InterlockedIncrement(&amp;m_refCount) &gt; 1;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            }</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            <span class="keywordtype">void</span> Release()</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                <span class="keyword">auto</span> lock = m_lock.lock_exclusive();</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                <span class="keywordflow">if</span> (0 == ::InterlockedDecrement(&amp;m_refCount))</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                    lock.reset(); <span class="comment">// leave the lock before deleting it.</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>                    <span class="keyword">delete</span> <span class="keyword">this</span>;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>                }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            <span class="keywordtype">void</span> ReleaseFromCallback(<span class="keywordtype">bool</span> rearm)</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                <span class="keyword">auto</span> lock = m_lock.lock_exclusive();</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>                <span class="keywordflow">if</span> (0 == ::InterlockedDecrement(&amp;m_refCount))</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>                {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>                    <span class="comment">// Destroy the thread pool wait now to avoid the wait that would occur in the</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>                    <span class="comment">// destructor. That wait would cause a deadlock since we are doing this from the callback.</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                    ::CloseThreadpoolWait(m_threadPoolWait.release());</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>                    lock.reset(); <span class="comment">// leave the lock before deleting it.</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                    <span class="keyword">delete</span> <span class="keyword">this</span>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>                    <span class="comment">// Sleep(1); // Enable for testing to find use after free bugs.</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>                }</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>                <span class="keywordflow">else</span> <span class="keywordflow">if</span> (rearm)</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>                {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>                    ::SetThreadpoolWait(m_threadPoolWait.get(), m_eventHandle.get(), <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>                }</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            }</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        };</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keyword">inline</span> <span class="keywordtype">void</span> delete_registry_watcher_state(_In_opt_ registry_watcher_state *watcherStorage) { watcherStorage-&gt;Release(); }</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <span class="keyword">typedef</span> resource_policy&lt;registry_watcher_state *, <span class="keyword">decltype</span>(&amp;details::delete_registry_watcher_state),</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>            details::delete_registry_watcher_state, details::pointer_access_none&gt; registry_watcher_state_resource_policy;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    }</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> storage_t, <span class="keyword">typename</span> err_policy = err_exception_policy&gt;</div>
+<div class="foldopen" id="foldopen00127" data-start="{" data-end="};">
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classwil_1_1registry__watcher__t.html">  127</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a55e62678a8da3b4020671ab647fdd761">registry_watcher_t</a> : <span class="keyword">public</span> storage_t</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    {</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="comment">// forward all base class constructors...</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span>... args_t&gt;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classwil_1_1registry__watcher__t.html#a55e62678a8da3b4020671ab647fdd761">  132</a></span>        <span class="keyword">explicit</span> <a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a55e62678a8da3b4020671ab647fdd761">registry_watcher_t</a>(args_t&amp;&amp;... args) <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a> : storage_t(wistd::forward&lt;args_t&gt;(args)...) {}</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        <span class="comment">// HRESULT or void error handling...</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classwil_1_1registry__watcher__t.html#a6cae0cd0098af9726e2e1b5f2978df08">  135</a></span>        <span class="keyword">typedef</span> <span class="keyword">typename</span> err_policy::result <a class="code hl_typedef" href="classwil_1_1registry__watcher__t.html#a6cae0cd0098af9726e2e1b5f2978df08">result</a>;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="comment">// Exception-based constructors</span></div>
+<div class="foldopen" id="foldopen00138" data-start="{" data-end="}">
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classwil_1_1registry__watcher__t.html#a343c649a115678fb7e198120e5381352">  138</a></span>        <a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a343c649a115678fb7e198120e5381352">registry_watcher_t</a>(HKEY rootKey, _In_ PCWSTR subKey, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt; &amp;&amp;<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>)</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>            <span class="keyword">static_assert</span>(wistd::is_same&lt;void, result&gt;::value, <span class="stringliteral">&quot;this constructor requires exceptions; use the create method&quot;</span>);</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>            <a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a932c277262382d778314cda0e6ddc2cf">create</a>(rootKey, subKey, isRecursive, wistd::move(<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>));</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        }</div>
+</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="foldopen" id="foldopen00144" data-start="{" data-end="}">
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="classwil_1_1registry__watcher__t.html#ad0f40776c2d154a49b8a2667bf389f28">  144</a></span>        <a class="code hl_function" href="classwil_1_1registry__watcher__t.html#ad0f40776c2d154a49b8a2667bf389f28">registry_watcher_t</a>(unique_hkey &amp;&amp;keyToWatch, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt; &amp;&amp;<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>)</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        {</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            <span class="keyword">static_assert</span>(wistd::is_same&lt;void, result&gt;::value, <span class="stringliteral">&quot;this constructor requires exceptions; use the create method&quot;</span>);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            <a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a932c277262382d778314cda0e6ddc2cf">create</a>(wistd::move(keyToWatch), isRecursive, wistd::move(<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>));</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        }</div>
+</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="comment">// Pass a root key, sub key pair or use an empty string to use rootKey as the key to watch.</span></div>
+<div class="foldopen" id="foldopen00151" data-start="{" data-end="}">
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="classwil_1_1registry__watcher__t.html#a932c277262382d778314cda0e6ddc2cf">  151</a></span>        <a class="code hl_typedef" href="classwil_1_1registry__watcher__t.html#a6cae0cd0098af9726e2e1b5f2978df08">result</a> <a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a932c277262382d778314cda0e6ddc2cf">create</a>(HKEY rootKey, _In_ PCWSTR subKey, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt; &amp;&amp;<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>)</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        {</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>            <span class="comment">// Most use will want to create the key, consider adding an option for open as a future design change.</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>            unique_hkey keyToWatch;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>            HRESULT hr = HRESULT_FROM_WIN32(RegCreateKeyExW(rootKey, subKey, 0, <span class="keyword">nullptr</span>, 0, KEY_NOTIFY, <span class="keyword">nullptr</span>, &amp;keyToWatch, <span class="keyword">nullptr</span>));</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>            <span class="keywordflow">if</span> (FAILED(hr))</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>            {</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>                <span class="keywordflow">return</span> err_policy::HResult(hr);</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            }</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            <span class="keywordflow">return</span> err_policy::HResult(<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a939f472262f1358804ebd94d431a17c2">create_common</a>(wistd::move(keyToWatch), isRecursive, wistd::move(<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>)));</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        }</div>
+</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="foldopen" id="foldopen00163" data-start="{" data-end="}">
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="classwil_1_1registry__watcher__t.html#acb2f77c00512e54d10de4fa8bbb7545b">  163</a></span>        <a class="code hl_typedef" href="classwil_1_1registry__watcher__t.html#a6cae0cd0098af9726e2e1b5f2978df08">result</a> <a class="code hl_function" href="classwil_1_1registry__watcher__t.html#acb2f77c00512e54d10de4fa8bbb7545b">create</a>(unique_hkey &amp;&amp;keyToWatch, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt; &amp;&amp;<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>)</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        {</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>            <span class="keywordflow">return</span> err_policy::HResult(<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a939f472262f1358804ebd94d431a17c2">create_common</a>(wistd::move(keyToWatch), isRecursive, wistd::move(<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>)));</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        }</div>
+</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        <span class="comment">// Factored into a standalone function to support Clang which does not support conversion of stateless lambdas</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        <span class="comment">// to __stdcall</span></div>
+<div class="foldopen" id="foldopen00171" data-start="{" data-end="}">
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">  171</a></span>        <span class="keyword">static</span> <span class="keywordtype">void</span> __stdcall <a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>(PTP_CALLBACK_INSTANCE, <span class="keywordtype">void</span> *context, TP_WAIT *, TP_WAIT_RESULT)</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        {</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span><span class="preprocessor">#ifndef __WIL_REGISTRY_CHANGE_CALLBACK_TEST</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="preprocessor">#define __WIL_REGISTRY_CHANGE_CALLBACK_TEST</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            <a class="code hl_define" href="registry_8h.html#aed1ea290b85471592ec11618ced66abf">__WIL_REGISTRY_CHANGE_CALLBACK_TEST</a></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            <span class="keyword">auto</span> watcherState = <span class="keyword">static_cast&lt;</span>details::registry_watcher_state *<span class="keyword">&gt;</span>(context);</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>            <span class="keywordflow">if</span> (watcherState-&gt;TryAddRef())</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>            {</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>                <span class="comment">// using auto reset event so don&#39;t need to manually reset.</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>                <span class="comment">// failure here is a programming error.</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>                <span class="keyword">const</span> LSTATUS error = RegNotifyChangeKeyValue(watcherState-&gt;m_keyToWatch.get(), watcherState-&gt;m_isRecursive,</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>                    REG_NOTIFY_CHANGE_LAST_SET | REG_NOTIFY_CHANGE_NAME | REG_NOTIFY_THREAD_AGNOSTIC,</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>                    watcherState-&gt;m_eventHandle.get(), TRUE);</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                <span class="comment">// Call the client before re-arming to ensure that multiple callbacks don&#39;t</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>                <span class="comment">// run concurrently.</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                <span class="keywordflow">switch</span> (error)</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                {</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                <span class="keywordflow">case</span> ERROR_SUCCESS:</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                <span class="keywordflow">case</span> ERROR_ACCESS_DENIED:</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>                    <span class="comment">// Normal modification: send RegistryChangeKind::Modify and re-arm.</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>                    watcherState-&gt;m_callback(<a class="code hl_enumvalue" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203da7f090bbab1cc7f9c08bf4e54d932d3c0">RegistryChangeKind::Modify</a>);</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>                    watcherState-&gt;ReleaseFromCallback(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>                <span class="keywordflow">case</span> ERROR_KEY_DELETED:</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>                    <span class="comment">// Key deleted, send RegistryChangeKind::Delete, do not re-arm.</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>                    watcherState-&gt;m_callback(<a class="code hl_enumvalue" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203daf2a6c498fb90ee345d997f888fce3b18">RegistryChangeKind::Delete</a>);</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>                    watcherState-&gt;ReleaseFromCallback(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>                <span class="keywordflow">case</span> ERROR_HANDLE_REVOKED:</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>                    <span class="comment">// Handle revoked.  This can occur if the user session ends before</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>                    <span class="comment">// the watcher shuts-down.  Disarm silently since there is generally no way to respond.</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>                    watcherState-&gt;ReleaseFromCallback(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>                <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>                    FAIL_FAST_HR(HRESULT_FROM_WIN32(error));</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>                }</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>            }</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        }</div>
+</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span> </div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="comment">// This function exists to avoid template expansion of this code based on err_policy.</span></div>
+<div class="foldopen" id="foldopen00217" data-start="{" data-end="}">
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno"><a class="line" href="classwil_1_1registry__watcher__t.html#a939f472262f1358804ebd94d431a17c2">  217</a></span>        HRESULT <a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a939f472262f1358804ebd94d431a17c2">create_common</a>(unique_hkey &amp;&amp;keyToWatch, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt; &amp;&amp;<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>)</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        {</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            wistd::unique_ptr&lt;details::registry_watcher_state&gt; watcherState(<span class="keyword">new</span>(std::nothrow) details::registry_watcher_state(</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                wistd::move(keyToWatch), isRecursive, wistd::move(<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">callback</a>)));</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>            RETURN_IF_NULL_ALLOC(watcherState);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>            RETURN_IF_FAILED(watcherState-&gt;m_eventHandle.create());</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>            RETURN_IF_WIN32_ERROR(RegNotifyChangeKeyValue(watcherState-&gt;m_keyToWatch.get(),</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>                watcherState-&gt;m_isRecursive, REG_NOTIFY_CHANGE_LAST_SET | REG_NOTIFY_CHANGE_NAME | REG_NOTIFY_THREAD_AGNOSTIC,</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>                watcherState-&gt;m_eventHandle.get(), TRUE));</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span> </div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>            watcherState-&gt;m_threadPoolWait.reset(CreateThreadpoolWait(&amp;<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">registry_watcher_t::callback</a>, watcherState.get(), <span class="keyword">nullptr</span>));</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>            RETURN_LAST_ERROR_IF(!watcherState-&gt;m_threadPoolWait);</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>            storage_t::reset(watcherState.release()); <span class="comment">// no more failures after this, pass ownership</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>            SetThreadpoolWait(storage_t::get()-&gt;m_threadPoolWait.get(), storage_t::get()-&gt;m_eventHandle.get(), <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>            <span class="keywordflow">return</span> S_OK;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        }</div>
+</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    };</div>
+</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="namespacewil.html#af0a747696b83af6b2ae4843793b03cd2">  235</a></span>    <span class="keyword">typedef</span> <a class="code hl_class" href="classwil_1_1unique__any__t.html">unique_any_t&lt;registry_watcher_t&lt;details::unique_storage&lt;details::registry_watcher_state_resource_policy&gt;</a>, err_returncode_policy&gt;&gt; <a class="code hl_typedef" href="namespacewil.html#af0a747696b83af6b2ae4843793b03cd2">unique_registry_watcher_nothrow</a>;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno"><a class="line" href="namespacewil.html#a0a79402fd34296fbe43d0880a4215de2">  236</a></span>    <span class="keyword">typedef</span> <a class="code hl_class" href="classwil_1_1unique__any__t.html">unique_any_t&lt;registry_watcher_t&lt;details::unique_storage&lt;details::registry_watcher_state_resource_policy&gt;</a>, err_failfast_policy&gt;&gt; <a class="code hl_typedef" href="namespacewil.html#a0a79402fd34296fbe43d0880a4215de2">unique_registry_watcher_failfast</a>;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
+<div class="foldopen" id="foldopen00238" data-start="{" data-end="}">
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno"><a class="line" href="namespacewil.html#ac306821229c09f1f266338e4db023d60">  238</a></span>    <span class="keyword">inline</span> <a class="code hl_typedef" href="namespacewil.html#af0a747696b83af6b2ae4843793b03cd2">unique_registry_watcher_nothrow</a> <a class="code hl_function" href="namespacewil.html#ac306821229c09f1f266338e4db023d60">make_registry_watcher_nothrow</a>(HKEY rootKey, _In_ PCWSTR subKey, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt;  &amp;&amp;callback) <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    {</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        <a class="code hl_typedef" href="namespacewil.html#af0a747696b83af6b2ae4843793b03cd2">unique_registry_watcher_nothrow</a> watcher;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        watcher.<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a932c277262382d778314cda0e6ddc2cf">create</a>(rootKey, subKey, isRecursive, wistd::move(callback));</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        <span class="keywordflow">return</span> watcher; <span class="comment">// caller must test for success using if (watcher)</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    }</div>
+</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span> </div>
+<div class="foldopen" id="foldopen00245" data-start="{" data-end="}">
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno"><a class="line" href="namespacewil.html#a549df70c5bef43549735ff8892771eaf">  245</a></span>    <span class="keyword">inline</span> <a class="code hl_typedef" href="namespacewil.html#af0a747696b83af6b2ae4843793b03cd2">unique_registry_watcher_nothrow</a> <a class="code hl_function" href="namespacewil.html#ac306821229c09f1f266338e4db023d60">make_registry_watcher_nothrow</a>(unique_hkey &amp;&amp;keyToWatch, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt;  &amp;&amp;callback) <a class="code hl_define" href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    {</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <a class="code hl_typedef" href="namespacewil.html#af0a747696b83af6b2ae4843793b03cd2">unique_registry_watcher_nothrow</a> watcher;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        watcher.<a class="code hl_function" href="classwil_1_1registry__watcher__t.html#a932c277262382d778314cda0e6ddc2cf">create</a>(wistd::move(keyToWatch), isRecursive, wistd::move(callback));</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        <span class="keywordflow">return</span> watcher; <span class="comment">// caller must test for success using if (watcher)</span></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    }</div>
+</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
+<div class="foldopen" id="foldopen00252" data-start="{" data-end="}">
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno"><a class="line" href="namespacewil.html#aa690a4a2248f22328da53099815a1457">  252</a></span>    <span class="keyword">inline</span> <a class="code hl_typedef" href="namespacewil.html#a0a79402fd34296fbe43d0880a4215de2">unique_registry_watcher_failfast</a> <a class="code hl_function" href="namespacewil.html#aa690a4a2248f22328da53099815a1457">make_registry_watcher_failfast</a>(HKEY rootKey, _In_ PCWSTR subKey, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt;  &amp;&amp;callback)</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    {</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="namespacewil.html#a0a79402fd34296fbe43d0880a4215de2">unique_registry_watcher_failfast</a>(rootKey, subKey, isRecursive, wistd::move(callback));</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    }</div>
+</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span> </div>
+<div class="foldopen" id="foldopen00257" data-start="{" data-end="}">
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno"><a class="line" href="namespacewil.html#a6442ed2ae1ec698747ec58dd0b847490">  257</a></span>    <span class="keyword">inline</span> <a class="code hl_typedef" href="namespacewil.html#a0a79402fd34296fbe43d0880a4215de2">unique_registry_watcher_failfast</a> <a class="code hl_function" href="namespacewil.html#aa690a4a2248f22328da53099815a1457">make_registry_watcher_failfast</a>(unique_hkey &amp;&amp;keyToWatch, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt;  &amp;&amp;callback)</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    {</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="namespacewil.html#a0a79402fd34296fbe43d0880a4215de2">unique_registry_watcher_failfast</a>(wistd::move(keyToWatch), isRecursive, wistd::move(callback));</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    }</div>
+</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span> </div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span><span class="preprocessor">#ifdef WIL_ENABLE_EXCEPTIONS</span></div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keyword">typedef</span> unique_any_t&lt;registry_watcher_t&lt;details::unique_storage&lt;details::registry_watcher_state_resource_policy&gt;, err_exception_policy &gt;&gt; unique_registry_watcher;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span> </div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    <span class="keyword">inline</span> unique_registry_watcher make_registry_watcher(HKEY rootKey, _In_ PCWSTR subKey, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt;  &amp;&amp;callback)</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    {</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        <span class="keywordflow">return</span> unique_registry_watcher(rootKey, subKey, isRecursive, wistd::move(callback));</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    }</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keyword">inline</span> unique_registry_watcher make_registry_watcher(unique_hkey &amp;&amp;keyToWatch, <span class="keywordtype">bool</span> isRecursive, wistd::function&lt;<span class="keywordtype">void</span>(<a class="code hl_enumeration" href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">RegistryChangeKind</a>)&gt; &amp;&amp;callback)</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    {</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        <span class="keywordflow">return</span> unique_registry_watcher(wistd::move(keyToWatch), isRecursive, wistd::move(callback));</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    }</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><span class="preprocessor">#endif </span><span class="comment">// WIL_ENABLE_EXCEPTIONS</span></div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>} <span class="comment">// namespace wil</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> </div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="abuild_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h_html"><div class="ttname"><a href="build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h.html">resource.h</a></div></div>
+<div class="ttc" id="aclasswil_1_1registry__watcher__t_html_a343c649a115678fb7e198120e5381352"><div class="ttname"><a href="classwil_1_1registry__watcher__t.html#a343c649a115678fb7e198120e5381352">wil::registry_watcher_t::registry_watcher_t</a></div><div class="ttdeci">registry_watcher_t(HKEY rootKey, _In_ PCWSTR subKey, bool isRecursive, wistd::function&lt; void(RegistryChangeKind)&gt; &amp;&amp;callback)</div><div class="ttdef"><b>Definicja</b> registry.h:138</div></div>
+<div class="ttc" id="aclasswil_1_1registry__watcher__t_html_a4d3412bf32acb5326d51670c16cc1fa9"><div class="ttname"><a href="classwil_1_1registry__watcher__t.html#a4d3412bf32acb5326d51670c16cc1fa9">wil::registry_watcher_t::callback</a></div><div class="ttdeci">static void __stdcall callback(PTP_CALLBACK_INSTANCE, void *context, TP_WAIT *, TP_WAIT_RESULT)</div><div class="ttdef"><b>Definicja</b> registry.h:171</div></div>
+<div class="ttc" id="aclasswil_1_1registry__watcher__t_html_a55e62678a8da3b4020671ab647fdd761"><div class="ttname"><a href="classwil_1_1registry__watcher__t.html#a55e62678a8da3b4020671ab647fdd761">wil::registry_watcher_t::registry_watcher_t</a></div><div class="ttdeci">registry_watcher_t(args_t &amp;&amp;... args) WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> registry.h:132</div></div>
+<div class="ttc" id="aclasswil_1_1registry__watcher__t_html_a6cae0cd0098af9726e2e1b5f2978df08"><div class="ttname"><a href="classwil_1_1registry__watcher__t.html#a6cae0cd0098af9726e2e1b5f2978df08">wil::registry_watcher_t::result</a></div><div class="ttdeci">err_policy::result result</div><div class="ttdef"><b>Definicja</b> registry.h:135</div></div>
+<div class="ttc" id="aclasswil_1_1registry__watcher__t_html_a932c277262382d778314cda0e6ddc2cf"><div class="ttname"><a href="classwil_1_1registry__watcher__t.html#a932c277262382d778314cda0e6ddc2cf">wil::registry_watcher_t::create</a></div><div class="ttdeci">result create(HKEY rootKey, _In_ PCWSTR subKey, bool isRecursive, wistd::function&lt; void(RegistryChangeKind)&gt; &amp;&amp;callback)</div><div class="ttdef"><b>Definicja</b> registry.h:151</div></div>
+<div class="ttc" id="aclasswil_1_1registry__watcher__t_html_a939f472262f1358804ebd94d431a17c2"><div class="ttname"><a href="classwil_1_1registry__watcher__t.html#a939f472262f1358804ebd94d431a17c2">wil::registry_watcher_t::create_common</a></div><div class="ttdeci">HRESULT create_common(unique_hkey &amp;&amp;keyToWatch, bool isRecursive, wistd::function&lt; void(RegistryChangeKind)&gt; &amp;&amp;callback)</div><div class="ttdef"><b>Definicja</b> registry.h:217</div></div>
+<div class="ttc" id="aclasswil_1_1registry__watcher__t_html_acb2f77c00512e54d10de4fa8bbb7545b"><div class="ttname"><a href="classwil_1_1registry__watcher__t.html#acb2f77c00512e54d10de4fa8bbb7545b">wil::registry_watcher_t::create</a></div><div class="ttdeci">result create(unique_hkey &amp;&amp;keyToWatch, bool isRecursive, wistd::function&lt; void(RegistryChangeKind)&gt; &amp;&amp;callback)</div><div class="ttdef"><b>Definicja</b> registry.h:163</div></div>
+<div class="ttc" id="aclasswil_1_1registry__watcher__t_html_ad0f40776c2d154a49b8a2667bf389f28"><div class="ttname"><a href="classwil_1_1registry__watcher__t.html#ad0f40776c2d154a49b8a2667bf389f28">wil::registry_watcher_t::registry_watcher_t</a></div><div class="ttdeci">registry_watcher_t(unique_hkey &amp;&amp;keyToWatch, bool isRecursive, wistd::function&lt; void(RegistryChangeKind)&gt; &amp;&amp;callback)</div><div class="ttdef"><b>Definicja</b> registry.h:144</div></div>
+<div class="ttc" id="aclasswil_1_1unique__any__t_html"><div class="ttname"><a href="classwil_1_1unique__any__t.html">wil::unique_any_t</a></div><div class="ttdef"><b>Definicja</b> resource.h:264</div></div>
+<div class="ttc" id="acommon_8h_html_ae3101ed4913f71a2b7c4cea446d778bc"><div class="ttname"><a href="common_8h.html#ae3101ed4913f71a2b7c4cea446d778bc">WI_NOEXCEPT</a></div><div class="ttdeci">#define WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> common.h:246</div></div>
+<div class="ttc" id="acppwinrt_8h_html_a1d70f717c61bf0b3eb27a9bf628a9355"><div class="ttname"><a href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a></div><div class="ttdeci">void(__stdcall *winrt_throw_hresult_handler)(uint32_t</div></div>
+<div class="ttc" id="anamespacewil_html"><div class="ttname"><a href="namespacewil.html">wil</a></div><div class="ttdef"><b>Definicja</b> com.h:36</div></div>
+<div class="ttc" id="anamespacewil_html_a03333f382c3354d383a6f0f55b52203d"><div class="ttname"><a href="namespacewil.html#a03333f382c3354d383a6f0f55b52203d">wil::RegistryChangeKind</a></div><div class="ttdeci">RegistryChangeKind</div><div class="ttdef"><b>Definicja</b> registry.h:55</div></div>
+<div class="ttc" id="anamespacewil_html_a03333f382c3354d383a6f0f55b52203da7f090bbab1cc7f9c08bf4e54d932d3c0"><div class="ttname"><a href="namespacewil.html#a03333f382c3354d383a6f0f55b52203da7f090bbab1cc7f9c08bf4e54d932d3c0">wil::RegistryChangeKind::Modify</a></div><div class="ttdeci">@ Modify</div><div class="ttdef"><b>Definicja</b> registry.h:56</div></div>
+<div class="ttc" id="anamespacewil_html_a03333f382c3354d383a6f0f55b52203daf2a6c498fb90ee345d997f888fce3b18"><div class="ttname"><a href="namespacewil.html#a03333f382c3354d383a6f0f55b52203daf2a6c498fb90ee345d997f888fce3b18">wil::RegistryChangeKind::Delete</a></div><div class="ttdeci">@ Delete</div><div class="ttdef"><b>Definicja</b> registry.h:57</div></div>
+<div class="ttc" id="anamespacewil_html_a0a79402fd34296fbe43d0880a4215de2"><div class="ttname"><a href="namespacewil.html#a0a79402fd34296fbe43d0880a4215de2">wil::unique_registry_watcher_failfast</a></div><div class="ttdeci">unique_any_t&lt; registry_watcher_t&lt; details::unique_storage&lt; details::registry_watcher_state_resource_policy &gt;, err_failfast_policy &gt; &gt; unique_registry_watcher_failfast</div><div class="ttdef"><b>Definicja</b> registry.h:236</div></div>
+<div class="ttc" id="anamespacewil_html_aa690a4a2248f22328da53099815a1457"><div class="ttname"><a href="namespacewil.html#aa690a4a2248f22328da53099815a1457">wil::make_registry_watcher_failfast</a></div><div class="ttdeci">unique_registry_watcher_failfast make_registry_watcher_failfast(HKEY rootKey, _In_ PCWSTR subKey, bool isRecursive, wistd::function&lt; void(RegistryChangeKind)&gt; &amp;&amp;callback)</div><div class="ttdef"><b>Definicja</b> registry.h:252</div></div>
+<div class="ttc" id="anamespacewil_html_ac306821229c09f1f266338e4db023d60"><div class="ttname"><a href="namespacewil.html#ac306821229c09f1f266338e4db023d60">wil::make_registry_watcher_nothrow</a></div><div class="ttdeci">unique_registry_watcher_nothrow make_registry_watcher_nothrow(HKEY rootKey, _In_ PCWSTR subKey, bool isRecursive, wistd::function&lt; void(RegistryChangeKind)&gt; &amp;&amp;callback) WI_NOEXCEPT</div><div class="ttdef"><b>Definicja</b> registry.h:238</div></div>
+<div class="ttc" id="anamespacewil_html_ae086c7f39e2feb13fc37cd3bb7d8f0af"><div class="ttname"><a href="namespacewil.html#ae086c7f39e2feb13fc37cd3bb7d8f0af">wil::max_registry_value_name_length</a></div><div class="ttdeci">size_t const max_registry_value_name_length</div><div class="ttdoc">The maximum number of characters allowed in a registry value&#39;s name.</div><div class="ttdef"><b>Definicja</b> registry.h:29</div></div>
+<div class="ttc" id="anamespacewil_html_ae5f676db31ec12abcbf4da8f0f05971f"><div class="ttname"><a href="namespacewil.html#ae5f676db31ec12abcbf4da8f0f05971f">wil::max_registry_key_name_length</a></div><div class="ttdeci">size_t const max_registry_key_name_length</div><div class="ttdef"><b>Definicja</b> registry.h:26</div></div>
+<div class="ttc" id="anamespacewil_html_af0a747696b83af6b2ae4843793b03cd2"><div class="ttname"><a href="namespacewil.html#af0a747696b83af6b2ae4843793b03cd2">wil::unique_registry_watcher_nothrow</a></div><div class="ttdeci">unique_any_t&lt; registry_watcher_t&lt; details::unique_storage&lt; details::registry_watcher_state_resource_policy &gt;, err_returncode_policy &gt; &gt; unique_registry_watcher_nothrow</div><div class="ttdef"><b>Definicja</b> registry.h:235</div></div>
+<div class="ttc" id="aregistry_8h_html_aed1ea290b85471592ec11618ced66abf"><div class="ttname"><a href="registry_8h.html#aed1ea290b85471592ec11618ced66abf">__WIL_REGISTRY_CHANGE_CALLBACK_TEST</a></div><div class="ttdeci">#define __WIL_REGISTRY_CHANGE_CALLBACK_TEST</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_b4215c49f8c219dcaeafab53151982b0.html">build</a></li><li class="navelem"><a href="dir_141d15ec1282fe3d2af18ff3d391ea5c.html">windows</a></li><li class="navelem"><a href="dir_736ca63bad218723bef57df1b943be4f.html">x64</a></li><li class="navelem"><a href="dir_63ee30e14b5a59c7f2b2667c4171b684.html">packages</a></li><li class="navelem"><a href="dir_f257c9e37607b9b6686fdb9bf652fe95.html">Microsoft.Windows.ImplementationLibrary</a></li><li class="navelem"><a href="dir_db00352d8ddd04073db4ec0099316f00.html">include</a></li><li class="navelem"><a href="dir_2460e4ee8518f21343078b535f02a3e4.html">wil</a></li><li class="navelem"><a href="registry_8h.html">registry.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

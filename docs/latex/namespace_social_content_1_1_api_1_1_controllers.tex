@@ -5,8 +5,10 @@
 \item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_auth_controller}{Auth\+Controller}}
 \begin{DoxyCompactList}\small\item\em Rejestracja (firma, klient) i logowanie wszystkich ról (JWT). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller}{Chat\+Controller}}
+\begin{DoxyCompactList}\small\item\em Czat (REST): lista rozmów i kontaktów, historia, wysyłanie, grupy firmy oraz wskazanie managera ds. czatu. Wiadomości na żywo dostarcza hub SignalR {\ttfamily /\+hubs/\+chat} (zdarzenia {\ttfamily Receive\+Message}, {\ttfamily Receive\+Notification}; metoda {\ttfamily Send\+Message}). Reguły uprawnień wymusza serwer przy każdym wywołaniu: zabronione operacje kończą się kodem 403. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller}{Client\+Users\+Controller}}
-\begin{DoxyCompactList}\small\item\em Relacja firma -\/ klient (n -\/ m). Firma zarządza swoimi klientami, klient widzi firmy, z którymi jest powiązany. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Relacja firma -\/ klient (n -\/ m). Powstaje tylko po przyjęciu zaproszenia klienta (firmy nie dodają klientów same). Firma i jej managerowie widzą klientów (z pseudonimami nadanymi przez firmę), klient widzi swoje firmy i wybiera tryb akceptacji postów. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_manager_users_controller}{Manager\+Users\+Controller}}
 \begin{DoxyCompactList}\small\item\em Zarządzanie managerami (Manager\+User) przez firmę. Dostępne wyłącznie dla roli Company\+User i tylko dla managerów jej firmy. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_media_controller}{Media\+Controller}}
@@ -14,8 +16,8 @@ class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_medi
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_notifications_controller}{Notifications\+Controller}}
 \begin{DoxyCompactList}\small\item\em Powiadomienia zalogowanego użytkownika (np. o nieudanej publikacji posta). \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_posts_controller}{Posts\+Controller}}
-\begin{DoxyCompactList}\small\item\em Posty do mediów społecznościowych. Odczyt: firma (wszystkie posty) i manager (tylko własne); zapis: Company\+User (każde konto firmy) i Manager\+User przypisany do konta. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Posty do mediów społecznościowych. Odczyt: firma (wszystkie posty), manager (tylko własne) i klient (posty własnych kont, bez edycji); zapis: Company\+User (każde konto firmy) i Manager\+User przypisany do konta. \end{DoxyCompactList}\item 
 class {\bfseries Roles}
 \begin{DoxyCompactList}\small\item\em Nazwy ról do atrybutu \+[Authorize(Roles = ...)]; zgodne z wartościami claimu "{}role"{} w tokenie. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_social_accounts_controller}{Social\+Accounts\+Controller}}
-\begin{DoxyCompactList}\small\item\em Konta w mediach społecznościowych (Facebook, Instagram, Tik\+Tok). Odczyt: firma i przypisani managerowie; zapis: wyłącznie Company\+User. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Konta w mediach społecznościowych (Facebook, Instagram, Tik\+Tok). Tworzy je klient i zaprasza firmę do zarządzania; firma przyjmuje zaproszenie i przypisuje managerów. Odczyt: klient (własne), firma, przypisani managerowie. \end{DoxyCompactList}\end{DoxyCompactItemize}

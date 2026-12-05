@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SocialContent.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e99808d0142bd40677cdbaf6a5f4ac073fb0ed86")]
 [assembly: System.Reflection.AssemblyProductAttribute("SocialContent.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SocialContent.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

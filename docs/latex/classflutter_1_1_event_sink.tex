@@ -1,0 +1,245 @@
+\doxysection{Dokumentacja szablonu klasy flutter::Event\+Sink\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{classflutter_1_1_event_sink}{}\label{classflutter_1_1_event_sink}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+
+
+{\ttfamily \+\#include $<$event\+\_\+sink.\+h$>$}
+
+
+
+Diagram współpracy dla flutter::Event\+Sink\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=196pt]{classflutter_1_1_event_sink__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{Event\+Sink}} ()=default
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_event_sink_a62fa7b459185584582cbfcb74e05fa67}{\texorpdfstring{$\sim$}{\string~}\+Event\+Sink}} ()=default
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_event_sink_ac2290557223134915e3e896a03a89e74}{Event\+Sink}} (Event\+Sink const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{Event\+Sink}} \& \doxymbox{\hyperlink{classflutter_1_1_event_sink_a2ee9cea7a14c94bdb888ec43eddd029d}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{Event\+Sink}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink_ad1d5edb0ddfe213449c40e43c3946fb7}{Success}} (const T \&event)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink_a7b5089c479c31c495753e86810a3152c}{Success}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink_aa1fc3b344f5804b603af87589b54bbc0}{Error}} (const std::\+string \&error\+\_\+code, const std::\+string \&error\+\_\+message, const T \&error\+\_\+details)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink_a51e1e40d5a1677af8fed8fb06d8872eb}{Error}} (const std::\+string \&error\+\_\+code, const std::\+string \&error\+\_\+message="{}"{})
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink_ade5974022b351876e87ade781cd10500}{End\+Of\+Stream}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink_ab8820dcf6dd52564184253f04b394013}{Success\+Internal}} (const T \texorpdfstring{$\ast$}{*}event=nullptr)=0
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink_a59c377c740c05409c30e2730f7c3c3a2}{Error\+Internal}} (const std::\+string \&error\+\_\+code, const std::\+string \&error\+\_\+message, const T \texorpdfstring{$\ast$}{*}error\+\_\+details)=0
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink_a1d06f9d2d40ebd2993cf3587eac9d26e}{End\+Of\+Stream\+Internal}} ()=0
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_event_sink_doc-constructors}
+\Hypertarget{classflutter_1_1_event_sink_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!EventSink@{EventSink}}
+\index{EventSink@{EventSink}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{EventSink()}{EventSink()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\+Event\+Sink (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_event_sink_a62fa7b459185584582cbfcb74e05fa67}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!````~EventSink@{\texorpdfstring{$\sim$}{\string~}EventSink}}
+\index{````~EventSink@{\texorpdfstring{$\sim$}{\string~}EventSink}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}EventSink()}{\string~EventSink()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_a62fa7b459185584582cbfcb74e05fa67} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual \doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{Event\+Sink}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+\Hypertarget{classflutter_1_1_event_sink_ac2290557223134915e3e896a03a89e74}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!EventSink@{EventSink}}
+\index{EventSink@{EventSink}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{EventSink()}{EventSink()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_ac2290557223134915e3e896a03a89e74} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\+Event\+Sink (\begin{DoxyParamCaption}\item[{Event\+Sink$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{classflutter_1_1_event_sink_ac2290557223134915e3e896a03a89e74_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_event_sink_doc-func-members}
+\Hypertarget{classflutter_1_1_event_sink_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_event_sink_ade5974022b351876e87ade781cd10500}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!EndOfStream@{EndOfStream}}
+\index{EndOfStream@{EndOfStream}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{EndOfStream()}{EndOfStream()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_ade5974022b351876e87ade781cd10500} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\+End\+Of\+Stream (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=321pt]{classflutter_1_1_event_sink_ade5974022b351876e87ade781cd10500_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_event_sink_a1d06f9d2d40ebd2993cf3587eac9d26e}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!EndOfStreamInternal@{EndOfStreamInternal}}
+\index{EndOfStreamInternal@{EndOfStreamInternal}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{EndOfStreamInternal()}{EndOfStreamInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_a1d06f9d2d40ebd2993cf3587eac9d26e} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\+End\+Of\+Stream\+Internal (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_event_channel_1_1_event_sink_implementation_a2685c78688f5fc7afc91eaa331235250}{flutter::\+\+Event\+Channel$<$ T $>$::\+\+Event\+Sink\+Implementation}}.
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=321pt]{classflutter_1_1_event_sink_a1d06f9d2d40ebd2993cf3587eac9d26e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_event_sink_aa1fc3b344f5804b603af87589b54bbc0}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!Error@{Error}}
+\index{Error@{Error}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Error()}{Error()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_aa1fc3b344f5804b603af87589b54bbc0} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\+Error (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{error\+\_\+code}{, }\item[{const std::\+string \&}]{error\+\_\+message}{, }\item[{const T \&}]{error\+\_\+details}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{classflutter_1_1_event_sink_aa1fc3b344f5804b603af87589b54bbc0_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_event_sink_a51e1e40d5a1677af8fed8fb06d8872eb}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!Error@{Error}}
+\index{Error@{Error}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Error()}{Error()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_a51e1e40d5a1677af8fed8fb06d8872eb} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\+Error (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{error\+\_\+code}{, }\item[{const std::\+string \&}]{error\+\_\+message}{ = {\ttfamily "{}"{}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{classflutter_1_1_event_sink_a51e1e40d5a1677af8fed8fb06d8872eb_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_event_sink_a59c377c740c05409c30e2730f7c3c3a2}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!ErrorInternal@{ErrorInternal}}
+\index{ErrorInternal@{ErrorInternal}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{ErrorInternal()}{ErrorInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_a59c377c740c05409c30e2730f7c3c3a2} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\+Error\+Internal (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{error\+\_\+code}{, }\item[{const std::\+string \&}]{error\+\_\+message}{, }\item[{const T \texorpdfstring{$\ast$}{*}}]{error\+\_\+details}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_event_channel_1_1_event_sink_implementation_a799f480beb86ace3acacda6310b68c65}{flutter::\+\+Event\+Channel$<$ T $>$::\+\+Event\+Sink\+Implementation}}.
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{classflutter_1_1_event_sink_a59c377c740c05409c30e2730f7c3c3a2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_event_sink_a2ee9cea7a14c94bdb888ec43eddd029d}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_a2ee9cea7a14c94bdb888ec43eddd029d} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{Event\+Sink}} \& \doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_event_sink_a572d9ac827e5756b3611703ba7eb2ad8}{Event\+Sink}}$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{classflutter_1_1_event_sink_a2ee9cea7a14c94bdb888ec43eddd029d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_event_sink_a7b5089c479c31c495753e86810a3152c}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!Success@{Success}}
+\index{Success@{Success}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Success()}{Success()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_a7b5089c479c31c495753e86810a3152c} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\+Success (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{classflutter_1_1_event_sink_a7b5089c479c31c495753e86810a3152c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_event_sink_ad1d5edb0ddfe213449c40e43c3946fb7}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!Success@{Success}}
+\index{Success@{Success}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Success()}{Success()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_ad1d5edb0ddfe213449c40e43c3946fb7} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\+Success (\begin{DoxyParamCaption}\item[{const T \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{classflutter_1_1_event_sink_ad1d5edb0ddfe213449c40e43c3946fb7_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_event_sink_ab8820dcf6dd52564184253f04b394013}\index{flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}!SuccessInternal@{SuccessInternal}}
+\index{SuccessInternal@{SuccessInternal}!flutter::EventSink$<$ T $>$@{flutter::EventSink$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{SuccessInternal()}{SuccessInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_event_sink_ab8820dcf6dd52564184253f04b394013} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_event_sink}{flutter::\+\+Event\+Sink}}$<$ T $>$::\+\+Success\+Internal (\begin{DoxyParamCaption}\item[{const T \texorpdfstring{$\ast$}{*}}]{event}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_event_channel_1_1_event_sink_implementation_a11c2887cb86c2c740ffb1f1b51635586}{flutter::\+\+Event\+Channel$<$ T $>$::\+\+Event\+Sink\+Implementation}}.
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{classflutter_1_1_event_sink_ab8820dcf6dd52564184253f04b394013_icgraph}
+\end{center}
+\end{figure}
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{event__sink_8h}{event\+\_\+sink.\+h}}\end{DoxyCompactItemize}

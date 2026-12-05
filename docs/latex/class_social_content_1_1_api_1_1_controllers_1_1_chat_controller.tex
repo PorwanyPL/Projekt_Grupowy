@@ -1,0 +1,177 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Controllers.\+Chat\+Controller(IChat\+Service service)}
+\hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller}{}\label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller}\index{SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}}
+
+
+Czat (REST): lista rozmów i kontaktów, historia, wysyłanie, grupy firmy oraz wskazanie managera ds. czatu. Wiadomości na żywo dostarcza hub SignalR {\ttfamily /\+hubs/\+chat} (zdarzenia {\ttfamily Receive\+Message}, {\ttfamily Receive\+Notification}; metoda {\ttfamily Send\+Message}). Reguły uprawnień wymusza serwer przy każdym wywołaniu: zabronione operacje kończą się kodem 403.  
+
+
+
+
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Controllers.\+Chat\+Controller
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=220pt]{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Controllers.\+Chat\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=220pt]{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca}{Chat\+Contact\+Dto}} $>$ $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a25edd46a5ed70c538d5d09cede015156}{Contacts}} (\+[From\+Query]\+ string? search, \+[From\+Query]\+ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_aa1231e1a3c1f37b8cd4b8971049b87fb}{Chat\+Contact\+Search\+Mode}} mode, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Kontakty: z kim mogę rozpocząć rozmowę 1 na 1. \end{DoxyCompactList}\item 
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a4688520fc30c59efba5f85669f7f5ccf}{Conversations}} (Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Moje rozmowy (1 na 1 i grupy). \end{DoxyCompactList}\item 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a1e5d2a1cb2d98fa6012afe24945d52e0}{Open\+Direct}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_open_direct_conversation_dto}{Open\+Direct\+Conversation\+Dto}} dto, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Otwórz rozmowę 1 na 1 (utworzy ją, jeśli jeszcze nie istnieje). \end{DoxyCompactList}\item 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a78a43a228491ee42a430fa0be9991ae6}{Create\+Group}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto}{Create\+Group\+Dto}} dto, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Utwórz grupę w obrębie firmy. \end{DoxyCompactList}\item 
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} $>$ $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_ac202d68b33dbe6285a3605a13b944b4f}{Messages}} (Guid id, \+[From\+Query]\+ Date\+Time? before, \+[From\+Query]\+ int limit=50, Cancellation\+Token ct=default)
+\begin{DoxyCompactList}\small\item\em Historia rozmowy. \end{DoxyCompactList}\item 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a9c36ce46bdaa57e842efea6204e11d06}{Send}} (Guid id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_send_chat_message_dto}{Send\+Chat\+Message\+Dto}} dto, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Wyślij wiadomość (REST; klient aplikacji używa metody huba Send\+Message). \end{DoxyCompactList}\item 
+async Task$<$ IAction\+Result $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a4a6cd3843a41625c8735256f0e7adffa}{Mark\+Read}} (Guid id, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Oznacz rozmowę jako przeczytaną \end{DoxyCompactList}\item 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}{Chat\+Manager\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_aaa2fdedaf97fb384a990d935f894ba6e}{Get\+Chat\+Manager}} (Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Manager upoważniony do czatowania ze wszystkimi klientami. \end{DoxyCompactList}\item 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}{Chat\+Manager\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a714cd308e4f99187b0f1806f885f1c66}{Set\+Chat\+Manager}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_set_chat_manager_dto}{Set\+Chat\+Manager\+Dto}} dto, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Wyznacz albo zmień managera ds. czatu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Czat (REST): lista rozmów i kontaktów, historia, wysyłanie, grupy firmy oraz wskazanie managera ds. czatu. Wiadomości na żywo dostarcza hub SignalR {\ttfamily /\+hubs/\+chat} (zdarzenia {\ttfamily Receive\+Message}, {\ttfamily Receive\+Notification}; metoda {\ttfamily Send\+Message}). Reguły uprawnień wymusza serwer przy każdym wywołaniu: zabronione operacje kończą się kodem 403. 
+
+\label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_doc-func-members}
+\Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a25edd46a5ed70c538d5d09cede015156}\index{SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}!Contacts@{Contacts}}
+\index{Contacts@{Contacts}!SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}}
+\doxysubsubsection{\texorpdfstring{Contacts()}{Contacts()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a25edd46a5ed70c538d5d09cede015156} 
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca}{Chat\+Contact\+Dto}} $>$ $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Chat\+Controller.\+Contacts (\begin{DoxyParamCaption}\item[{\+[\+From\+Query]\+ string?}]{search}{, }\item[{\+[\+From\+Query]\+ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_aa1231e1a3c1f37b8cd4b8971049b87fb}{Chat\+Contact\+Search\+Mode}}}]{mode}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Kontakty: z kim mogę rozpocząć rozmowę 1 na 1. 
+
+Firma: managerowie własnej firmy, inne firmy i wszyscy klienci. Manager: właściciel i managerowie własnej firmy oraz klienci współpracujący z firmą (manager ds. czatu -\/ wszyscy klienci). Klient: firmy oraz managerowie, którzy mogą z nim czatować. Parametr {\ttfamily search} filtruje listę po stronie serwera, już po zastosowaniu reguł czatu, więc nie da się znaleźć osoby, z którą nie wolno pisać. Tryby {\ttfamily mode}: {\ttfamily Contains} (fragment nazwy, domyślny) oraz {\ttfamily Email} (fraza w adresie e-\/mail). Wielkość liter nie ma znaczenia. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em search} & Fraza wyszukiwania (do 100 znaków); pusta = wszystkie dozwolone kontakty.\\
+\hline
+{\em mode} & Sposób dopasowania frazy.\\
+\hline
+\end{DoxyParams}
+$<$response code="{}200"{}$>$Lista kontaktów (dopasowanych do frazy).$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a4688520fc30c59efba5f85669f7f5ccf}\index{SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}!Conversations@{Conversations}}
+\index{Conversations@{Conversations}!SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}}
+\doxysubsubsection{\texorpdfstring{Conversations()}{Conversations()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a4688520fc30c59efba5f85669f7f5ccf} 
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Chat\+Controller.\+Conversations (\begin{DoxyParamCaption}\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Moje rozmowy (1 na 1 i grupy). 
+
+Od ostatnio aktywnej; zawiera ostatnią wiadomość i liczbę nieprzeczytanych.
+
+$<$response code="{}200"{}$>$Lista rozmów.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a78a43a228491ee42a430fa0be9991ae6}\index{SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}!CreateGroup@{CreateGroup}}
+\index{CreateGroup@{CreateGroup}!SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}}
+\doxysubsubsection{\texorpdfstring{CreateGroup()}{CreateGroup()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a78a43a228491ee42a430fa0be9991ae6} 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Chat\+Controller.\+Create\+Group (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto}{Create\+Group\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Utwórz grupę w obrębie firmy. 
+
+Tylko firma i jej managerowie. W grupie są: właściciel firmy, autor i wskazani managerowie tej firmy.
+
+$<$response code="{}200"{}$>$Utworzona grupa.$<$/\+response$>$ $<$response code="{}400"{}$>$Niepoprawna nazwa albo manager spoza firmy.$<$/\+response$>$ $<$response code="{}403"{}$>$Klient nie tworzy grup.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_aaa2fdedaf97fb384a990d935f894ba6e}\index{SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}!GetChatManager@{GetChatManager}}
+\index{GetChatManager@{GetChatManager}!SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}}
+\doxysubsubsection{\texorpdfstring{GetChatManager()}{GetChatManager()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_aaa2fdedaf97fb384a990d935f894ba6e} 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}{Chat\+Manager\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Chat\+Controller.\+Get\+Chat\+Manager (\begin{DoxyParamCaption}\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Manager upoważniony do czatowania ze wszystkimi klientami. 
+
+$<$response code="{}200"{}$>$Wybrany manager (albo brak).$<$/\+response$>$ $<$response code="{}403"{}$>$Tylko właściciel firmy.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a4a6cd3843a41625c8735256f0e7adffa}\index{SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}!MarkRead@{MarkRead}}
+\index{MarkRead@{MarkRead}!SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}}
+\doxysubsubsection{\texorpdfstring{MarkRead()}{MarkRead()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a4a6cd3843a41625c8735256f0e7adffa} 
+async Task$<$ IAction\+Result $>$ Social\+Content.\+Api.\+Controllers.\+Chat\+Controller.\+Mark\+Read (\begin{DoxyParamCaption}\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Oznacz rozmowę jako przeczytaną 
+
+$<$response code="{}204"{}$>$Oznaczono.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_ac202d68b33dbe6285a3605a13b944b4f}\index{SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}!Messages@{Messages}}
+\index{Messages@{Messages}!SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}}
+\doxysubsubsection{\texorpdfstring{Messages()}{Messages()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_ac202d68b33dbe6285a3605a13b944b4f} 
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} $>$ $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Chat\+Controller.\+Messages (\begin{DoxyParamCaption}\item[{Guid}]{id}{, }\item[{\+[\+From\+Query]\+ Date\+Time?}]{before}{, }\item[{\+[\+From\+Query]\+ int}]{limit}{ = {\ttfamily 50}, }\item[{Cancellation\+Token}]{ct}{ = {\ttfamily default}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Historia rozmowy. 
+
+
+\begin{DoxyParams}{Parametry}
+{\em id} & Identyfikator rozmowy.\\
+\hline
+{\em before} & Tylko wiadomości starsze niż ta data (UTC) -\/ ładowanie wcześniejszych stron.\\
+\hline
+{\em limit} & Liczba wiadomości (domyślnie 50, maksymalnie 200).\\
+\hline
+\end{DoxyParams}
+$<$response code="{}200"{}$>$Wiadomości od najstarszej do najnowszej.$<$/\+response$>$ $<$response code="{}403"{}$>$Rozmowa jest spoza dozwolonej pary lub grupy.$<$/\+response$>$ $<$response code="{}404"{}$>$Rozmowa nie istnieje.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a1e5d2a1cb2d98fa6012afe24945d52e0}\index{SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}!OpenDirect@{OpenDirect}}
+\index{OpenDirect@{OpenDirect}!SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}}
+\doxysubsubsection{\texorpdfstring{OpenDirect()}{OpenDirect()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a1e5d2a1cb2d98fa6012afe24945d52e0} 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Chat\+Controller.\+Open\+Direct (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_open_direct_conversation_dto}{Open\+Direct\+Conversation\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Otwórz rozmowę 1 na 1 (utworzy ją, jeśli jeszcze nie istnieje). 
+
+$<$response code="{}200"{}$>$Rozmowa.$<$/\+response$>$ $<$response code="{}403"{}$>$Reguły czatu nie pozwalają na rozmowę z tym użytkownikiem.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a9c36ce46bdaa57e842efea6204e11d06}\index{SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}!Send@{Send}}
+\index{Send@{Send}!SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}}
+\doxysubsubsection{\texorpdfstring{Send()}{Send()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a9c36ce46bdaa57e842efea6204e11d06} 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Chat\+Controller.\+Send (\begin{DoxyParamCaption}\item[{Guid}]{id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_send_chat_message_dto}{Send\+Chat\+Message\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Wyślij wiadomość (REST; klient aplikacji używa metody huba Send\+Message). 
+
+Wiadomość jest zapisywana i dostarczana na żywo wszystkim uczestnikom.
+
+$<$response code="{}200"{}$>$Zapisana wiadomość.$<$/\+response$>$ $<$response code="{}400"{}$>$Pusta lub za długa wiadomość.$<$/\+response$>$ $<$response code="{}403"{}$>$Rozmowa jest spoza dozwolonej pary lub grupy.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a714cd308e4f99187b0f1806f885f1c66}\index{SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}!SetChatManager@{SetChatManager}}
+\index{SetChatManager@{SetChatManager}!SocialContent.Api.Controllers.ChatController@{SocialContent.Api.Controllers.ChatController}}
+\doxysubsubsection{\texorpdfstring{SetChatManager()}{SetChatManager()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_chat_controller_a714cd308e4f99187b0f1806f885f1c66} 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}{Chat\+Manager\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Chat\+Controller.\+Set\+Chat\+Manager (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_set_chat_manager_dto}{Set\+Chat\+Manager\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Wyznacz albo zmień managera ds. czatu. 
+
+Dokładnie jeden manager firmy może czatować ze wszystkimi klientami, także tymi, którzy nie współpracują z firmą. Przekaż {\ttfamily manager\+Id: null}, aby odebrać uprawnienie. 
+
+$<$response code="{}200"{}$>$Aktualny manager ds. czatu.$<$/\+response$>$ $<$response code="{}400"{}$>$Manager nie istnieje, jest zablokowany albo należy do innej firmy.$<$/\+response$>$ 
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Controllers/\doxymbox{\hyperlink{_chat_controller_8cs}{Chat\+Controller.\+cs}}\end{DoxyCompactItemize}

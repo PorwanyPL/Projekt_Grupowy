@@ -1,0 +1,70 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+result.h}
+\hypertarget{result_8h}{}\label{result_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/result.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/result.h}}
+{\ttfamily \+\#include "{}result\+\_\+macros.\+h"{}}\newline
+{\ttfamily \+\#include "{}resource.\+h"{}}\newline
+Wykres zależności załączania dla result.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{result_8h__incl}
+\end{center}
+\end{figure}
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{result_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1_thread_error_context}{wil::\+\+Thread\+Error\+Context}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache}{wil::\+\+Thread\+Failure\+Cache}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{result_8h_a046867ed431fad141651f2c20dc57ed0}{RESOURCE\+\_\+\+SUPPRESS\+\_\+\+STL}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Wyliczenia}
+\begin{DoxyCompactItemize}
+\item 
+enum class \doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755}{wil::\+\+Wil\+Initialize\+Command}} \{ \doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755a686e697538050e4664636337cc3b834f}{wil::\+\+Create}}
+, \doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755a0e181f89f47654b86f3beb42f5cc08b8}{wil::\+\+Destroy}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+long \doxymbox{\hyperlink{namespacewil_a8d53abbd24b38c01e4dc979228856804}{wil::\+\+Get\+Current\+Error\+Sequence\+Id}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespacewil_a27c6359845719b0ec5367db31829c522}{wil::\+\+Set\+Last\+Error}} (const wil::\+\+Failure\+Info \&info)
+\item 
+bool \doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{wil::\+\+Get\+Last\+Error}} (\+\_\+\+Inout\_ wil::\+\+Failure\+Info \&info, unsigned int min\+Sequence\+Id=0, HRESULT match\+Requirement=S\+\_\+\+OK)
+\item 
+\doxymbox{\hyperlink{namespacewil_a3fefb4f4cb65b82749009b7f4d54196b}{wil::\+\+\_\+\+\_\+declspec}} (noinline) bool Get\+Caught\+Exception\+Error(\+\_\+\+Inout\_ \doxymbox{\hyperlink{namespacewil}{wil}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespacewil_a8d22c8bcdf9615db1509dcbc27b77ce0}{wil::\+\+Wil\+Initialize\+\_\+\+Result}} (\doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755}{Wil\+Initialize\+Command}} state)
+\item 
+{\footnotesize template$<$typename TLambda$>$ }\\wil::\+details::\+\+Thread\+Failure\+Callback\+Fn$<$ TLambda $>$ \doxymbox{\hyperlink{namespacewil_a317cd8cdf7600d4bddf3f79579c317df}{wil::\+\+Thread\+Failure\+Callback}} (\+\_\+\+Inout\_ TLambda \&\&fn\+At\+Exit) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}
+
+
+\label{result_8h_doc-define-members}
+\Hypertarget{result_8h_doc-define-members}
+\doxysubsection{Dokumentacja definicji}
+\Hypertarget{result_8h_a046867ed431fad141651f2c20dc57ed0}\index{result.h@{result.h}!RESOURCE\_SUPPRESS\_STL@{RESOURCE\_SUPPRESS\_STL}}
+\index{RESOURCE\_SUPPRESS\_STL@{RESOURCE\_SUPPRESS\_STL}!result.h@{result.h}}
+\doxysubsubsection{\texorpdfstring{RESOURCE\_SUPPRESS\_STL}{RESOURCE\_SUPPRESS\_STL}}
+{\footnotesize\ttfamily \label{result_8h_a046867ed431fad141651f2c20dc57ed0} 
+\+\#define RESOURCE\+\_\+\+SUPPRESS\+\_\+\+STL}
+

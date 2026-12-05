@@ -1,0 +1,222 @@
+\doxysection{Dokumentacja szablonu struktury wil::apartment\+\_\+variable\texorpdfstring{$<$}{<} T, test\+\_\+hook \texorpdfstring{$>$}{>}}
+\hypertarget{structwil_1_1apartment__variable}{}\label{structwil_1_1apartment__variable}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+
+
+{\ttfamily \+\#include $<$com\+\_\+apartment\+\_\+variable.\+h$>$}
+
+
+
+Diagram dziedziczenia dla wil::apartment\+\_\+variable\texorpdfstring{$<$}{<} T, test\+\_\+hook \texorpdfstring{$>$}{>}
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{structwil_1_1apartment__variable__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla wil::apartment\+\_\+variable\texorpdfstring{$<$}{<} T, test\+\_\+hook \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{structwil_1_1apartment__variable__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{structwil_1_1apartment__variable_a945fd52525e9d914ceaae8decfc13d33}{base}} = \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{details::\+apartment\+\_\+variable\+\_\+base}}$<$test\+\_\+hook$>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+T \& \doxymbox{\hyperlink{structwil_1_1apartment__variable_adde61a382e7e8639707d55dd8d7abc8e}{get\+\_\+existing}} ()
+\item 
+T \& \doxymbox{\hyperlink{structwil_1_1apartment__variable_affcd291f4241f37f88e3544872e42542}{get\+\_\+or\+\_\+create}} ()
+\item 
+{\footnotesize template$<$typename F$>$ }\\T \& \doxymbox{\hyperlink{structwil_1_1apartment__variable_a920e36f6aade8cb039f367333255fde8}{get\+\_\+or\+\_\+create}} (F \&\&f)
+\item 
+T \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structwil_1_1apartment__variable_ab0ff2c013f182e5864f6ca3f95fe6436}{get\+\_\+if}} ()
+\item 
+{\footnotesize template$<$typename V$>$ }\\\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1apartment__variable_a4551c250396ed07131a756b640ff5bb0}{set}} (V \&\&value)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1apartment__variable_a6973ea2eb14175bfa4bc56bb31233900}{clear}} ()
+\item 
+winrt::\+\+Windows::\+\+Foundation::\+\+IAsync\+Action \doxymbox{\hyperlink{structwil_1_1apartment__variable_af8dc30fb8c4140113aef25b75099a2cd}{clear\+\_\+all\+\_\+apartments\+\_\+async}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Metody publiczne dziedziczone z \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{wil::\+details::\+apartment\+\_\+variable\+\_\+base$<$ wil::\+apartment\+\_\+variable\+\_\+platform $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a310ac3c516e7a7a6a642169b29220600}{apartment\+\_\+variable\+\_\+base}} ()=default
+\item 
+\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a3a9e23f3f362142f1a35edd00869f031}{\texorpdfstring{$\sim$}{\string~}apartment\+\_\+variable\+\_\+base}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a0cdbf46a895c3c491e83332079cfda0f}{operator=}} (\doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a310ac3c516e7a7a6a642169b29220600}{apartment\+\_\+variable\+\_\+base}} const \&)=delete
+\item 
+std::\+any \& \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a1bc6f1097df0c3f3d83a0434be048208}{get\+\_\+existing}} ()
+\item 
+apartment\+\_\+variable\+\_\+storage \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a13aba20880517839f4f0de65adfed7a3}{ensure\+\_\+current\+\_\+apartment\+\_\+variables}} ()
+\item 
+std::\+any \& \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a2ac23b60258519deb79a373812d23de2}{get\+\_\+or\+\_\+create}} (\doxymbox{\hyperlink{structwil_1_1details_1_1any__maker}{any\+\_\+maker}}$<$ T $>$ \&\&creator)
+\item 
+std::\+any \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a9cb00f88b7d17063d4aaeaf6d2cfef1d}{get\+\_\+if}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a307ea5ea36023147072eacab7076ea2d}{set}} (std::\+any value)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a6973ea2eb14175bfa4bc56bb31233900}{clear}} ()
+\item 
+winrt::\+\+Windows::\+\+Foundation::\+\+IAsync\+Action \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_af8dc30fb8c4140113aef25b75099a2cd}{clear\+\_\+all\+\_\+apartments\+\_\+async}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static const auto \& \doxymbox{\hyperlink{structwil_1_1apartment__variable_a7a9825152454ed2c76609b9589fe4c43}{storage}} ()
+\item 
+static size\+\_\+t \doxymbox{\hyperlink{structwil_1_1apartment__variable_a7f53d36c2f73269fa9b8f632d420231a}{current\+\_\+apartment\+\_\+variable\+\_\+count}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Statyczne metody publiczne dziedziczone z \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{wil::\+details::\+apartment\+\_\+variable\+\_\+base$<$ wil::\+apartment\+\_\+variable\+\_\+platform $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+static apartment\+\_\+variable\+\_\+storage \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_af189219651bd934c67d1971d1e69063b}{get\+\_\+current\+\_\+apartment\+\_\+variable\+\_\+storage}} ()
+\item 
+static const auto \& \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7a9825152454ed2c76609b9589fe4c43}{storage}} ()
+\item 
+static size\+\_\+t \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a7f53d36c2f73269fa9b8f632d420231a}{current\+\_\+apartment\+\_\+variable\+\_\+count}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Dodatkowe dziedziczone składowe}
+\doxysubsection*{Statyczne atrybuty publiczne dziedziczone z \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{wil::\+details::\+apartment\+\_\+variable\+\_\+base$<$ wil::\+apartment\+\_\+variable\+\_\+platform $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+static winrt::\+slim\+\_\+mutex \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_ab9f0896d5e4c8e3b51f2817ff222e01a}{s\+\_\+lock}}
+\item 
+static std::\+unordered\+\_\+map$<$ unsigned long long, apartment\+\_\+variable\+\_\+storage $>$ \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_a8e1707c5aa59976d494b6468f89a8291}{s\+\_\+apartment\+Storage}}
+\end{DoxyCompactItemize}
+
+
+\label{structwil_1_1apartment__variable_doc-typedef-members}
+\Hypertarget{structwil_1_1apartment__variable_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{structwil_1_1apartment__variable_a945fd52525e9d914ceaae8decfc13d33}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}!base@{base}}
+\index{base@{base}!wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+\doxysubsubsection{\texorpdfstring{base}{base}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable_a945fd52525e9d914ceaae8decfc13d33} 
+template$<$typename T, typename test\+\_\+hook = wil::\+apartment\+\_\+variable\+\_\+platform$>$ \\
+using \doxymbox{\hyperlink{structwil_1_1apartment__variable}{wil::\+apartment\+\_\+variable}}$<$ T, test\+\_\+hook $>$::\+base = \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{details::\+apartment\+\_\+variable\+\_\+base}}$<$test\+\_\+hook$>$}
+
+
+
+\label{structwil_1_1apartment__variable_doc-func-members}
+\Hypertarget{structwil_1_1apartment__variable_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{structwil_1_1apartment__variable_a6973ea2eb14175bfa4bc56bb31233900}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}!clear@{clear}}
+\index{clear@{clear}!wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+\doxysubsubsection{\texorpdfstring{clear()}{clear()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable_a6973ea2eb14175bfa4bc56bb31233900} 
+template$<$typename T, typename test\+\_\+hook = wil::\+apartment\+\_\+variable\+\_\+platform$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{wil::\+details::\+apartment\+\_\+variable\+\_\+base}}$<$ test\+\_\+hook $>$::\+clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{structwil_1_1apartment__variable_af8dc30fb8c4140113aef25b75099a2cd}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}!clear\_all\_apartments\_async@{clear\_all\_apartments\_async}}
+\index{clear\_all\_apartments\_async@{clear\_all\_apartments\_async}!wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+\doxysubsubsection{\texorpdfstring{clear\_all\_apartments\_async()}{clear\_all\_apartments\_async()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable_af8dc30fb8c4140113aef25b75099a2cd} 
+template$<$typename T, typename test\+\_\+hook = wil::\+apartment\+\_\+variable\+\_\+platform$>$ \\
+winrt::\+\+Windows::\+\+Foundation::\+\+IAsync\+Action \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{wil::\+details::\+apartment\+\_\+variable\+\_\+base}}$<$ test\+\_\+hook $>$::\+clear\+\_\+all\+\_\+apartments\+\_\+async (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{structwil_1_1apartment__variable_a7f53d36c2f73269fa9b8f632d420231a}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}!current\_apartment\_variable\_count@{current\_apartment\_variable\_count}}
+\index{current\_apartment\_variable\_count@{current\_apartment\_variable\_count}!wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+\doxysubsubsection{\texorpdfstring{current\_apartment\_variable\_count()}{current\_apartment\_variable\_count()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable_a7f53d36c2f73269fa9b8f632d420231a} 
+template$<$typename T, typename test\+\_\+hook = wil::\+apartment\+\_\+variable\+\_\+platform$>$ \\
+size\+\_\+t \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{wil::\+details::\+apartment\+\_\+variable\+\_\+base}}$<$ test\+\_\+hook $>$::\+current\+\_\+apartment\+\_\+variable\+\_\+count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{structwil_1_1apartment__variable_adde61a382e7e8639707d55dd8d7abc8e}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}!get\_existing@{get\_existing}}
+\index{get\_existing@{get\_existing}!wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+\doxysubsubsection{\texorpdfstring{get\_existing()}{get\_existing()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable_adde61a382e7e8639707d55dd8d7abc8e} 
+template$<$typename T, typename test\+\_\+hook = wil::\+apartment\+\_\+variable\+\_\+platform$>$ \\
+T \& \doxymbox{\hyperlink{structwil_1_1apartment__variable}{wil::\+apartment\+\_\+variable}}$<$ T, test\+\_\+hook $>$::\+get\+\_\+existing (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1apartment__variable_adde61a382e7e8639707d55dd8d7abc8e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1apartment__variable_ab0ff2c013f182e5864f6ca3f95fe6436}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}!get\_if@{get\_if}}
+\index{get\_if@{get\_if}!wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+\doxysubsubsection{\texorpdfstring{get\_if()}{get\_if()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable_ab0ff2c013f182e5864f6ca3f95fe6436} 
+template$<$typename T, typename test\+\_\+hook = wil::\+apartment\+\_\+variable\+\_\+platform$>$ \\
+T \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structwil_1_1apartment__variable}{wil::\+apartment\+\_\+variable}}$<$ T, test\+\_\+hook $>$::\+get\+\_\+if (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1apartment__variable_ab0ff2c013f182e5864f6ca3f95fe6436_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1apartment__variable_affcd291f4241f37f88e3544872e42542}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}!get\_or\_create@{get\_or\_create}}
+\index{get\_or\_create@{get\_or\_create}!wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+\doxysubsubsection{\texorpdfstring{get\_or\_create()}{get\_or\_create()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable_affcd291f4241f37f88e3544872e42542} 
+template$<$typename T, typename test\+\_\+hook = wil::\+apartment\+\_\+variable\+\_\+platform$>$ \\
+T \& \doxymbox{\hyperlink{structwil_1_1apartment__variable}{wil::\+apartment\+\_\+variable}}$<$ T, test\+\_\+hook $>$::\+get\+\_\+or\+\_\+create (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1apartment__variable_affcd291f4241f37f88e3544872e42542_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1apartment__variable_a920e36f6aade8cb039f367333255fde8}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}!get\_or\_create@{get\_or\_create}}
+\index{get\_or\_create@{get\_or\_create}!wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+\doxysubsubsection{\texorpdfstring{get\_or\_create()}{get\_or\_create()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable_a920e36f6aade8cb039f367333255fde8} 
+template$<$typename T, typename test\+\_\+hook = wil::\+apartment\+\_\+variable\+\_\+platform$>$ \\
+template$<$typename F$>$ \\
+T \& \doxymbox{\hyperlink{structwil_1_1apartment__variable}{wil::\+apartment\+\_\+variable}}$<$ T, test\+\_\+hook $>$::\+get\+\_\+or\+\_\+create (\begin{DoxyParamCaption}\item[{F \&\&}]{f}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1apartment__variable_a920e36f6aade8cb039f367333255fde8_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1apartment__variable_a4551c250396ed07131a756b640ff5bb0}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}!set@{set}}
+\index{set@{set}!wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+\doxysubsubsection{\texorpdfstring{set()}{set()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable_a4551c250396ed07131a756b640ff5bb0} 
+template$<$typename T, typename test\+\_\+hook = wil::\+apartment\+\_\+variable\+\_\+platform$>$ \\
+template$<$typename V$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1apartment__variable}{wil::\+apartment\+\_\+variable}}$<$ T, test\+\_\+hook $>$::\+set (\begin{DoxyParamCaption}\item[{V \&\&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1apartment__variable_a4551c250396ed07131a756b640ff5bb0_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1apartment__variable_a7a9825152454ed2c76609b9589fe4c43}\index{wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}!storage@{storage}}
+\index{storage@{storage}!wil::apartment\_variable$<$ T, test\_hook $>$@{wil::apartment\_variable$<$ T, test\_hook $>$}}
+\doxysubsubsection{\texorpdfstring{storage()}{storage()}}
+{\footnotesize\ttfamily \label{structwil_1_1apartment__variable_a7a9825152454ed2c76609b9589fe4c43} 
+template$<$typename T, typename test\+\_\+hook = wil::\+apartment\+\_\+variable\+\_\+platform$>$ \\
+const auto \& \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{wil::\+details::\+apartment\+\_\+variable\+\_\+base}}$<$ test\+\_\+hook $>$::\+storage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Dokumentacja dla tej struktury została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{com__apartment__variable_8h}{com\+\_\+apartment\+\_\+variable.\+h}}\end{DoxyCompactItemize}

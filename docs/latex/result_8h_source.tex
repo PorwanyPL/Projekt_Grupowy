@@ -1,0 +1,1248 @@
+\doxysection{result.\+h}
+\hypertarget{result_8h_source}{}\label{result_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/result.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/result.h}}
+\doxymbox{\hyperlink{result_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_RESULT\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_RESULT\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Most\ functionality\ is\ picked\ up\ from\ result\_macros.h.\ \ This\ file\ specifically\ provides\ higher\ level\ processing\ of\ errors\ when}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ they\ are\ encountered\ by\ the\ underlying\ macros.}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result__macros_8h}{result\_macros.h}}"{}}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ Note\ that\ we\ avoid\ pulling\ in\ STL's\ memory\ header\ from\ Result.h\ through\ Resource.h\ as\ we\ have}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ Result.h\ customers\ who\ are\ still\ on\ older\ versions\ of\ STL\ (without\ std::shared\_ptr<>).}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#ifndef\ RESOURCE\_SUPPRESS\_STL}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ RESOURCE\_SUPPRESS\_STL}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.h}}"{}}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#undef\ RESOURCE\_SUPPRESS\_STL}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.h}}"{}}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#ifdef\ WIL\_KERNEL\_MODE}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#error\ This\ header\ is\ not\ supported\ in\ kernel-\/mode.}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ The\ updated\ behavior\ of\ running\ init-\/list\ ctors\ during\ placement\ new\ is\ proper\ \&\ correct,\ disable\ the\ warning\ that\ requests\ developers\ verify\ they\ want\ it}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#pragma\ warning(push)}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#pragma\ warning(disable\ :\ 4351)}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00037\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ WARNING:\ EVERYTHING\ in\ this\ namespace\ must\ be\ handled\ WITH\ CARE\ as\ the\ entities\ defined\ within}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ are\ used\ as\ an\ in-\/proc\ ABI\ contract\ between\ binaries\ that\ utilize\ WIL.\ \ Making\ changes}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ that\ add\ v-\/tables\ or\ change\ the\ storage\ semantics\ of\ anything\ herein\ needs\ to\ be\ done}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ with\ care\ and\ respect\ to\ versioning.}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{namespace\ }details\_abi}
+\DoxyCodeLine{00044\ \ \ \ \ \{}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#define\ \_\_WI\_SEMAHPORE\_VERSION\ L"{}\_p0"{}}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ class\ uses\ named\ semaphores\ to\ be\ able\ to\ stash\ a\ numeric\ value\ (including\ a\ pointer}}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ for\ retrieval\ from\ within\ any\ module\ in\ a\ process).\ \ This\ is\ a\ very\ specific\ need\ of\ a}}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ header-\/based\ library\ that\ should\ not\ be\ generally\ used.}}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Notes\ for\ use:}}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ *\ Data\ members\ must\ be\ stable\ unless\ \_\_WI\_SEMAHPORE\_VERSION\ is\ changed}}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ *\ The\ class\ must\ not\ reference\ module\ code\ (v-\/table,\ function\ pointers,\ etc)}}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ *\ Use\ of\ this\ class\ REQUIRES\ that\ there\ be\ a\ MUTEX\ held\ around\ the\ semaphore\ manipulation}}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ and\ tests\ as\ it\ doesn't\ attempt\ to\ handle\ thread\ contention\ on\ the\ semaphore\ while\ manipulating}}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ the\ count.}}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ *\ This\ class\ supports\ storing\ a\ 31-\/bit\ number\ of\ a\ single\ semaphore\ or\ a\ 62-\/bit\ number\ across}}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ two\ semaphores\ and\ directly\ supports\ pointers.}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }SemaphoreValue}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ SemaphoreValue()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ SemaphoreValue(\textcolor{keyword}{const}\ SemaphoreValue\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ SemaphoreValue\&\ operator=(\textcolor{keyword}{const}\ SemaphoreValue\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ SemaphoreValue(SemaphoreValue\&\&\ other)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_semaphore(wistd::move(other.m\_semaphore)),}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_semaphoreHigh(wistd::move(other.m\_semaphoreHigh))}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}(m\_semaphore)\ ==\ \textcolor{keyword}{sizeof}(HANDLE),\ \textcolor{stringliteral}{"{}unique\_any\ must\ be\ a\ direct\ representation\ of\ the\ HANDLE\ to\ be\ used\ across\ module"{}});}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ Destroy()}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_semaphore.reset();}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_semaphoreHigh.reset();}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ CreateFromValue(PCWSTR\ name,\ T\ value)}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ CreateFromValueInternal(name,\ (\textcolor{keyword}{sizeof}(value)\ >\ \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long})),\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \_\_int64\textcolor{keyword}{>}(value));}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ CreateFromPointer(PCWSTR\ name,\ \textcolor{keywordtype}{void}*\ pointer)}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ULONG\_PTR\ value\ =\ \textcolor{keyword}{reinterpret\_cast<}ULONG\_PTR\textcolor{keyword}{>}(pointer);}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FAIL\_FAST\_IMMEDIATE\_IF(WI\_IsAnyFlagSet(value,\ 0x3));}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ CreateFromValue(name,\ value\ >>\ 2);}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ HRESULT\ TryGetValue(PCWSTR\ name,\ \_Out\_\ T*\ value,\ \_Out\_opt\_\ \textcolor{keywordtype}{bool}\ *retrieved\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *value\ =\ \textcolor{keyword}{static\_cast<}T\textcolor{keyword}{>}(0);}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \_\_int64\ value64\ =\ 0;}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_FAILED(TryGetValueInternal(name,\ (\textcolor{keyword}{sizeof}(T)\ >\ \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long})),\ \&value64,\ retrieved));}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *value\ =\ \textcolor{keyword}{static\_cast<}T\textcolor{keyword}{>}(value64);}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ HRESULT\ TryGetPointer(PCWSTR\ name,\ \_Outptr\_result\_maybenull\_\ \textcolor{keywordtype}{void}**\ pointer)}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *pointer\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ULONG\_PTR\ value\ =\ 0;}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_FAILED(TryGetValue(name,\ \&value));}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *pointer\ =\ \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{void}*\textcolor{keyword}{>}(value\ <<\ 2);}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ CreateFromValueInternal(PCWSTR\ name,\ \textcolor{keywordtype}{bool}\ is64Bit,\ \textcolor{keywordtype}{unsigned}\ \_\_int64\ value)}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT(!m\_semaphore\ \&\&\ !m\_semaphoreHigh);\ \ \ \ \textcolor{comment}{//\ call\ Destroy\ first}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ routine\ only\ supports\ 31\ bits\ when\ semahporeHigh\ is\ not\ supplied\ or\ 62\ bits\ when\ the\ value}}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ is\ supplied.\ \ It's\ a\ programming\ error\ to\ use\ it\ when\ either\ of\ these\ conditions\ are\ not\ true.}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FAIL\_FAST\_IMMEDIATE\_IF((!is64Bit\ \&\&\ WI\_IsAnyFlagSet(value,\ 0xFFFFFFFF80000000))\ ||}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (is64Bit\ \&\&\ WI\_IsAnyFlagSet(value,\ 0xC000000000000000)));}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ localName[MAX\_PATH];}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_VERIFY\_SUCCEEDED(StringCchCopyW(localName,\ ARRAYSIZE(localName),\ name));}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_VERIFY\_SUCCEEDED(StringCchCatW(localName,\ ARRAYSIZE(localName),\ \_\_WI\_SEMAHPORE\_VERSION));}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ highPart\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\textcolor{keyword}{>}(value\ >>\ 31);}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ lowPart\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\textcolor{keyword}{>}(value\ \&\ 0x000000007FFFFFFF);}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ We\ set\ the\ count\ of\ the\ semaphore\ equal\ to\ the\ max\ (the\ value\ we're\ storing).\ \ The\ only\ exception\ to\ that}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ is\ ZERO,\ where\ you\ can't\ create\ a\ semaphore\ of\ value\ ZERO,\ where\ we\ push\ the\ max\ to\ one\ and\ use\ a\ count\ of\ ZERO.}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_FAILED(m\_semaphore.create(\textcolor{keyword}{static\_cast<}LONG\textcolor{keyword}{>}(lowPart),\ \textcolor{keyword}{static\_cast<}LONG\textcolor{keyword}{>}((lowPart\ >\ 0)\ ?\ lowPart\ :\ 1),\ localName));}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (is64Bit)}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_VERIFY\_SUCCEEDED(StringCchCatW(localName,\ ARRAYSIZE(localName),\ L\textcolor{stringliteral}{"{}h"{}}));}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_FAILED(m\_semaphoreHigh.create(\textcolor{keyword}{static\_cast<}LONG\textcolor{keyword}{>}(highPart),\ \textcolor{keyword}{static\_cast<}LONG\textcolor{keyword}{>}((highPart\ >\ 0)\ ?\ highPart\ :\ 1),\ localName));}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ HRESULT\ GetValueFromSemaphore(HANDLE\ semaphore,\ \_Out\_\ LONG*\ count)}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ First\ we\ consume\ a\ single\ count\ from\ the\ semaphore.\ \ This\ will\ work\ in\ all\ cases\ other}}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ than\ the\ case\ where\ the\ count\ we've\ recorded\ is\ ZERO\ which\ will\ TIMEOUT.}}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DWORD\ result\ =\ ::WaitForSingleObject(semaphore,\ 0);}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_LAST\_ERROR\_IF(result\ ==\ WAIT\_FAILED);}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_HR\_IF(E\_UNEXPECTED,\ !((result\ ==\ WAIT\_OBJECT\_0)\ ||\ (result\ ==\ WAIT\_TIMEOUT)));}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LONG\ value\ =\ 0;}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ WAIT\_OBJECT\_0)}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ We\ were\ able\ to\ wait.\ \ To\ establish\ our\ count,\ all\ we\ have\ to\ do\ is\ release\ that\ count}}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ back\ to\ the\ semaphore\ and\ observe\ the\ value\ that\ we\ released.}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_WIN32\_BOOL\_FALSE(::ReleaseSemaphore(semaphore,\ 1,\ \&value));}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ value++;\ \ \ \ \textcolor{comment}{//\ we\ waited\ first,\ so\ our\ actual\ value\ is\ one\ more\ than\ the\ old\ value}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Make\ sure\ the\ value\ is\ correct\ by\ validating\ that\ we\ have\ no\ more\ posts.}}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ BOOL\ expectedFailure\ =\ ::ReleaseSemaphore(semaphore,\ 1,\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_HR\_IF(E\_UNEXPECTED,\ expectedFailure\ ||\ (::GetLastError()\ !=\ ERROR\_TOO\_MANY\_POSTS));}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT(result\ ==\ WAIT\_TIMEOUT);}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ We\ know\ at\ this\ point\ that\ the\ value\ is\ ZERO.\ \ We'll\ do\ some\ verification\ to\ ensure\ that}}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ this\ address\ is\ right\ by\ validating\ that\ we\ have\ one\ and\ only\ one\ more\ post\ that\ we\ could\ use.}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LONG\ expected\ =\ 0;}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_WIN32\_BOOL\_FALSE(::ReleaseSemaphore(semaphore,\ 1,\ \&expected));}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_HR\_IF(E\_UNEXPECTED,\ expected\ !=\ 0);}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ BOOL\ expectedFailure\ =\ ::ReleaseSemaphore(semaphore,\ 1,\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_HR\_IF(E\_UNEXPECTED,\ expectedFailure\ ||\ (::GetLastError()\ !=\ ERROR\_TOO\_MANY\_POSTS));}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ ::WaitForSingleObject(semaphore,\ 0);}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_LAST\_ERROR\_IF(result\ ==\ WAIT\_FAILED);}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_HR\_IF(E\_UNEXPECTED,\ result\ !=\ WAIT\_OBJECT\_0);}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *count\ =\ value;}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ HRESULT\ TryGetValueInternal(PCWSTR\ name,\ \textcolor{keywordtype}{bool}\ is64Bit,\ \_Out\_\ \textcolor{keywordtype}{unsigned}\ \_\_int64*\ value,\ \_Out\_opt\_\ \textcolor{keywordtype}{bool}*\ retrieved)}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ assign\_to\_opt\_param(retrieved,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *value\ =\ 0;}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ localName[MAX\_PATH];}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_VERIFY\_SUCCEEDED(StringCchCopyW(localName,\ ARRAYSIZE(localName),\ name));}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_VERIFY\_SUCCEEDED(StringCchCatW(localName,\ ARRAYSIZE(localName),\ \_\_WI\_SEMAHPORE\_VERSION));}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_semaphore\_nothrow\ semaphoreLow(::OpenSemaphoreW(SEMAPHORE\_ALL\_ACCESS,\ FALSE,\ localName));}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!semaphoreLow)}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_HR\_IF(S\_OK,\ (::GetLastError()\ ==\ ERROR\_FILE\_NOT\_FOUND));}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_LAST\_ERROR();}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LONG\ countLow\ =\ 0;}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LONG\ countHigh\ =\ 0;}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_FAILED(GetValueFromSemaphore(semaphoreLow.get(),\ \&countLow));}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (is64Bit)}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_VERIFY\_SUCCEEDED(StringCchCatW(localName,\ ARRAYSIZE(localName),\ L\textcolor{stringliteral}{"{}h"{}}));}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_semaphore\_nothrow\ semaphoreHigh(::OpenSemaphoreW(SEMAPHORE\_ALL\_ACCESS,\ FALSE,\ localName));}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_LAST\_ERROR\_IF\_NULL(semaphoreHigh);}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_FAILED(GetValueFromSemaphore(semaphoreHigh.get(),\ \&countHigh));}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT((countLow\ >=\ 0)\ \&\&\ (countHigh\ >=\ 0));}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \_\_int64\ newValueHigh\ =\ (\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \_\_int64\textcolor{keyword}{>}(countHigh)\ <<\ 31);}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \_\_int64\ newValueLow\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \_\_int64\textcolor{keyword}{>}(countLow);}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ assign\_to\_opt\_param(retrieved,\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *value\ =\ (newValueHigh\ |\ newValueLow);}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_semaphore\_nothrow\ m\_semaphore;}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_semaphore\_nothrow\ m\_semaphoreHigh;}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }ProcessLocalStorageData}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \ \ \ \ ProcessLocalStorageData(unique\_mutex\_nothrow\&\&\ mutex,\ SemaphoreValue\&\&\ value)\ :}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_mutex(wistd::move(mutex)),}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_value(wistd::move(value)),}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_data()}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}(m\_mutex)\ ==\ \textcolor{keyword}{sizeof}(HANDLE),\ \textcolor{stringliteral}{"{}unique\_any\ must\ be\ equivalent\ to\ the\ handle\ size\ to\ safely\ use\ across\ module"{}});}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ T*\ GetData()}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT(m\_mutex);}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&m\_data;}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ Release()}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ProcessShutdownInProgress())}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ There\ are\ no\ other\ threads\ to\ contend\ with.}}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_refCount\ =\ m\_refCount\ -\/\ 1;}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m\_refCount\ ==\ 0)}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_data.ProcessShutdown();}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ m\_mutex.acquire();}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_refCount\ =\ m\_refCount\ -\/\ 1;}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m\_refCount\ ==\ 0)}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ We\ must\ explicitly\ destroy\ our\ semaphores\ while\ holding\ the\ mutex}}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_value.Destroy();}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lock.reset();}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>\string~ProcessLocalStorageData();}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::HeapFree(::GetProcessHeap(),\ 0,\ \textcolor{keyword}{this});}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ HRESULT\ Acquire(PCSTR\ staticNameWithVersion,\ \_Outptr\_result\_nullonfailure\_\ ProcessLocalStorageData<T>**\ data)}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *data\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOTE:\ the\ '0'\ in\ SM0\ below\ is\ intended\ as\ the\ VERSION\ number.\ \ Changes\ to\ this\ class\ require}}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ that\ this\ value\ be\ revised.}}
+\DoxyCodeLine{00283\ }
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ DWORD\ size\ =\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(\textcolor{keyword}{sizeof}(ProcessLocalStorageData<T>));}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ name[MAX\_PATH];}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_VERIFY(SUCCEEDED(StringCchPrintfW(name,\ ARRAYSIZE(name),\ L\textcolor{stringliteral}{"{}Local\(\backslash\)\(\backslash\)SM0:\%lu:\%lu:\%hs"{}},\ ::GetCurrentProcessId(),\ size,\ staticNameWithVersion)));}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ unique\_mutex\_nothrow\ mutex;}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mutex.reset(::CreateMutexExW(\textcolor{keyword}{nullptr},\ name,\ 0,\ MUTEX\_ALL\_ACCESS));}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ will\ fail\ in\ some\ environments\ and\ will\ be\ fixed\ with\ deliverable\ 12394134}}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF\_EXPECTED(!mutex);}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ lock\ =\ mutex.acquire();}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ pointer\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_FAILED(SemaphoreValue::TryGetPointer(name,\ \&pointer));}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pointer)}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *data\ =\ \textcolor{keyword}{reinterpret\_cast<}ProcessLocalStorageData<T>*\textcolor{keyword}{>}(pointer);}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (*data)-\/>m\_refCount\ =\ (*data)-\/>m\_refCount\ +\ 1;}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_FAILED(MakeAndInitialize(name,\ wistd::move(mutex),\ data));\ \ \ \ \textcolor{comment}{//\ Assumes\ mutex\ handle\ ownership\ on\ success\ ('lock'\ will\ still\ be\ released)}}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{long}\ m\_refCount\ =\ 1;}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ unique\_mutex\_nothrow\ m\_mutex;}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ SemaphoreValue\ m\_value;}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ T\ m\_data;}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ HRESULT\ MakeAndInitialize(PCWSTR\ name,\ unique\_mutex\_nothrow\&\&\ mutex,\ \_Outptr\_result\_nullonfailure\_\ ProcessLocalStorageData<T>**\ data)}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *data\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ DWORD\ size\ =\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(\textcolor{keyword}{sizeof}(ProcessLocalStorageData<T>));}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ unique\_process\_heap\_ptr<ProcessLocalStorageData<T>>\ dataAlloc(\textcolor{keyword}{static\_cast<}ProcessLocalStorageData<T>*\textcolor{keyword}{>}(details::ProcessHeapAlloc(HEAP\_ZERO\_MEMORY,\ size)));}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_NULL\_ALLOC(dataAlloc);}
+\DoxyCodeLine{00325\ }
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SemaphoreValue\ semaphoreValue;}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_FAILED(semaphoreValue.CreateFromPointer(name,\ dataAlloc.get()));}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}(dataAlloc.get())\ ProcessLocalStorageData<T>(wistd::move(mutex),\ wistd::move(semaphoreValue));}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *data\ =\ dataAlloc.release();}
+\DoxyCodeLine{00331\ }
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }ProcessLocalStorage}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \ \ \ \ ProcessLocalStorage(PCSTR\ staticNameWithVersion)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_staticNameWithVersion(staticNameWithVersion)}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \string~ProcessLocalStorage()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m\_data)}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_data-\/>Release();}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ T*\ GetShared()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!m\_data)}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ProcessLocalStorageData<T>*\ localTemp\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (SUCCEEDED(ProcessLocalStorageData<T>::Acquire(m\_staticNameWithVersion,\ \&localTemp))\ \&\&\ !m\_data)}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_data\ =\ localTemp;}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ m\_data\ ?\ m\_data-\/>GetData()\ :\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \ \ \ \ PCSTR\ m\_staticNameWithVersion\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \ \ \ \ ProcessLocalStorageData<T>*\ m\_data\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }ThreadLocalStorage}
+\DoxyCodeLine{00373\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadLocalStorage(\textcolor{keyword}{const}\ ThreadLocalStorage\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadLocalStorage\&\ operator=(\textcolor{keyword}{const}\ ThreadLocalStorage\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadLocalStorage()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \ \ \ \ \string~ThreadLocalStorage()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&entry\ :\ m\_hashArray)}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Node\ *pNode\ =\ entry;}
+\DoxyCodeLine{00385\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (pNode\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ pCurrent\ =\ pNode;}
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pNode\ =\ pNode-\/>pNext;}
+\DoxyCodeLine{00389\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pCurrent-\/>\string~Node();}
+\DoxyCodeLine{00390\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::HeapFree(::GetProcessHeap(),\ 0,\ pCurrent);}
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ entry\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Note:\ Can\ return\ nullptr\ even\ when\ (shouldAllocate\ ==\ true)\ upon\ allocation\ failure}}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \ \ \ \ T*\ GetLocal(\textcolor{keywordtype}{bool}\ shouldAllocate\ =\ \textcolor{keyword}{false})\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00399\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DWORD\ \textcolor{keyword}{const}\ threadId\ =\ ::GetCurrentThreadId();}
+\DoxyCodeLine{00400\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \textcolor{keyword}{const}\ index\ =\ (threadId\ \%\ ARRAYSIZE(m\_hashArray));}
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ pNode\ =\ m\_hashArray[index];\ pNode\ !=\ \textcolor{keyword}{nullptr};\ pNode\ =\ pNode-\/>pNext)}
+\DoxyCodeLine{00402\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pNode-\/>threadId\ ==\ threadId)}
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&pNode-\/>value;}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00408\ }
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (shouldAllocate)}
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{auto}\ pNewRaw\ =\ details::ProcessHeapAlloc(0,\ \textcolor{keyword}{sizeof}(Node)))}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ pNew\ =\ \textcolor{keyword}{new}\ (pNewRaw)\ Node\{\ threadId\ \};}
+\DoxyCodeLine{00414\ }
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Node\ *pFirst;}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pFirst\ =\ m\_hashArray[index];}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pNew-\/>pNext\ =\ pFirst;}
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{while}\ (::InterlockedCompareExchangePointer(\textcolor{keyword}{reinterpret\_cast<}PVOID\ \textcolor{keyword}{volatile\ }*\textcolor{keyword}{>}(m\_hashArray\ +\ index),\ pNew,\ pFirst)\ !=\ pFirst);}
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&pNew-\/>value;}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00426\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00427\ }
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00429\ }
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }Node}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DWORD\ threadId\ =\ ULONG\_MAX;}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Node*\ pNext\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ T\ value\{\};}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00436\ }
+\DoxyCodeLine{00437\ \ \ \ \ \ \ \ \ \ \ \ \ Node\ *\ \textcolor{keyword}{volatile}\ m\_hashArray[10]\{\};}
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00439\ }
+\DoxyCodeLine{00440\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }ThreadLocalFailureInfo}
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ABI\ contract\ (carry\ size\ to\ facilitate\ additive\ change\ without\ re-\/versioning)}}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ size;}
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ reserved1[2];\ \ \textcolor{comment}{//\ packing,\ reserved}}
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ When\ this\ failure\ was\ seen}}
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ sequenceId;}
+\DoxyCodeLine{00447\ }
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Information\ about\ the\ failure}}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ hr;}
+\DoxyCodeLine{00450\ \ \ \ \ \ \ \ \ \ \ \ \ PCSTR\ fileName;}
+\DoxyCodeLine{00451\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ lineNumber;}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ failureType;\ \ \textcolor{comment}{//\ FailureType}}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ reserved2;\ \ \ \ \textcolor{comment}{//\ packing,\ reserved}}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \ \ \ \ PCSTR\ modulePath;}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ returnAddress;}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ callerReturnAddress;}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \ \ \ \ PCWSTR\ message;}
+\DoxyCodeLine{00458\ }
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ allocation\ (LocalAlloc)\ where\ structure\ strings\ point}}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ stringBuffer;}
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ stringBufferSize;}
+\DoxyCodeLine{00462\ }
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOTE:\ Externally\ Managed:\ \ Must\ not\ have\ constructor\ or\ destructor}}
+\DoxyCodeLine{00464\ }
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ Clear()}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::HeapFree(::GetProcessHeap(),\ 0,\ stringBuffer);}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stringBuffer\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stringBufferSize\ =\ 0;}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00471\ }
+\DoxyCodeLine{00472\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ Set(\textcolor{keyword}{const}\ FailureInfo\&\ info,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ newSequenceId)}
+\DoxyCodeLine{00473\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00474\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sequenceId\ =\ newSequenceId;}
+\DoxyCodeLine{00475\ }
+\DoxyCodeLine{00476\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ hr\ =\ info.hr;}
+\DoxyCodeLine{00477\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fileName\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00478\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lineNumber\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\textcolor{keyword}{>}(info.uLineNumber);}
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ failureType\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\textcolor{keyword}{>}(info.type);}
+\DoxyCodeLine{00480\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ modulePath\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00481\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ returnAddress\ =\ info.returnAddress;}
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ callerReturnAddress\ =\ info.callerReturnAddress;}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ message\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00484\ }
+\DoxyCodeLine{00485\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ neededSize\ =\ details::ResultStringSize(info.pszFile)\ +}
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ details::ResultStringSize(info.pszModule)\ +}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ details::ResultStringSize(info.pszMessage);}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!stringBuffer\ ||\ (stringBufferSize\ <\ neededSize))}
+\DoxyCodeLine{00490\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00491\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ newBuffer\ =\ details::ProcessHeapAlloc(HEAP\_ZERO\_MEMORY,\ neededSize);}
+\DoxyCodeLine{00492\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (newBuffer)}
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00494\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::HeapFree(::GetProcessHeap(),\ 0,\ stringBuffer);}
+\DoxyCodeLine{00495\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stringBuffer\ =\ newBuffer;}
+\DoxyCodeLine{00496\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stringBufferSize\ =\ neededSize;}
+\DoxyCodeLine{00497\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00498\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00499\ }
+\DoxyCodeLine{00500\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (stringBuffer)}
+\DoxyCodeLine{00501\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00502\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ *pBuffer\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ *\textcolor{keyword}{>}(stringBuffer);}
+\DoxyCodeLine{00503\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ *pBufferEnd\ =\ pBuffer\ +\ stringBufferSize;}
+\DoxyCodeLine{00504\ }
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pBuffer\ =\ details::WriteResultString(pBuffer,\ pBufferEnd,\ info.pszFile,\ \&fileName);}
+\DoxyCodeLine{00506\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pBuffer\ =\ details::WriteResultString(pBuffer,\ pBufferEnd,\ info.pszModule,\ \&modulePath);}
+\DoxyCodeLine{00507\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pBuffer\ =\ details::WriteResultString(pBuffer,\ pBufferEnd,\ info.pszMessage,\ \&message);}
+\DoxyCodeLine{00508\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ZeroMemory(pBuffer,\ pBufferEnd\ -\/\ pBuffer);}
+\DoxyCodeLine{00509\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00511\ }
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ Get(FailureInfo\&\ info)}
+\DoxyCodeLine{00513\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::ZeroMemory(\&info,\ \textcolor{keyword}{sizeof}(info));}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00516\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ info.failureId\ =\ sequenceId;}
+\DoxyCodeLine{00517\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ info.hr\ =\ hr;}
+\DoxyCodeLine{00518\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ info.pszFile\ =\ fileName;}
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ info.uLineNumber\ =\ lineNumber;}
+\DoxyCodeLine{00520\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ info.type\ =\ \textcolor{keyword}{static\_cast<}FailureType\textcolor{keyword}{>}(failureType);}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ info.pszModule\ =\ modulePath;}
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ info.returnAddress\ =\ returnAddress;}
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ info.callerReturnAddress\ =\ callerReturnAddress;}
+\DoxyCodeLine{00524\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ info.pszMessage\ =\ message;}
+\DoxyCodeLine{00525\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00526\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00527\ }
+\DoxyCodeLine{00528\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }ThreadLocalData}
+\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00530\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ABI\ contract\ (carry\ size\ to\ facilitate\ additive\ change\ without\ re-\/versioning)}}
+\DoxyCodeLine{00531\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ size\ =\ \textcolor{keyword}{sizeof}(ThreadLocalData);}
+\DoxyCodeLine{00532\ }
+\DoxyCodeLine{00533\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Subscription\ information}}
+\DoxyCodeLine{00534\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ threadId\ =\ 0;}
+\DoxyCodeLine{00535\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{long}*\ failureSequenceId\ =\ \textcolor{keyword}{nullptr};\ \ \ \ \ \textcolor{comment}{//\ backpointer\ to\ the\ global\ ID}}
+\DoxyCodeLine{00536\ }
+\DoxyCodeLine{00537\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Information\ about\ thread\ errors}}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ latestSubscribedFailureSequenceId\ =\ 0;}
+\DoxyCodeLine{00539\ }
+\DoxyCodeLine{00540\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ last\ (N)\ observed\ errors}}
+\DoxyCodeLine{00541\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadLocalFailureInfo*\ errors\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00542\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ errorAllocCount\ =\ 0;}
+\DoxyCodeLine{00543\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ errorCurrentIndex\ =\ 0;}
+\DoxyCodeLine{00544\ }
+\DoxyCodeLine{00545\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOTE:\ Externally\ Managed:\ \ Must\ allow\ ZERO\ init\ construction}}
+\DoxyCodeLine{00546\ }
+\DoxyCodeLine{00547\ \ \ \ \ \ \ \ \ \ \ \ \ \string~ThreadLocalData()}
+\DoxyCodeLine{00548\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00549\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Clear();}
+\DoxyCodeLine{00550\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00551\ }
+\DoxyCodeLine{00552\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ Clear()}
+\DoxyCodeLine{00553\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00554\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ error\ :\ make\_range(errors,\ errorAllocCount))}
+\DoxyCodeLine{00555\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00556\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ error.Clear();}
+\DoxyCodeLine{00557\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00558\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::HeapFree(::GetProcessHeap(),\ 0,\ errors);}
+\DoxyCodeLine{00559\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ errorAllocCount\ =\ 0;}
+\DoxyCodeLine{00560\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ errorCurrentIndex\ =\ 0;}
+\DoxyCodeLine{00561\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ errors\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00562\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00563\ }
+\DoxyCodeLine{00564\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ EnsureAllocated(\textcolor{keywordtype}{bool}\ create\ =\ \textcolor{keyword}{true})}
+\DoxyCodeLine{00565\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00566\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!errors\ \&\&\ create)}
+\DoxyCodeLine{00567\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00568\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ errorCount\ =\ 5;}
+\DoxyCodeLine{00569\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ errors\ =\ \textcolor{keyword}{reinterpret\_cast<}ThreadLocalFailureInfo\ *\textcolor{keyword}{>}(details::ProcessHeapAlloc(HEAP\_ZERO\_MEMORY,\ errorCount\ *\ \textcolor{keyword}{sizeof}(ThreadLocalFailureInfo)));}
+\DoxyCodeLine{00570\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (errors)}
+\DoxyCodeLine{00571\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00572\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ errorAllocCount\ =\ errorCount;}
+\DoxyCodeLine{00573\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ errorCurrentIndex\ =\ 0;}
+\DoxyCodeLine{00574\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ error\ :\ make\_range(errors,\ errorAllocCount))}
+\DoxyCodeLine{00575\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00576\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ error.size\ =\ \textcolor{keyword}{sizeof}(ThreadLocalFailureInfo);}
+\DoxyCodeLine{00577\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00578\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00579\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00580\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (errors\ !=\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00581\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00583\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ SetLastError(\textcolor{keyword}{const}\ wil::FailureInfo\&\ info)}
+\DoxyCodeLine{00584\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00585\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ hasListener\ =\ (latestSubscribedFailureSequenceId\ >\ 0);}
+\DoxyCodeLine{00586\ }
+\DoxyCodeLine{00587\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!EnsureAllocated(hasListener))}
+\DoxyCodeLine{00588\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00589\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ We\ either\ couldn't\ allocate\ or\ we\ haven't\ yet\ allocated\ and\ nobody}}
+\DoxyCodeLine{00590\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ was\ listening,\ so\ we\ ignore.}}
+\DoxyCodeLine{00591\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00592\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00593\ }
+\DoxyCodeLine{00594\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (hasListener)}
+\DoxyCodeLine{00595\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00596\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ When\ we\ have\ listeners,\ we\ can\ throw\ away\ any\ updates\ to\ the\ last\ seen\ error}}
+\DoxyCodeLine{00597\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ code\ within\ the\ same\ listening\ context\ presuming\ it's\ an\ update\ of\ the\ existing}}
+\DoxyCodeLine{00598\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ error\ with\ the\ same\ code.}}
+\DoxyCodeLine{00599\ }
+\DoxyCodeLine{00600\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ error\ :\ make\_range(errors,\ errorAllocCount))}
+\DoxyCodeLine{00601\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00602\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((error.sequenceId\ >\ latestSubscribedFailureSequenceId)\ \&\&\ (error.hr\ ==\ info.hr))}
+\DoxyCodeLine{00603\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00605\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00606\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00607\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00608\ }
+\DoxyCodeLine{00609\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Otherwise\ we\ create\ a\ new\ failure...}}
+\DoxyCodeLine{00610\ }
+\DoxyCodeLine{00611\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ errorCurrentIndex\ =\ (errorCurrentIndex\ +\ 1)\ \%\ errorAllocCount;}
+\DoxyCodeLine{00612\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ errors[errorCurrentIndex].Set(info,\ ::InterlockedIncrementNoFence(failureSequenceId));}
+\DoxyCodeLine{00613\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00614\ }
+\DoxyCodeLine{00615\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ GetLastError(\_Inout\_\ wil::FailureInfo\&\ info,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ minSequenceId,\ HRESULT\ matchRequirement)}
+\DoxyCodeLine{00616\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00617\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!errors)}
+\DoxyCodeLine{00618\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00619\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00620\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00621\ }
+\DoxyCodeLine{00622\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ last\ error\ we\ saw\ doesn't\ meet\ the\ filter\ requirement\ or\ if\ the\ last\ error\ was\ never}}
+\DoxyCodeLine{00623\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ set,\ then\ we\ couldn't\ return\ a\ result\ at\ all...}}
+\DoxyCodeLine{00624\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\&\ lastFailure\ =\ errors[errorCurrentIndex];}
+\DoxyCodeLine{00625\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (minSequenceId\ >=\ lastFailure.sequenceId)}
+\DoxyCodeLine{00626\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00627\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00628\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00629\ }
+\DoxyCodeLine{00630\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ With\ no\ result\ filter,\ we\ just\ go\ to\ the\ last\ error\ and\ report\ it}}
+\DoxyCodeLine{00631\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matchRequirement\ ==\ S\_OK)}
+\DoxyCodeLine{00632\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00633\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lastFailure.Get(info);}
+\DoxyCodeLine{00634\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00635\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00636\ }
+\DoxyCodeLine{00637\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Find\ the\ oldest\ result\ matching\ matchRequirement\ and\ passing\ minSequenceId}}
+\DoxyCodeLine{00638\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ThreadLocalFailureInfo*\ find\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00639\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ error\ :\ make\_range(errors,\ errorAllocCount))}
+\DoxyCodeLine{00640\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00641\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((error.hr\ ==\ matchRequirement)\ \&\&\ (error.sequenceId\ >\ minSequenceId))}
+\DoxyCodeLine{00642\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00643\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!find\ ||\ (error.sequenceId\ <\ find-\/>sequenceId))}
+\DoxyCodeLine{00644\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00645\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ find\ =\ \&error;}
+\DoxyCodeLine{00646\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00647\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00648\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00649\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (find)}
+\DoxyCodeLine{00650\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00651\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ find-\/>Get(info);}
+\DoxyCodeLine{00652\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00653\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00654\ }
+\DoxyCodeLine{00655\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00656\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00657\ }
+\DoxyCodeLine{00658\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ GetCaughtExceptionError(\_Inout\_\ wil::FailureInfo\&\ info,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ minSequenceId,\ \_In\_opt\_\ \textcolor{keyword}{const}\ DiagnosticsInfo*\ diagnostics,\ HRESULT\ matchRequirement,\ \textcolor{keywordtype}{void}*\ returnAddress)}
+\DoxyCodeLine{00659\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00660\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ First\ attempt\ to\ get\ the\ last\ error\ and\ then\ see\ if\ it\ matches\ the\ error\ returned\ from}}
+\DoxyCodeLine{00661\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ last\ caught\ exception.\ \ If\ it\ does,\ then\ we're\ good\ to\ go\ and\ we\ return\ that\ last\ error.}}
+\DoxyCodeLine{00662\ }
+\DoxyCodeLine{00663\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FailureInfo\ last\ =\ \{\};}
+\DoxyCodeLine{00664\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (GetLastError(last,\ minSequenceId,\ matchRequirement)\ \&\&\ (last.hr\ ==\ ResultFromCaughtException()))}
+\DoxyCodeLine{00665\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00666\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ info\ =\ last;}
+\DoxyCodeLine{00667\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00668\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00669\ }
+\DoxyCodeLine{00670\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ last\ error\ didn't\ match\ or\ we\ never\ had\ one...\ we\ need\ to\ create\ one\ -\/-\/\ we\ do\ so\ by\ logging}}
+\DoxyCodeLine{00671\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ our\ current\ request\ and\ then\ using\ the\ last\ error.}}
+\DoxyCodeLine{00672\ }
+\DoxyCodeLine{00673\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DiagnosticsInfo\ source;}
+\DoxyCodeLine{00674\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (diagnostics)}
+\DoxyCodeLine{00675\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00676\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ source\ =\ *diagnostics;}
+\DoxyCodeLine{00677\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00678\ }
+\DoxyCodeLine{00679\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOTE:\ \ FailureType::Log\ as\ it's\ only\ informative\ (no\ action)\ and\ SupportedExceptions::All\ as\ it's\ not\ a\ barrier,\ only\ recognition.}}
+\DoxyCodeLine{00680\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ message[2048];}
+\DoxyCodeLine{00681\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ message[0]\ =\ L\textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00682\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ HRESULT\ hr\ =\ details::ReportFailure\_CaughtExceptionCommon<FailureType::Log>(\_\_R\_DIAGNOSTICS\_RA(source,\ returnAddress),\ message,\ ARRAYSIZE(message),\ SupportedExceptions::All).hr;}
+\DoxyCodeLine{00683\ }
+\DoxyCodeLine{00684\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Now\ that\ the\ exception\ was\ logged,\ we\ should\ be\ able\ to\ fetch\ it.}}
+\DoxyCodeLine{00685\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ GetLastError(info,\ minSequenceId,\ hr);}
+\DoxyCodeLine{00686\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00687\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00688\ }
+\DoxyCodeLine{00689\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }ProcessLocalData}
+\DoxyCodeLine{00690\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00691\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ABI\ contract\ (carry\ size\ to\ facilitate\ additive\ change\ without\ re-\/versioning)}}
+\DoxyCodeLine{00692\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ size\ =\ \textcolor{keyword}{sizeof}(ProcessLocalData);}
+\DoxyCodeLine{00693\ }
+\DoxyCodeLine{00694\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Failure\ Information}}
+\DoxyCodeLine{00695\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{long}\ failureSequenceId\ =\ 1;\ \ \ \ \textcolor{comment}{//\ process\ global\ variable}}
+\DoxyCodeLine{00696\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadLocalStorage<ThreadLocalData>\ threads;\ \ \ \ \textcolor{comment}{//\ list\ of\ allocated\ threads}}
+\DoxyCodeLine{00697\ }
+\DoxyCodeLine{00698\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ ProcessShutdown()\ \{\}}
+\DoxyCodeLine{00699\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00700\ }
+\DoxyCodeLine{00701\ \ \ \ \ \ \ \ \ \_\_declspec(selectany)\ ProcessLocalStorage<ProcessLocalData>*\ g\_pProcessLocalData\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00702\ }
+\DoxyCodeLine{00703\ \ \ \ \ \ \ \ \ \_\_declspec(noinline)\ \textcolor{keyword}{inline}\ ThreadLocalData*\ GetThreadLocalDataCache(\textcolor{keywordtype}{bool}\ allocate\ =\ \textcolor{keyword}{true})}
+\DoxyCodeLine{00704\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00705\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadLocalData*\ result\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00706\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (g\_pProcessLocalData)}
+\DoxyCodeLine{00707\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00708\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ processData\ =\ g\_pProcessLocalData-\/>GetShared();}
+\DoxyCodeLine{00709\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (processData)}
+\DoxyCodeLine{00710\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00711\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ processData-\/>threads.GetLocal(allocate);}
+\DoxyCodeLine{00712\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ \&\&\ !result-\/>failureSequenceId)}
+\DoxyCodeLine{00713\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00714\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result-\/>failureSequenceId\ =\ \&(processData-\/>failureSequenceId);}
+\DoxyCodeLine{00715\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00716\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00717\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00718\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00719\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00720\ }
+\DoxyCodeLine{00721\ \ \ \ \ \ \ \ \ \_\_forceinline\ ThreadLocalData*\ GetThreadLocalData(\textcolor{keywordtype}{bool}\ allocate\ =\ \textcolor{keyword}{true})}
+\DoxyCodeLine{00722\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00723\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ GetThreadLocalDataCache(allocate);}
+\DoxyCodeLine{00724\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00725\ }
+\DoxyCodeLine{00726\ \ \ \ \ \}\ \textcolor{comment}{//\ details\_abi}}
+\DoxyCodeLine{00728\ }
+\DoxyCodeLine{00729\ }
+\DoxyCodeLine{00734\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{namespacewil_a8d53abbd24b38c01e4dc979228856804}{GetCurrentErrorSequenceId}}()}
+\DoxyCodeLine{00735\ \ \ \ \ \{}
+\DoxyCodeLine{00736\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ data\ =\ details\_abi::GetThreadLocalData();}
+\DoxyCodeLine{00737\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (data)}
+\DoxyCodeLine{00738\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00739\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ someone\ is\ interested\ -\/-\/\ make\ sure\ we\ can\ store\ errors}}
+\DoxyCodeLine{00740\ \ \ \ \ \ \ \ \ \ \ \ \ data-\/>EnsureAllocated();}
+\DoxyCodeLine{00741\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *data-\/>failureSequenceId;}
+\DoxyCodeLine{00742\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00743\ }
+\DoxyCodeLine{00744\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00745\ \ \ \ \ \}}
+\DoxyCodeLine{00746\ }
+\DoxyCodeLine{00750\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{namespacewil_a27c6359845719b0ec5367db31829c522}{SetLastError}}(\textcolor{keyword}{const}\ wil::FailureInfo\&\ info)}
+\DoxyCodeLine{00751\ \ \ \ \ \{}
+\DoxyCodeLine{00752\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ lastThread\ =\ 0;}
+\DoxyCodeLine{00753\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ threadId\ =\ ::GetCurrentThreadId();}
+\DoxyCodeLine{00754\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (lastThread\ !=\ threadId)}
+\DoxyCodeLine{00755\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00756\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{long}\ depth\ =\ 0;}
+\DoxyCodeLine{00757\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (::InterlockedIncrementNoFence(\&depth)\ <\ 4)}
+\DoxyCodeLine{00758\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00759\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lastThread\ =\ threadId;}
+\DoxyCodeLine{00760\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ data\ =\ details\_abi::GetThreadLocalData(\textcolor{keyword}{false});\ \ \ \ \ \ \ \textcolor{comment}{//\ false\ =\ avoids\ allocation\ if\ not\ already\ present}}
+\DoxyCodeLine{00761\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (data)}
+\DoxyCodeLine{00762\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00763\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ data-\/>SetLastError(info);}
+\DoxyCodeLine{00764\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00765\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lastThread\ =\ 0;}
+\DoxyCodeLine{00766\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00767\ \ \ \ \ \ \ \ \ \ \ \ \ ::InterlockedDecrementNoFence(\&depth);}
+\DoxyCodeLine{00768\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00769\ \ \ \ \ \}}
+\DoxyCodeLine{00770\ }
+\DoxyCodeLine{00776\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{GetLastError}}(\_Inout\_\ wil::FailureInfo\&\ info,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ minSequenceId\ =\ 0,\ HRESULT\ matchRequirement\ =\ S\_OK)}
+\DoxyCodeLine{00777\ \ \ \ \ \{}
+\DoxyCodeLine{00778\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ data\ =\ details\_abi::GetThreadLocalData(\textcolor{keyword}{false});\ \ \ \ \ \ \ \textcolor{comment}{//\ false\ =\ avoids\ allocation\ if\ not\ already\ present}}
+\DoxyCodeLine{00779\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (data)}
+\DoxyCodeLine{00780\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00781\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ data-\/>GetLastError(info,\ minSequenceId,\ matchRequirement);}
+\DoxyCodeLine{00782\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00783\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00784\ \ \ \ \ \}}
+\DoxyCodeLine{00785\ }
+\DoxyCodeLine{00790\ \ \ \ \ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{namespacewil_a3fefb4f4cb65b82749009b7f4d54196b}{\_\_declspec}}(noinline)\ \textcolor{keywordtype}{bool}\ GetCaughtExceptionError(\_Inout\_\ wil::FailureInfo\&\ info,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ minSequenceId\ =\ 0,\ \textcolor{keyword}{const}\ DiagnosticsInfo*\ diagnostics\ =\ \textcolor{keyword}{nullptr},\ HRESULT\ matchRequirement\ =\ S\_OK)}
+\DoxyCodeLine{00791\ \ \ \ \ \{}
+\DoxyCodeLine{00792\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ data\ =\ details\_abi::GetThreadLocalData();}
+\DoxyCodeLine{00793\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (data)}
+\DoxyCodeLine{00794\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00795\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ data-\/>GetCaughtExceptionError(info,\ minSequenceId,\ diagnostics,\ matchRequirement,\ \_ReturnAddress());}
+\DoxyCodeLine{00796\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00797\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00798\ \ \ \ \ \}}
+\DoxyCodeLine{00799\ }
+\DoxyCodeLine{00803\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classwil_1_1_thread_error_context_a10736b24a3e0c63ff8ed34e9077704b2}{ThreadErrorContext}}}
+\DoxyCodeLine{00804\ \ \ \ \ \{}
+\DoxyCodeLine{00805\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00806\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a10736b24a3e0c63ff8ed34e9077704b2}{ThreadErrorContext}}()\ :}
+\DoxyCodeLine{00807\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}}(details\_abi::GetThreadLocalData())}
+\DoxyCodeLine{00808\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00809\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}})}
+\DoxyCodeLine{00810\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00811\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a7db79b61ffa16a897f31e420007e66e2}{m\_sequenceIdLast}}\ =\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}}-\/>latestSubscribedFailureSequenceId;}
+\DoxyCodeLine{00812\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a50244c6af444877983155107f311a37d}{m\_sequenceIdStart}}\ =\ *\doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}}-\/>failureSequenceId;}
+\DoxyCodeLine{00813\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}}-\/>latestSubscribedFailureSequenceId\ =\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a50244c6af444877983155107f311a37d}{m\_sequenceIdStart}};}
+\DoxyCodeLine{00814\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00815\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00816\ }
+\DoxyCodeLine{00817\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_afe97bbe20cf569cb14732559002f0fa8}{\string~ThreadErrorContext}}()}
+\DoxyCodeLine{00818\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00819\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}})}
+\DoxyCodeLine{00820\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00821\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}}-\/>latestSubscribedFailureSequenceId\ =\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a7db79b61ffa16a897f31e420007e66e2}{m\_sequenceIdLast}};}
+\DoxyCodeLine{00822\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00823\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00824\ }
+\DoxyCodeLine{00828\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_adae49149bad5c2a70b91eed6027829c2}{GetLastError}}(FailureInfo\&\ info,\ HRESULT\ matchRequirement\ =\ S\_OK)}
+\DoxyCodeLine{00829\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00830\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}})}
+\DoxyCodeLine{00831\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00832\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}}-\/>GetLastError(info,\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a50244c6af444877983155107f311a37d}{m\_sequenceIdStart}},\ matchRequirement);}
+\DoxyCodeLine{00833\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00834\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00835\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00836\ }
+\DoxyCodeLine{00839\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a24861ddb6c8fa18e5281a995be3e0a80}{\_\_declspec}}(noinline)\ \textcolor{keywordtype}{bool}\ GetCaughtExceptionError(\_Inout\_\ wil::FailureInfo\&\ info,\ \textcolor{keyword}{const}\ DiagnosticsInfo*\ diagnostics\ =\ \textcolor{keyword}{nullptr},\ HRESULT\ matchRequirement\ =\ S\_OK)}
+\DoxyCodeLine{00840\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00841\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}})}
+\DoxyCodeLine{00842\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00843\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}}-\/>GetCaughtExceptionError(info,\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a50244c6af444877983155107f311a37d}{m\_sequenceIdStart}},\ diagnostics,\ matchRequirement,\ \_ReturnAddress());}
+\DoxyCodeLine{00844\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00845\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00846\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00847\ }
+\DoxyCodeLine{00848\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00849\ \ \ \ \ \ \ \ \ details\_abi::ThreadLocalData*\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a6807ebf806a216d30771c14732c1d4e2}{m\_data}};}
+\DoxyCodeLine{00850\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a50244c6af444877983155107f311a37d}{m\_sequenceIdStart}}\{\};}
+\DoxyCodeLine{00851\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{classwil_1_1_thread_error_context_a7db79b61ffa16a897f31e420007e66e2}{m\_sequenceIdLast}}\{\};}
+\DoxyCodeLine{00852\ \ \ \ \ \};}
+\DoxyCodeLine{00853\ }
+\DoxyCodeLine{00854\ }
+\DoxyCodeLine{00855\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755}{WilInitializeCommand}}}
+\DoxyCodeLine{00856\ \ \ \ \ \{}
+\DoxyCodeLine{00857\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755a686e697538050e4664636337cc3b834f}{Create}},}
+\DoxyCodeLine{00858\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755a0e181f89f47654b86f3beb42f5cc08b8}{Destroy}},}
+\DoxyCodeLine{00859\ \ \ \ \ \};}
+\DoxyCodeLine{00860\ }
+\DoxyCodeLine{00861\ }
+\DoxyCodeLine{00863\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00864\ \ \ \ \ \{}
+\DoxyCodeLine{00865\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }IFailureCallback}
+\DoxyCodeLine{00866\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00867\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ NotifyFailure(FailureInfo\ \textcolor{keyword}{const}\ \&failure)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ =\ 0;}
+\DoxyCodeLine{00868\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00869\ }
+\DoxyCodeLine{00870\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }ThreadFailureCallbackHolder;}
+\DoxyCodeLine{00871\ }
+\DoxyCodeLine{00872\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(selectany)\ details\_abi::ThreadLocalStorage<ThreadFailureCallbackHolder*>*\ g\_pThreadFailureCallbacks\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00873\ }
+\DoxyCodeLine{00874\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }ThreadFailureCallbackHolder}
+\DoxyCodeLine{00875\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00876\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00877\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackHolder(\_In\_\ IFailureCallback\ *pCallbackParam,\ \_In\_opt\_\ CallContextInfo\ *pCallContext\ =\ \textcolor{keyword}{nullptr},\ \textcolor{keywordtype}{bool}\ watchNow\ =\ \textcolor{keyword}{true})\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :}
+\DoxyCodeLine{00878\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_ppThreadList(\textcolor{keywordtype}{nullptr}),}
+\DoxyCodeLine{00879\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_pCallback(pCallbackParam),}
+\DoxyCodeLine{00880\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_pNext(\textcolor{keywordtype}{nullptr}),}
+\DoxyCodeLine{00881\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_threadId(0),}
+\DoxyCodeLine{00882\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_pCallContext(pCallContext)}
+\DoxyCodeLine{00883\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00884\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (watchNow)}
+\DoxyCodeLine{00885\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00886\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ StartWatching();}
+\DoxyCodeLine{00887\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00888\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00889\ }
+\DoxyCodeLine{00890\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackHolder(ThreadFailureCallbackHolder\ \&\&other)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :}
+\DoxyCodeLine{00891\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_ppThreadList(\textcolor{keyword}{nullptr}),}
+\DoxyCodeLine{00892\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_pCallback(other.m\_pCallback),}
+\DoxyCodeLine{00893\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_pNext(\textcolor{keyword}{nullptr}),}
+\DoxyCodeLine{00894\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_threadId(0),}
+\DoxyCodeLine{00895\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_pCallContext(other.m\_pCallContext)}
+\DoxyCodeLine{00896\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00897\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (other.m\_threadId\ !=\ 0)}
+\DoxyCodeLine{00898\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00899\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ other.StopWatching();}
+\DoxyCodeLine{00900\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ StartWatching();}
+\DoxyCodeLine{00901\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00902\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00903\ }
+\DoxyCodeLine{00904\ \ \ \ \ \ \ \ \ \ \ \ \ \string~ThreadFailureCallbackHolder()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00905\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00906\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m\_threadId\ !=\ 0)}
+\DoxyCodeLine{00907\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00908\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ StopWatching();}
+\DoxyCodeLine{00909\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00910\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00911\ }
+\DoxyCodeLine{00912\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ SetCallContext(\_In\_opt\_\ CallContextInfo\ *pCallContext)}
+\DoxyCodeLine{00913\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00914\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_pCallContext\ =\ pCallContext;}
+\DoxyCodeLine{00915\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00916\ }
+\DoxyCodeLine{00917\ \ \ \ \ \ \ \ \ \ \ \ \ CallContextInfo\ *CallContextInfo()}
+\DoxyCodeLine{00918\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00919\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ m\_pCallContext;}
+\DoxyCodeLine{00920\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00921\ }
+\DoxyCodeLine{00922\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ StartWatching()}
+\DoxyCodeLine{00923\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00924\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ out-\/of\ balance\ Start/Stop\ calls?}}
+\DoxyCodeLine{00925\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_FAIL\_FAST\_IMMEDIATE\_ASSERT\_\_(m\_threadId\ ==\ 0);}
+\DoxyCodeLine{00926\ }
+\DoxyCodeLine{00927\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_ppThreadList\ =\ g\_pThreadFailureCallbacks\ ?\ g\_pThreadFailureCallbacks-\/>GetLocal(\textcolor{keyword}{true})\ :\ \textcolor{keyword}{nullptr};\ \textcolor{comment}{//\ true\ =\ allocate\ thread\ list\ if\ missing}}
+\DoxyCodeLine{00928\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m\_ppThreadList)}
+\DoxyCodeLine{00929\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00930\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_pNext\ =\ *m\_ppThreadList;}
+\DoxyCodeLine{00931\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *m\_ppThreadList\ =\ \textcolor{keyword}{this};}
+\DoxyCodeLine{00932\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_threadId\ =\ ::GetCurrentThreadId();}
+\DoxyCodeLine{00933\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00934\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00935\ }
+\DoxyCodeLine{00936\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ StopWatching()}
+\DoxyCodeLine{00937\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00938\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m\_threadId\ !=\ ::GetCurrentThreadId())}
+\DoxyCodeLine{00939\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00940\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ thread-\/specific\ failure\ holder\ cannot\ be\ stopped\ on\ a\ different\ thread\ than\ it\ was\ started\ on\ or\ the}}
+\DoxyCodeLine{00941\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ internal\ book-\/keeping\ list\ will\ be\ corrupted.\ \ To\ fix\ this\ change\ the\ telemetry\ pattern\ in\ the\ calling\ code}}
+\DoxyCodeLine{00942\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ match\ one\ of\ the\ patterns\ available\ here:}}
+\DoxyCodeLine{00943\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ https://microsoft.sharepoint.com/teams/osg\_development/Shared\%20Documents/Windows\%20TraceLogging\%20Helpers.docx}}
+\DoxyCodeLine{00944\ }
+\DoxyCodeLine{00945\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_USAGE\_ERROR(\textcolor{stringliteral}{"{}MEMORY\ CORRUPTION:\ Calling\ code\ is\ leaking\ an\ activity\ thread-\/watcher\ and\ releasing\ it\ on\ another\ thread"{}});}
+\DoxyCodeLine{00946\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00947\ }
+\DoxyCodeLine{00948\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_threadId\ =\ 0;}
+\DoxyCodeLine{00949\ }
+\DoxyCodeLine{00950\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (*m\_ppThreadList\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00951\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00952\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (*m\_ppThreadList\ ==\ \textcolor{keyword}{this})}
+\DoxyCodeLine{00953\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00954\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *m\_ppThreadList\ =\ m\_pNext;}
+\DoxyCodeLine{00955\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00956\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00957\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_ppThreadList\ =\ \&((*m\_ppThreadList)-\/>m\_pNext);}
+\DoxyCodeLine{00958\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00959\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_ppThreadList\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00960\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00961\ }
+\DoxyCodeLine{00962\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ IsWatching()}
+\DoxyCodeLine{00963\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00964\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (m\_threadId\ !=\ 0);}
+\DoxyCodeLine{00965\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00966\ }
+\DoxyCodeLine{00967\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ SetWatching(\textcolor{keywordtype}{bool}\ shouldWatch)}
+\DoxyCodeLine{00968\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00969\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (shouldWatch\ \&\&\ !IsWatching())}
+\DoxyCodeLine{00970\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00971\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ StartWatching();}
+\DoxyCodeLine{00972\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00973\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!shouldWatch\ \&\&\ IsWatching())}
+\DoxyCodeLine{00974\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00975\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ StopWatching();}
+\DoxyCodeLine{00976\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00977\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00978\ }
+\DoxyCodeLine{00979\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ GetThreadContext(\_Inout\_\ FailureInfo\ *pFailure,\ \_In\_opt\_\ ThreadFailureCallbackHolder\ *pCallback,\ \_Out\_writes\_(callContextStringLength)\ \_Post\_z\_\ PSTR\ callContextString,\ \_Pre\_satisfies\_(callContextStringLength\ >\ 0)\ \textcolor{keywordtype}{size\_t}\ callContextStringLength)}
+\DoxyCodeLine{00980\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00981\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *callContextString\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00982\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ foundContext\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00983\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pCallback\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00984\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00985\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ foundContext\ =\ GetThreadContext(pFailure,\ pCallback-\/>m\_pNext,\ callContextString,\ callContextStringLength);}
+\DoxyCodeLine{00986\ }
+\DoxyCodeLine{00987\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pCallback-\/>m\_pCallContext\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00988\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00989\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \&context\ =\ *pCallback-\/>m\_pCallContext;}
+\DoxyCodeLine{00990\ }
+\DoxyCodeLine{00991\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ We\ generate\ the\ next\ telemetry\ ID\ only\ when\ we've\ found\ an\ error\ (avoid\ always\ incrementing)}}
+\DoxyCodeLine{00992\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (context.contextId\ ==\ 0)}
+\DoxyCodeLine{00993\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00994\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ context.contextId\ =\ ::InterlockedIncrementNoFence(\&s\_telemetryId);}
+\DoxyCodeLine{00995\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00996\ }
+\DoxyCodeLine{00997\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pFailure-\/>callContextOriginating.contextId\ ==\ 0)}
+\DoxyCodeLine{00998\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00999\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pFailure-\/>callContextOriginating\ =\ context;}
+\DoxyCodeLine{01000\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01001\ }
+\DoxyCodeLine{01002\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pFailure-\/>callContextCurrent\ =\ context;}
+\DoxyCodeLine{01003\ }
+\DoxyCodeLine{01004\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ callContextStringEnd\ =\ callContextString\ +\ callContextStringLength;}
+\DoxyCodeLine{01005\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ callContextString\ +=\ strlen(callContextString);}
+\DoxyCodeLine{01006\ }
+\DoxyCodeLine{01007\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((callContextStringEnd\ -\/\ callContextString)\ >\ 2)\ \ \ \ \ \textcolor{comment}{//\ room\ for\ at\ least\ the\ slash\ +\ null}}
+\DoxyCodeLine{01008\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01009\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *callContextString++\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{01010\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ nameSizeBytes\ =\ strlen(context.contextName)\ +\ 1;}
+\DoxyCodeLine{01011\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ remainingBytes\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(callContextStringEnd\ -\/\ callContextString);}
+\DoxyCodeLine{01012\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ copyBytes\ =\ (nameSizeBytes\ <\ remainingBytes)\ ?\ nameSizeBytes\ :\ remainingBytes;}
+\DoxyCodeLine{01013\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ memcpy\_s(callContextString,\ remainingBytes,\ context.contextName,\ copyBytes);}
+\DoxyCodeLine{01014\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *(callContextString\ +\ (copyBytes\ -\/\ 1))\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{01015\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01016\ }
+\DoxyCodeLine{01017\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01018\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01019\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01020\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ foundContext;}
+\DoxyCodeLine{01021\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01022\ }
+\DoxyCodeLine{01023\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ GetContextAndNotifyFailure(\_Inout\_\ FailureInfo\ *pFailure,\ \_Out\_writes\_(callContextStringLength)\ \_Post\_z\_\ PSTR\ callContextString,\ \_Pre\_satisfies\_(callContextStringLength\ >\ 0)\ \textcolor{keywordtype}{size\_t}\ callContextStringLength)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{01024\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *callContextString\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{01026\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ reportedTelemetry\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01027\ }
+\DoxyCodeLine{01028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackHolder\ **ppListeners\ =\ g\_pThreadFailureCallbacks\ ?\ g\_pThreadFailureCallbacks-\/>GetLocal()\ :\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{01029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((ppListeners\ !=\ \textcolor{keyword}{nullptr})\ \&\&\ (*ppListeners\ !=\ \textcolor{keyword}{nullptr}))}
+\DoxyCodeLine{01030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ callContextString[0]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{01032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (GetThreadContext(pFailure,\ *ppListeners,\ callContextString,\ callContextStringLength))}
+\DoxyCodeLine{01033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pFailure-\/>pszCallContext\ =\ callContextString;}
+\DoxyCodeLine{01035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01036\ }
+\DoxyCodeLine{01037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ pNode\ =\ *ppListeners;}
+\DoxyCodeLine{01038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}}
+\DoxyCodeLine{01039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reportedTelemetry\ |=\ pNode-\/>m\_pCallback-\/>NotifyFailure(*pFailure);}
+\DoxyCodeLine{01041\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pNode\ =\ pNode-\/>m\_pNext;}
+\DoxyCodeLine{01042\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01043\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (pNode\ !=\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{01044\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01045\ }
+\DoxyCodeLine{01046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (g\_pfnTelemetryCallback\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{01047\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01048\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ telemetry\ was\ requested\ to\ be\ suppressed,}}
+\DoxyCodeLine{01049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ pretend\ like\ it\ has\ already\ been\ reported\ to\ the\ fallback\ callback}}
+\DoxyCodeLine{01050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ g\_pfnTelemetryCallback(reportedTelemetry\ ||\ WI\_IsFlagSet(pFailure-\/>flags,\ FailureFlags::RequestSuppressTelemetry),\ *pFailure);}
+\DoxyCodeLine{01051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01052\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01053\ }
+\DoxyCodeLine{01054\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackHolder(ThreadFailureCallbackHolder\ \textcolor{keyword}{const}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{01055\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackHolder\&\ operator=(ThreadFailureCallbackHolder\ \textcolor{keyword}{const}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{01056\ }
+\DoxyCodeLine{01057\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{01058\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{long}\ \textcolor{keyword}{volatile}\ s\_telemetryId;}
+\DoxyCodeLine{01059\ }
+\DoxyCodeLine{01060\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackHolder\ **m\_ppThreadList;}
+\DoxyCodeLine{01061\ \ \ \ \ \ \ \ \ \ \ \ \ IFailureCallback\ *m\_pCallback;}
+\DoxyCodeLine{01062\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackHolder\ *m\_pNext;}
+\DoxyCodeLine{01063\ \ \ \ \ \ \ \ \ \ \ \ \ DWORD\ m\_threadId;}
+\DoxyCodeLine{01064\ \ \ \ \ \ \ \ \ \ \ \ \ wil::CallContextInfo\ *m\_pCallContext;}
+\DoxyCodeLine{01065\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{01066\ }
+\DoxyCodeLine{01067\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(selectany)\ \textcolor{keywordtype}{long}\ \textcolor{keyword}{volatile}\ ThreadFailureCallbackHolder::s\_telemetryId\ =\ 1;}
+\DoxyCodeLine{01068\ }
+\DoxyCodeLine{01069\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ TLambda>}
+\DoxyCodeLine{01070\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }ThreadFailureCallbackFn\ final\ :\ \textcolor{keyword}{public}\ IFailureCallback}
+\DoxyCodeLine{01071\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01072\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{01073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ ThreadFailureCallbackFn(\_In\_opt\_\ CallContextInfo\ *pContext,\ \_Inout\_\ TLambda\ \&\&errorFunction)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :}
+\DoxyCodeLine{01074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_errorFunction(wistd::move(errorFunction)),}
+\DoxyCodeLine{01075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_callbackHolder(\textcolor{keyword}{this},\ pContext)}
+\DoxyCodeLine{01076\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01077\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01078\ }
+\DoxyCodeLine{01079\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackFn(\_Inout\_\ ThreadFailureCallbackFn\ \&\&\ other)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :}
+\DoxyCodeLine{01080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_errorFunction(wistd::move(other.m\_errorFunction)),}
+\DoxyCodeLine{01081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_callbackHolder(\textcolor{keyword}{this},\ other.m\_callbackHolder.CallContextInfo())}
+\DoxyCodeLine{01082\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01083\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01084\ }
+\DoxyCodeLine{01085\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ NotifyFailure(FailureInfo\ \textcolor{keyword}{const}\ \&failure)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{01086\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01087\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ m\_errorFunction(failure);}
+\DoxyCodeLine{01088\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01089\ }
+\DoxyCodeLine{01090\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{01091\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackFn(\_In\_\ ThreadFailureCallbackFn\ \textcolor{keyword}{const}\ \&);}
+\DoxyCodeLine{01092\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackFn\ \&\ operator=(\_In\_\ ThreadFailureCallbackFn\ \textcolor{keyword}{const}\ \&);}
+\DoxyCodeLine{01093\ }
+\DoxyCodeLine{01094\ \ \ \ \ \ \ \ \ \ \ \ \ TLambda\ m\_errorFunction;}
+\DoxyCodeLine{01095\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackHolder\ m\_callbackHolder;}
+\DoxyCodeLine{01096\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{01097\ }
+\DoxyCodeLine{01098\ }
+\DoxyCodeLine{01099\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ returns\ true\ if\ telemetry\ was\ reported\ for\ this\ error}}
+\DoxyCodeLine{01100\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \_\_stdcall\ GetContextAndNotifyFailure(\_Inout\_\ FailureInfo\ *pFailure,\ \_Out\_writes\_(callContextStringLength)\ \_Post\_z\_\ PSTR\ callContextString,\ \_Pre\_satisfies\_(callContextStringLength\ >\ 0)\ \textcolor{keywordtype}{size\_t}\ callContextStringLength)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{01101\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01102\ \ \ \ \ \ \ \ \ \ \ \ \ ThreadFailureCallbackHolder::GetContextAndNotifyFailure(pFailure,\ callContextString,\ callContextStringLength);}
+\DoxyCodeLine{01103\ }
+\DoxyCodeLine{01104\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Update\ the\ process-\/wide\ failure\ cache}}
+\DoxyCodeLine{01105\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a27c6359845719b0ec5367db31829c522}{wil::SetLastError}}(*pFailure);}
+\DoxyCodeLine{01106\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01107\ }
+\DoxyCodeLine{01108\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}...\ TCtorArgs>\ \textcolor{keywordtype}{void}\ InitGlobalWithStorage(\doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755}{WilInitializeCommand}}\ state,\ \textcolor{keywordtype}{void}*\ storage,\ T*\&\ global,\ TCtorArgs\&\&...\ args)}
+\DoxyCodeLine{01109\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01110\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((state\ ==\ \doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755a686e697538050e4664636337cc3b834f}{WilInitializeCommand::Create}})\ \&\&\ !global)}
+\DoxyCodeLine{01111\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ global\ =\ ::new\ (storage)\ T(wistd::forward<TCtorArgs>(args)...);}
+\DoxyCodeLine{01113\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01114\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((state\ ==\ \doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755a0e181f89f47654b86f3beb42f5cc08b8}{WilInitializeCommand::Destroy}})\ \&\&\ global)}
+\DoxyCodeLine{01115\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ global-\/>\string~T();}
+\DoxyCodeLine{01117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ global\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{01118\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01119\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01120\ \ \ \ \ \}}
+\DoxyCodeLine{01122\ }
+\DoxyCodeLine{01129\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{namespacewil_a8d22c8bcdf9615db1509dcbc27b77ce0}{WilInitialize\_Result}}(\doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755}{WilInitializeCommand}}\ state)}
+\DoxyCodeLine{01130\ \ \ \ \ \{}
+\DoxyCodeLine{01131\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ s\_processLocalData[\textcolor{keyword}{sizeof}(*details\_abi::g\_pProcessLocalData)];}
+\DoxyCodeLine{01132\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ s\_threadFailureCallbacks[\textcolor{keyword}{sizeof}(*details::g\_pThreadFailureCallbacks)];}
+\DoxyCodeLine{01133\ }
+\DoxyCodeLine{01134\ \ \ \ \ \ \ \ \ details::InitGlobalWithStorage(state,\ s\_processLocalData,\ details\_abi::g\_pProcessLocalData,\ \textcolor{stringliteral}{"{}WilError\_03"{}});}
+\DoxyCodeLine{01135\ \ \ \ \ \ \ \ \ details::InitGlobalWithStorage(state,\ s\_threadFailureCallbacks,\ details::g\_pThreadFailureCallbacks);}
+\DoxyCodeLine{01136\ }
+\DoxyCodeLine{01137\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (state\ ==\ \doxymbox{\hyperlink{namespacewil_a127271b27c0d3c1044d0054131266755a686e697538050e4664636337cc3b834f}{WilInitializeCommand::Create}})}
+\DoxyCodeLine{01138\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01139\ \ \ \ \ \ \ \ \ \ \ \ \ details::g\_pfnGetContextAndNotifyFailure\ =\ details::GetContextAndNotifyFailure;}
+\DoxyCodeLine{01140\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01141\ \ \ \ \ \}}
+\DoxyCodeLine{01142\ }
+\DoxyCodeLine{01144\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{01145\ \ \ \ \ \{}
+\DoxyCodeLine{01146\ \textcolor{preprocessor}{\#ifndef\ RESULT\_SUPPRESS\_STATIC\_INITIALIZERS}}
+\DoxyCodeLine{01147\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(selectany)\ ::\doxymbox{\hyperlink{namespacewil}{wil}}::details\_abi::ProcessLocalStorage<::\doxymbox{\hyperlink{namespacewil}{wil}}::details\_abi::ProcessLocalData>\ g\_processLocalData(\textcolor{stringliteral}{"{}WilError\_03"{}});}
+\DoxyCodeLine{01148\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{\_\_declspec}}(selectany)\ ::\doxymbox{\hyperlink{namespacewil}{wil}}::details\_abi::ThreadLocalStorage<ThreadFailureCallbackHolder*>\ g\_threadFailureCallbacks;}
+\DoxyCodeLine{01149\ }
+\DoxyCodeLine{01150\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{result__originate_8h_aacb26b80020806b362be3a154dd80005}{WI\_HEADER\_INITITALIZATION\_FUNCTION}}(InitializeResultHeader,\ []}
+\DoxyCodeLine{01151\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01152\ \ \ \ \ \ \ \ \ \ \ \ \ g\_pfnGetContextAndNotifyFailure\ =\ GetContextAndNotifyFailure;}
+\DoxyCodeLine{01153\ \ \ \ \ \ \ \ \ \ \ \ \ ::wil::details\_abi::g\_pProcessLocalData\ =\ \&g\_processLocalData;}
+\DoxyCodeLine{01154\ \ \ \ \ \ \ \ \ \ \ \ \ g\_pThreadFailureCallbacks\ =\ \&g\_threadFailureCallbacks;}
+\DoxyCodeLine{01155\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{01156\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{01157\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01158\ \ \ \ \ \}}
+\DoxyCodeLine{01160\ }
+\DoxyCodeLine{01161\ }
+\DoxyCodeLine{01162\ \ \ \ \ \textcolor{comment}{//\ This\ helper\ functions\ much\ like\ scope\_exit\ -\/-\/\ give\ it\ a\ lambda\ and\ get\ back\ a\ local\ object\ that\ can\ be\ used\ to}}
+\DoxyCodeLine{01163\ \ \ \ \ \textcolor{comment}{//\ catch\ all\ errors\ happening\ in\ your\ module\ through\ all\ WIL\ error\ handling\ mechanisms.\ \ The\ lambda\ will\ be\ called}}
+\DoxyCodeLine{01164\ \ \ \ \ \textcolor{comment}{//\ once\ for\ each\ error\ throw,\ error\ return,\ or\ error\ catch\ that\ is\ handled\ while\ the\ returned\ object\ is\ still\ in}}
+\DoxyCodeLine{01165\ \ \ \ \ \textcolor{comment}{//\ scope.\ \ Usage:}}
+\DoxyCodeLine{01166\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{01167\ \ \ \ \ \textcolor{comment}{//\ auto\ monitor\ =\ wil::ThreadFailureCallback([](wil::FailureInfo\ const\ \&failure)}}
+\DoxyCodeLine{01168\ \ \ \ \ \textcolor{comment}{//\ \{}}
+\DoxyCodeLine{01169\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ Write\ your\ code\ that\ logs\ or\ cares\ about\ failure\ details\ here...}}
+\DoxyCodeLine{01170\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ //\ It\ has\ access\ to\ HRESULT,\ filename,\ line\ number,\ etc\ through\ the\ failure\ param.}}
+\DoxyCodeLine{01171\ \ \ \ \ \textcolor{comment}{//\ \});}}
+\DoxyCodeLine{01172\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{01173\ \ \ \ \ \textcolor{comment}{//\ As\ long\ as\ the\ returned\ 'monitor'\ object\ remains\ in\ scope,\ the\ lambda\ will\ continue\ to\ receive\ callbacks\ for\ any}}
+\DoxyCodeLine{01174\ \ \ \ \ \textcolor{comment}{//\ failures\ that\ occur\ in\ this\ module\ on\ the\ calling\ thread.\ \ Note\ that\ this\ will\ guarantee\ that\ the\ lambda\ will\ run}}
+\DoxyCodeLine{01175\ \ \ \ \ \textcolor{comment}{//\ for\ any\ failure\ that\ is\ through\ any\ of\ the\ WIL\ macros\ (THROW\_XXX,\ RETURN\_XXX,\ LOG\_XXX,\ etc).}}
+\DoxyCodeLine{01176\ }
+\DoxyCodeLine{01177\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ TLambda>}
+\DoxyCodeLine{01178\ \ \ \ \ \textcolor{keyword}{inline}\ wil::details::ThreadFailureCallbackFn<TLambda>\ \doxymbox{\hyperlink{namespacewil_a317cd8cdf7600d4bddf3f79579c317df}{ThreadFailureCallback}}(\_Inout\_\ TLambda\ \&\&fnAtExit)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{01179\ \ \ \ \ \{}
+\DoxyCodeLine{01180\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wil::details::ThreadFailureCallbackFn<TLambda>(\textcolor{keyword}{nullptr},\ wistd::forward<TLambda>(fnAtExit));}
+\DoxyCodeLine{01181\ \ \ \ \ \}}
+\DoxyCodeLine{01182\ }
+\DoxyCodeLine{01183\ }
+\DoxyCodeLine{01184\ \ \ \ \ \textcolor{comment}{//\ Much\ like\ ThreadFailureCallback,\ this\ class\ will\ receive\ WIL\ failure\ notifications\ from\ the\ time\ it's\ instantiated}}
+\DoxyCodeLine{01185\ \ \ \ \ \textcolor{comment}{//\ until\ the\ time\ that\ it's\ destroyed.\ \ At\ any\ point\ during\ that\ time\ you\ can\ ask\ for\ the\ last\ failure\ that\ was\ seen}}
+\DoxyCodeLine{01186\ \ \ \ \ \textcolor{comment}{//\ by\ any\ of\ the\ WIL\ macros\ (RETURN\_XXX,\ THROW\_XXX,\ LOG\_XXX,\ etc)\ on\ the\ current\ thread.}}
+\DoxyCodeLine{01187\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{01188\ \ \ \ \ \textcolor{comment}{//\ This\ class\ is\ most\ useful\ when\ utilized\ as\ a\ member\ of\ an\ RAII\ class\ that's\ dedicated\ to\ providing\ logging\ or}}
+\DoxyCodeLine{01189\ \ \ \ \ \textcolor{comment}{//\ telemetry.\ \ In\ the\ destructor\ of\ that\ class,\ if\ the\ operation\ had\ not\ been\ completed\ successfully\ (it\ goes\ out\ of}}
+\DoxyCodeLine{01190\ \ \ \ \ \textcolor{comment}{//\ scope\ due\ to\ early\ return\ or\ exception\ unwind\ before\ success\ is\ acknowledged)\ then\ details\ about\ the\ last\ failure}}
+\DoxyCodeLine{01191\ \ \ \ \ \textcolor{comment}{//\ can\ be\ retrieved\ and\ appropriately\ logged.}}
+\DoxyCodeLine{01192\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{01193\ \ \ \ \ \textcolor{comment}{//\ Usage:}}
+\DoxyCodeLine{01194\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{01195\ \ \ \ \ \textcolor{comment}{//\ class\ MyLogger}}
+\DoxyCodeLine{01196\ \ \ \ \ \textcolor{comment}{//\ \{}}
+\DoxyCodeLine{01197\ \ \ \ \ \textcolor{comment}{//\ public:}}
+\DoxyCodeLine{01198\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ MyLogger()\ :\ m\_fComplete(false)\ \{\}}}
+\DoxyCodeLine{01199\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \string~MyLogger()}}
+\DoxyCodeLine{01200\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{01201\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ if\ (!m\_fComplete)}}
+\DoxyCodeLine{01202\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \{}}
+\DoxyCodeLine{01203\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ FailureInfo\ *pFailure\ =\ m\_cache.GetFailure();}}
+\DoxyCodeLine{01204\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ if\ (pFailure\ !=\ nullptr)}}
+\DoxyCodeLine{01205\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \{}}
+\DoxyCodeLine{01206\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ //\ Log\ information\ about\ pFailure\ (pFileure-\/>hr,\ pFailure-\/>pszFile,\ pFailure-\/>uLineNumber,\ etc)}}
+\DoxyCodeLine{01207\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{01208\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ else}}
+\DoxyCodeLine{01209\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \{}}
+\DoxyCodeLine{01210\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ //\ It's\ possible\ that\ you\ get\ stack\ unwind\ from\ an\ exception\ that\ did\ NOT\ come\ through\ WIL}}
+\DoxyCodeLine{01211\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ //\ like\ (std::bad\_alloc\ from\ the\ STL).\ \ Use\ a\ reasonable\ default\ like:\ \ HRESULT\_FROM\_WIN32(ERROR\_UNHANDLED\_EXCEPTION).}}
+\DoxyCodeLine{01212\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{01213\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{01214\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \}}}
+\DoxyCodeLine{01215\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ void\ Complete()\ \{\ m\_fComplete\ =\ true;\ \}}}
+\DoxyCodeLine{01216\ \ \ \ \ \textcolor{comment}{//\ private:}}
+\DoxyCodeLine{01217\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ bool\ m\_fComplete;}}
+\DoxyCodeLine{01218\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ ThreadFailureCache\ m\_cache;}}
+\DoxyCodeLine{01219\ \ \ \ \ \textcolor{comment}{//\ \};}}
+\DoxyCodeLine{01220\ }
+\DoxyCodeLine{01221\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a949966f8bfe4de52f89a2bde5dec7c96}{ThreadFailureCache}}\ final\ :}
+\DoxyCodeLine{01222\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}\ details::IFailureCallback}
+\DoxyCodeLine{01223\ \ \ \ \ \{}
+\DoxyCodeLine{01224\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{01225\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a949966f8bfe4de52f89a2bde5dec7c96}{ThreadFailureCache}}()\ :}
+\DoxyCodeLine{01226\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a1fa10ac04d1cbf8f7efbff05b8cdcd68}{m\_callbackHolder}}(this)}
+\DoxyCodeLine{01227\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01228\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01229\ }
+\DoxyCodeLine{01230\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_abed6757b861bca5c660970e3db860762}{ThreadFailureCache}}(\doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a949966f8bfe4de52f89a2bde5dec7c96}{ThreadFailureCache}}\ \&\&\ rhs)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :}
+\DoxyCodeLine{01231\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a01710ed17970ae2bbc3f2989f4421972}{m\_failure}}(wistd::move(rhs.m\_failure)),}
+\DoxyCodeLine{01232\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a1fa10ac04d1cbf8f7efbff05b8cdcd68}{m\_callbackHolder}}(\textcolor{keyword}{this})}
+\DoxyCodeLine{01233\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01234\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01235\ }
+\DoxyCodeLine{01236\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a949966f8bfe4de52f89a2bde5dec7c96}{ThreadFailureCache}}\&\ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a415a99e9aa7ffe11d377217bf42e1551}{operator=}}(\doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a949966f8bfe4de52f89a2bde5dec7c96}{ThreadFailureCache}}\ \&\&\ rhs)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{01237\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01238\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a01710ed17970ae2bbc3f2989f4421972}{m\_failure}}\ =\ wistd::move(rhs.m\_failure);}
+\DoxyCodeLine{01239\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{01240\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01241\ }
+\DoxyCodeLine{01242\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a9f8039bf54d097bf72d0cb87e48c875e}{WatchCurrentThread}}()}
+\DoxyCodeLine{01243\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01244\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a1fa10ac04d1cbf8f7efbff05b8cdcd68}{m\_callbackHolder}}.StartWatching();}
+\DoxyCodeLine{01245\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01246\ }
+\DoxyCodeLine{01247\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a958da6d083f84468dbadd09a315eaeb2}{IgnoreCurrentThread}}()}
+\DoxyCodeLine{01248\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01249\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a1fa10ac04d1cbf8f7efbff05b8cdcd68}{m\_callbackHolder}}.StopWatching();}
+\DoxyCodeLine{01250\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01251\ }
+\DoxyCodeLine{01252\ \ \ \ \ \ \ \ \ FailureInfo\ \textcolor{keyword}{const}\ *\doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_adb7f7d4d81712234f63e19216edd2aa9}{GetFailure}}()}
+\DoxyCodeLine{01253\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01254\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (FAILED(\doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a01710ed17970ae2bbc3f2989f4421972}{m\_failure}}.GetFailureInfo().hr)\ ?\ \&(\doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a01710ed17970ae2bbc3f2989f4421972}{m\_failure}}.GetFailureInfo())\ :\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{01255\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01256\ }
+\DoxyCodeLine{01257\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_adb0906ca989c94d58e031345718cf44e}{NotifyFailure}}(FailureInfo\ \textcolor{keyword}{const}\ \&failure)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{01258\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01259\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ When\ we\ "{}cache"{}\ a\ failure,\ we\ bias\ towards\ trying\ to\ find\ the\ origin\ of\ the\ last\ HRESULT}}
+\DoxyCodeLine{01260\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ generated,\ so\ we\ ignore\ subsequent\ failures\ on\ the\ same\ error\ code\ (assuming\ propagation).}}
+\DoxyCodeLine{01261\ }
+\DoxyCodeLine{01262\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (failure.hr\ !=\ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a01710ed17970ae2bbc3f2989f4421972}{m\_failure}}.GetFailureInfo().hr)}
+\DoxyCodeLine{01263\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a01710ed17970ae2bbc3f2989f4421972}{m\_failure}}.SetFailureInfo(failure);}
+\DoxyCodeLine{01265\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01266\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01267\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01268\ }
+\DoxyCodeLine{01269\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{01270\ \ \ \ \ \ \ \ \ StoredFailureInfo\ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a01710ed17970ae2bbc3f2989f4421972}{m\_failure}};}
+\DoxyCodeLine{01271\ \ \ \ \ \ \ \ \ details::ThreadFailureCallbackHolder\ \doxymbox{\hyperlink{classwil_1_1_thread_failure_cache_a1fa10ac04d1cbf8f7efbff05b8cdcd68}{m\_callbackHolder}};}
+\DoxyCodeLine{01272\ \ \ \ \ \};}
+\DoxyCodeLine{01273\ }
+\DoxyCodeLine{01274\ \}\ \textcolor{comment}{//\ wil}}
+\DoxyCodeLine{01275\ }
+\DoxyCodeLine{01276\ \textcolor{preprocessor}{\#pragma\ warning(pop)}}
+\DoxyCodeLine{01277\ }
+\DoxyCodeLine{01278\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

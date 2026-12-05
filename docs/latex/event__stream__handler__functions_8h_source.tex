@@ -1,0 +1,84 @@
+\doxysection{event\+\_\+stream\+\_\+handler\+\_\+functions.\+h}
+\hypertarget{event__stream__handler__functions_8h_source}{}\label{event__stream__handler__functions_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/event\_stream\_handler\_functions.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/event\_stream\_handler\_functions.h}}
+\doxymbox{\hyperlink{event__stream__handler__functions_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_EVENT\_STREAM\_HANDLER\_FUNCTIONS\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_EVENT\_STREAM\_HANDLER\_FUNCTIONS\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{event__sink_8h}{event\_sink.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{event__stream__handler_8h}{event\_stream\_handler.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value}{EncodableValue}};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ Handler\ types\ for\ each\ of\ the\ StreamHandler\ setup\ and\ teardown}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ requests.}}
+\DoxyCodeLine{00019\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00020\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespaceflutter_acf0790644e546ab9feec13748f70af14}{StreamHandlerListen}}\ =}
+\DoxyCodeLine{00021\ \ \ \ \ std::function<std::unique\_ptr<StreamHandlerError<T>>(}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ T*\ arguments,}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ std::unique\_ptr<EventSink<T>>\&\&\ events)>;}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00026\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespaceflutter_aa7738a058de38c69ef5135684a43ddfe}{StreamHandlerCancel}}\ =}
+\DoxyCodeLine{00027\ \ \ \ \ std::function<std::unique\_ptr<StreamHandlerError<T>>(\textcolor{keyword}{const}\ T*\ arguments)>;}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{comment}{//\ An\ implementation\ of\ StreamHandler\ that\ pass\ calls\ through\ to}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ provided\ function\ objects.}}
+\DoxyCodeLine{00031\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T\ =\ EncodableValue>}
+\DoxyCodeLine{00032\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_afba947f77b3edc5fe16ebe9c49f79274}{StreamHandlerFunctions}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_a5b8d5687617c09a309999a623e6e76f2}{StreamHandler}}<T>\ \{}
+\DoxyCodeLine{00033\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00034\ \ \ \textcolor{comment}{//\ Creates\ a\ handler\ object\ that\ calls\ the\ provided\ functions}}
+\DoxyCodeLine{00035\ \ \ \textcolor{comment}{//\ for\ the\ corresponding\ StreamHandler\ outcomes.}}
+\DoxyCodeLine{00036\ \ \ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_afba947f77b3edc5fe16ebe9c49f79274}{StreamHandlerFunctions}}(\doxymbox{\hyperlink{namespaceflutter_acf0790644e546ab9feec13748f70af14}{StreamHandlerListen<T>}}\ on\_listen,}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespaceflutter_aa7738a058de38c69ef5135684a43ddfe}{StreamHandlerCancel<T>}}\ on\_cancel)}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a6e7af2c9e54c406b750131299b69fdb1}{on\_listen\_}}(std::move(on\_listen)),\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a324b673d55d3f4d8a177214203202944}{on\_cancel\_}}(std::move(on\_cancel))\ \{\}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a07cced79cd3fbcfbf9384018075ba755}{\string~StreamHandlerFunctions}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \textcolor{comment}{//\ Prevent\ copying.}}
+\DoxyCodeLine{00043\ \ \ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_aac23a7c435581a311b2df01190e16e71}{StreamHandlerFunctions}}(\doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_afba947f77b3edc5fe16ebe9c49f79274}{StreamHandlerFunctions}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00044\ \ \ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_afba947f77b3edc5fe16ebe9c49f79274}{StreamHandlerFunctions}}\&\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_aebcce674ae3d45945de156982882796e}{operator=}}(\doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_afba947f77b3edc5fe16ebe9c49f79274}{StreamHandlerFunctions}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00047\ \ \ \textcolor{comment}{//\ |flutter::StreamHandler|}}
+\DoxyCodeLine{00048\ \ \ std::unique\_ptr<StreamHandlerError<T>>\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a054314c2e4f439ba284288a6b035c445}{OnListenInternal}}(}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \textcolor{keyword}{const}\ T*\ arguments,}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ std::unique\_ptr<\doxymbox{\hyperlink{classflutter_1_1_event_sink}{EventSink<T>}}>\&\&\ events)\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a6e7af2c9e54c406b750131299b69fdb1}{on\_listen\_}})\ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a6e7af2c9e54c406b750131299b69fdb1}{on\_listen\_}}(arguments,\ std::move(events));}
+\DoxyCodeLine{00053\ \ \ \ \ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{auto}\ error\ =\ std::make\_unique<StreamHandlerError<T>>(}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}error"{}},\ \textcolor{stringliteral}{"{}No\ OnListen\ handler\ set"{}},\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordflow}{return}\ std::move(error);}
+\DoxyCodeLine{00058\ \ \ \}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \textcolor{comment}{//\ |flutter::StreamHandler|}}
+\DoxyCodeLine{00061\ \ \ std::unique\_ptr<StreamHandlerError<T>>\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a4c01b5ee3afbb24cc8f10024c1a90762}{OnCancelInternal}}(}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \textcolor{keyword}{const}\ T*\ arguments)\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a324b673d55d3f4d8a177214203202944}{on\_cancel\_}})\ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a324b673d55d3f4d8a177214203202944}{on\_cancel\_}}(arguments);}
+\DoxyCodeLine{00065\ \ \ \ \ \}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keyword}{auto}\ error\ =\ std::make\_unique<StreamHandlerError<T>>(}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}error"{}},\ \textcolor{stringliteral}{"{}No\ OnCancel\ handler\ set"{}},\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordflow}{return}\ std::move(error);}
+\DoxyCodeLine{00070\ \ \ \}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \doxymbox{\hyperlink{namespaceflutter_acf0790644e546ab9feec13748f70af14}{StreamHandlerListen<T>}}\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a6e7af2c9e54c406b750131299b69fdb1}{on\_listen\_}};}
+\DoxyCodeLine{00073\ \ \ \doxymbox{\hyperlink{namespaceflutter_aa7738a058de38c69ef5135684a43ddfe}{StreamHandlerCancel<T>}}\ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_functions_a324b673d55d3f4d8a177214203202944}{on\_cancel\_}};}
+\DoxyCodeLine{00074\ \};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_EVENT\_STREAM\_HANDLER\_FUNCTIONS\_H\_}}
+
+\end{DoxyCode}

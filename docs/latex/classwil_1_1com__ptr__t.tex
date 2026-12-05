@@ -1,0 +1,1045 @@
+\doxysection{Dokumentacja szablonu klasy wil::com\+\_\+ptr\+\_\+t\texorpdfstring{$<$}{<} T, err\+\_\+policy \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1com__ptr__t}{}\label{classwil_1_1com__ptr__t}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+
+
+{\ttfamily \+\#include $<$com.\+h$>$}
+
+
+
+Diagram współpracy dla wil::com\+\_\+ptr\+\_\+t\texorpdfstring{$<$}{<} T, err\+\_\+policy \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classwil_1_1com__ptr__t__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+typedef err\+\_\+policy::\+result \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab}{result}}
+\begin{DoxyCompactList}\small\item\em The function return result (HRESULT or void) for the given err\+\_\+policy (see page\+\_\+errors). \end{DoxyCompactList}\item 
+typedef T \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a0da4cc2a5014c1c09f5896500a746eb3}{element\+\_\+type}}
+\begin{DoxyCompactList}\small\item\em The template type {\ttfamily T} being held by the \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}. \end{DoxyCompactList}\item 
+typedef T \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}}
+\begin{DoxyCompactList}\small\item\em A pointer to the template type {\ttfamily T} being held by the \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} (what {\ttfamily \doxylink{classwil_1_1com__ptr__t_ae7699c2d22b2fbf1ed88056c85e8cd02}{get()}} returns). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a5aff076f9255442f309e26fc6153d4d8}{\texorpdfstring{$\sim$}{\string~}com\+\_\+ptr\+\_\+t}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Destructor (releases the pointer). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ Constructors}\par
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Default constructor (holds nullptr). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a78c64c08cb1bf621e335243ef3dddfd5}{com\+\_\+ptr\+\_\+t}} (wistd::\+nullptr\+\_\+t) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Implicit construction from nullptr\+\_\+t (holds nullptr). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a6e76b76949b403cda28a1ef35f67f5cf}{com\+\_\+ptr\+\_\+t}} (\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} ptr) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Implicit construction from a compatible raw interface pointer (Add\+Ref\textquotesingle{}s the parameter). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a5cbfe89df1f1ab07362357007dc0c063}{com\+\_\+ptr\+\_\+t}} (const com\+\_\+ptr\+\_\+t \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Copy-\/construction from a like {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (copies and Add\+Ref\textquotesingle{}s the parameter). \end{DoxyCompactList}\item 
+{\footnotesize template$<$class U, typename err, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a69debdcf1e1d4e2ea5a6688a817edc9a}{com\+\_\+ptr\+\_\+t}} (const com\+\_\+ptr\+\_\+t$<$ U, err $>$ \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Copy-\/construction from a convertible {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (copies and Add\+Ref\textquotesingle{}s the parameter). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a69f3096ca0839530807a0273cd419f0b}{com\+\_\+ptr\+\_\+t}} (com\+\_\+ptr\+\_\+t \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Move construction from a like {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (avoids Add\+Ref/\+\+Release by moving from the parameter). \end{DoxyCompactList}\item 
+{\footnotesize template$<$class U, typename err, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_acede39e3323fdb6b1e420d32e7e5a5da}{com\+\_\+ptr\+\_\+t}} (com\+\_\+ptr\+\_\+t$<$ U, err $>$ \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Move construction from a compatible {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (avoids Add\+Ref/\+\+Release by moving from the parameter). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Assignment operators}\par
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a1e03a66e88e6f9b7bc7c0c9fdc93ff84}{operator=}} (wistd::\+nullptr\+\_\+t) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Assign to nullptr (releases the current pointer, holds nullptr). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ae09e18140b9298525307a78700a88a7b}{operator=}} (\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Assign a compatible raw interface pointer (releases current pointer, copies and Add\+Ref\textquotesingle{}s the parameter). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a3d36fe000a2c4c39f1c7b414f746187d}{operator=}} (const \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Assign a like {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (releases current pointer, copies and Add\+Ref\textquotesingle{}s the parameter). \end{DoxyCompactList}\item 
+{\footnotesize template$<$class U, typename err, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a63ebeb60dcbda7ac690410f60443134a}{operator=}} (const \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err $>$ \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Assign a convertible {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (releases current pointer, copies and Add\+Ref\textquotesingle{}s the parameter). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a976519bf24b0717963c32629fde2f57c}{operator=}} (\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Move assign from a like {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (releases current pointer, avoids Add\+Ref/\+\+Release by moving the parameter). \end{DoxyCompactList}\item 
+{\footnotesize template$<$class U, typename err, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t_afe5a6a18b18c312ee16394353f3e1c72}{operator=}} (\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err $>$ \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Move assignment from a compatible {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (releases current pointer, avoids Add\+Ref/\+\+Release by moving from the parameter). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Modifiers}\par
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename err$>$ }\\\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac7d95c17a61316b1fc2fe566c1eb0e97}{swap}} (\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ T, err $>$ \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Swap pointers with an another named \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} object. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename err$>$ }\\\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a09f017e66f5c61f4af1c5a09b5031af7}{swap}} (\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ T, err $>$ \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Swap pointers with a rvalue reference to another \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} object. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a0e02f7e994a277412a688957111ba2ed}{reset}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Releases the pointer and sets it to nullptr. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a3700635f58374a0ce00e0f890b24fe88}{reset}} (wistd::\+nullptr\+\_\+t) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Releases the pointer and sets it to nullptr. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a82bf98df7d60699235c84b622a327661}{attach}} (\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Takes ownership of a compatible raw interface pointer (releases pointer, copies but DOES NOT Add\+Ref the parameter). \end{DoxyCompactList}\item 
+WI\+\_\+\+NODISCARD \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_acf153060e558db2c91b23dbf312853e0}{detach}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Relinquishes ownership and returns the internal interface pointer (DOES NOT release the detached pointer, sets class pointer to null). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a183e6781e9f2c762f4b3488dbac944ba}{put}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a2817aedc862a48ce1026974210f58dbf}{put\+\_\+void}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+::\+\+IUnknown \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a8804743be3ad566eea539fa10fc3e416}{put\+\_\+unknown}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a2ddefdd78d16de032a959228e6997956}{operator\&}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a044679cccf48c0353cded74afcfff4c3}{addressof}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Returns the address of the internal pointer (does not release the pointer; should not be used for {\ttfamily \+\_\+\+Out\_} parameters). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Inspection}\par
+\begin{DoxyCompactItemize}
+\item 
+const \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a43f3cee0b91232b339c6bc2a179aad2e}{addressof}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Returns the address of the const internal pointer (does not release the pointer). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a7e5dd3aa4cc8115b17b1a326da48dc45}{operator bool}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Returns \textquotesingle{}true\textquotesingle{} if the pointer is assigned (NOT nullptr). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ae7699c2d22b2fbf1ed88056c85e8cd02}{get}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Returns the pointer. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_aa174a23d40f8bdb782b534f944dca02c}{operator-\/$>$}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Allows direct calls against the pointer (AV on internal nullptr). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a3e2fa69c75a415480cd347713f36efd5}{element\+\_\+type\+\_\+reference}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_aeefc13d180a863affd7b0b0b9448ed5e}{operator\texorpdfstring{$\ast$}{*}}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Dereferences the pointer (AV on internal nullptr). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Query helpers}\par
+{\em 
+\begin{DoxyItemize}
+\item Retrieves the requested interface
+\item AV if the pointer is null
+\item Produce an error if the requested interface is unsupported
+\end{DoxyItemize}
+
+See page\+\_\+query for more information }\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class U$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err\+\_\+policy $>$ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a2fddfca74281b3362787c5d8eb804fae}{query}} () const
+\item 
+{\footnotesize template$<$class U$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab}{result}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1}{query\+\_\+to}} (\+\_\+\+COM\+\_\+\+Outptr\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result) const
+\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab}{result}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ae255cd4a85be1d70047815579156b8d4}{query\+\_\+to}} (REFIID riid, \+\_\+\+COM\+\_\+\+Outptr\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result) const
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Try query helpers}\par
+{\em 
+\begin{DoxyItemize}
+\item Attempts to retrieves the requested interface
+\item AV if the pointer is null
+\item Produce null if the requested interface is unsupported
+\item bool returns \textquotesingle{}true\textquotesingle{} when query was successful
+\end{DoxyItemize}
+
+See page\+\_\+query for more information. }\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class U$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err\+\_\+policy $>$ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_afa909fd569e82d3c21658e4421387303}{try\+\_\+query}} () const
+\item 
+{\footnotesize template$<$class U$>$ }\\\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a78dead3cba8b3509312bd2f0f376d61b}{try\+\_\+query\+\_\+to}} (\+\_\+\+COM\+\_\+\+Outptr\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result) const
+\item 
+\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a102a8f46d98e46065b77506cae78bb16}{try\+\_\+query\+\_\+to}} (REFIID riid, \+\_\+\+COM\+\_\+\+Outptr\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result) const
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Copy helpers}\par
+{\em 
+\begin{DoxyItemize}
+\item Retrieves the requested interface
+\item Succeeds with null if the pointer is null
+\item Produce an error if the requested interface is unsupported
+\end{DoxyItemize}
+
+See page\+\_\+query for more information. }\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class U$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err\+\_\+policy $>$ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a9f4c1d1475dee2bdd46b93e5d0d58598}{copy}} () const
+\item 
+{\footnotesize template$<$class U$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab}{result}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_aa8d0eacaee6bf4726d6962db1d5fcb4a}{copy\+\_\+to}} (\+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result) const
+\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab}{result}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a520d45adc5a3d988de1ad6ffe509368d}{copy\+\_\+to}} (REFIID riid, \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result) const
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Try copy helpers}\par
+{\em 
+\begin{DoxyItemize}
+\item Attempts to retrieves the requested interface
+\item Successfully produces null if the queried pointer is already null
+\item Produce null if the requested interface is unsupported
+\item bool returns \textquotesingle{}false\textquotesingle{} ONLY when the queried pointer is not null and the requested interface is unsupported
+\end{DoxyItemize}
+
+See page\+\_\+query for more information. }\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class U$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err\+\_\+policy $>$ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ab85d9346e0ff24e5f685b75ae2570871}{try\+\_\+copy}} () const
+\item 
+{\footnotesize template$<$class U$>$ }\\\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a3248f6c9e0dada7240f16b7e9e3547a7}{try\+\_\+copy\+\_\+to}} (\+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result) const
+\item 
+\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a04cca6bc701854383320a3570ad287f4}{try\+\_\+copy\+\_\+to}} (REFIID riid, \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr\+Result) const
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ WRL compatibility}\par
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class U, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a5d12b9af53b6ca14be23eec3a34ea239}{com\+\_\+ptr\+\_\+t}} (const Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ U $>$ \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Copy construct from a compatible WRL Com\+Ptr$<$\+T$>$. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class U, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_abeee2870a29b54668ddaa300f4ef47e2}{com\+\_\+ptr\+\_\+t}} (Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ U $>$ \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Move construct from a compatible WRL Com\+Ptr$<$\+T$>$. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class U, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t_aac7949844267e89dbdca04275fe0a0a2}{operator=}} (const Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ U $>$ \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Assign from a compatible WRL Com\+Ptr$<$\+T$>$. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class U, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ }\\\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a1dc101e57c09bbce799782ec4fb32fda}{operator=}} (Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ U $>$ \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Move assign from a compatible WRL Com\+Ptr$<$\+T$>$. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a6625b663e9f7fd6965de931b9ab40341}{swap}} (Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ T $>$ \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Swap pointers with a WRL Com\+Ptr$<$\+T$>$ to the same interface. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ab1f7e879b8b5271d349119706b90be8f}{swap}} (Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ T $>$ \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Swap pointers with a rvalue reference to a WRL Com\+Ptr$<$\+T$>$ to the same interface. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Typy prywatne}
+\begin{DoxyCompactItemize}
+\item 
+typedef wistd::\+add\+\_\+lvalue\+\_\+reference$<$ T $>$::\+type \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a3e2fa69c75a415480cd347713f36efd5}{element\+\_\+type\+\_\+reference}}
+\item 
+typedef details::\+query\+\_\+policy\+\_\+t$<$ T $>$ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a9e35543039938db0dd030c5c2ffc7792}{query\+\_\+policy}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\+\_\+ptr}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+\subsubsection*{template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$\newline
+class wil::\+com\+\_\+ptr\+\_\+t$<$ T, err\+\_\+policy $>$}
+Represents the base template type that implements com\+\_\+ptr, com\+\_\+weak\+\_\+ref, and com\+\_\+agile\+\_\+ref. See page\+\_\+comptr for more background. See page\+\_\+query for more information on querying with WIL. 
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em T} & Represents the type being held by the \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}. For com\+\_\+ptr, this will always be the interface being represented. For com\+\_\+weak\+\_\+ref, this will always be IWeak\+Reference. For com\+\_\+agile\+\_\+ref, this will always be IAgile\+Reference. \\
+\hline
+{\em err\+\_\+policy} & Represents the error policy for the class (error codes, exceptions, or fail fast; see page\+\_\+errors) \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{classwil_1_1com__ptr__t_doc-typedef-members}
+\Hypertarget{classwil_1_1com__ptr__t_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{classwil_1_1com__ptr__t_a0da4cc2a5014c1c09f5896500a746eb3}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!element\_type@{element\_type}}
+\index{element\_type@{element\_type}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{element\_type}{element\_type}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a0da4cc2a5014c1c09f5896500a746eb3} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+typedef T \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+element\+\_\+type}
+
+
+
+The template type {\ttfamily T} being held by the \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}. 
+
+\Hypertarget{classwil_1_1com__ptr__t_a3e2fa69c75a415480cd347713f36efd5}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!element\_type\_reference@{element\_type\_reference}}
+\index{element\_type\_reference@{element\_type\_reference}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{element\_type\_reference}{element\_type\_reference}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a3e2fa69c75a415480cd347713f36efd5} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+typedef wistd::\+add\+\_\+lvalue\+\_\+reference$<$T$>$::\+type \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+element\+\_\+type\+\_\+reference\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!pointer@{pointer}}
+\index{pointer@{pointer}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{pointer}{pointer}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+typedef T\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+pointer}
+
+
+
+A pointer to the template type {\ttfamily T} being held by the \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} (what {\ttfamily \doxylink{classwil_1_1com__ptr__t_ae7699c2d22b2fbf1ed88056c85e8cd02}{get()}} returns). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a9e35543039938db0dd030c5c2ffc7792}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!query\_policy@{query\_policy}}
+\index{query\_policy@{query\_policy}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{query\_policy}{query\_policy}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a9e35543039938db0dd030c5c2ffc7792} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+typedef details::\+query\+\_\+policy\+\_\+t$<$T$>$ \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+query\+\_\+policy\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!result@{result}}
+\index{result@{result}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{result}{result}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+typedef err\+\_\+policy::\+result \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+result}
+
+
+
+The function return result (HRESULT or void) for the given err\+\_\+policy (see page\+\_\+errors). 
+
+
+
+\label{classwil_1_1com__ptr__t_doc-constructors}
+\Hypertarget{classwil_1_1com__ptr__t_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!com\_ptr\_t@{com\_ptr\_t}}
+\index{com\_ptr\_t@{com\_ptr\_t}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{com\_ptr\_t()}{com\_ptr\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [1/9]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+com\+\_\+ptr\+\_\+t (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Default constructor (holds nullptr). 
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1com__ptr__t_a78c64c08cb1bf621e335243ef3dddfd5}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!com\_ptr\_t@{com\_ptr\_t}}
+\index{com\_ptr\_t@{com\_ptr\_t}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{com\_ptr\_t()}{com\_ptr\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [2/9]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a78c64c08cb1bf621e335243ef3dddfd5} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+com\+\_\+ptr\+\_\+t (\begin{DoxyParamCaption}\item[{wistd::\+nullptr\+\_\+t}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Implicit construction from nullptr\+\_\+t (holds nullptr). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a6e76b76949b403cda28a1ef35f67f5cf}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!com\_ptr\_t@{com\_ptr\_t}}
+\index{com\_ptr\_t@{com\_ptr\_t}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{com\_ptr\_t()}{com\_ptr\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [3/9]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a6e76b76949b403cda28a1ef35f67f5cf} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+com\+\_\+ptr\+\_\+t (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}}}]{ptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Implicit construction from a compatible raw interface pointer (Add\+Ref\textquotesingle{}s the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a5cbfe89df1f1ab07362357007dc0c063}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!com\_ptr\_t@{com\_ptr\_t}}
+\index{com\_ptr\_t@{com\_ptr\_t}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{com\_ptr\_t()}{com\_ptr\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [4/9]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a5cbfe89df1f1ab07362357007dc0c063} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+com\+\_\+ptr\+\_\+t (\begin{DoxyParamCaption}\item[{const com\+\_\+ptr\+\_\+t$<$ T, err\+\_\+policy $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Copy-\/construction from a like {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (copies and Add\+Ref\textquotesingle{}s the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a69debdcf1e1d4e2ea5a6688a817edc9a}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!com\_ptr\_t@{com\_ptr\_t}}
+\index{com\_ptr\_t@{com\_ptr\_t}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{com\_ptr\_t()}{com\_ptr\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [5/9]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a69debdcf1e1d4e2ea5a6688a817edc9a} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U, typename err, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+com\+\_\+ptr\+\_\+t (\begin{DoxyParamCaption}\item[{const com\+\_\+ptr\+\_\+t$<$ U, err $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Copy-\/construction from a convertible {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (copies and Add\+Ref\textquotesingle{}s the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a69f3096ca0839530807a0273cd419f0b}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!com\_ptr\_t@{com\_ptr\_t}}
+\index{com\_ptr\_t@{com\_ptr\_t}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{com\_ptr\_t()}{com\_ptr\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [6/9]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a69f3096ca0839530807a0273cd419f0b} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+com\+\_\+ptr\+\_\+t (\begin{DoxyParamCaption}\item[{com\+\_\+ptr\+\_\+t$<$ T, err\+\_\+policy $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Move construction from a like {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (avoids Add\+Ref/\+\+Release by moving from the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_acede39e3323fdb6b1e420d32e7e5a5da}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!com\_ptr\_t@{com\_ptr\_t}}
+\index{com\_ptr\_t@{com\_ptr\_t}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{com\_ptr\_t()}{com\_ptr\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [7/9]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_acede39e3323fdb6b1e420d32e7e5a5da} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U, typename err, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+com\+\_\+ptr\+\_\+t (\begin{DoxyParamCaption}\item[{com\+\_\+ptr\+\_\+t$<$ U, err $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Move construction from a compatible {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (avoids Add\+Ref/\+\+Release by moving from the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a5aff076f9255442f309e26fc6153d4d8}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!````~com\_ptr\_t@{\texorpdfstring{$\sim$}{\string~}com\_ptr\_t}}
+\index{````~com\_ptr\_t@{\texorpdfstring{$\sim$}{\string~}com\_ptr\_t}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}com\_ptr\_t()}{\string~com\_ptr\_t()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a5aff076f9255442f309e26fc6153d4d8} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Destructor (releases the pointer). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a5d12b9af53b6ca14be23eec3a34ea239}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!com\_ptr\_t@{com\_ptr\_t}}
+\index{com\_ptr\_t@{com\_ptr\_t}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{com\_ptr\_t()}{com\_ptr\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [8/9]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a5d12b9af53b6ca14be23eec3a34ea239} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+com\+\_\+ptr\+\_\+t (\begin{DoxyParamCaption}\item[{const Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ U $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Copy construct from a compatible WRL Com\+Ptr$<$\+T$>$. 
+
+\Hypertarget{classwil_1_1com__ptr__t_abeee2870a29b54668ddaa300f4ef47e2}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!com\_ptr\_t@{com\_ptr\_t}}
+\index{com\_ptr\_t@{com\_ptr\_t}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{com\_ptr\_t()}{com\_ptr\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [9/9]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_abeee2870a29b54668ddaa300f4ef47e2} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+com\+\_\+ptr\+\_\+t (\begin{DoxyParamCaption}\item[{Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ U $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Move construct from a compatible WRL Com\+Ptr$<$\+T$>$. 
+
+
+
+\label{classwil_1_1com__ptr__t_doc-func-members}
+\Hypertarget{classwil_1_1com__ptr__t_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1com__ptr__t_a43f3cee0b91232b339c6bc2a179aad2e}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!addressof@{addressof}}
+\index{addressof@{addressof}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{addressof()}{addressof()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a43f3cee0b91232b339c6bc2a179aad2e} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+const \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+addressof (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the address of the const internal pointer (does not release the pointer). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a044679cccf48c0353cded74afcfff4c3}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!addressof@{addressof}}
+\index{addressof@{addressof}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{addressof()}{addressof()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a044679cccf48c0353cded74afcfff4c3} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+addressof (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the address of the internal pointer (does not release the pointer; should not be used for {\ttfamily \+\_\+\+Out\_} parameters). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a82bf98df7d60699235c84b622a327661}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!attach@{attach}}
+\index{attach@{attach}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{attach()}{attach()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a82bf98df7d60699235c84b622a327661} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+attach (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}}}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Takes ownership of a compatible raw interface pointer (releases pointer, copies but DOES NOT Add\+Ref the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a9f4c1d1475dee2bdd46b93e5d0d58598}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!copy@{copy}}
+\index{copy@{copy}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{copy()}{copy()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a9f4c1d1475dee2bdd46b93e5d0d58598} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err\+\_\+policy $>$ \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+copy (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Query and return a smart pointer matching the interface specified by \textquotesingle{}U\textquotesingle{}: {\ttfamily auto foo = m\+\_\+ptr.\+copy\texorpdfstring{$<$}{<}IFoo\texorpdfstring{$>$}{>}();} (succeeds and returns a null ptr if the queried pointer is null). See page\+\_\+query for more information.
+
+This method is identical to \doxylink{classwil_1_1com__ptr__t_a2fddfca74281b3362787c5d8eb804fae}{query} with the exception that it can be used when the pointer is null. When used against a null pointer, the returned pointer will always be null and an error will not be produced. Like query it will produce an error for a non-\/null pointer that does not support the requested interface. 
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em U} & Represents the interface being queried \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Zwraca}
+A {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} pointer to the given interface {\ttfamily U}. The pointer will be null ONLY if the pointer being queried is null. The returned {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} type will be com\+\_\+ptr or \doxylink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{com\+\_\+ptr\+\_\+failfast} (matching the error handling form of the pointer being queried (exception based or fail-\/fast). 
+\end{DoxyReturn}
+\Hypertarget{classwil_1_1com__ptr__t_aa8d0eacaee6bf4726d6962db1d5fcb4a}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!copy\_to@{copy\_to}}
+\index{copy\_to@{copy\_to}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{copy\_to()}{copy\_to()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_aa8d0eacaee6bf4726d6962db1d5fcb4a} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab}{result}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+copy\+\_\+to (\begin{DoxyParamCaption}\item[{\+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{ptr\+Result}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Query for the interface of the given out parameter {\ttfamily U}: {\ttfamily ptr.\+copy\+\_\+to(\&foo);} (succeeds and returns null ptr if the queried pointer is null). See page\+\_\+query for more information.
+
+This method is identical to \doxylink{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1}{query\+\_\+to} with the exception that it can be used when the pointer is null. When used against a null pointer, the returned pointer will always be null and an error will not be produced. Like query\+\_\+to it will produce an error for a non-\/null pointer that does not support the requested interface. 
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em U} & Represents the interface being queried (type of the output parameter). This interface does not need to be specified directly. Rely upon template type deduction to pick up the type from the output parameter. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parametry}
+{\em ptr\+Result} & The output pointer that will receive the newly queried interface. This pointer will be assigned null on failure OR assigned null when the source pointer is null. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+For the nothrow (error code-\/based) classes (\doxylink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{com\+\_\+ptr\+\_\+nothrow}, \doxylink{namespacewil_a09379b22cb82c55cb1e8feb4bdb3006e}{com\+\_\+weak\+\_\+ref\+\_\+nothrow}, \doxylink{namespacewil_ad34cb3f0f9abb774cebc510ae50b86aa}{com\+\_\+agile\+\_\+ref\+\_\+nothrow}) this method returns an {\ttfamily HRESULT} indicating whether the query was successful. Copying a null value is considered success. Exception-\/based and fail-\/fast based classes do not return a value (void). 
+\end{DoxyReturn}
+\Hypertarget{classwil_1_1com__ptr__t_a520d45adc5a3d988de1ad6ffe509368d}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!copy\_to@{copy\_to}}
+\index{copy\_to@{copy\_to}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{copy\_to()}{copy\_to()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a520d45adc5a3d988de1ad6ffe509368d} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab}{result}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+copy\+\_\+to (\begin{DoxyParamCaption}\item[{REFIID}]{riid}{, }\item[{\+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{ptr\+Result}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Query for the requested interface using the iid, ppv pattern: {\ttfamily ptr.\+copy\+\_\+to(riid, ptr);}. (succeeds and returns null ptr if the queried pointer is null). See page\+\_\+query for more information.
+
+Identical to the corresponding \doxylink{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1}{query\+\_\+to} method with the exception that it can be used when the pointer is null. When used against a null pointer, the returned pointer will always be null and an error will not be produced. Like query\+\_\+to it will produce an error for a non-\/null pointer that does not support the requested interface. 
+\begin{DoxyParams}{Parametry}
+{\em riid} & The interface to query for. \\
+\hline
+{\em ptr\+Result} & The output pointer that will receive the newly queried interface. This pointer will be assigned null on failure OR assigned null when the source pointer is null. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+For the nothrow (error code-\/based) classes (\doxylink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{com\+\_\+ptr\+\_\+nothrow}, \doxylink{namespacewil_a09379b22cb82c55cb1e8feb4bdb3006e}{com\+\_\+weak\+\_\+ref\+\_\+nothrow}, \doxylink{namespacewil_ad34cb3f0f9abb774cebc510ae50b86aa}{com\+\_\+agile\+\_\+ref\+\_\+nothrow}) this method returns an {\ttfamily HRESULT} indicating whether the query was successful. Copying a null value is considered success. Exception-\/based and fail-\/fast based classes do not return a value (void). 
+\end{DoxyReturn}
+\Hypertarget{classwil_1_1com__ptr__t_acf153060e558db2c91b23dbf312853e0}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!detach@{detach}}
+\index{detach@{detach}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{detach()}{detach()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_acf153060e558db2c91b23dbf312853e0} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+WI\+\_\+\+NODISCARD \doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+detach (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Relinquishes ownership and returns the internal interface pointer (DOES NOT release the detached pointer, sets class pointer to null). 
+
+\Hypertarget{classwil_1_1com__ptr__t_ae7699c2d22b2fbf1ed88056c85e8cd02}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!get@{get}}
+\index{get@{get}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_ae7699c2d22b2fbf1ed88056c85e8cd02} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+get (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the pointer. 
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1com__ptr__t_ae7699c2d22b2fbf1ed88056c85e8cd02_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1com__ptr__t_a7e5dd3aa4cc8115b17b1a326da48dc45}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a7e5dd3aa4cc8115b17b1a326da48dc45} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Returns \textquotesingle{}true\textquotesingle{} if the pointer is assigned (NOT nullptr). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a2ddefdd78d16de032a959228e6997956}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator\&@{operator\&}}
+\index{operator\&@{operator\&}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator\&()}{operator\&()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a2ddefdd78d16de032a959228e6997956} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator\& (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Returns the address of the internal pointer (releases ownership of the pointer BEFORE returning the address). The pointer is explicitly released to prevent accidental leaks of the pointer. Coding standards generally indicate that there is little valid {\ttfamily \+\_\+\+Inout\_} use of {\ttfamily IInterface\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}, making this safe to do under typical use. Since this behavior is not always immediately apparent, prefer to scope variables as close to use as possible (generally avoiding use of the same com\+\_\+ptr variable in successive calls to receive an output interface). \begin{DoxySeeAlso}{Zobacz również}
+\doxylink{classwil_1_1com__ptr__t_a044679cccf48c0353cded74afcfff4c3}{addressof} 
+\end{DoxySeeAlso}
+\Hypertarget{classwil_1_1com__ptr__t_aeefc13d180a863affd7b0b0b9448ed5e}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}}
+\index{operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}()}{operator*()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_aeefc13d180a863affd7b0b0b9448ed5e} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a3e2fa69c75a415480cd347713f36efd5}{element\+\_\+type\+\_\+reference}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator\texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Dereferences the pointer (AV on internal nullptr). 
+
+\Hypertarget{classwil_1_1com__ptr__t_aa174a23d40f8bdb782b534f944dca02c}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator-\/$>$@{operator-\/$>$}}
+\index{operator-\/$>$@{operator-\/$>$}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator-\/$>$()}{operator->()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_aa174a23d40f8bdb782b534f944dca02c} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator-\/$>$ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Allows direct calls against the pointer (AV on internal nullptr). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a976519bf24b0717963c32629fde2f57c}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/8]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a976519bf24b0717963c32629fde2f57c} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Move assign from a like {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (releases current pointer, avoids Add\+Ref/\+\+Release by moving the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_afe5a6a18b18c312ee16394353f3e1c72}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/8]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_afe5a6a18b18c312ee16394353f3e1c72} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U, typename err, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Move assignment from a compatible {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (releases current pointer, avoids Add\+Ref/\+\+Release by moving from the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a3d36fe000a2c4c39f1c7b414f746187d}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [3/8]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a3d36fe000a2c4c39f1c7b414f746187d} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assign a like {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (releases current pointer, copies and Add\+Ref\textquotesingle{}s the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a63ebeb60dcbda7ac690410f60443134a}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [4/8]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a63ebeb60dcbda7ac690410f60443134a} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U, typename err, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assign a convertible {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} (releases current pointer, copies and Add\+Ref\textquotesingle{}s the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_aac7949844267e89dbdca04275fe0a0a2}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [5/8]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_aac7949844267e89dbdca04275fe0a0a2} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator= (\begin{DoxyParamCaption}\item[{const Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ U $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assign from a compatible WRL Com\+Ptr$<$\+T$>$. 
+
+\Hypertarget{classwil_1_1com__ptr__t_a1dc101e57c09bbce799782ec4fb32fda}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [6/8]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a1dc101e57c09bbce799782ec4fb32fda} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U, class = wistd::\+enable\+\_\+if\+\_\+t$<$\+\_\+\+\_\+is\+\_\+convertible\+\_\+to(\+U\texorpdfstring{$\ast$}{*}, pointer)$>$$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator= (\begin{DoxyParamCaption}\item[{Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ U $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Move assign from a compatible WRL Com\+Ptr$<$\+T$>$. 
+
+\Hypertarget{classwil_1_1com__ptr__t_ae09e18140b9298525307a78700a88a7b}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [7/8]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_ae09e18140b9298525307a78700a88a7b} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}}}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assign a compatible raw interface pointer (releases current pointer, copies and Add\+Ref\textquotesingle{}s the parameter). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a1e03a66e88e6f9b7bc7c0c9fdc93ff84}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [8/8]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a1e03a66e88e6f9b7bc7c0c9fdc93ff84} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}} \& \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+operator= (\begin{DoxyParamCaption}\item[{wistd::\+nullptr\+\_\+t}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assign to nullptr (releases the current pointer, holds nullptr). 
+
+\Hypertarget{classwil_1_1com__ptr__t_a183e6781e9f2c762f4b3488dbac944ba}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!put@{put}}
+\index{put@{put}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{put()}{put()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a183e6781e9f2c762f4b3488dbac944ba} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+put (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Returns the address of the internal pointer (releases ownership of the pointer BEFORE returning the address). The pointer is explicitly released to prevent accidental leaks of the pointer. Coding standards generally indicate that there is little valid {\ttfamily \+\_\+\+Inout\_} use of {\ttfamily IInterface\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}, making this safe to do under typical use. \begin{DoxySeeAlso}{Zobacz również}
+\doxylink{classwil_1_1com__ptr__t_a044679cccf48c0353cded74afcfff4c3}{addressof} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{STDAPI\ GetMuffin(IMuffin\ **muffin);}
+\DoxyCodeLine{wil::com\_ptr<IMuffin>\ myMuffin;}
+\DoxyCodeLine{THROW\_IF\_FAILED(GetMuffin(myMuffin.put()));}
+
+\end{DoxyCode}
+ 
+\end{DoxySeeAlso}
+\Hypertarget{classwil_1_1com__ptr__t_a8804743be3ad566eea539fa10fc3e416}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!put\_unknown@{put\_unknown}}
+\index{put\_unknown@{put\_unknown}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{put\_unknown()}{put\_unknown()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a8804743be3ad566eea539fa10fc3e416} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+::\+\+IUnknown \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+put\+\_\+unknown (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Returns the address of the internal pointer casted to IUnknown\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} (releases ownership of the pointer BEFORE returning the address). \begin{DoxySeeAlso}{Zobacz również}
+\doxylink{classwil_1_1com__ptr__t_a183e6781e9f2c762f4b3488dbac944ba}{put} 
+\end{DoxySeeAlso}
+\Hypertarget{classwil_1_1com__ptr__t_a2817aedc862a48ce1026974210f58dbf}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!put\_void@{put\_void}}
+\index{put\_void@{put\_void}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{put\_void()}{put\_void()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a2817aedc862a48ce1026974210f58dbf} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+put\+\_\+void (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Returns the address of the internal pointer casted to void\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} (releases ownership of the pointer BEFORE returning the address). \begin{DoxySeeAlso}{Zobacz również}
+\doxylink{classwil_1_1com__ptr__t_a183e6781e9f2c762f4b3488dbac944ba}{put} 
+\end{DoxySeeAlso}
+\Hypertarget{classwil_1_1com__ptr__t_a2fddfca74281b3362787c5d8eb804fae}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!query@{query}}
+\index{query@{query}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{query()}{query()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a2fddfca74281b3362787c5d8eb804fae} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err\+\_\+policy $>$ \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+query (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Query and return a smart pointer matching the interface specified by \textquotesingle{}U\textquotesingle{}: {\ttfamily auto foo = m\+\_\+ptr.\+query\texorpdfstring{$<$}{<}IFoo\texorpdfstring{$>$}{>}();}. See page\+\_\+query for more information.
+
+This method is the primary method that should be used to query a com\+\_\+ptr in exception-\/based or fail-\/fast based code. Error-\/code returning code should use \doxylink{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1}{query\+\_\+to} so that the returned HRESULT can be examined. In the following examples, {\ttfamily \doxylink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\+\_\+ptr}} is an exception-\/based or fail-\/fast based com\+\_\+ptr, com\+\_\+weak\+\_\+ref, or com\+\_\+agile\+\_\+ref: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{auto}\ foo\ =\ ptr.query<IFoo>();}
+\DoxyCodeLine{foo-\/>Method1();}
+\DoxyCodeLine{foo-\/>Method2();}
+
+\end{DoxyCode}
+ For simple single-\/method calls, this method allows removing the temporary that holds the com\+\_\+ptr: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ptr.query<IFoo>()-\/>Method1();}
+
+\end{DoxyCode}
+ 
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em U} & Represents the interface being queried \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Zwraca}
+A {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} pointer to the given interface {\ttfamily U}. The pointer is guaranteed not null. The returned {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} type will be com\+\_\+ptr or \doxylink{namespacewil_a70d2fca01c6f378472d335a30c9e272c}{com\+\_\+ptr\+\_\+failfast} (matching the error handling form of the pointer being queried (exception based or fail-\/fast). 
+\end{DoxyReturn}
+\Hypertarget{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!query\_to@{query\_to}}
+\index{query\_to@{query\_to}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{query\_to()}{query\_to()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab}{result}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+query\+\_\+to (\begin{DoxyParamCaption}\item[{\+\_\+\+COM\+\_\+\+Outptr\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{ptr\+Result}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Query for the interface of the given out parameter {\ttfamily U}: {\ttfamily ptr.\+query\+\_\+to(\&foo);}. See page\+\_\+query for more information.
+
+For fail-\/fast and exception-\/based behavior this routine should primarily be used to write to out parameters and \doxylink{classwil_1_1com__ptr__t_a2fddfca74281b3362787c5d8eb804fae}{query} should be used to perform most queries. For error-\/code based code, this routine is the primary method that should be used to query a com\+\_\+ptr.
+
+Error-\/code based samples: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{//\ class\ member\ being\ queried:}}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::com\_ptr\_nothrow<IUnknown>}}\ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\_ptr}};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ simple\ query\ example:}}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::com\_ptr\_nothrow<IFoo>}}\ foo;}
+\DoxyCodeLine{RETURN\_IF\_FAILED(\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\_ptr}}.\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1}{query\_to}}(\&foo));}
+\DoxyCodeLine{foo-\/>FooMethod1();}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ output\ parameter\ example:}}
+\DoxyCodeLine{HRESULT\ GetFoo(\_COM\_Outptr\_\ IFoo**\ fooPtr)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ RETURN\_IF\_FAILED(\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\_ptr}}.\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1}{query\_to}}(fooPtr));}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ Exception or fail-\/fast samples: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{//\ class\ member\ being\ queried}}
+\DoxyCodeLine{wil::com\_ptr<IUnknown>\ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\_ptr}};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ GetFoo(\_COM\_Outptr\_\ IFoo**\ fooPtr)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\_ptr}}.\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1}{query\_to}}(fooPtr);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ 
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em U} & Represents the interface being queried (type of the output parameter). This interface does not need to be specified directly. Rely upon template type deduction to pick up the type from the output parameter. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parametry}
+{\em ptr\+Result} & The output pointer that will receive the newly queried interface. This pointer will be assigned null on failure. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+For the nothrow (error code-\/based) classes (\doxylink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{com\+\_\+ptr\+\_\+nothrow}, \doxylink{namespacewil_a09379b22cb82c55cb1e8feb4bdb3006e}{com\+\_\+weak\+\_\+ref\+\_\+nothrow}, \doxylink{namespacewil_ad34cb3f0f9abb774cebc510ae50b86aa}{com\+\_\+agile\+\_\+ref\+\_\+nothrow}) this method returns an {\ttfamily HRESULT} indicating whether the query was successful. Exception-\/based and fail-\/fast based classes do not return a value (void). 
+\end{DoxyReturn}
+\Hypertarget{classwil_1_1com__ptr__t_ae255cd4a85be1d70047815579156b8d4}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!query\_to@{query\_to}}
+\index{query\_to@{query\_to}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{query\_to()}{query\_to()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_ae255cd4a85be1d70047815579156b8d4} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a8c2814b878a3271d4c5ec15a3023f9ab}{result}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+query\+\_\+to (\begin{DoxyParamCaption}\item[{REFIID}]{riid}{, }\item[{\+\_\+\+COM\+\_\+\+Outptr\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{ptr\+Result}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Query for the requested interface using the iid, ppv pattern: {\ttfamily ptr.\+query\+\_\+to(riid, ptr);}. See page\+\_\+query for more information.
+
+This method is built to implement an API boundary that exposes a returned pointer to a caller through the REFIID and void\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} pointer pattern (like Query\+Interface). This pattern should not be used outside of that pattern (through IID\+\_\+\+PPV\+\_\+\+ARGS) as it is less efficient than the typed version of \doxylink{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1}{query\+\_\+to} which can elide the Query\+Interface in favor of Add\+Ref when the types are convertible. 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{//\ class\ member\ being\ queried:}}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::com\_ptr\_nothrow<IUnknown>}}\ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\_ptr}};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ output\ parameter\ example:}}
+\DoxyCodeLine{HRESULT\ GetFoo(REFIID\ riid,\ \_COM\_Outptr\_\ \textcolor{keywordtype}{void}**\ ptrResult)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ RETURN\_IF\_FAILED(\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\_ptr}}.\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a49829e6f40342265a112beabecbc2be1}{query\_to}}(riid,\ ptrResult));}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ 
+\begin{DoxyParams}{Parametry}
+{\em riid} & The interface to query for. \\
+\hline
+{\em ptr\+Result} & The output pointer that will receive the newly queried interface. This pointer will be assigned null on failure. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+For the nothrow (error code-\/based) classes (\doxylink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{com\+\_\+ptr\+\_\+nothrow}, \doxylink{namespacewil_a09379b22cb82c55cb1e8feb4bdb3006e}{com\+\_\+weak\+\_\+ref\+\_\+nothrow}, \doxylink{namespacewil_ad34cb3f0f9abb774cebc510ae50b86aa}{com\+\_\+agile\+\_\+ref\+\_\+nothrow}) this method returns an {\ttfamily HRESULT} indicating whether the query was successful. Exception-\/based and fail-\/fast based classes do not return a value (void). 
+\end{DoxyReturn}
+\Hypertarget{classwil_1_1com__ptr__t_a0e02f7e994a277412a688957111ba2ed}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!reset@{reset}}
+\index{reset@{reset}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a0e02f7e994a277412a688957111ba2ed} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Releases the pointer and sets it to nullptr. 
+
+\Hypertarget{classwil_1_1com__ptr__t_a3700635f58374a0ce00e0f890b24fe88}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!reset@{reset}}
+\index{reset@{reset}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a3700635f58374a0ce00e0f890b24fe88} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+reset (\begin{DoxyParamCaption}\item[{wistd::\+nullptr\+\_\+t}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Releases the pointer and sets it to nullptr. 
+
+\Hypertarget{classwil_1_1com__ptr__t_a09f017e66f5c61f4af1c5a09b5031af7}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!swap@{swap}}
+\index{swap@{swap}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a09f017e66f5c61f4af1c5a09b5031af7} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$typename err$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+swap (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ T, err $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Swap pointers with a rvalue reference to another \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} object. 
+
+\Hypertarget{classwil_1_1com__ptr__t_ac7d95c17a61316b1fc2fe566c1eb0e97}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!swap@{swap}}
+\index{swap@{swap}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_ac7d95c17a61316b1fc2fe566c1eb0e97} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$typename err$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+swap (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ T, err $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Swap pointers with an another named \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t} object. 
+
+\Hypertarget{classwil_1_1com__ptr__t_ab1f7e879b8b5271d349119706b90be8f}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!swap@{swap}}
+\index{swap@{swap}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_ab1f7e879b8b5271d349119706b90be8f} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+swap (\begin{DoxyParamCaption}\item[{Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ T $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Swap pointers with a rvalue reference to a WRL Com\+Ptr$<$\+T$>$ to the same interface. 
+
+\Hypertarget{classwil_1_1com__ptr__t_a6625b663e9f7fd6965de931b9ab40341}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!swap@{swap}}
+\index{swap@{swap}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a6625b663e9f7fd6965de931b9ab40341} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+swap (\begin{DoxyParamCaption}\item[{Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ T $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Swap pointers with a WRL Com\+Ptr$<$\+T$>$ to the same interface. 
+
+\Hypertarget{classwil_1_1com__ptr__t_ab85d9346e0ff24e5f685b75ae2570871}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!try\_copy@{try\_copy}}
+\index{try\_copy@{try\_copy}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{try\_copy()}{try\_copy()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_ab85d9346e0ff24e5f685b75ae2570871} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err\+\_\+policy $>$ \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+try\+\_\+copy (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Attempt a query and return a smart pointer matching the interface specified by \textquotesingle{}U\textquotesingle{}: {\ttfamily auto foo = m\+\_\+ptr.\+try\+\_\+query\texorpdfstring{$<$}{<}IFoo\texorpdfstring{$>$}{>}();} (null result when interface is unsupported or queried pointer is null). See page\+\_\+query for more information.
+
+Identical to the corresponding \doxylink{classwil_1_1com__ptr__t_afa909fd569e82d3c21658e4421387303}{try\+\_\+query} method with the exception that it can be used when the pointer is null. When used against a null pointer, the returned pointer will always be null and an error will not be produced. 
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em U} & Represents the interface being queried \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Zwraca}
+A {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} pointer to the given interface {\ttfamily U}. The returned pointer will be null if the interface was not supported or the pointer being queried is null. The returned {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} will have the same error handling policy (exceptions, failfast or error codes) as the pointer being queried. 
+\end{DoxyReturn}
+\Hypertarget{classwil_1_1com__ptr__t_a3248f6c9e0dada7240f16b7e9e3547a7}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!try\_copy\_to@{try\_copy\_to}}
+\index{try\_copy\_to@{try\_copy\_to}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{try\_copy\_to()}{try\_copy\_to()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a3248f6c9e0dada7240f16b7e9e3547a7} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U$>$ \\
+\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+try\+\_\+copy\+\_\+to (\begin{DoxyParamCaption}\item[{\+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{ptr\+Result}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Attempts to query for the interface matching the given output parameter; returns a bool indicating if the query was successful (returns {\ttfamily false} if the pointer is null). See page\+\_\+query for more information.
+
+Identical to the corresponding \doxylink{classwil_1_1com__ptr__t_a78dead3cba8b3509312bd2f0f376d61b}{try\+\_\+query\+\_\+to} method with the exception that it can be used when the pointer is null. When used against a null pointer, the returned pointer will be null and the return value will be {\ttfamily false}. 
+\begin{DoxyParams}{Parametry}
+{\em ptr\+Result} & The pointer to query for. The interface to query is deduced from the type of this out parameter; do not specify the type directly to the template. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+A {\ttfamily bool} indicating {\ttfamily true} of the query was successful (the returned parameter is non-\/null). 
+\end{DoxyReturn}
+\Hypertarget{classwil_1_1com__ptr__t_a04cca6bc701854383320a3570ad287f4}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!try\_copy\_to@{try\_copy\_to}}
+\index{try\_copy\_to@{try\_copy\_to}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{try\_copy\_to()}{try\_copy\_to()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a04cca6bc701854383320a3570ad287f4} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+try\+\_\+copy\+\_\+to (\begin{DoxyParamCaption}\item[{REFIID}]{riid}{, }\item[{\+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{ptr\+Result}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Attempts a query for the requested interface using the iid, ppv pattern: {\ttfamily ptr.\+try\+\_\+query\+\_\+to(riid, ptr);} (returns {\ttfamily false} if the pointer is null) See page\+\_\+query for more information.
+
+Identical to the corresponding \doxylink{classwil_1_1com__ptr__t_a78dead3cba8b3509312bd2f0f376d61b}{try\+\_\+query\+\_\+to} method with the exception that it can be used when the pointer is null. When used against a null pointer, the returned pointer will be null and the return value will be {\ttfamily false}. 
+\begin{DoxyParams}{Parametry}
+{\em riid} & The interface to query for. \\
+\hline
+{\em ptr\+Result} & The output pointer that will receive the newly queried interface. This pointer will be assigned null on failure or if the source pointer being queried is null. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+A {\ttfamily bool} indicating {\ttfamily true} of the query was successful (the returned parameter is non-\/null). Querying a null pointer will return {\ttfamily false} with a null result. 
+\end{DoxyReturn}
+\Hypertarget{classwil_1_1com__ptr__t_afa909fd569e82d3c21658e4421387303}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!try\_query@{try\_query}}
+\index{try\_query@{try\_query}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{try\_query()}{try\_query()}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_afa909fd569e82d3c21658e4421387303} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_ad34b9a95ba982f5aef2d8bff1b087fc7}{com\+\_\+ptr\+\_\+t}}$<$ U, err\+\_\+policy $>$ \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+try\+\_\+query (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Attempt a query and return a smart pointer matching the interface specified by \textquotesingle{}U\textquotesingle{}: {\ttfamily auto foo = m\+\_\+ptr.\+try\+\_\+query\texorpdfstring{$<$}{<}IFoo\texorpdfstring{$>$}{>}();} (null result when interface is unsupported). See page\+\_\+query for more information.
+
+This method can be used to query a com\+\_\+ptr for an interface when it\textquotesingle{}s known that support for that interface is optional (failing the query should not produce an error). The caller must examine the returned pointer to see if it\textquotesingle{}s null before using it: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{auto}\ foo\ =\ ptr.try\_query<IFoo>();}
+\DoxyCodeLine{\textcolor{keywordflow}{if}\ (foo)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ foo-\/>Method1();}
+\DoxyCodeLine{\ \ \ \ foo-\/>Method2();}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ 
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em U} & Represents the interface being queried \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Zwraca}
+A {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} pointer to the given interface {\ttfamily U}. The returned pointer will be null if the interface is not supported. The returned {\ttfamily \doxylink{classwil_1_1com__ptr__t}{com\+\_\+ptr\+\_\+t}} will have the same error handling policy (exceptions, failfast or error codes) as the pointer being queried. 
+\end{DoxyReturn}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1com__ptr__t_afa909fd569e82d3c21658e4421387303_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1com__ptr__t_a78dead3cba8b3509312bd2f0f376d61b}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!try\_query\_to@{try\_query\_to}}
+\index{try\_query\_to@{try\_query\_to}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{try\_query\_to()}{try\_query\_to()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a78dead3cba8b3509312bd2f0f376d61b} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$class U$>$ \\
+\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+try\+\_\+query\+\_\+to (\begin{DoxyParamCaption}\item[{\+\_\+\+COM\+\_\+\+Outptr\_ U \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{ptr\+Result}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Attempts to query for the interface matching the given output parameter; returns a bool indicating if the query was successful (non-\/null). See page\+\_\+query for more information.
+
+This method can be used to perform a query against a non-\/null interface when it\textquotesingle{}s known that support for that interface is optional (failing the query should not produce an error). The caller must examine the returned bool before using the returned pointer. 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::com\_ptr\_nothrow<IFoo>}}\ foo;}
+\DoxyCodeLine{\textcolor{keywordflow}{if}\ (ptr.try\_query\_to(\&foo))}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ foo-\/>Method1();}
+\DoxyCodeLine{\ \ \ \ foo-\/>Method2();}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ 
+\begin{DoxyParams}{Parametry}
+{\em ptr\+Result} & The pointer to query for. The interface to query is deduced from the type of this out parameter; do not specify the type directly to the template. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+A {\ttfamily bool} indicating {\ttfamily true} of the query was successful (the returned parameter is non-\/null). 
+\end{DoxyReturn}
+\Hypertarget{classwil_1_1com__ptr__t_a102a8f46d98e46065b77506cae78bb16}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!try\_query\_to@{try\_query\_to}}
+\index{try\_query\_to@{try\_query\_to}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{try\_query\_to()}{try\_query\_to()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_a102a8f46d98e46065b77506cae78bb16} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\+\_\+\+Success\+\_\+return\_ bool \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+try\+\_\+query\+\_\+to (\begin{DoxyParamCaption}\item[{REFIID}]{riid}{, }\item[{\+\_\+\+COM\+\_\+\+Outptr\_ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{ptr\+Result}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Attempts a query for the requested interface using the iid, ppv pattern: {\ttfamily ptr.\+try\+\_\+query\+\_\+to(riid, ptr);}. See page\+\_\+query for more information.
+
+This method is built to implement an API boundary that exposes a returned pointer to a caller through the REFIID and void\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} pointer pattern (like Query\+Interface). The key distinction is that this routine does not produce an error if the request isn\textquotesingle{}t fulfilled, so it\textquotesingle{}s appropriate for {\ttfamily \+\_\+\+COM\+\_\+\+Outptr\+\_\+result\+\_\+maybenull\_} cases. This pattern should not be used outside of that pattern (through IID\+\_\+\+PPV\+\_\+\+ARGS) as it is less efficient than the typed version of \doxylink{classwil_1_1com__ptr__t_a78dead3cba8b3509312bd2f0f376d61b}{try\+\_\+query\+\_\+to} which can elide the Query\+Interface in favor of Add\+Ref when the types are convertible. The caller must examine the returned bool before using the returned pointer. 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{//\ class\ member\ being\ queried:}}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_ae5ee4d4db794741cc87e4729ba2fa033}{wil::com\_ptr\_nothrow<IUnknown>}}\ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\_ptr}};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ output\ parameter\ example\ (result\ may\ be\ null):}}
+\DoxyCodeLine{HRESULT\ GetFoo(REFIID\ riid,\ \_COM\_Outptr\_result\_maybenull\_\ \textcolor{keywordtype}{void}**\ ptrResult)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}{m\_ptr}}.\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a78dead3cba8b3509312bd2f0f376d61b}{try\_query\_to}}(riid,\ ptrResult);}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ 
+\begin{DoxyParams}{Parametry}
+{\em riid} & The interface to query for. \\
+\hline
+{\em ptr\+Result} & The output pointer that will receive the newly queried interface. This pointer will be assigned null on failure. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Zwraca}
+A {\ttfamily bool} indicating {\ttfamily true} of the query was successful (the returned parameter is non-\/null). 
+\end{DoxyReturn}
+
+
+\label{classwil_1_1com__ptr__t_doc-variable-members}
+\Hypertarget{classwil_1_1com__ptr__t_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9}\index{wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}!m\_ptr@{m\_ptr}}
+\index{m\_ptr@{m\_ptr}!wil::com\_ptr\_t$<$ T, err\_policy $>$@{wil::com\_ptr\_t$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{m\_ptr}{m\_ptr}}
+{\footnotesize\ttfamily \label{classwil_1_1com__ptr__t_ac1e2e8c9022183a5fa5e51fa7937b9c9} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1com__ptr__t_a685492cf59bb8cbaedc300391a239836}{pointer}} \doxymbox{\hyperlink{classwil_1_1com__ptr__t}{wil::\+com\+\_\+ptr\+\_\+t}}$<$ T, err\+\_\+policy $>$::\+m\+\_\+ptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{com_8h}{com.\+h}}\end{DoxyCompactItemize}

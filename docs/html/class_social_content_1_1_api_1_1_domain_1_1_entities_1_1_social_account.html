@@ -112,32 +112,43 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_c
 </div><!--header-->
 <div class="contents">
 
-<p>Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> (managerowie konta), 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html" title="Post ogólny (bez platformy). Klasy FacebookPost, InstagramPost i TikTokPost dziedziczą po nim (TPH).">Post</a> (konto docelowe postów) oraz <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a> (firma będąca właścicielem konta).  
+<p>Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> (managerowie konta), 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html" title="Post ogólny (bez platformy). Klasy FacebookPost, InstagramPost i TikTokPost dziedziczą po nim (TPH).">Post</a> (konto docelowe postów) <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a> (właściciel konta) oraz <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a> (firma zarządzająca po przyjęciu zaproszenia).  
  <a href="#details">Więcej...</a></p>
 <div class="dynheader">
 Diagram współpracy dla SocialContent.Api.Domain.Entities.SocialAccount:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_domain_8_entities_8_social_account_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_domain_8_entities_8_social_account_coll__map" id="a_social_content_8_api_8_domain_8_entities_8_social_account_coll__map">
-<area shape="rect" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n &#45; m ManagerUse..." alt="" coords="5,5,174,389"/>
+<area shape="rect" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n &#45; m ManagerUse..." alt="" coords="5,5,174,453"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:a3866e6e82b266ed67626e95817501c47" id="r_a3866e6e82b266ed67626e95817501c47"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3866e6e82b266ed67626e95817501c47">Update</a> (string accountId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af84d315bd8f627a2df46fda79fa38ff4">SocialPlatform</a> platform, string externalPlatformId, string accountName, string? accessToken, string? refreshToken, DateTime tokenExpiresAt, bool isActive, IEnumerable&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> &gt; managers)</td></tr>
-<tr class="memitem:a212049dbff1e506e4101c8fbd13dc22d" id="r_a212049dbff1e506e4101c8fbd13dc22d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a212049dbff1e506e4101c8fbd13dc22d">SetConnectionError</a> (string? message)</td></tr>
+<tr class="memitem:a3866e6e82b266ed67626e95817501c47" id="r_a3866e6e82b266ed67626e95817501c47"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3866e6e82b266ed67626e95817501c47">Update</a> (string accountId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af84d315bd8f627a2df46fda79fa38ff4">SocialPlatform</a> platform, string externalPlatformId, string accountName, string? accessToken, string? refreshToken, DateTime tokenExpiresAt, bool isActive, IEnumerable&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> &gt; managers)</td></tr>
+<tr class="memitem:a961f013348ff6a80d0addf22bc7b7351" id="r_a961f013348ff6a80d0addf22bc7b7351"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a961f013348ff6a80d0addf22bc7b7351">Invite</a> (Guid companyId)</td></tr>
+<tr class="memdesc:a961f013348ff6a80d0addf22bc7b7351"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zaproszenie firmy (nowej albo ponowne po odrzuceniu). Przyjętego zaproszenia nie można zmienić.  <br /></td></tr>
+<tr class="memitem:ab875941c349f4f4fa7636a5229f49344" id="r_ab875941c349f4f4fa7636a5229f49344"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab875941c349f4f4fa7636a5229f49344">AcceptInvitation</a> ()</td></tr>
+<tr class="memitem:adf3177aa1ae30b0f0468e64282966097" id="r_adf3177aa1ae30b0f0468e64282966097"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#adf3177aa1ae30b0f0468e64282966097">DeclineInvitation</a> ()</td></tr>
+<tr class="memitem:a212049dbff1e506e4101c8fbd13dc22d" id="r_a212049dbff1e506e4101c8fbd13dc22d"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a212049dbff1e506e4101c8fbd13dc22d">SetConnectionError</a> (string? message)</td></tr>
 <tr class="memdesc:a212049dbff1e506e4101c8fbd13dc22d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zapisuje wynik kontroli połączenia (Validate.VerifyConnection): przyczynę błędu albo null, gdy jest poprawne.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Statyczne metody publiczne</h2></td></tr>
-<tr class="memitem:a583adbaf40e4ec2206fac38366df525d" id="r_a583adbaf40e4ec2206fac38366df525d"><td class="memItemLeft">static <a class="el" href="#a0be8fea432da39ee2a9acbfc6524086a">SocialAccount</a>&#160;</td><td class="memItemRight"><a class="el" href="#a583adbaf40e4ec2206fac38366df525d">Create</a> (Guid companyId, string accountId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af84d315bd8f627a2df46fda79fa38ff4">SocialPlatform</a> platform, string externalPlatformId, string accountName, string accessToken, string? refreshToken, DateTime tokenExpiresAt, bool isActive, IEnumerable&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> &gt; managers)</td></tr>
+<tr class="memitem:a6c2c97030dd83e53d6fbff33a9507c3c" id="r_a6c2c97030dd83e53d6fbff33a9507c3c"><td class="memItemLeft">static <a class="el" href="#a0be8fea432da39ee2a9acbfc6524086a">SocialAccount</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6c2c97030dd83e53d6fbff33a9507c3c">Create</a> (Guid ownerClientId, Guid companyId, string accountId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af84d315bd8f627a2df46fda79fa38ff4">SocialPlatform</a> platform, string externalPlatformId, string accountName, string accessToken, string? refreshToken, DateTime tokenExpiresAt, bool isActive, IEnumerable&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> &gt; managers)</td></tr>
+<tr class="memdesc:a6c2c97030dd83e53d6fbff33a9507c3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tworzy konto klienta z zaproszeniem firmy (status Invited). Docelowo konto będzie pobierane z API platformy, a ta fabryka pozostanie punktem wejścia (wystarczy przekazać dane z API zamiast z formularza).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
 Właściwości</h2></td></tr>
 <tr class="memitem:aa4ab362bd8cbbdbdecd54ae0976822f4" id="r_aa4ab362bd8cbbdbdecd54ae0976822f4"><td class="memItemLeft">Guid&#160;</td><td class="memItemRight"><a class="el" href="#aa4ab362bd8cbbdbdecd54ae0976822f4">Id</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:a2e742e8caa4eaa880d9c237e388ee651" id="r_a2e742e8caa4eaa880d9c237e388ee651"><td class="memItemLeft">Guid&#160;</td><td class="memItemRight"><a class="el" href="#a2e742e8caa4eaa880d9c237e388ee651">OwnerClientId</a><code> [get, private set]</code></td></tr>
+<tr class="memdesc:a2e742e8caa4eaa880d9c237e388ee651"><td class="mdescLeft">&#160;</td><td class="mdescRight">Klient, który utworzył konto i jest jego właścicielem (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a>).  <br /></td></tr>
+<tr class="memitem:a60e3bf4a189139e37538070802ef02e6" id="r_a60e3bf4a189139e37538070802ef02e6"><td class="memItemLeft"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html">ClientUser</a>&#160;</td><td class="memItemRight"><a class="el" href="#a60e3bf4a189139e37538070802ef02e6">OwnerClient</a> = null!<code> [get, private set]</code></td></tr>
 <tr class="memitem:accd6c1936b6e07ef1f9ba0bf10ff62c1" id="r_accd6c1936b6e07ef1f9ba0bf10ff62c1"><td class="memItemLeft">Guid&#160;</td><td class="memItemRight"><a class="el" href="#accd6c1936b6e07ef1f9ba0bf10ff62c1">CompanyId</a><code> [get, private set]</code></td></tr>
+<tr class="memdesc:accd6c1936b6e07ef1f9ba0bf10ff62c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Firma zaproszona przez klienta do zarządzania kontem (po przyjęciu zaproszenia: zarządzająca).  <br /></td></tr>
 <tr class="memitem:aba037523e477c40841f8f73d559226e9" id="r_aba037523e477c40841f8f73d559226e9"><td class="memItemLeft">CompanyUser&#160;</td><td class="memItemRight"><a class="el" href="#aba037523e477c40841f8f73d559226e9">CompanyUser</a> = null!<code> [get, private set]</code></td></tr>
+<tr class="memitem:a9c9eee5b0354206bd4177cc8127761b3" id="r_a9c9eee5b0354206bd4177cc8127761b3"><td class="memItemLeft"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#ab068e974a7580b8929c6a2deab3135a2">ManagementStatus</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9c9eee5b0354206bd4177cc8127761b3">ManagementStatus</a> = ManagementStatus.Invited<code> [get, private set]</code></td></tr>
+<tr class="memdesc:a9c9eee5b0354206bd4177cc8127761b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stan zaproszenia firmy. Posty i przypisania managerów są możliwe tylko dla Accepted.  <br /></td></tr>
 <tr class="memitem:a44290edb05b169da6d32733017ee11a5" id="r_a44290edb05b169da6d32733017ee11a5"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#a44290edb05b169da6d32733017ee11a5">AccountId</a> = null!<code> [get, private set]</code></td></tr>
 <tr class="memdesc:a44290edb05b169da6d32733017ee11a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identyfikator konta nadawany przez użytkownika systemu; unikalny w obrębie platformy.  <br /></td></tr>
 <tr class="memitem:a597a4b883c44231d1d22aac95d2525e7" id="r_a597a4b883c44231d1d22aac95d2525e7"><td class="memItemLeft"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af84d315bd8f627a2df46fda79fa38ff4">SocialPlatform</a>&#160;</td><td class="memItemRight"><a class="el" href="#a597a4b883c44231d1d22aac95d2525e7">Platform</a><code> [get, private set]</code></td></tr>
@@ -161,10 +172,10 @@ Właściwości</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Metody prywatne</h2></td></tr>
 <tr class="memitem:a0be8fea432da39ee2a9acbfc6524086a" id="r_a0be8fea432da39ee2a9acbfc6524086a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0be8fea432da39ee2a9acbfc6524086a">SocialAccount</a> ()</td></tr>
-<tr class="memitem:a1e92fa73af6803f41c886e56e3f00414" id="r_a1e92fa73af6803f41c886e56e3f00414"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1e92fa73af6803f41c886e56e3f00414">Apply</a> (string accountId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af84d315bd8f627a2df46fda79fa38ff4">SocialPlatform</a> platform, string externalPlatformId, string accountName, string accessToken, string? refreshToken, DateTime tokenExpiresAt, bool isActive, IEnumerable&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> &gt; managers)</td></tr>
+<tr class="memitem:a1e92fa73af6803f41c886e56e3f00414" id="r_a1e92fa73af6803f41c886e56e3f00414"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1e92fa73af6803f41c886e56e3f00414">Apply</a> (string accountId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af84d315bd8f627a2df46fda79fa38ff4">SocialPlatform</a> platform, string externalPlatformId, string accountName, string accessToken, string? refreshToken, DateTime tokenExpiresAt, bool isActive, IEnumerable&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> &gt; managers)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
-<div class="textblock"><p>Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> (managerowie konta), 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html" title="Post ogólny (bez platformy). Klasy FacebookPost, InstagramPost i TikTokPost dziedziczą po nim (TPH).">Post</a> (konto docelowe postów) oraz <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a> (firma będąca właścicielem konta). </p>
+<div class="textblock"><p>Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> (managerowie konta), 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html" title="Post ogólny (bez platformy). Klasy FacebookPost, InstagramPost i TikTokPost dziedziczą po nim (TPH).">Post</a> (konto docelowe postów) <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a> (właściciel konta) oraz <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a> (firma zarządzająca po przyjęciu zaproszenia). </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Dokumentacja konstruktora i destruktora</h2>
 <a id="a0be8fea432da39ee2a9acbfc6524086a" name="a0be8fea432da39ee2a9acbfc6524086a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0be8fea432da39ee2a9acbfc6524086a">&#9670;&#160;</a></span>SocialAccount()</h2>
@@ -194,9 +205,9 @@ Oto graf wywoływań tej funkcji:</div>
 <div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a0be8fea432da39ee2a9acbfc6524086a_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a0be8fea432da39ee2a9acbfc6524086a_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a0be8fea432da39ee2a9acbfc6524086a_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a0be8fea432da39ee2a9acbfc6524086a_icgraph">
 <area shape="rect" title=" " alt="" coords="527,5,768,48"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a583adbaf40e4ec2206fac38366df525d" title=" " alt="" coords="283,5,479,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a6c2c97030dd83e53d6fbff33a9507c3c" title="Tworzy konto klienta z zaproszeniem firmy (status Invited). Docelowo konto będzie pobierane z API pla..." alt="" coords="283,5,479,48"/>
 <area shape="poly" title=" " alt="" coords="509,27,479,29,479,24,514,27"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a0d6ca12811fce2cbbbc11147ab293d2a" title=" " alt="" coords="5,5,235,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#aaf5e44b767c44e95ffadee946d674d28" title=" " alt="" coords="5,5,235,48"/>
 <area shape="poly" title=" " alt="" coords="265,27,235,29,235,24,270,27"/>
 </map>
 </div>
@@ -204,6 +215,31 @@ Oto graf wywoływań tej funkcji:</div>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="ab875941c349f4f4fa7636a5229f49344" name="ab875941c349f4f4fa7636a5229f49344"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab875941c349f4f4fa7636a5229f49344">&#9670;&#160;</a></span>AcceptInvitation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.SocialAccount.AcceptInvitation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a1e92fa73af6803f41c886e56e3f00414" name="a1e92fa73af6803f41c886e56e3f00414"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1e92fa73af6803f41c886e56e3f00414">&#9670;&#160;</a></span>Apply()</h2>
 
@@ -214,7 +250,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Domain.Entities.SocialAccount.Apply </td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.SocialAccount.Apply </td>
           <td>(</td>
           <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>accountId</em></span>, </td>
         </tr>
@@ -278,8 +314,8 @@ Oto graf wywoływań tej funkcji:</div>
 
 </div>
 </div>
-<a id="a583adbaf40e4ec2206fac38366df525d" name="a583adbaf40e4ec2206fac38366df525d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a583adbaf40e4ec2206fac38366df525d">&#9670;&#160;</a></span>Create()</h2>
+<a id="a6c2c97030dd83e53d6fbff33a9507c3c" name="a6c2c97030dd83e53d6fbff33a9507c3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c2c97030dd83e53d6fbff33a9507c3c">&#9670;&#160;</a></span>Create()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -290,6 +326,11 @@ Oto graf wywoływań tej funkcji:</div>
         <tr>
           <td class="memname"><a class="el" href="#a0be8fea432da39ee2a9acbfc6524086a">SocialAccount</a> SocialContent.Api.Domain.Entities.SocialAccount.Create </td>
           <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>ownerClientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
         </tr>
         <tr>
@@ -344,12 +385,14 @@ Oto graf wywoływań tej funkcji:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Tworzy konto klienta z zaproszeniem firmy (status Invited). Docelowo konto będzie pobierane z API platformy, a ta fabryka pozostanie punktem wejścia (wystarczy przekazać dane z API zamiast z formularza). </p>
 <div class="dynheader">
 Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
-<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d_cgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,202,48"/>
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c_cgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c_cgraph">
+<area shape="rect" title="Tworzy konto klienta z zaproszeniem firmy (status Invited). Docelowo konto będzie pobierane z API pla..." alt="" coords="5,5,202,48"/>
 <area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a0be8fea432da39ee2a9acbfc6524086a" title=" " alt="" coords="250,5,491,48"/>
 <area shape="poly" title=" " alt="" coords="202,24,237,26,231,27,202,29"/>
 </map>
@@ -357,13 +400,65 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="dynheader">
 Oto graf wywoływań tej funkcji:</div>
 <div class="dyncontent">
-<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d_icgraph" loading="lazy" alt=""/></div>
-<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d_icgraph">
-<area shape="rect" title=" " alt="" coords="283,5,479,48"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a0d6ca12811fce2cbbbc11147ab293d2a" title=" " alt="" coords="5,5,235,48"/>
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c_icgraph">
+<area shape="rect" title="Tworzy konto klienta z zaproszeniem firmy (status Invited). Docelowo konto będzie pobierane z API pla..." alt="" coords="283,5,479,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#aaf5e44b767c44e95ffadee946d674d28" title=" " alt="" coords="5,5,235,48"/>
 <area shape="poly" title=" " alt="" coords="265,27,235,29,235,24,270,27"/>
 </map>
 </div>
+
+</div>
+</div>
+<a id="adf3177aa1ae30b0f0468e64282966097" name="adf3177aa1ae30b0f0468e64282966097"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf3177aa1ae30b0f0468e64282966097">&#9670;&#160;</a></span>DeclineInvitation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.SocialAccount.DeclineInvitation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a961f013348ff6a80d0addf22bc7b7351" name="a961f013348ff6a80d0addf22bc7b7351"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a961f013348ff6a80d0addf22bc7b7351">&#9670;&#160;</a></span>Invite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.SocialAccount.Invite </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Zaproszenie firmy (nowej albo ponowne po odrzuceniu). Przyjętego zaproszenia nie można zmienić. </p>
 
 </div>
 </div>
@@ -377,7 +472,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Domain.Entities.SocialAccount.SetConnectionError </td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.SocialAccount.SetConnectionError </td>
           <td>(</td>
           <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
           <td></td>
@@ -416,7 +511,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Domain.Entities.SocialAccount.Update </td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.SocialAccount.Update </td>
           <td>(</td>
           <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>accountId</em></span>, </td>
         </tr>
@@ -578,6 +673,8 @@ Oto graf wywołań dla tej funkcji:</div>
 </table>
 </div><div class="memdoc">
 
+<p>Firma zaproszona przez klienta do zarządzania kontem (po przyjęciu zaproszenia: zarządzająca). </p>
+
 </div>
 </div>
 <a id="aba037523e477c40841f8f73d559226e9" name="aba037523e477c40841f8f73d559226e9"></a>
@@ -692,6 +789,30 @@ Oto graf wywołań dla tej funkcji:</div>
 
 </div>
 </div>
+<a id="a9c9eee5b0354206bd4177cc8127761b3" name="a9c9eee5b0354206bd4177cc8127761b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c9eee5b0354206bd4177cc8127761b3">&#9670;&#160;</a></span>ManagementStatus</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#ab068e974a7580b8929c6a2deab3135a2">ManagementStatus</a> SocialContent.Api.Domain.Entities.SocialAccount.ManagementStatus = ManagementStatus.Invited</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stan zaproszenia firmy. Posty i przypisania managerów są możliwe tylko dla Accepted. </p>
+
+</div>
+</div>
 <a id="a6cf63390c4e544af6e2876e99e2cf84a" name="a6cf63390c4e544af6e2876e99e2cf84a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6cf63390c4e544af6e2876e99e2cf84a">&#9670;&#160;</a></span>ManagerUsers</h2>
 
@@ -711,6 +832,52 @@ Oto graf wywołań dla tej funkcji:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a60e3bf4a189139e37538070802ef02e6" name="a60e3bf4a189139e37538070802ef02e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60e3bf4a189139e37538070802ef02e6">&#9670;&#160;</a></span>OwnerClient</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html">ClientUser</a> SocialContent.Api.Domain.Entities.SocialAccount.OwnerClient = null!</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2e742e8caa4eaa880d9c237e388ee651" name="a2e742e8caa4eaa880d9c237e388ee651"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e742e8caa4eaa880d9c237e388ee651">&#9670;&#160;</a></span>OwnerClientId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Guid SocialContent.Api.Domain.Entities.SocialAccount.OwnerClientId</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Klient, który utworzył konto i jest jego właścicielem (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a>). </p>
 
 </div>
 </div>

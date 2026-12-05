@@ -7,8 +7,7 @@ Blokada edycji posta: w danej chwili post może edytować tylko jedna osoba. Blo
 
 
 
-Diagram współpracy dla Social\+Content.\+Api.\+Domain.\+Entities.\+Post\+Edit\+Lock:
-\nopagebreak
+Diagram współpracy dla Social\+Content.\+Api.\+Domain.\+Entities.\+Post\+Edit\+Lock:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -22,9 +21,9 @@ bool \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1
 \item 
 bool \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_adc4fbc0d1f3d93686da0cf34be4de283}{Is\+Held\+By}} (Guid user\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} role)
 \item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_ad3fd0a51753233a38f0e7ab921653b84}{Renew}} (Date\+Time now, Time\+Span ttl)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_ad3fd0a51753233a38f0e7ab921653b84}{Renew}} (Date\+Time now, Time\+Span ttl)
 \begin{DoxyCompactList}\small\item\em Odnowienie przez obecnego właściciela. \end{DoxyCompactList}\item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_ad5ec65b71f9e76d208d5ebf36d31e639}{Take\+Over}} (Guid holder\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} role, string holder\+Name, Date\+Time now, Time\+Span ttl)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_ad5ec65b71f9e76d208d5ebf36d31e639}{Take\+Over}} (Guid holder\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} role, string holder\+Name, Date\+Time now, Time\+Span ttl)
 \begin{DoxyCompactList}\small\item\em Przejęcie wygasłej blokady przez inną osobę. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Statyczne metody publiczne}
 \begin{DoxyCompactItemize}
@@ -65,8 +64,7 @@ Blokada edycji posta: w danej chwili post może edytować tylko jedna osoba. Blo
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_afaf82b614204c0d5278ff224b2c7fe27} 
 Social\+Content.\+Api.\+Domain.\+Entities.\+Post\+Edit\+Lock.\+Post\+Edit\+Lock (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
 
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -84,16 +82,14 @@ Oto graf wywoływań tej funkcji:
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_a98d20f35bf55f86393f2a42615f46b56} 
 \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_afaf82b614204c0d5278ff224b2c7fe27}{Post\+Edit\+Lock}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post\+Edit\+Lock.\+Create (\begin{DoxyParamCaption}\item[{Guid}]{post\+Id}{, }\item[{Guid}]{holder\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{role}{, }\item[{string}]{holder\+Name}{, }\item[{Date\+Time}]{now}{, }\item[{Time\+Span}]{ttl}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_a98d20f35bf55f86393f2a42615f46b56_cgraph}
 \end{center}
 \end{figure}
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -124,7 +120,7 @@ Oto graf wywoływań tej funkcji:
 \index{Renew@{Renew}!SocialContent.Api.Domain.Entities.PostEditLock@{SocialContent.Api.Domain.Entities.PostEditLock}}
 \doxysubsubsection{\texorpdfstring{Renew()}{Renew()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_ad3fd0a51753233a38f0e7ab921653b84} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Post\+Edit\+Lock.\+Renew (\begin{DoxyParamCaption}\item[{Date\+Time}]{now}{, }\item[{Time\+Span}]{ttl}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post\+Edit\+Lock.\+Renew (\begin{DoxyParamCaption}\item[{Date\+Time}]{now}{, }\item[{Time\+Span}]{ttl}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
@@ -134,7 +130,7 @@ Odnowienie przez obecnego właściciela.
 \index{TakeOver@{TakeOver}!SocialContent.Api.Domain.Entities.PostEditLock@{SocialContent.Api.Domain.Entities.PostEditLock}}
 \doxysubsubsection{\texorpdfstring{TakeOver()}{TakeOver()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_ad5ec65b71f9e76d208d5ebf36d31e639} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Post\+Edit\+Lock.\+Take\+Over (\begin{DoxyParamCaption}\item[{Guid}]{holder\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{role}{, }\item[{string}]{holder\+Name}{, }\item[{Date\+Time}]{now}{, }\item[{Time\+Span}]{ttl}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post\+Edit\+Lock.\+Take\+Over (\begin{DoxyParamCaption}\item[{Guid}]{holder\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{role}{, }\item[{string}]{holder\+Name}{, }\item[{Date\+Time}]{now}{, }\item[{Time\+Span}]{ttl}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 

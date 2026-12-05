@@ -1,0 +1,168 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client}
+\hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client}{}\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+
+
+Relacja firma -\/ klient (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User}) jako osobna encja, bo niesie dane relacji: pseudonim klienta nadany przez firmę oraz wybór klienta, kto akceptuje posty przed publikacją.  
+
+
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=207pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a65e1b9e823bf68527aa7518d2bdff07c}{Set\+Alias}} (string? alias)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a57dcc84c8af0dd4970ff1c0d22043482}{Set\+Approval\+Mode}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a27bbe04bfcb7191c44ce727157874d46}{Post\+Approval\+Mode}} mode)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a882da3e366085e4bde99c9e62c1d6af4}{Company\+Client}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b}{Create}} (Guid company\+Id, Guid client\+Id)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Właściwości}
+\begin{DoxyCompactItemize}
+\item 
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a2164d2c4d56f599f49b9b9642e63987a}{Company\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Company\+User \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a3c5de9822d056abd96710546611a9990}{Company\+User}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a34a4d58e29a963c0848d1af5133f5be4}{Client\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Client\+User \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_ad60858c529cfdb09643b0602699ce5da}{Client\+User}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+string? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_af5006b7f3cb8ca02ca40daa4b21ae4c6}{Alias}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Nazwa lub pseudonim klienta widoczny w widokach firmy i jej managerów; null = imię i nazwisko. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a27bbe04bfcb7191c44ce727157874d46}{Post\+Approval\+Mode}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a2db79277067ba69e1dfd2a0f78af9f3e}{Approval\+Mode}} = Post\+Approval\+Mode.\+Manager\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Date\+Time \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_ae0b567f60b881ce781d47b7c9fc0e3f0}{Created\+At}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a882da3e366085e4bde99c9e62c1d6af4}{Company\+Client}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Relacja firma -\/ klient (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User}) jako osobna encja, bo niesie dane relacji: pseudonim klienta nadany przez firmę oraz wybór klienta, kto akceptuje posty przed publikacją. 
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_doc-constructors}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a882da3e366085e4bde99c9e62c1d6af4}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!CompanyClient@{CompanyClient}}
+\index{CompanyClient@{CompanyClient}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{CompanyClient()}{CompanyClient()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a882da3e366085e4bde99c9e62c1d6af4} 
+Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Company\+Client (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a882da3e366085e4bde99c9e62c1d6af4_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_doc-func-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!Create@{Create}}
+\index{Create@{Create}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{Create()}{Create()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b} 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a882da3e366085e4bde99c9e62c1d6af4}{Company\+Client}} Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Create (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{Guid}]{client\+Id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a65e1b9e823bf68527aa7518d2bdff07c}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!SetAlias@{SetAlias}}
+\index{SetAlias@{SetAlias}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{SetAlias()}{SetAlias()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a65e1b9e823bf68527aa7518d2bdff07c} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Set\+Alias (\begin{DoxyParamCaption}\item[{string?}]{alias}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a57dcc84c8af0dd4970ff1c0d22043482}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!SetApprovalMode@{SetApprovalMode}}
+\index{SetApprovalMode@{SetApprovalMode}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{SetApprovalMode()}{SetApprovalMode()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a57dcc84c8af0dd4970ff1c0d22043482} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Set\+Approval\+Mode (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a27bbe04bfcb7191c44ce727157874d46}{Post\+Approval\+Mode}}}]{mode}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_doc-property-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_doc-property-members}
+\doxysubsection{Dokumentacja właściwości}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_af5006b7f3cb8ca02ca40daa4b21ae4c6}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!Alias@{Alias}}
+\index{Alias@{Alias}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{Alias}{Alias}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_af5006b7f3cb8ca02ca40daa4b21ae4c6} 
+string? Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Alias\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Nazwa lub pseudonim klienta widoczny w widokach firmy i jej managerów; null = imię i nazwisko. 
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a2db79277067ba69e1dfd2a0f78af9f3e}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!ApprovalMode@{ApprovalMode}}
+\index{ApprovalMode@{ApprovalMode}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{ApprovalMode}{ApprovalMode}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a2db79277067ba69e1dfd2a0f78af9f3e} 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a27bbe04bfcb7191c44ce727157874d46}{Post\+Approval\+Mode}} Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Approval\+Mode = Post\+Approval\+Mode.\+Manager\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a34a4d58e29a963c0848d1af5133f5be4}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!ClientId@{ClientId}}
+\index{ClientId@{ClientId}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{ClientId}{ClientId}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a34a4d58e29a963c0848d1af5133f5be4} 
+Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Client\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_ad60858c529cfdb09643b0602699ce5da}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!ClientUser@{ClientUser}}
+\index{ClientUser@{ClientUser}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{ClientUser}{ClientUser}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_ad60858c529cfdb09643b0602699ce5da} 
+Client\+User Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Client\+User = null!\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a2164d2c4d56f599f49b9b9642e63987a}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!CompanyId@{CompanyId}}
+\index{CompanyId@{CompanyId}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{CompanyId}{CompanyId}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a2164d2c4d56f599f49b9b9642e63987a} 
+Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Company\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a3c5de9822d056abd96710546611a9990}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!CompanyUser@{CompanyUser}}
+\index{CompanyUser@{CompanyUser}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{CompanyUser}{CompanyUser}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a3c5de9822d056abd96710546611a9990} 
+Company\+User Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Company\+User = null!\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_ae0b567f60b881ce781d47b7c9fc0e3f0}\index{SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}!CreatedAt@{CreatedAt}}
+\index{CreatedAt@{CreatedAt}!SocialContent.Api.Domain.Entities.CompanyClient@{SocialContent.Api.Domain.Entities.CompanyClient}}
+\doxysubsubsection{\texorpdfstring{CreatedAt}{CreatedAt}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_ae0b567f60b881ce781d47b7c9fc0e3f0} 
+Date\+Time Social\+Content.\+Api.\+Domain.\+Entities.\+Company\+Client.\+Created\+At\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Domain/\+\+Entities/\doxymbox{\hyperlink{_company_client_8cs}{Company\+Client.\+cs}}\end{DoxyCompactItemize}

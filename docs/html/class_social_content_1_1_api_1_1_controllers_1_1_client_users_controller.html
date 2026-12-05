@@ -112,16 +112,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_c
 </div><!--header-->
 <div class="contents">
 
-<p>Relacja firma - klient (n - m). Firma zarządza swoimi klientami, klient widzi firmy, z którymi jest powiązany.  
+<p>Relacja firma - klient (n - m). Powstaje tylko po przyjęciu zaproszenia klienta (firmy nie dodają klientów same). Firma i jej managerowie widzą klientów (z pseudonimami nadanymi przez firmę), klient widzi swoje firmy i wybiera tryb akceptacji postów.  
  <a href="#details">Więcej...</a></p>
 <div class="dynheader">
 Diagram dziedziczenia dla SocialContent.Api.Controllers.ClientUsersController</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_controllers_8_client_users_controller_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="a_social_content_8_api_8_controllers_8_client_users_controller_inherit__map" id="a_social_content_8_api_8_controllers_8_client_users_controller_inherit__map">
-<area shape="rect" title="Relacja firma &#45; klient (n &#45; m). Firma zarządza swoimi klientami, klient widzi firmy,..." alt="" coords="5,123,192,272"/>
+<area shape="rect" title="Relacja firma &#45; klient (n &#45; m). Powstaje tylko po przyjęciu zaproszenia klienta (firmy nie dodają kli..." alt="" coords="5,123,192,293"/>
 <area shape="rect" title=" " alt="" coords="50,5,147,75"/>
-<area shape="poly" title=" " alt="" coords="100,87,101,123,96,122,98,92"/>
+<area shape="poly" title=" " alt="" coords="99,87,101,123,96,123,98,92"/>
 </map>
 </div>
 <div class="dynheader">
@@ -129,25 +129,27 @@ Diagram współpracy dla SocialContent.Api.Controllers.ClientUsersController:</d
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_controllers_8_client_users_controller_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_controllers_8_client_users_controller_coll__map" id="a_social_content_8_api_8_controllers_8_client_users_controller_coll__map">
-<area shape="rect" title="Relacja firma &#45; klient (n &#45; m). Firma zarządza swoimi klientami, klient widzi firmy,..." alt="" coords="5,123,192,272"/>
+<area shape="rect" title="Relacja firma &#45; klient (n &#45; m). Powstaje tylko po przyjęciu zaproszenia klienta (firmy nie dodają kli..." alt="" coords="5,123,192,293"/>
 <area shape="rect" title=" " alt="" coords="50,5,147,75"/>
-<area shape="poly" title=" " alt="" coords="100,87,101,123,96,122,98,92"/>
+<area shape="poly" title=" " alt="" coords="99,87,101,123,96,123,98,92"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:a817f6a6a7f54b180baed9156e2fcd735" id="r_a817f6a6a7f54b180baed9156e2fcd735"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a5c9de00e9eabf295a07d0cc25a6595af">ClientUserDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a817f6a6a7f54b180baed9156e2fcd735">GetForCompany</a> (CancellationToken ct)</td></tr>
+<tr class="memitem:a817f6a6a7f54b180baed9156e2fcd735" id="r_a817f6a6a7f54b180baed9156e2fcd735"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#ada68ed1c326413c9a7e795ed9ba9fb36">ClientUserDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a817f6a6a7f54b180baed9156e2fcd735">GetForCompany</a> (CancellationToken ct)</td></tr>
 <tr class="memdesc:a817f6a6a7f54b180baed9156e2fcd735"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobierz klientów firmy.  <br /></td></tr>
-<tr class="memitem:a140a37b074048a8652d3da704705d6cc" id="r_a140a37b074048a8652d3da704705d6cc"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a5c9de00e9eabf295a07d0cc25a6595af">ClientUserDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a140a37b074048a8652d3da704705d6cc">Link</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_link_client_dto.html">LinkClientDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memdesc:a140a37b074048a8652d3da704705d6cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Powiąż klienta z firmą  <br /></td></tr>
 <tr class="memitem:afb8f43a22d314de9fa2b083a76e1df6c" id="r_afb8f43a22d314de9fa2b083a76e1df6c"><td class="memItemLeft">async Task&lt; IActionResult &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afb8f43a22d314de9fa2b083a76e1df6c">Unlink</a> (Guid id, CancellationToken ct)</td></tr>
 <tr class="memdesc:afb8f43a22d314de9fa2b083a76e1df6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Odepnij klienta od firmy.  <br /></td></tr>
-<tr class="memitem:a74777841f90a9a4c5e8bf2514334510d" id="r_a74777841f90a9a4c5e8bf2514334510d"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a202be65eb42639bc1ac4e7ca83249ff2">CompanyDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a74777841f90a9a4c5e8bf2514334510d">MyCompanies</a> (CancellationToken ct)</td></tr>
+<tr class="memitem:a74777841f90a9a4c5e8bf2514334510d" id="r_a74777841f90a9a4c5e8bf2514334510d"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#abae35596da748f4235eaad402262fc9d">CompanyDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a74777841f90a9a4c5e8bf2514334510d">MyCompanies</a> (CancellationToken ct)</td></tr>
 <tr class="memdesc:a74777841f90a9a4c5e8bf2514334510d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobierz firmy zalogowanego klienta.  <br /></td></tr>
+<tr class="memitem:acd5697ad441a2a9b0fbb2c54131035a7" id="r_acd5697ad441a2a9b0fbb2c54131035a7"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#ada68ed1c326413c9a7e795ed9ba9fb36">ClientUserDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acd5697ad441a2a9b0fbb2c54131035a7">SetAlias</a> (Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_client_alias_dto.html">ClientAliasDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memdesc:acd5697ad441a2a9b0fbb2c54131035a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nadaj klientowi pseudonim (firma).  <br /></td></tr>
+<tr class="memitem:aead63dc8351b9e653475ea62f257de2b" id="r_aead63dc8351b9e653475ea62f257de2b"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#abae35596da748f4235eaad402262fc9d">CompanyDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aead63dc8351b9e653475ea62f257de2b">SetApprovalMode</a> (Guid companyId, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_approval_mode_dto.html">ApprovalModeDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memdesc:aead63dc8351b9e653475ea62f257de2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wybierz, kto akceptuje posty (klient).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
-<div class="textblock"><p>Relacja firma - klient (n - m). Firma zarządza swoimi klientami, klient widzi firmy, z którymi jest powiązany. </p>
+<div class="textblock"><p>Relacja firma - klient (n - m). Powstaje tylko po przyjęciu zaproszenia klienta (firmy nie dodają klientów same). Firma i jej managerowie widzą klientów (z pseudonimami nadanymi przez firmę), klient widzi swoje firmy i wybiera tryb akceptacji postów. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
 <a id="a817f6a6a7f54b180baed9156e2fcd735" name="a817f6a6a7f54b180baed9156e2fcd735"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a817f6a6a7f54b180baed9156e2fcd735">&#9670;&#160;</a></span>GetForCompany()</h2>
@@ -159,7 +161,7 @@ Metody publiczne</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a5c9de00e9eabf295a07d0cc25a6595af">ClientUserDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.ClientUsersController.GetForCompany </td>
+          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#ada68ed1c326413c9a7e795ed9ba9fb36">ClientUserDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.ClientUsersController.GetForCompany </td>
           <td>(</td>
           <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span></td><td>)</td>
           <td></td>
@@ -173,13 +175,13 @@ Metody publiczne</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Pobierz klientów firmy. </p>
-<p>Zwraca klientów powiązanych z zalogowaną firmą, alfabetycznie. Tylko dla CompanyUser.</p>
-<p>&lt;response code="200"&gt;Lista klientów firmy; pusta tablica, gdy nikogo nie powiązano.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.&lt;/response&gt; &lt;response code="403"&gt;Zalogowany użytkownik nie ma roli CompanyUser.&lt;/response&gt; </p>
+<p>CompanyUser dostaje klientów powiązanych z firmą oraz tych, którzy czekają z zaproszeniem (pendingInvitations), a ManagerUser - tylko klientów, do których kont jest przypisany (bez adresów e-mail). Pole displayName to pseudonim nadany przez firmę albo imię i nazwisko; wynik jest alfabetyczny.</p>
+<p>&lt;response code="200"&gt;Lista klientów firmy; pusta tablica, gdy nikogo nie powiązano.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.&lt;/response&gt; &lt;response code="403"&gt;Zalogowany użytkownik jest klientem.&lt;/response&gt; </p>
 
 </div>
 </div>
-<a id="a140a37b074048a8652d3da704705d6cc" name="a140a37b074048a8652d3da704705d6cc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a140a37b074048a8652d3da704705d6cc">&#9670;&#160;</a></span>Link()</h2>
+<a id="a74777841f90a9a4c5e8bf2514334510d" name="a74777841f90a9a4c5e8bf2514334510d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74777841f90a9a4c5e8bf2514334510d">&#9670;&#160;</a></span>MyCompanies()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -188,9 +190,43 @@ Metody publiczne</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a5c9de00e9eabf295a07d0cc25a6595af">ClientUserDto</a> &gt; &gt; SocialContent.Api.Controllers.ClientUsersController.Link </td>
+          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#abae35596da748f4235eaad402262fc9d">CompanyDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.ClientUsersController.MyCompanies </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_link_client_dto.html">LinkClientDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pobierz firmy zalogowanego klienta. </p>
+<p>Zwraca firmy, z którymi współpracuje zalogowany klient (relacja powstaje po przyjęciu zaproszenia do zarządzania kontem), wraz z wybranym trybem akceptacji postów. Tylko dla ClientUser.</p>
+<p>&lt;response code="200"&gt;Lista firm; pusta tablica, gdy żadna firma jeszcze nie dodała klienta.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo konto nie istnieje.&lt;/response&gt; &lt;response code="403"&gt;Zalogowany użytkownik nie ma roli ClientUser.&lt;/response&gt; </p>
+
+</div>
+</div>
+<a id="acd5697ad441a2a9b0fbb2c54131035a7" name="acd5697ad441a2a9b0fbb2c54131035a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd5697ad441a2a9b0fbb2c54131035a7">&#9670;&#160;</a></span>SetAlias()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#ada68ed1c326413c9a7e795ed9ba9fb36">ClientUserDto</a> &gt; &gt; SocialContent.Api.Controllers.ClientUsersController.SetAlias </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_client_alias_dto.html">ClientAliasDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -205,20 +241,21 @@ Metody publiczne</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Powiąż klienta z firmą </p>
-<p>Dodaje do firmy klienta, który wcześniej sam się zarejestrował (POST /api/Auth/register-client). Klienta wskazuje się adresem e-mail użytym przy rejestracji. Klient może być powiązany z wieloma firmami, a firma z wieloma klientami.</p>
+<p>Nadaj klientowi pseudonim (firma). </p>
+<p>Pseudonim jest widoczny tylko w widokach tej firmy i jej managerów (listy klientów i kont). Pusty usuwa pseudonim.</p>
 <dl class="params"><dt>Parametry</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dto</td><td>Adres e-mail klienta.</td></tr>
+    <tr><td class="paramname">id</td><td>Identyfikator klienta (GUID).</td></tr>
+    <tr><td class="paramname">dto</td><td>Pseudonim (do 100 znaków).</td></tr>
   </table>
   </dd>
 </dl>
-<p>&lt;response code="201"&gt;Klient został powiązany z firmą.&lt;/response&gt; &lt;response code="400"&gt;Błędny adres e-mail.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.&lt;/response&gt; &lt;response code="403"&gt;Zalogowany użytkownik nie ma roli CompanyUser.&lt;/response&gt; &lt;response code="404"&gt;Nie ma zarejestrowanego klienta o takim adresie e-mail.&lt;/response&gt; &lt;response code="409"&gt;Klient jest już powiązany z tą firmą.&lt;/response&gt; </p>
+<p>&lt;response code="200"&gt;Klient z nowym pseudonimem.&lt;/response&gt; &lt;response code="404"&gt;Klient nie jest powiązany z tą firmą.&lt;/response&gt; </p>
 
 </div>
 </div>
-<a id="a74777841f90a9a4c5e8bf2514334510d" name="a74777841f90a9a4c5e8bf2514334510d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a74777841f90a9a4c5e8bf2514334510d">&#9670;&#160;</a></span>MyCompanies()</h2>
+<a id="aead63dc8351b9e653475ea62f257de2b" name="aead63dc8351b9e653475ea62f257de2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aead63dc8351b9e653475ea62f257de2b">&#9670;&#160;</a></span>SetApprovalMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -227,10 +264,19 @@ Metody publiczne</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a202be65eb42639bc1ac4e7ca83249ff2">CompanyDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.ClientUsersController.MyCompanies </td>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#abae35596da748f4235eaad402262fc9d">CompanyDto</a> &gt; &gt; SocialContent.Api.Controllers.ClientUsersController.SetApprovalMode </td>
           <td>(</td>
-          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span></td><td>)</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_approval_mode_dto.html">ApprovalModeDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -240,9 +286,16 @@ Metody publiczne</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Pobierz firmy zalogowanego klienta. </p>
-<p>Zwraca firmy, z którymi powiązany jest zalogowany klient. Tylko dla ClientUser.</p>
-<p>&lt;response code="200"&gt;Lista firm; pusta tablica, gdy żadna firma jeszcze nie dodała klienta.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo konto nie istnieje.&lt;/response&gt; &lt;response code="403"&gt;Zalogowany użytkownik nie ma roli ClientUser.&lt;/response&gt; </p>
+<p>Wybierz, kto akceptuje posty (klient). </p>
+<p>Dla wskazanej firmy klient wybiera: Client - sam akceptuje każdy post przed publikacją (post trafia w status AwaitingApproval), Manager - powierza to menedżerowi/firmie (posty publikują się bez jego zgody). Dotyczy postów tworzonych od tej chwili.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">companyId</td><td>Identyfikator firmy (GUID).</td></tr>
+    <tr><td class="paramname">dto</td><td>Tryb akceptacji.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;response code="200"&gt;Firma z zapisanym trybem.&lt;/response&gt; &lt;response code="404"&gt;Klient nie współpracuje z tą firmą.&lt;/response&gt; </p>
 
 </div>
 </div>
@@ -274,14 +327,14 @@ Metody publiczne</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Odepnij klienta od firmy. </p>
-<p>Usuwa powiązanie firma - klient; konto klienta zostaje, a powiązania z innymi firmami nie są zmieniane.</p>
+<p>Usuwa powiązanie firma - klient; konto klienta zostaje, a powiązania z innymi firmami nie są zmieniane. Klienta, którego konta firma nadal obsługuje, nie można odpiąć (409).</p>
 <dl class="params"><dt>Parametry</dt><dd>
   <table class="params">
     <tr><td class="paramname">id</td><td>Identyfikator klienta (GUID).</td></tr>
   </table>
   </dd>
 </dl>
-<p>&lt;response code="204"&gt;Powiązanie zostało usunięte.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.&lt;/response&gt; &lt;response code="403"&gt;Zalogowany użytkownik nie ma roli CompanyUser.&lt;/response&gt; &lt;response code="404"&gt;Klient nie jest powiązany z tą firmą.&lt;/response&gt; </p>
+<p>&lt;response code="204"&gt;Powiązanie zostało usunięte.&lt;/response&gt; &lt;response code="401"&gt;Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.&lt;/response&gt; &lt;response code="403"&gt;Zalogowany użytkownik nie ma roli CompanyUser.&lt;/response&gt; &lt;response code="404"&gt;Klient nie jest powiązany z tą firmą.&lt;/response&gt; &lt;response code="409"&gt;Firma zarządza kontami tego klienta.&lt;/response&gt; </p>
 
 </div>
 </div>

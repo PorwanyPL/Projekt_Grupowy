@@ -12,7 +12,7 @@ Diagram dziedziczenia dla Social\+Content.\+Api.\+Domain.\+Entities.\+Post
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post__inherit__graph}
+\includegraphics[height=550pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post__inherit__graph}
 \end{center}
 \end{figure}
 
@@ -22,39 +22,60 @@ Diagram współpracy dla Social\+Content.\+Api.\+Domain.\+Entities.\+Post:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=207pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post__coll__graph}
+\includegraphics[width=230pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post__coll__graph}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a2981d216f7f78449ed11aeea563ac4ec}{Update}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}} title, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0e83958fb76c789e1fd14705f0492dcf}{Description}} description, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}} type, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}} $>$ pictures, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}} $>$ videos, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}? scheduled\+At, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}? target\+Account)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a2981d216f7f78449ed11aeea563ac4ec}{Update}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}} title, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0e83958fb76c789e1fd14705f0492dcf}{Description}} description, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}} type, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}} $>$ pictures, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}} $>$ videos, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}? scheduled\+At, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}? target\+Account)
 \item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_ad965fcf4eb8aecf2ac2321a983052517}{Mark\+Publishing}} ()
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_ad965fcf4eb8aecf2ac2321a983052517}{Mark\+Publishing}} ()
 \begin{DoxyCompactList}\small\item\em Rozpoczyna publikację: Draft/\+\+Scheduled -\/\texorpdfstring{$>$}{>} Publishing (wywoływane przez warstwę integracji z platformą). \end{DoxyCompactList}\item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa540643b7b110f2d9e9d57818ab59787}{Mark\+Published}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_accb1b3c4c65f8cbc043c756bddbfbaa6}{External\+Id}} external\+Post\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}} published\+At)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa540643b7b110f2d9e9d57818ab59787}{Mark\+Published}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_accb1b3c4c65f8cbc043c756bddbfbaa6}{External\+Id}} external\+Post\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}} published\+At)
 \begin{DoxyCompactList}\small\item\em Kończy publikację sukcesem: Publishing -\/\texorpdfstring{$>$}{>} Published. \end{DoxyCompactList}\item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_adcf846c51cc58942916400be9ae60875}{Mark\+Failed}} (string error)
-\begin{DoxyCompactList}\small\item\em Kończy publikację błędem: Publishing -\/\texorpdfstring{$>$}{>} Failed (komunikat jest przycinany do 1000 znaków). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_adcf846c51cc58942916400be9ae60875}{Mark\+Failed}} (string error)
+\begin{DoxyCompactList}\small\item\em Kończy publikację błędem: Publishing -\/\texorpdfstring{$>$}{>} Failed (komunikat jest przycinany do 1000 znaków). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a83cd99660c44017bd563484601c2c8e3}{Submit\+For\+Approval}} ()
+\begin{DoxyCompactList}\small\item\em Wysyła post do akceptacji klienta: Draft/\+\+Scheduled -\/\texorpdfstring{$>$}{>} Awaiting\+Approval (termin, jeśli był, zostaje). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_af8f4735686c945dcfe240395b76c72c7}{Approve}} (Date\+Time utc\+Now)
+\begin{DoxyCompactList}\small\item\em Akceptacja klienta: Awaiting\+Approval -\/\texorpdfstring{$>$}{>} Scheduled (termin w przyszłości) albo Draft (do natychmiastowej publikacji). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a310aea019356037f923a1925ea66f101}{Reject}} (string? comment=null)
+\begin{DoxyCompactList}\small\item\em Odrzucenie przez klienta: Awaiting\+Approval -\/\texorpdfstring{$>$}{>} Rejected (autorzy mogą poprawić post i wysłać go ponownie). Opcjonalne uwagi z poprawkami (do 1000 znaków) trafiają do autorów razem z powiadomieniem. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa918f105ceff6995dfa7ead6e5ddc95d}{Assign\+Group}} (Guid group\+Id)
+\begin{DoxyCompactList}\small\item\em Dołącza ten wariant do grupy innego posta (post na wiele platform). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a2f9ded5a700c44c65264fc2ae8c84c4c}{Set\+Tags}} (IEnumerable$<$ string $>$? tags)
+\begin{DoxyCompactList}\small\item\em Ustawia tagi treści: przycina spacje, usuwa puste i powtórzone (bez względu na wielkość liter). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Statyczne metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
 static \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a08a87558243a006a437600a74148d346}{Post}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a029ae3de4c51790b3a25cef63ecbc90e}{Create}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}} title, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0e83958fb76c789e1fd14705f0492dcf}{Description}} description, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}} type, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}} $>$ pictures, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}} $>$ videos, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}? scheduled\+At, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}? target\+Account)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne atrybuty publiczne}
+\begin{DoxyCompactItemize}
+\item 
+const int \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a410d9cdb5d8858347b49a91257ca2322}{Max\+Rejection\+Comment\+Length}} = 1000
+\item 
+const int \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a9bd7b7be779bc81b7010b33eb62219b1}{Max\+Tags}} = 10
+\item 
+const int \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa69f95263a5a938fd3a99dbd85bb0596}{Max\+Tag\+Length}} = 30
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Metody chronione}
 \begin{DoxyCompactItemize}
 \item 
 \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a08a87558243a006a437600a74148d346}{Post}} ()
 \item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a867d0e847a7bb8b3aa26650baa8a743c}{Init\+New}} ()
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a867d0e847a7bb8b3aa26650baa8a743c}{Init\+New}} ()
 \item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a028b9d7b01d44c5306e7ace2dca5d94b}{Apply}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}} title, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0e83958fb76c789e1fd14705f0492dcf}{Description}} description, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}} type, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}} $>$ pictures, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}} $>$ videos, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}? scheduled\+At, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}? target\+Account)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a028b9d7b01d44c5306e7ace2dca5d94b}{Apply}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}} title, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0e83958fb76c789e1fd14705f0492dcf}{Description}} description, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}} type, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}} $>$ pictures, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}} $>$ videos, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}? scheduled\+At, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}? target\+Account)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Właściwości}
 \begin{DoxyCompactItemize}
 \item 
 Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a1533470fad18fd19a56a6525d5257e86}{Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
 \item 
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa3246f7cc2120f4c7daee74e67204020}{Group\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Identyfikator logicznego posta. \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} przeznaczony na kilka platform to kilka wierszy \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} (po jednym na konto), które mają wspólny Group\+Id; dla zwykłego posta Group\+Id == Id. W API i w blokadach edycji "{}id posta"{} to Group\+Id. \end{DoxyCompactList}\item 
 Title \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
 \item 
 Created\+At \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a96711e062a97c161697a1346e24a2727}{Created\+At}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
@@ -73,9 +94,15 @@ Description \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_ent
 \item 
 string? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_acce6e436a136d79fc0095f24b41cdf7e}{Error\+Message}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
 \item 
+string? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa28979e953f32e113fbd2b0f88951bec}{Rejection\+Comment}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Uwagi klienta z poprawkami, wpisane przy odrzuceniu posta (v9). Znikają po edycji posta lub akceptacji. \end{DoxyCompactList}\item 
 Guid? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a24c4ebda71091d7302e37ba54a639d2a}{Target\+Account\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
 \begin{DoxyCompactList}\small\item\em Konto docelowe publikacji (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}; opcjonalne, bo szkic może go jeszcze nie mieć). \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a4c9c2a47c602b2c724c1d2ca29456f3f}{Target\+Account}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a84c1286e8dd721cf5c4a4ac286f55fac}{Tags\+Text}} = "{}"{}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Tagi treści zapisane w jednej kolumnie (jeden tag w wierszu); używaj Tags i Set\+Tags. \end{DoxyCompactList}\item 
+IRead\+Only\+List$<$ string $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a9b0b048e2052ab8d402a7eeb04530822}{Tags}}\hspace{0.3cm}{\ttfamily  \+[get]}
 \item 
 List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_file_type}{File\+Type}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0c60bb5594072a9565c963ecb55c5742}{Files}} = new()\hspace{0.3cm}{\ttfamily  \+[get, private set]}
 \item 
@@ -118,7 +145,7 @@ Oto graf wywoływań tej funkcji:
 \index{Apply@{Apply}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
 \doxysubsubsection{\texorpdfstring{Apply()}{Apply()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a028b9d7b01d44c5306e7ace2dca5d94b} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Apply (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}}}]{title}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0e83958fb76c789e1fd14705f0492dcf}{Description}}}]{description}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}}]{type}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}} $>$}]{pictures}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}} $>$}]{videos}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}?}]{scheduled\+At}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}?}]{target\+Account}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Apply (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}}}]{title}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0e83958fb76c789e1fd14705f0492dcf}{Description}}}]{description}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}}]{type}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}} $>$}]{pictures}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}} $>$}]{videos}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}?}]{scheduled\+At}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}?}]{target\+Account}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
 
 Oto graf wywoływań tej funkcji:
 \nopagebreak
@@ -128,14 +155,33 @@ Oto graf wywoływań tej funkcji:
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a028b9d7b01d44c5306e7ace2dca5d94b_icgraph}
 \end{center}
 \end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_af8f4735686c945dcfe240395b76c72c7}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!Approve@{Approve}}
+\index{Approve@{Approve}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{Approve()}{Approve()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_af8f4735686c945dcfe240395b76c72c7} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Approve (\begin{DoxyParamCaption}\item[{Date\+Time}]{utc\+Now}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Akceptacja klienta: Awaiting\+Approval -\/\texorpdfstring{$>$}{>} Scheduled (termin w przyszłości) albo Draft (do natychmiastowej publikacji). 
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa918f105ceff6995dfa7ead6e5ddc95d}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!AssignGroup@{AssignGroup}}
+\index{AssignGroup@{AssignGroup}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{AssignGroup()}{AssignGroup()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa918f105ceff6995dfa7ead6e5ddc95d} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Assign\+Group (\begin{DoxyParamCaption}\item[{Guid}]{group\+Id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Dołącza ten wariant do grupy innego posta (post na wiele platform). 
+
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a029ae3de4c51790b3a25cef63ecbc90e}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!Create@{Create}}
 \index{Create@{Create}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
 \doxysubsubsection{\texorpdfstring{Create()}{Create()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a029ae3de4c51790b3a25cef63ecbc90e} 
 \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a08a87558243a006a437600a74148d346}{Post}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Create (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}}}]{title}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0e83958fb76c789e1fd14705f0492dcf}{Description}}}]{description}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}}]{type}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}} $>$}]{pictures}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}} $>$}]{videos}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}?}]{scheduled\+At}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}?}]{target\+Account}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -154,20 +200,19 @@ Oto graf wywoływań tej funkcji:
 \index{InitNew@{InitNew}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
 \doxysubsubsection{\texorpdfstring{InitNew()}{InitNew()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a867d0e847a7bb8b3aa26650baa8a743c} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Init\+New (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Init\+New (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
 
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_adcf846c51cc58942916400be9ae60875}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!MarkFailed@{MarkFailed}}
 \index{MarkFailed@{MarkFailed}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
 \doxysubsubsection{\texorpdfstring{MarkFailed()}{MarkFailed()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_adcf846c51cc58942916400be9ae60875} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Mark\+Failed (\begin{DoxyParamCaption}\item[{string}]{error}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Mark\+Failed (\begin{DoxyParamCaption}\item[{string}]{error}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
 Kończy publikację błędem: Publishing -\/\texorpdfstring{$>$}{>} Failed (komunikat jest przycinany do 1000 znaków). 
 
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -178,14 +223,13 @@ Oto graf wywoływań tej funkcji:
 \index{MarkPublished@{MarkPublished}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
 \doxysubsubsection{\texorpdfstring{MarkPublished()}{MarkPublished()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa540643b7b110f2d9e9d57818ab59787} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Mark\+Published (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_accb1b3c4c65f8cbc043c756bddbfbaa6}{External\+Id}}}]{external\+Post\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}}]{published\+At}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Mark\+Published (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_accb1b3c4c65f8cbc043c756bddbfbaa6}{External\+Id}}}]{external\+Post\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}}]{published\+At}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
 Kończy publikację sukcesem: Publishing -\/\texorpdfstring{$>$}{>} Published. 
 
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -196,34 +240,93 @@ Oto graf wywoływań tej funkcji:
 \index{MarkPublishing@{MarkPublishing}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
 \doxysubsubsection{\texorpdfstring{MarkPublishing()}{MarkPublishing()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_ad965fcf4eb8aecf2ac2321a983052517} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Mark\+Publishing (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Mark\+Publishing (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
 Rozpoczyna publikację: Draft/\+\+Scheduled -\/\texorpdfstring{$>$}{>} Publishing (wywoływane przez warstwę integracji z platformą). 
 
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_ad965fcf4eb8aecf2ac2321a983052517_icgraph}
 \end{center}
 \end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a310aea019356037f923a1925ea66f101}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!Reject@{Reject}}
+\index{Reject@{Reject}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{Reject()}{Reject()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a310aea019356037f923a1925ea66f101} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Reject (\begin{DoxyParamCaption}\item[{string?}]{comment}{ = {\ttfamily null}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Odrzucenie przez klienta: Awaiting\+Approval -\/\texorpdfstring{$>$}{>} Rejected (autorzy mogą poprawić post i wysłać go ponownie). Opcjonalne uwagi z poprawkami (do 1000 znaków) trafiają do autorów razem z powiadomieniem. 
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a2f9ded5a700c44c65264fc2ae8c84c4c}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!SetTags@{SetTags}}
+\index{SetTags@{SetTags}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{SetTags()}{SetTags()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a2f9ded5a700c44c65264fc2ae8c84c4c} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Set\+Tags (\begin{DoxyParamCaption}\item[{IEnumerable$<$ string $>$?}]{tags}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Ustawia tagi treści: przycina spacje, usuwa puste i powtórzone (bez względu na wielkość liter). 
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a83cd99660c44017bd563484601c2c8e3}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!SubmitForApproval@{SubmitForApproval}}
+\index{SubmitForApproval@{SubmitForApproval}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{SubmitForApproval()}{SubmitForApproval()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a83cd99660c44017bd563484601c2c8e3} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Submit\+For\+Approval (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Wysyła post do akceptacji klienta: Draft/\+\+Scheduled -\/\texorpdfstring{$>$}{>} Awaiting\+Approval (termin, jeśli był, zostaje). 
+
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a2981d216f7f78449ed11aeea563ac4ec}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!Update@{Update}}
 \index{Update@{Update}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
 \doxysubsubsection{\texorpdfstring{Update()}{Update()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a2981d216f7f78449ed11aeea563ac4ec} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Update (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}}}]{title}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0e83958fb76c789e1fd14705f0492dcf}{Description}}}]{description}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}}]{type}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}} $>$}]{pictures}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}} $>$}]{videos}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}?}]{scheduled\+At}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}?}]{target\+Account}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Update (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aaf3f3c8cb24f4f786313f149c28b9df1}{Title}}}]{title}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0e83958fb76c789e1fd14705f0492dcf}{Description}}}]{description}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}}]{type}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}} $>$}]{pictures}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}} $>$}]{videos}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}?}]{scheduled\+At}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}?}]{target\+Account}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a2981d216f7f78449ed11aeea563ac4ec_cgraph}
 \end{center}
 \end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a2981d216f7f78449ed11aeea563ac4ec_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_doc-variable-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a410d9cdb5d8858347b49a91257ca2322}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!MaxRejectionCommentLength@{MaxRejectionCommentLength}}
+\index{MaxRejectionCommentLength@{MaxRejectionCommentLength}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{MaxRejectionCommentLength}{MaxRejectionCommentLength}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a410d9cdb5d8858347b49a91257ca2322} 
+const int Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Max\+Rejection\+Comment\+Length = 1000\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa69f95263a5a938fd3a99dbd85bb0596}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!MaxTagLength@{MaxTagLength}}
+\index{MaxTagLength@{MaxTagLength}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{MaxTagLength}{MaxTagLength}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa69f95263a5a938fd3a99dbd85bb0596} 
+const int Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Max\+Tag\+Length = 30\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a9bd7b7be779bc81b7010b33eb62219b1}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!MaxTags@{MaxTags}}
+\index{MaxTags@{MaxTags}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{MaxTags}{MaxTags}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a9bd7b7be779bc81b7010b33eb62219b1} 
+const int Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Max\+Tags = 10\hspace{0.3cm}{\ttfamily [static]}}
+
 
 
 \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_doc-property-members}
@@ -259,6 +362,16 @@ string? Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Error\+Message\hspace
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a0c60bb5594072a9565c963ecb55c5742} 
 List$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_file_type}{File\+Type}}$>$ Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Files = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
 
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa3246f7cc2120f4c7daee74e67204020}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!GroupId@{GroupId}}
+\index{GroupId@{GroupId}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{GroupId}{GroupId}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa3246f7cc2120f4c7daee74e67204020} 
+Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Group\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Identyfikator logicznego posta. \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} przeznaczony na kilka platform to kilka wierszy \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} (po jednym na konto), które mają wspólny Group\+Id; dla zwykłego posta Group\+Id == Id. W API i w blokadach edycji "{}id posta"{} to Group\+Id. 
+
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a1533470fad18fd19a56a6525d5257e86}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!Id@{Id}}
 \index{Id@{Id}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
 \doxysubsubsection{\texorpdfstring{Id}{Id}}
@@ -293,6 +406,16 @@ Platforma posta; null dla posta ogólnego. Nadpisywane w podklasach.
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_ab706d7388a20109a2f1d64237f48adea} 
 \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_aaa2862e04db76fef6f128310033f98b4}{Scheduled\+Time}}? Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Published\+At\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
 
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa28979e953f32e113fbd2b0f88951bec}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!RejectionComment@{RejectionComment}}
+\index{RejectionComment@{RejectionComment}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{RejectionComment}{RejectionComment}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_aa28979e953f32e113fbd2b0f88951bec} 
+string? Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Rejection\+Comment\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Uwagi klienta z poprawkami, wpisane przy odrzuceniu posta (v9). Znikają po edycji posta lub akceptacji. 
+
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a382b1243727b8db4bad69860340fdf0a}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!ScheduledAt@{ScheduledAt}}
 \index{ScheduledAt@{ScheduledAt}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
 \doxysubsubsection{\texorpdfstring{ScheduledAt}{ScheduledAt}}
@@ -304,6 +427,22 @@ Platforma posta; null dla posta ogólnego. Nadpisywane w podklasach.
 \doxysubsubsection{\texorpdfstring{Status}{Status}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a83d632b7551bbf0fdc19551234f1343b} 
 \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af3e3ea6c27a6d6b271f34baf8522450d}{Post\+Status}} Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Status = Post\+Status.\+Draft\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a9b0b048e2052ab8d402a7eeb04530822}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!Tags@{Tags}}
+\index{Tags@{Tags}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{Tags}{Tags}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a9b0b048e2052ab8d402a7eeb04530822} 
+IRead\+Only\+List$<$string$>$ Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Tags\hspace{0.3cm}{\ttfamily [get]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a84c1286e8dd721cf5c4a4ac286f55fac}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!TagsText@{TagsText}}
+\index{TagsText@{TagsText}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}
+\doxysubsubsection{\texorpdfstring{TagsText}{TagsText}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a84c1286e8dd721cf5c4a4ac286f55fac} 
+string Social\+Content.\+Api.\+Domain.\+Entities.\+Post.\+Tags\+Text = "{}"{}\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Tagi treści zapisane w jednej kolumnie (jeden tag w wierszu); używaj Tags i Set\+Tags. 
 
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_a4c9c2a47c602b2c724c1d2ca29456f3f}\index{SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}!TargetAccount@{TargetAccount}}
 \index{TargetAccount@{TargetAccount}!SocialContent.Api.Domain.Entities.Post@{SocialContent.Api.Domain.Entities.Post}}

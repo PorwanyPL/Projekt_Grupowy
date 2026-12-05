@@ -1,0 +1,106 @@
+\doxysection{Dokumentacja struktury wil::hstring\+\_\+less}
+\hypertarget{structwil_1_1hstring__less}{}\label{structwil_1_1hstring__less}\index{wil::hstring\_less@{wil::hstring\_less}}
+
+
+{\ttfamily \+\#include $<$winrt.\+h$>$}
+
+
+
+Diagram współpracy dla wil::hstring\+\_\+less:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=159pt]{structwil_1_1hstring__less__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{structwil_1_1hstring__less_ac823e51928f837f56b8fc7d91efe15e9}{is\+\_\+transparent}} = \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename LhsT, typename RhsT$>$ }\\auto \doxymbox{\hyperlink{structwil_1_1hstring__less_a1e9d557bb1b7d749cf9a8e48bd13110f}{operator()}} (const LhsT \&lhs, const RhsT \&rhs) const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}} -\/$>$ decltype(details::\+hstring\+\_\+compare$<$ true, false $>$::\+less(lhs, rhs))
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+A transparent less-\/than comparison function object that enables comparison of various string types intended for use with associative containers (such as {\ttfamily std::\+set}, {\ttfamily std::\+map}, etc.) that use {\ttfamily Microsoft::\+\+WRL::\+\+Wrappers::\+\+HString} as the key type. This removes the need for the consumer to explicitly create an {\ttfamily HString} object when using lookup functions such as {\ttfamily find}, {\ttfamily lower\+\_\+bound}, etc. For example, the following scenarios would all work exactly as you would expect them to: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{std::map<HString,\ int,\ wil::hstring\_less>\ map;}
+\DoxyCodeLine{\textcolor{keyword}{const}\ \textcolor{keywordtype}{wchar\_t}\ constArray[]\ =\ L\textcolor{stringliteral}{"{}foo"{}};}
+\DoxyCodeLine{\textcolor{keywordtype}{wchar\_t}\ nonConstArray[MAX\_PATH]\ =\ L\textcolor{stringliteral}{"{}foo"{}};}
+\DoxyCodeLine{}
+\DoxyCodeLine{HString\ key;}
+\DoxyCodeLine{THROW\_IF\_FAILED(key.Set(constArray));}
+\DoxyCodeLine{map.emplace(std::move(key),\ 42);}
+\DoxyCodeLine{}
+\DoxyCodeLine{HString\ str;}
+\DoxyCodeLine{wil::unique\_hstring\ uniqueStr;}
+\DoxyCodeLine{THROW\_IF\_FAILED(str.Set(L\textcolor{stringliteral}{"{}foo"{}}));}
+\DoxyCodeLine{THROW\_IF\_FAILED(str.CopyTo(\&uniqueStr));}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ All\ of\ the\ following\ return\ an\ iterator\ to\ the\ pair\ \{\ L"{}foo"{},\ 42\ \}}}
+\DoxyCodeLine{map.find(str);}
+\DoxyCodeLine{map.find(str.Get());}
+\DoxyCodeLine{map.find(HStringReference(constArray));}
+\DoxyCodeLine{map.find(uniqueStr);}
+\DoxyCodeLine{map.find(std::wstring(constArray));}
+\DoxyCodeLine{map.find(constArray);}
+\DoxyCodeLine{map.find(nonConstArray);}
+\DoxyCodeLine{map.find(\textcolor{keyword}{static\_cast<}\textcolor{keyword}{const\ }\textcolor{keywordtype}{wchar\_t}*\textcolor{keyword}{>}(constArray));}
+
+\end{DoxyCode}
+ The first four calls in the example above use {\ttfamily Windows\+Get\+String\+Raw\+Buffer} (or equivalent) to get the string buffer and length for the comparison. The fifth example uses {\ttfamily std::\+wstring::\+c\+\_\+str} and {\ttfamily std::\+wstring::\+length} for getting these two values. The remaining three examples use only the string buffer and call {\ttfamily wcslen} for the length. That is, the length is {\itshape not} deduced for either array. This is because argument types are not always perfectly preserved by container functions and in fact are often captured as const references making it impossible to differentiate const arrays -\/ where we can safely deduce length -\/ from non const arrays -\/ where we cannot safely deduce length since the buffer may be larger than actually needed (e.\+g. creating a {\ttfamily char\+[MAX\+\_\+\+PATH]} array, but only filling it with 10 characters). The implications of this behavior is that string literals that contain embedded null characters will only include the part of the buffer up to the first null character. For example, the following example will result in all calls to {\ttfamily find} returning an end iterator. 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{std::map<HString,\ int,\ wil::hstring\_less>\ map;}
+\DoxyCodeLine{\textcolor{keyword}{const}\ \textcolor{keywordtype}{wchar\_t}\ constArray[]\ =\ L\textcolor{stringliteral}{"{}foo\(\backslash\)0bar"{}};}
+\DoxyCodeLine{\textcolor{keywordtype}{wchar\_t}\ nonConstArray[MAX\_PATH]\ =\ L\textcolor{stringliteral}{"{}foo\(\backslash\)0bar"{}};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ Create\ the\ key\ with\ the\ embedded\ null\ character}}
+\DoxyCodeLine{HString\ key;}
+\DoxyCodeLine{THROW\_IF\_FAILED(key.Set(constArray));}
+\DoxyCodeLine{map.emplace(std::move(key),\ 42);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ All\ of\ the\ following\ return\ map.end()\ since\ they\ look\ for\ the\ string\ "{}foo"{}}}
+\DoxyCodeLine{map.find(constArray);}
+\DoxyCodeLine{map.find(nonConstArray);}
+\DoxyCodeLine{map.find(\textcolor{keyword}{static\_cast<}\textcolor{keyword}{const\ }\textcolor{keywordtype}{wchar\_t}*\textcolor{keyword}{>}(constArray));}
+
+\end{DoxyCode}
+ In order to search using a string literal that contains embedded null characters, a simple alternative is to first create an {\ttfamily HString\+Reference} and use that for the function call: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{//\ HStringReference's\ constructor\ *will*\ deduce\ the\ length\ of\ const\ arrays}}
+\DoxyCodeLine{map.find(HStringReference(constArray));}
+
+\end{DoxyCode}
+ 
+
+\label{structwil_1_1hstring__less_doc-typedef-members}
+\Hypertarget{structwil_1_1hstring__less_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{structwil_1_1hstring__less_ac823e51928f837f56b8fc7d91efe15e9}\index{wil::hstring\_less@{wil::hstring\_less}!is\_transparent@{is\_transparent}}
+\index{is\_transparent@{is\_transparent}!wil::hstring\_less@{wil::hstring\_less}}
+\doxysubsubsection{\texorpdfstring{is\_transparent}{is\_transparent}}
+{\footnotesize\ttfamily \label{structwil_1_1hstring__less_ac823e51928f837f56b8fc7d91efe15e9} 
+using \doxymbox{\hyperlink{structwil_1_1hstring__less_ac823e51928f837f56b8fc7d91efe15e9}{wil::\+hstring\+\_\+less::\+is\+\_\+transparent}} = \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}}
+
+
+
+\label{structwil_1_1hstring__less_doc-func-members}
+\Hypertarget{structwil_1_1hstring__less_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{structwil_1_1hstring__less_a1e9d557bb1b7d749cf9a8e48bd13110f}\index{wil::hstring\_less@{wil::hstring\_less}!operator()@{operator()}}
+\index{operator()@{operator()}!wil::hstring\_less@{wil::hstring\_less}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{structwil_1_1hstring__less_a1e9d557bb1b7d749cf9a8e48bd13110f} 
+template$<$typename LhsT, typename RhsT$>$ \\
+auto wil::\+hstring\+\_\+less::\+operator() (\begin{DoxyParamCaption}\item[{const LhsT \&}]{lhs}{, }\item[{const RhsT \&}]{rhs}{}\end{DoxyParamCaption}) const -\/$>$ decltype(details::\+hstring\+\_\+compare$<$ true, false $>$::\+less(lhs, rhs))\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Dokumentacja dla tej struktury została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{winrt_8h}{winrt.\+h}}\end{DoxyCompactItemize}

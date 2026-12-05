@@ -112,16 +112,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interface_soci
 </div><!--header-->
 <div class="contents">
 
-<p>Posty. Odczyt: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> widzi posty kont swojej firmy, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> tylko posty, których jest autorem. Tworzenie, zmiana i usuwanie: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> na każdym koncie swojej firmy oraz <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> na koncie, do którego jest przypisany. Manager, któremu odebrano prawa do konta, może tylko przeglądać swoje dawne posty. Autorami nowego posta są od razu wszyscy managerowie przypisani do konta. Edycję jednego posta wykonuje naraz jedna osoba (blokada edycji).  
+<p>Posty. Odczyt: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> widzi posty kont swojej firmy, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> tylko posty, których jest autorem, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> posty swoich kont (bez edycji). Tworzenie, zmiana i usuwanie: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> na każdym koncie swojej firmy oraz <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> na koncie, do którego jest przypisany. Manager, któremu odebrano prawa do konta, może tylko przeglądać swoje dawne posty. Autorami nowego posta są od razu wszyscy managerowie przypisani do konta. Edycję jednego posta wykonuje naraz jedna osoba (blokada edycji). <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html" title="Post ogólny (bez platformy). Klasy FacebookPost, InstagramPost i TikTokPost dziedziczą po nim (TPH).">Post</a> przeznaczony na kilka platform to kilka wariantów (po jednym <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html" title="Post ogólny (bez platformy). Klasy FacebookPost, InstagramPost i TikTokPost dziedziczą po nim (TPH).">Post</a> na konto) ze wspólnym GroupId; w API jest jednym postem (id = GroupId, lista wariantów w polu targets), a operacje dotyczą wszystkich jego wariantów.  
  <a href="#details">Więcej...</a></p>
 <div class="dynheader">
 Diagram dziedziczenia dla SocialContent.Api.Services.IPostService</div>
 <div class="dyncontent">
 <div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_post_service__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_i_post_service_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="a_social_content_8_api_8_services_8_i_post_service_inherit__map" id="a_social_content_8_api_8_services_8_i_post_service_inherit__map">
-<area shape="rect" title="Posty. Odczyt: CompanyUser widzi posty kont swojej firmy, ManagerUser tylko posty,..." alt="" coords="16,5,191,219"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html" title=" " alt="" coords="5,267,201,864"/>
-<area shape="poly" title=" " alt="" coords="104,231,106,267,101,267,103,236"/>
+<area shape="rect" title="Posty. Odczyt: CompanyUser widzi posty kont swojej firmy, ManagerUser tylko posty,..." alt="" coords="5,5,180,283"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html" title=" " alt="" coords="5,331,180,1120"/>
+<area shape="poly" title=" " alt="" coords="93,295,95,331,90,331,93,300"/>
 </map>
 </div>
 <div class="dynheader">
@@ -129,22 +129,28 @@ Diagram współpracy dla SocialContent.Api.Services.IPostService:</div>
 <div class="dyncontent">
 <div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_post_service__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_i_post_service_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_services_8_i_post_service_coll__map" id="a_social_content_8_api_8_services_8_i_post_service_coll__map">
-<area shape="rect" title="Posty. Odczyt: CompanyUser widzi posty kont swojej firmy, ManagerUser tylko posty,..." alt="" coords="5,5,180,219"/>
+<area shape="rect" title="Posty. Odczyt: CompanyUser widzi posty kont swojej firmy, ManagerUser tylko posty,..." alt="" coords="5,5,180,283"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:ac334a2e6e83bed60ce57396e8894d01c" id="r_ac334a2e6e83bed60ce57396e8894d01c"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac334a2e6e83bed60ce57396e8894d01c">GetAllAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a4804dd0313cdca6c236eba45fffb570e">FacebookPostType</a>? type, Guid? accountId, Guid? managerId, CancellationToken ct)</td></tr>
-<tr class="memitem:a94c2ab8ebc882388e3881c00e52b7c34" id="r_a94c2ab8ebc882388e3881c00e52b7c34"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a94c2ab8ebc882388e3881c00e52b7c34">GetAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
-<tr class="memitem:a8463b688d88ac4bf354b23adfa310dda" id="r_a8463b688d88ac4bf354b23adfa310dda"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8463b688d88ac4bf354b23adfa310dda">CreateAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto.html">PostWriteDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memitem:a8a91a478f8c28f3bfd87df7318437b3a" id="r_a8a91a478f8c28f3bfd87df7318437b3a"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8a91a478f8c28f3bfd87df7318437b3a">UpdateAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto.html">PostWriteDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:ac334a2e6e83bed60ce57396e8894d01c" id="r_ac334a2e6e83bed60ce57396e8894d01c"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac334a2e6e83bed60ce57396e8894d01c">GetAllAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a4804dd0313cdca6c236eba45fffb570e">FacebookPostType</a>? type, Guid? accountId, Guid? managerId, CancellationToken ct)</td></tr>
+<tr class="memitem:a71767228e4ad016b0ae640b9d77bf625" id="r_a71767228e4ad016b0ae640b9d77bf625"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a71767228e4ad016b0ae640b9d77bf625">GetAllAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto.html">PostFilterDto</a> filter, CancellationToken ct)</td></tr>
+<tr class="memdesc:a71767228e4ad016b0ae640b9d77bf625"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista postów z filtrami (status, osoba, tagi, konta, platformy, daty); kategorie łączą się koniunkcją.  <br /></td></tr>
+<tr class="memitem:a94c2ab8ebc882388e3881c00e52b7c34" id="r_a94c2ab8ebc882388e3881c00e52b7c34"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a94c2ab8ebc882388e3881c00e52b7c34">GetAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:a8463b688d88ac4bf354b23adfa310dda" id="r_a8463b688d88ac4bf354b23adfa310dda"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8463b688d88ac4bf354b23adfa310dda">CreateAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto.html">PostWriteDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:a8a91a478f8c28f3bfd87df7318437b3a" id="r_a8a91a478f8c28f3bfd87df7318437b3a"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8a91a478f8c28f3bfd87df7318437b3a">UpdateAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto.html">PostWriteDto</a> dto, CancellationToken ct)</td></tr>
 <tr class="memitem:a41bb426d89eb81709f8a2c7ff44da4ca" id="r_a41bb426d89eb81709f8a2c7ff44da4ca"><td class="memItemLeft">Task&#160;</td><td class="memItemRight"><a class="el" href="#a41bb426d89eb81709f8a2c7ff44da4ca">DeleteAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
 <tr class="memitem:a22a4249373af31a51b2e376f457d9628" id="r_a22a4249373af31a51b2e376f457d9628"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a7f997b5c76d2c7892a53da391a9bbbab">PostLockDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a22a4249373af31a51b2e376f457d9628">AcquireLockAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
 <tr class="memitem:ab4e8c305bfa6f501c5d4a833d3cfcba5" id="r_ab4e8c305bfa6f501c5d4a833d3cfcba5"><td class="memItemLeft">Task&#160;</td><td class="memItemRight"><a class="el" href="#ab4e8c305bfa6f501c5d4a833d3cfcba5">ReleaseLockAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:af7e3d406a1295cd5b6fb5902224a9023" id="r_af7e3d406a1295cd5b6fb5902224a9023"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af7e3d406a1295cd5b6fb5902224a9023">ApproveAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
+<tr class="memdesc:af7e3d406a1295cd5b6fb5902224a9023"><td class="mdescLeft">&#160;</td><td class="mdescRight">Klient akceptuje post swojego konta: publikacja od razu albo zaplanowana, zależnie od terminu.  <br /></td></tr>
+<tr class="memitem:a21d7201129148f067a70ec51e8e732cf" id="r_a21d7201129148f067a70ec51e8e732cf"><td class="memItemLeft">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a21d7201129148f067a70ec51e8e732cf">RejectAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct, string? comment=null)</td></tr>
+<tr class="memdesc:a21d7201129148f067a70ec51e8e732cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Klient odrzuca post swojego konta (opcjonalnie z uwagami do poprawy); autorzy dostają powiadomienie z uwagami, mogą poprawić post i wysłać go ponownie.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
-<div class="textblock"><p>Posty. Odczyt: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> widzi posty kont swojej firmy, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> tylko posty, których jest autorem. Tworzenie, zmiana i usuwanie: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> na każdym koncie swojej firmy oraz <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> na koncie, do którego jest przypisany. Manager, któremu odebrano prawa do konta, może tylko przeglądać swoje dawne posty. Autorami nowego posta są od razu wszyscy managerowie przypisani do konta. Edycję jednego posta wykonuje naraz jedna osoba (blokada edycji). </p>
+<div class="textblock"><p>Posty. Odczyt: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> widzi posty kont swojej firmy, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> tylko posty, których jest autorem, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> posty swoich kont (bez edycji). Tworzenie, zmiana i usuwanie: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> na każdym koncie swojej firmy oraz <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> na koncie, do którego jest przypisany. Manager, któremu odebrano prawa do konta, może tylko przeglądać swoje dawne posty. Autorami nowego posta są od razu wszyscy managerowie przypisani do konta. Edycję jednego posta wykonuje naraz jedna osoba (blokada edycji). <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html" title="Post ogólny (bez platformy). Klasy FacebookPost, InstagramPost i TikTokPost dziedziczą po nim (TPH).">Post</a> przeznaczony na kilka platform to kilka wariantów (po jednym <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html" title="Post ogólny (bez platformy). Klasy FacebookPost, InstagramPost i TikTokPost dziedziczą po nim (TPH).">Post</a> na konto) ze wspólnym GroupId; w API jest jednym postem (id = GroupId, lista wariantów w polu targets), a operacje dotyczą wszystkich jego wariantów. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
 <a id="a22a4249373af31a51b2e376f457d9628" name="a22a4249373af31a51b2e376f457d9628"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a22a4249373af31a51b2e376f457d9628">&#9670;&#160;</a></span>AcquireLockAsync()</h2>
@@ -185,6 +191,47 @@ Oto graf wywołań dla tej funkcji:</div>
 
 </div>
 </div>
+<a id="af7e3d406a1295cd5b6fb5902224a9023" name="af7e3d406a1295cd5b6fb5902224a9023"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7e3d406a1295cd5b6fb5902224a9023">&#9670;&#160;</a></span>ApproveAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; SocialContent.Api.Services.IPostService.ApproveAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Klient akceptuje post swojego konta: publikacja od razu albo zaplanowana, zależnie od terminu. </p>
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a271d069840069b80370a169bc75a9a5b">SocialContent.Api.Services.PostService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_post_service_af7e3d406a1295cd5b6fb5902224a9023_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_af7e3d406a1295cd5b6fb5902224a9023_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_af7e3d406a1295cd5b6fb5902224a9023_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_af7e3d406a1295cd5b6fb5902224a9023_cgraph">
+<area shape="rect" title="Klient akceptuje post swojego konta: publikacja od razu albo zaplanowana, zależnie od terminu." alt="" coords="5,29,191,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="239,29,424,72"/>
+<area shape="poly" title=" " alt="" coords="191,48,226,50,220,51,191,53"/>
+<area shape="poly" title=" " alt="" coords="287,27,285,19,293,10,308,5,331,3,356,5,373,14,368,13,355,10,331,8,309,10,296,15,290,21,292,30"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a8463b688d88ac4bf354b23adfa310dda" name="a8463b688d88ac4bf354b23adfa310dda"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8463b688d88ac4bf354b23adfa310dda">&#9670;&#160;</a></span>CreateAsync()</h2>
 
@@ -192,7 +239,7 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; SocialContent.Api.Services.IPostService.CreateAsync </td>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; SocialContent.Api.Services.IPostService.CreateAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
         </tr>
@@ -264,13 +311,13 @@ Oto graf wywołań dla tej funkcji:</div>
 </div>
 </div>
 <a id="ac334a2e6e83bed60ce57396e8894d01c" name="ac334a2e6e83bed60ce57396e8894d01c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac334a2e6e83bed60ce57396e8894d01c">&#9670;&#160;</a></span>GetAllAsync()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac334a2e6e83bed60ce57396e8894d01c">&#9670;&#160;</a></span>GetAllAsync() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; &gt; SocialContent.Api.Services.IPostService.GetAllAsync </td>
+          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt; SocialContent.Api.Services.IPostService.GetAllAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
         </tr>
@@ -297,13 +344,54 @@ Oto graf wywołań dla tej funkcji:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a3ec6db839d5f57ac67f149ccc51ce026">SocialContent.Api.Services.PostService</a>.</p>
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a67d0cf67ea4ae2b32bbc73fad2481c80">SocialContent.Api.Services.PostService</a>.</p>
 <div class="dynheader">
 Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_post_service_ac334a2e6e83bed60ce57396e8894d01c_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_ac334a2e6e83bed60ce57396e8894d01c_cgraph" loading="lazy" alt=""/></div>
 <map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_ac334a2e6e83bed60ce57396e8894d01c_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_ac334a2e6e83bed60ce57396e8894d01c_cgraph">
 <area shape="rect" title=" " alt="" coords="5,29,191,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="239,29,424,72"/>
+<area shape="poly" title=" " alt="" coords="191,48,226,50,220,51,191,53"/>
+<area shape="poly" title=" " alt="" coords="287,27,285,19,293,10,308,5,331,3,356,5,373,14,368,13,355,10,331,8,309,10,296,15,290,21,292,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a71767228e4ad016b0ae640b9d77bf625" name="a71767228e4ad016b0ae640b9d77bf625"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71767228e4ad016b0ae640b9d77bf625">&#9670;&#160;</a></span>GetAllAsync() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; &gt; SocialContent.Api.Services.IPostService.GetAllAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto.html">PostFilterDto</a></td>          <td class="paramname"><span class="paramname"><em>filter</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lista postów z filtrami (status, osoba, tagi, konta, platformy, daty); kategorie łączą się koniunkcją. </p>
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#aadba8da985596d791aab4b95a066d625">SocialContent.Api.Services.PostService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a71767228e4ad016b0ae640b9d77bf625_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_a71767228e4ad016b0ae640b9d77bf625_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_a71767228e4ad016b0ae640b9d77bf625_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_a71767228e4ad016b0ae640b9d77bf625_cgraph">
+<area shape="rect" title="Lista postów z filtrami (status, osoba, tagi, konta, platformy, daty); kategorie łączą się koniunkcją..." alt="" coords="5,29,191,72"/>
 <area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="239,29,424,72"/>
 <area shape="poly" title=" " alt="" coords="191,48,226,50,220,51,191,53"/>
 <area shape="poly" title=" " alt="" coords="287,27,285,19,293,10,308,5,331,3,356,5,373,14,368,13,355,10,331,8,309,10,296,15,290,21,292,30"/>
@@ -319,7 +407,7 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; SocialContent.Api.Services.IPostService.GetAsync </td>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; SocialContent.Api.Services.IPostService.GetAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
         </tr>
@@ -343,6 +431,52 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34_cgraph" loading="lazy" alt=""/></div>
 <map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34_cgraph">
 <area shape="rect" title=" " alt="" coords="5,29,191,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="239,29,424,72"/>
+<area shape="poly" title=" " alt="" coords="191,48,226,50,220,51,191,53"/>
+<area shape="poly" title=" " alt="" coords="287,27,285,19,293,10,308,5,331,3,356,5,373,14,368,13,355,10,331,8,309,10,296,15,290,21,292,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a21d7201129148f067a70ec51e8e732cf" name="a21d7201129148f067a70ec51e8e732cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21d7201129148f067a70ec51e8e732cf">&#9670;&#160;</a></span>RejectAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; SocialContent.Api.Services.IPostService.RejectAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>comment</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Klient odrzuca post swojego konta (opcjonalnie z uwagami do poprawy); autorzy dostają powiadomienie z uwagami, mogą poprawić post i wysłać go ponownie. </p>
+
+<p>Implementowany w <a class="el" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#afe3fe060f32a8cdf556f5e9b135ef8d4">SocialContent.Api.Services.PostService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a21d7201129148f067a70ec51e8e732cf_cgraph.png" border="0" usemap="#ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_a21d7201129148f067a70ec51e8e732cf_cgraph" loading="lazy" alt=""/></div>
+<map name="ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_a21d7201129148f067a70ec51e8e732cf_cgraph" id="ainterface_social_content_1_1_api_1_1_services_1_1_i_post_service_a21d7201129148f067a70ec51e8e732cf_cgraph">
+<area shape="rect" title="Klient odrzuca post swojego konta (opcjonalnie z uwagami do poprawy); autorzy dostają powiadomienie z..." alt="" coords="5,29,191,72"/>
 <area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="239,29,424,72"/>
 <area shape="poly" title=" " alt="" coords="191,48,226,50,220,51,191,53"/>
 <area shape="poly" title=" " alt="" coords="287,27,285,19,293,10,308,5,331,3,356,5,373,14,368,13,355,10,331,8,309,10,296,15,290,21,292,30"/>
@@ -397,7 +531,7 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a6db84facd92f8a11bde35bdf3ce8170b">PostDto</a> &gt; SocialContent.Api.Services.IPostService.UpdateAsync </td>
+          <td class="memname">Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a465b78d8f4a7ae4438621e2144191e2c">PostDto</a> &gt; SocialContent.Api.Services.IPostService.UpdateAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
         </tr>

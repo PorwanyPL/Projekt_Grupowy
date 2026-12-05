@@ -2,7 +2,7 @@
 \hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_service}{}\label{interface_social_content_1_1_api_1_1_services_1_1_i_post_service}\index{SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}}
 
 
-Posty. Odczyt: \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} widzi posty kont swojej firmy, \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} tylko posty, których jest autorem. Tworzenie, zmiana i usuwanie: \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} na każdym koncie swojej firmy oraz \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} na koncie, do którego jest przypisany. Manager, któremu odebrano prawa do konta, może tylko przeglądać swoje dawne posty. Autorami nowego posta są od razu wszyscy managerowie przypisani do konta. Edycję jednego posta wykonuje naraz jedna osoba (blokada edycji).  
+Posty. Odczyt: \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} widzi posty kont swojej firmy, \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} tylko posty, których jest autorem, \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} posty swoich kont (bez edycji). Tworzenie, zmiana i usuwanie: \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} na każdym koncie swojej firmy oraz \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} na koncie, do którego jest przypisany. Manager, któremu odebrano prawa do konta, może tylko przeglądać swoje dawne posty. Autorami nowego posta są od razu wszyscy managerowie przypisani do konta. Edycję jednego posta wykonuje naraz jedna osoba (blokada edycji). \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} przeznaczony na kilka platform to kilka wariantów (po jednym \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} na konto) ze wspólnym Group\+Id; w API jest jednym postem (id = Group\+Id, lista wariantów w polu targets), a operacje dotyczą wszystkich jego wariantów.  
 
 
 
@@ -28,24 +28,30 @@ Diagram współpracy dla Social\+Content.\+Api.\+Services.\+IPost\+Service:
 \doxysubsubsection*{Metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
-Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b}{Post\+Dto}} $>$ $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_ac334a2e6e83bed60ce57396e8894d01c}{Get\+All\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}? type, Guid? account\+Id, Guid? manager\+Id, Cancellation\+Token ct)
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_ac334a2e6e83bed60ce57396e8894d01c}{Get\+All\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}? type, Guid? account\+Id, Guid? manager\+Id, Cancellation\+Token ct)
 \item 
-Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b}{Post\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34}{Get\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, Cancellation\+Token ct)
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a71767228e4ad016b0ae640b9d77bf625}{Get\+All\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto}{Post\+Filter\+Dto}} filter, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Lista postów z filtrami (status, osoba, tagi, konta, platformy, daty); kategorie łączą się koniunkcją. \end{DoxyCompactList}\item 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34}{Get\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, Cancellation\+Token ct)
 \item 
-Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b}{Post\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a8463b688d88ac4bf354b23adfa310dda}{Create\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto}{Post\+Write\+Dto}} dto, Cancellation\+Token ct)
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a8463b688d88ac4bf354b23adfa310dda}{Create\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto}{Post\+Write\+Dto}} dto, Cancellation\+Token ct)
 \item 
-Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b}{Post\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a8a91a478f8c28f3bfd87df7318437b3a}{Update\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto}{Post\+Write\+Dto}} dto, Cancellation\+Token ct)
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a8a91a478f8c28f3bfd87df7318437b3a}{Update\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto}{Post\+Write\+Dto}} dto, Cancellation\+Token ct)
 \item 
 Task \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a41bb426d89eb81709f8a2c7ff44da4ca}{Delete\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, Cancellation\+Token ct)
 \item 
 Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a7f997b5c76d2c7892a53da391a9bbbab}{Post\+Lock\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a22a4249373af31a51b2e376f457d9628}{Acquire\+Lock\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, Cancellation\+Token ct)
 \item 
 Task \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_ab4e8c305bfa6f501c5d4a833d3cfcba5}{Release\+Lock\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, Cancellation\+Token ct)
-\end{DoxyCompactItemize}
+\item 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_af7e3d406a1295cd5b6fb5902224a9023}{Approve\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Klient akceptuje post swojego konta: publikacja od razu albo zaplanowana, zależnie od terminu. \end{DoxyCompactList}\item 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a21d7201129148f067a70ec51e8e732cf}{Reject\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, Cancellation\+Token ct, string? comment=null)
+\begin{DoxyCompactList}\small\item\em Klient odrzuca post swojego konta (opcjonalnie z uwagami do poprawy); autorzy dostają powiadomienie z uwagami, mogą poprawić post i wysłać go ponownie. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Opis szczegółowy}
-Posty. Odczyt: \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} widzi posty kont swojej firmy, \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} tylko posty, których jest autorem. Tworzenie, zmiana i usuwanie: \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} na każdym koncie swojej firmy oraz \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} na koncie, do którego jest przypisany. Manager, któremu odebrano prawa do konta, może tylko przeglądać swoje dawne posty. Autorami nowego posta są od razu wszyscy managerowie przypisani do konta. Edycję jednego posta wykonuje naraz jedna osoba (blokada edycji). 
+Posty. Odczyt: \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} widzi posty kont swojej firmy, \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} tylko posty, których jest autorem, \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} posty swoich kont (bez edycji). Tworzenie, zmiana i usuwanie: \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} na każdym koncie swojej firmy oraz \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} na koncie, do którego jest przypisany. Manager, któremu odebrano prawa do konta, może tylko przeglądać swoje dawne posty. Autorami nowego posta są od razu wszyscy managerowie przypisani do konta. Edycję jednego posta wykonuje naraz jedna osoba (blokada edycji). \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} przeznaczony na kilka platform to kilka wariantów (po jednym \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} na konto) ze wspólnym Group\+Id; w API jest jednym postem (id = Group\+Id, lista wariantów w polu targets), a operacje dotyczą wszystkich jego wariantów. 
 
 \label{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_doc-func-members}
 \Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_doc-func-members}
@@ -60,26 +66,46 @@ Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a7f997b5c
 
 Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_a8a3547823b49efc0a3ec7bcd9fe74903}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a22a4249373af31a51b2e376f457d9628_cgraph}
 \end{center}
 \end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_af7e3d406a1295cd5b6fb5902224a9023}\index{SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}!ApproveAsync@{ApproveAsync}}
+\index{ApproveAsync@{ApproveAsync}!SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}}
+\doxysubsubsection{\texorpdfstring{ApproveAsync()}{ApproveAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_af7e3d406a1295cd5b6fb5902224a9023} 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Approve\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Klient akceptuje post swojego konta: publikacja od razu albo zaplanowana, zależnie od terminu. 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_a271d069840069b80370a169bc75a9a5b}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_af7e3d406a1295cd5b6fb5902224a9023_cgraph}
+\end{center}
+\end{figure}
 \Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a8463b688d88ac4bf354b23adfa310dda}\index{SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}!CreateAsync@{CreateAsync}}
 \index{CreateAsync@{CreateAsync}!SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}}
 \doxysubsubsection{\texorpdfstring{CreateAsync()}{CreateAsync()}}
 {\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a8463b688d88ac4bf354b23adfa310dda} 
-Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b}{Post\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Create\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto}{Post\+Write\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Create\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto}{Post\+Write\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
 
 
 
 Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_a7634ed867ee975a34c794accc9d6ac9e}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -96,8 +122,7 @@ Task Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Delete\+Async (\begin{D
 
 Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_a483c00c6803475098c267287948a5566}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -106,38 +131,80 @@ Oto graf wywołań dla tej funkcji:
 \end{figure}
 \Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_ac334a2e6e83bed60ce57396e8894d01c}\index{SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}!GetAllAsync@{GetAllAsync}}
 \index{GetAllAsync@{GetAllAsync}!SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}}
-\doxysubsubsection{\texorpdfstring{GetAllAsync()}{GetAllAsync()}}
+\doxysubsubsection{\texorpdfstring{GetAllAsync()}{GetAllAsync()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_ac334a2e6e83bed60ce57396e8894d01c} 
-Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b}{Post\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Get\+All\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}?}]{type}{, }\item[{Guid?}]{account\+Id}{, }\item[{Guid?}]{manager\+Id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Get\+All\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a4804dd0313cdca6c236eba45fffb570e}{Facebook\+Post\+Type}}?}]{type}{, }\item[{Guid?}]{account\+Id}{, }\item[{Guid?}]{manager\+Id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
 
 
 
-Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_a3ec6db839d5f57ac67f149ccc51ce026}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_a67d0cf67ea4ae2b32bbc73fad2481c80}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_ac334a2e6e83bed60ce57396e8894d01c_cgraph}
 \end{center}
 \end{figure}
-\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34}\index{SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}!GetAsync@{GetAsync}}
-\index{GetAsync@{GetAsync}!SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}}
-\doxysubsubsection{\texorpdfstring{GetAsync()}{GetAsync()}}
-{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34} 
-Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b}{Post\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Get\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a71767228e4ad016b0ae640b9d77bf625}\index{SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}!GetAllAsync@{GetAllAsync}}
+\index{GetAllAsync@{GetAllAsync}!SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}}
+\doxysubsubsection{\texorpdfstring{GetAllAsync()}{GetAllAsync()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a71767228e4ad016b0ae640b9d77bf625} 
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Get\+All\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto}{Post\+Filter\+Dto}}}]{filter}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
 
 
 
-Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_a256107616ea4243a6eba8287fee38541}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
+Lista postów z filtrami (status, osoba, tagi, konta, platformy, daty); kategorie łączą się koniunkcją. 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_aadba8da985596d791aab4b95a066d625}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
 
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a71767228e4ad016b0ae640b9d77bf625_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34}\index{SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}!GetAsync@{GetAsync}}
+\index{GetAsync@{GetAsync}!SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}}
+\doxysubsubsection{\texorpdfstring{GetAsync()}{GetAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34} 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Get\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_a256107616ea4243a6eba8287fee38541}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
+
+Oto graf wywołań dla tej funkcji:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
 \includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a94c2ab8ebc882388e3881c00e52b7c34_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a21d7201129148f067a70ec51e8e732cf}\index{SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}!RejectAsync@{RejectAsync}}
+\index{RejectAsync@{RejectAsync}!SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}}
+\doxysubsubsection{\texorpdfstring{RejectAsync()}{RejectAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a21d7201129148f067a70ec51e8e732cf} 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Reject\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{, }\item[{string?}]{comment}{ = {\ttfamily null}}\end{DoxyParamCaption})}
+
+
+
+Klient odrzuca post swojego konta (opcjonalnie z uwagami do poprawy); autorzy dostają powiadomienie z uwagami, mogą poprawić post i wysłać go ponownie. 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_afe3fe060f32a8cdf556f5e9b135ef8d4}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a21d7201129148f067a70ec51e8e732cf_cgraph}
 \end{center}
 \end{figure}
 \Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_ab4e8c305bfa6f501c5d4a833d3cfcba5}\index{SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}!ReleaseLockAsync@{ReleaseLockAsync}}
@@ -150,8 +217,7 @@ Task Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Release\+Lock\+Async (\
 
 Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_a3d5d4413df50ff2407eb825ba8151e14}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -162,14 +228,13 @@ Oto graf wywołań dla tej funkcji:
 \index{UpdateAsync@{UpdateAsync}!SocialContent.Api.Services.IPostService@{SocialContent.Api.Services.IPostService}}
 \doxysubsubsection{\texorpdfstring{UpdateAsync()}{UpdateAsync()}}
 {\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_post_service_a8a91a478f8c28f3bfd87df7318437b3a} 
-Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a6db84facd92f8a11bde35bdf3ce8170b}{Post\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Update\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto}{Post\+Write\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a465b78d8f4a7ae4438621e2144191e2c}{Post\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IPost\+Service.\+Update\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto}{Post\+Write\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
 
 
 
 Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_service_a5f040531a9eca6741b0d0a794e9c7ef9}{Social\+Content.\+Api.\+Services.\+Post\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

@@ -1,0 +1,535 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/safecast.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('safecast_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">safecast.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="safecast_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//*********************************************************</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">//</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">//    Copyright (c) Microsoft. All rights reserved.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">//    This code is licensed under the MIT License.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">//    THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//    ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//    TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//    PARTICULAR PURPOSE AND NONINFRINGEMENT.</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">//</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">//*********************************************************</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#ifndef __WIL_SAFECAST_INCLUDED</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define __WIL_SAFECAST_INCLUDED</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="result__macros_8h.html">result_macros.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;intsafe.h&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="wistd__config_8h.html">wistd_config.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="wistd__type__traits_8h.html">wistd_type_traits.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacewil.html">wil</a></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keyword">namespace </span><a class="code hl_namespace" href="namespacewil_1_1details.html">details</a></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="comment">// Default error case for undefined conversions in intsafe.h</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">   24</a></span>        <span class="keyword">template</span>&lt;<span class="keyword">typename</span> OldT, <span class="keyword">typename</span> NewT&gt; <span class="keyword">constexpr</span> wistd::nullptr_t <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="comment">// is_known_safe_static_cast_v determines if a conversion is known to be safe or not. Known</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="comment">// safe conversions can be handled by static_cast, this includes conversions between the same</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <span class="comment">// type, when the new type is larger than the old type but is not a signed to unsigned</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="comment">// conversion, and when the two types are the same size and signed/unsigned. All other</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="comment">// conversions will be assumed to be potentially unsafe, and the conversion must be handled</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="comment">// by intsafe and checked.</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#aeae5cbc0347f500f986e4167ddad98ad">   33</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#aeae5cbc0347f500f986e4167ddad98ad">is_known_safe_static_cast_v</a> =</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            (<span class="keyword">sizeof</span>(NewT) &gt; <span class="keyword">sizeof</span>(OldT) &amp;&amp; !(wistd::is_signed_v&lt;OldT&gt; &amp;&amp; wistd::is_unsigned_v&lt;NewT&gt;)) ||</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>            (<span class="keyword">sizeof</span>(NewT) == <span class="keyword">sizeof</span>(OldT) &amp;&amp; ((wistd::is_signed_v&lt;NewT&gt; &amp;&amp; wistd::is_signed_v&lt;OldT&gt;) || (wistd::is_unsigned_v&lt;NewT&gt; &amp;&amp; wistd::is_unsigned_v&lt;OldT&gt;)));</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="comment">// Helper template to determine that NewT and OldT are both integral types. The safe_cast</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="comment">// operation only supports conversions between integral types.</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a7b463a8cbac5d461dfdc23c58eed4f17">   40</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a7b463a8cbac5d461dfdc23c58eed4f17">both_integral_v</a> = wistd::is_integral&lt;NewT&gt;::value &amp;&amp; wistd::is_integral&lt;OldT&gt;::value;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="comment">// Note on native wchar_t (__wchar_t):</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="comment">//      Intsafe.h does not currently handle native wchar_t. When compiling with /Zc:wchar_t-, this is fine as wchar_t is</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="comment">//      typedef&#39;d to unsigned short. However, when compiling with /Zc:wchar_t or wchar_t as a native type, the lack of</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="comment">//      support for native wchar_t in intsafe.h becomes an issue. To work around this, we treat native wchar_t as an</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="comment">//      unsigned short when passing it to intsafe.h, because the two on the Windows platform are the same size and</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="comment">//      share the same range according to MSDN. If the cast is to a native wchar_t, the result from intsafe.h is cast</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="comment">//      to a native wchar_t.</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="comment">// Intsafe does not have a defined conversion for native wchar_t</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#aaba53dac85e2860e772242260d2f7135">   52</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#aaba53dac85e2860e772242260d2f7135">neither_native_wchar_v</a> = !wistd::is_same&lt;NewT, __wchar_t&gt;::value &amp;&amp; !wistd::is_same&lt;OldT, __wchar_t&gt;::value;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="comment">// Check to see if the cast is a conversion to native wchar_t</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a05d5c0db415864be73ff12af42648458">   56</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a05d5c0db415864be73ff12af42648458">is_cast_to_wchar_v</a> = wistd::is_same&lt;NewT, __wchar_t&gt;::value &amp;&amp; !wistd::is_same&lt;OldT, __wchar_t&gt;::value;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="comment">// Check to see if the cast is a conversion from native wchar_t</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a5fcc1b5c404bdc1cef6084e91c36fe10">   60</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a5fcc1b5c404bdc1cef6084e91c36fe10">is_cast_from_wchar_v</a> = !wistd::is_same&lt;NewT, __wchar_t&gt;::value &amp;&amp; wistd::is_same&lt;OldT, __wchar_t&gt;::value;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="comment">// Validate the conversion to be performed has a defined mapping to an intsafe conversion</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a08cdf8223b2a00c0018e8a87b07179d6">   64</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a08cdf8223b2a00c0018e8a87b07179d6">is_supported_intsafe_cast_v</a> = <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;OldT, NewT&gt;</a> != <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="comment">// True when the conversion is between integral types and can be handled by static_cast</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a2da6ed9f6c4218e8ed18976651c16bba">   68</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a2da6ed9f6c4218e8ed18976651c16bba">is_supported_safe_static_cast_v</a> = <a class="code hl_variable" href="namespacewil_1_1details.html#a7b463a8cbac5d461dfdc23c58eed4f17">both_integral_v&lt;NewT, OldT&gt;</a> &amp;&amp; <a class="code hl_variable" href="namespacewil_1_1details.html#aeae5cbc0347f500f986e4167ddad98ad">is_known_safe_static_cast_v&lt;NewT, OldT&gt;</a>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="comment">// True when the conversion is between integral types, does not involve native wchar, has</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="comment">// a mapped intsafe conversion, and is unsafe.</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ae21c3e3317a1624f3604b09c449a8894">   73</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#ae21c3e3317a1624f3604b09c449a8894">is_supported_unsafe_cast_no_wchar_v</a> =</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a7b463a8cbac5d461dfdc23c58eed4f17">both_integral_v&lt;NewT, OldT&gt;</a> &amp;&amp;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            !<a class="code hl_variable" href="namespacewil_1_1details.html#aeae5cbc0347f500f986e4167ddad98ad">is_known_safe_static_cast_v&lt;NewT, OldT&gt;</a> &amp;&amp;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#aaba53dac85e2860e772242260d2f7135">neither_native_wchar_v&lt;NewT, OldT&gt;</a> &amp;&amp;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a08cdf8223b2a00c0018e8a87b07179d6">is_supported_intsafe_cast_v&lt;NewT, OldT&gt;</a>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="comment">// True when the conversion is between integral types, is a cast to native wchar_t, has</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="comment">// a mapped intsafe conversion, and is unsafe.</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a612e8b2c56ae6a91d54c182b497599fb">   82</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a612e8b2c56ae6a91d54c182b497599fb">is_supported_unsafe_cast_to_wchar_v</a> =</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a7b463a8cbac5d461dfdc23c58eed4f17">both_integral_v&lt;NewT, OldT&gt;</a> &amp;&amp;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            !<a class="code hl_variable" href="namespacewil_1_1details.html#aeae5cbc0347f500f986e4167ddad98ad">is_known_safe_static_cast_v&lt;NewT, OldT&gt;</a> &amp;&amp;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a05d5c0db415864be73ff12af42648458">is_cast_to_wchar_v&lt;NewT, OldT&gt;</a> &amp;&amp;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a08cdf8223b2a00c0018e8a87b07179d6">is_supported_intsafe_cast_v&lt;unsigned short, OldT&gt;</a>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="comment">// True when the conversion is between integral types, is a cast from native wchar_t, has</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="comment">// a mapped intsafe conversion, and is unsafe.</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a37ab286c6e9a692eb2c2348e215e1c92">   91</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a37ab286c6e9a692eb2c2348e215e1c92">is_supported_unsafe_cast_from_wchar_v</a> =</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a7b463a8cbac5d461dfdc23c58eed4f17">both_integral_v&lt;NewT, OldT&gt;</a> &amp;&amp;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            !<a class="code hl_variable" href="namespacewil_1_1details.html#aeae5cbc0347f500f986e4167ddad98ad">is_known_safe_static_cast_v&lt;NewT, OldT&gt;</a> &amp;&amp;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a5fcc1b5c404bdc1cef6084e91c36fe10">is_cast_from_wchar_v&lt;NewT, OldT&gt;</a> &amp;&amp;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a08cdf8223b2a00c0018e8a87b07179d6">is_supported_intsafe_cast_v&lt;NewT, unsigned short&gt;</a>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="comment">// True when the conversion is supported and unsafe, and may or may not involve</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="comment">// native wchar_t.</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> NewT, <span class="keyword">typename</span> OldT&gt;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#abd9d0791e8f5fb7b12e2523bd38d7b9c">  100</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#abd9d0791e8f5fb7b12e2523bd38d7b9c">is_supported_unsafe_cast_v</a> =</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#ae21c3e3317a1624f3604b09c449a8894">is_supported_unsafe_cast_no_wchar_v&lt;NewT, OldT&gt;</a> ||</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a612e8b2c56ae6a91d54c182b497599fb">is_supported_unsafe_cast_to_wchar_v&lt;NewT, OldT&gt;</a> ||</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a37ab286c6e9a692eb2c2348e215e1c92">is_supported_unsafe_cast_from_wchar_v&lt;NewT, OldT&gt;</a>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="comment">// True when T is any one of the primitive types that the variably sized types are defined as.</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a52e1a61883f674518963fd34f15b4f40">  107</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a52e1a61883f674518963fd34f15b4f40">is_potentially_variably_sized_type_v</a> =</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            wistd::is_same&lt;T, int&gt;::value ||</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            wistd::is_same&lt;T, unsigned int&gt;::value ||</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            wistd::is_same&lt;T, long&gt;::value ||</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            wistd::is_same&lt;T, unsigned long&gt;::value ||</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            wistd::is_same&lt;T, __int64&gt;::value ||</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            wistd::is_same&lt;T, unsigned __int64&gt;::value;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="comment">// True when either type is potentialy variably sized (e.g. size_t, ptrdiff_t)</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> OldT, <span class="keyword">typename</span> NewT&gt;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a945361bf9d65f280c9c528631126649b">  117</a></span>        <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a945361bf9d65f280c9c528631126649b">is_potentially_variably_sized_cast_v</a> =</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a52e1a61883f674518963fd34f15b4f40">is_potentially_variably_sized_type_v&lt;OldT&gt;</a> ||</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            <a class="code hl_variable" href="namespacewil_1_1details.html#a52e1a61883f674518963fd34f15b4f40">is_potentially_variably_sized_type_v&lt;NewT&gt;</a>;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <span class="comment">// Mappings of all conversions defined in intsafe.h to intsafe_conversion</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="comment">// Note: Uppercase types (UINT, DWORD, SIZE_T, etc) and architecture dependent types resolve</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="comment">// to the base types. The base types are used since they do not vary based on architecture.</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a889cb513dadd88e13bb7d6ba7ce61058">  124</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;__int64, char&gt;</a> = LongLongToChar;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#aebdb9c61c739fd462e54bb55b86a4fe6">  125</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;__int64, int&gt;</a> = LongLongToInt;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a2d6ad0f16fce4d94c3d910a160b11b05">  126</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;__int64, long&gt;</a> = LongLongToLong;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ac363c8933f5755fe674b1c3c60c008b4">  127</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;__int64, short&gt;</a> = LongLongToShort;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a26457d741cc4865001f2dbd80f7525da">  128</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;__int64, signed char&gt;</a> = LongLongToInt8;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a166c8d8f21cff9c86f1f2c3a53f34699">  129</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;__int64, unsigned __int64&gt;</a> = LongLongToULongLong;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ad783407c3383e3b9d86206a8da67d8d2">  130</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;__int64, unsigned char&gt;</a> = LongLongToUChar;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ae70c0975d1794b97a20f9c96a3f2ae9b">  131</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;__int64, unsigned int&gt;</a> = LongLongToUInt;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a4fedcd928a7e2a0962ac69390df060cb">  132</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;__int64, unsigned long&gt;</a> = LongLongToULong;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a470f0f8ef9105c034e4409988b3e725d">  133</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;__int64, unsigned short&gt;</a> = LongLongToUShort;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a58bc1830d8893e3c453a5f1f1e208aec">  134</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;int, char&gt;</a> = IntToChar;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ab26afbdd6362e61bd8acca938adba8a7">  135</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;int, short&gt;</a> = IntToShort;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a8b104add15a72db5acabe064f459f225">  136</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;int, signed char&gt;</a> = IntToInt8;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ad2b78807c5c17b67ea0a20c3ceeec20f">  137</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;int, unsigned __int64&gt;</a> = IntToULongLong;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#accf6ea9e132f05dcf98c6f7f84f9ecc8">  138</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;int, unsigned char&gt;</a> = IntToUChar;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a9c951d24ba6be82dde8bec3eb073a36e">  139</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;int, unsigned int&gt;</a> = IntToUInt;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a416e7221b16c911e9ad49b02d73b8039">  140</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;int, unsigned long&gt;</a> = IntToULong;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ac107c79cddf883282020774b51de204e">  141</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;int, unsigned short&gt;</a> = IntToUShort;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a0eae9f06ef345382ea6f6c1a65735bcc">  142</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;long, char&gt;</a> = LongToChar;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a157e72abd1586a1108fd9d35b1a7c458">  143</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;long, int&gt;</a> = LongToInt;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a07fd9f8a1d375752eb72122f2203fae4">  144</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;long, short&gt;</a> = LongToShort;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a9cc4bac7d0ae9ee0dc8875fa13abf6a4">  145</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;long, signed char&gt;</a> = LongToInt8;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ab4786c679eac8384549367e31c3b82a9">  146</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;long, unsigned __int64&gt;</a> = LongToULongLong;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#aa6729c13cbdeeed196794df5fac4ee09">  147</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;long, unsigned char&gt;</a> = LongToUChar;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a362208fe189515a4853c7015de6d30ea">  148</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;long, unsigned int&gt;</a> = LongToUInt;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a5c159a10140b46c1a4d36878281a48fc">  149</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;long, unsigned long&gt;</a> = LongToULong;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#adb8eebfcdb5568c874ab1b2782a25067">  150</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;long, unsigned short&gt;</a> = LongToUShort;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a3fd12f081edd98839e5ced6dcb1360fd">  151</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;short, char&gt;</a> = ShortToChar;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a6d25ae213acf9e164a306457556a955d">  152</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;short, signed char&gt;</a> = ShortToInt8;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a21dc142b17066def2bdc75a2ab1c9adc">  153</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;short, unsigned __int64&gt;</a> = ShortToULongLong;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a4a4cbaaeeee9131794db62632352944f">  154</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;short, unsigned char&gt;</a> = ShortToUChar;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#aa4f5648e51554ac2a8b56c10e6606da8">  155</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;short, unsigned int&gt;</a> = ShortToUInt;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a64fb962ac3b95b9990629996e6d4131e">  156</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;short, unsigned long&gt;</a> = ShortToULong;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a20e77e55a6323e7f4a8b305500536458">  157</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;short, unsigned short&gt;</a> = ShortToUShort;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a09c360f3729a13d1255e9fccdc9fff94">  158</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;signed char, unsigned __int64&gt;</a> = Int8ToULongLong;</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a9e80d01cd12a220303fd1f5053fa4990">  159</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;signed char, unsigned char&gt;</a> = Int8ToUChar;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a3c4f670319f98e11faedf315af7654be">  160</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;signed char, unsigned int&gt;</a> = Int8ToUInt;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a24b05e704bec958270f0778264ce9078">  161</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;signed char, unsigned long&gt;</a> = Int8ToULong;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a20d9d50b9832a383b504a64428d98dbc">  162</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;signed char, unsigned short&gt;</a> = Int8ToUShort;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a40bdd0bf41373765da873eff4dabaa8d">  163</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned __int64, __int64&gt;</a> = ULongLongToLongLong;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a6d0ae1129ff52a2c42d53f07b42eef68">  164</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned __int64, char&gt;</a> = ULongLongToChar;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a06740903977118934ae66d3f7967e7cd">  165</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned __int64, int&gt;</a> = ULongLongToInt;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a0551d496347c4c8ce026f283e3aa89d1">  166</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned __int64, long&gt;</a> = ULongLongToLong;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a7b24d69539781d27207b3662f0532f10">  167</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned __int64, short&gt;</a> = ULongLongToShort;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a710d3158726544d36871d969420fc068">  168</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned __int64, signed char&gt;</a> = ULongLongToInt8;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#aa1e4540ffe63722b40478b7c588d89ee">  169</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned __int64, unsigned char&gt;</a> = ULongLongToUChar;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#aa519fe6f9c597032706dce739b58ca81">  170</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned __int64, unsigned int&gt;</a> = ULongLongToUInt;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a7126e259a7790075f74793f23817398f">  171</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned __int64, unsigned long&gt;</a> = ULongLongToULong;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ac568bc4b5e15be7afe0ee348e5965e83">  172</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned __int64, unsigned short&gt;</a> = ULongLongToUShort;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ab5f7a239e87a82880978a7bce8631a5a">  173</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned char, char&gt;</a> = UInt8ToChar;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a118e6e6d14b18bec9e607b93fd1fbd6f">  174</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned char, signed char&gt;</a> = UIntToInt8;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a3d8054303becd8358010deb2f18ee299">  175</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned int, char&gt;</a> = UIntToChar;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#abbda1e3fda2cc03957744b17bc22dccf">  176</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned int, int&gt;</a> = UIntToInt;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a655050c0d30335c747e14a843409d472">  177</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned int, long&gt;</a> = UIntToLong;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a8d4e02a6be6432de905465a5528f6043">  178</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned int, short&gt;</a> = UIntToShort;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a5169dd39c007a9589e928dbade608ca8">  179</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned int, signed char&gt;</a> = UIntToInt8;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#af22b84ce00371ef2ddb6c4a9ad029c8a">  180</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned int, unsigned char&gt;</a> = UIntToUChar;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a18e769d8e7aed6af12ad04aa129e1df2">  181</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned int, unsigned short&gt;</a> = UIntToUShort;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a9a439fdacb736fe33af89dd55e49abd5">  182</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned long, char&gt;</a> = ULongToChar;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a47f5a130bb3c246ca19caa84bce6ea68">  183</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned long, int&gt;</a> = ULongToInt;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a186f765c361943685688cec93f634af7">  184</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned long, long&gt;</a> = ULongToLong;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#af5a906b1f768822796415ad04ee77818">  185</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned long, short&gt;</a> = ULongToShort;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#a2c0a4d65083e55cd46494b7b7a21d870">  186</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned long, signed char&gt;</a> = ULongToInt8;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ac9bfd233f76e32eef019987da43f140f">  187</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned long, unsigned char&gt;</a> = ULongToUChar;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ac54c758a820eafdbf48fb33c6b39f9f6">  188</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned long, unsigned int&gt;</a> = ULongToUInt;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ac82d6e58e32faf2c33b2ba8c8f6ab614">  189</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned long, unsigned short&gt;</a> = ULongToUShort;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#ac7058e18eed8b089e7108c4bfee517e2">  190</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned short, char&gt;</a> = UShortToChar;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#abab773ca51ed598a3f635cd5fbf1e597">  191</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned short, short&gt;</a> = UShortToShort;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#aab2255588636c30dea9d6edafa833a26">  192</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned short, signed char&gt;</a> = UShortToInt8;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="namespacewil_1_1details.html#adaf9beab9887d625953750d4a8ad7c1c">  193</a></span>        <span class="keyword">template</span>&lt;&gt; __WI_LIBCPP_INLINE_VAR <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">intsafe_conversion&lt;unsigned short, unsigned char&gt;</a> = UShortToUChar;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    }</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="comment">// Unsafe conversion where failure results in fail fast.</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        wistd::enable_if_t&lt;details::is_supported_unsafe_cast_no_wchar_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    &gt;</div>
+<div class="foldopen" id="foldopen00202" data-start="{" data-end="}">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="namespacewil.html#a71a1d16dbab01cea635bb5ebbcc9297f">  202</a></span>    NewT <a class="code hl_function" href="namespacewil.html#a71a1d16dbab01cea635bb5ebbcc9297f">safe_cast_failfast</a>(<span class="keyword">const</span> OldT var)</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    {</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        NewT newVar;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        FAIL_FAST_IF_FAILED((<a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">details::intsafe_conversion&lt;OldT, NewT&gt;</a>(var, &amp;newVar)));</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="keywordflow">return</span> newVar;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    }</div>
+</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="comment">// Unsafe conversion where failure results in fail fast.</span></div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>        wistd::enable_if_t&lt;details::is_supported_unsafe_cast_from_wchar_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    &gt;</div>
+<div class="foldopen" id="foldopen00215" data-start="{" data-end="}">
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno"><a class="line" href="namespacewil.html#a71a1d16dbab01cea635bb5ebbcc9297f">  215</a></span>    NewT <a class="code hl_function" href="namespacewil.html#a71a1d16dbab01cea635bb5ebbcc9297f">safe_cast_failfast</a>(<span class="keyword">const</span> OldT var)</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        NewT newVar;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        FAIL_FAST_IF_FAILED((<a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">details::intsafe_conversion&lt;unsigned short, NewT&gt;</a>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">short</span><span class="keyword">&gt;</span>(var), &amp;newVar)));</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        <span class="keywordflow">return</span> newVar;</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    }</div>
+</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="comment">// Unsafe conversion where failure results in fail fast.</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        wistd::enable_if_t&lt;details::is_supported_unsafe_cast_to_wchar_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    &gt;</div>
+<div class="foldopen" id="foldopen00228" data-start="{" data-end="}">
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno"><a class="line" href="namespacewil.html#a71a1d16dbab01cea635bb5ebbcc9297f">  228</a></span>    NewT <a class="code hl_function" href="namespacewil.html#a71a1d16dbab01cea635bb5ebbcc9297f">safe_cast_failfast</a>(<span class="keyword">const</span> OldT var)</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    {</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> newVar;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        FAIL_FAST_IF_FAILED((<a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">details::intsafe_conversion&lt;OldT, unsigned short&gt;</a>(var, &amp;newVar)));</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>__wchar_t<span class="keyword">&gt;</span>(newVar);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    }</div>
+</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="comment">// This conversion is always safe, therefore a static_cast is fine.</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        wistd::enable_if_t&lt;details::is_supported_safe_static_cast_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    &gt;</div>
+<div class="foldopen" id="foldopen00241" data-start="{" data-end="}">
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno"><a class="line" href="namespacewil.html#a71a1d16dbab01cea635bb5ebbcc9297f">  241</a></span>    NewT <a class="code hl_function" href="namespacewil.html#a71a1d16dbab01cea635bb5ebbcc9297f">safe_cast_failfast</a>(<span class="keyword">const</span> OldT var)</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    {</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>NewT<span class="keyword">&gt;</span>(var);</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    }</div>
+</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span><span class="preprocessor">#ifdef WIL_ENABLE_EXCEPTIONS</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="comment">// Unsafe conversion where failure results in a thrown exception.</span></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        wistd::enable_if_t&lt;details::is_supported_unsafe_cast_no_wchar_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    &gt;</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    NewT safe_cast(<span class="keyword">const</span> OldT var)</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    {</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        NewT newVar;</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        THROW_IF_FAILED((<a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">details::intsafe_conversion&lt;OldT, NewT&gt;</a>(var, &amp;newVar)));</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="keywordflow">return</span> newVar;</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    }</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span> </div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    <span class="comment">// Unsafe conversion where failure results in a thrown exception.</span></div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        wistd::enable_if_t&lt;details::is_supported_unsafe_cast_from_wchar_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    &gt;</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    NewT safe_cast(<span class="keyword">const</span> OldT var)</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    {</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        NewT newVar;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        THROW_IF_FAILED((<a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">details::intsafe_conversion&lt;unsigned short, NewT&gt;</a>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">short</span><span class="keyword">&gt;</span>(var), &amp;newVar)));</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        <span class="keywordflow">return</span> newVar;</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    }</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span> </div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    <span class="comment">// Unsafe conversion where failure results in a thrown exception.</span></div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        wistd::enable_if_t&lt;details::is_supported_unsafe_cast_to_wchar_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    &gt;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    NewT safe_cast(<span class="keyword">const</span> OldT var)</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    {</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> newVar;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        THROW_IF_FAILED((<a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">details::intsafe_conversion&lt;OldT, unsigned short&gt;</a>(var, &amp;newVar)));</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>__wchar_t<span class="keyword">&gt;</span>(newVar);</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    }</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span> </div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="comment">// This conversion is always safe, therefore a static_cast is fine.</span></div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        wistd::enable_if_t&lt;details::is_supported_safe_static_cast_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    &gt;</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    NewT safe_cast(<span class="keyword">const</span> OldT var)</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    {</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>NewT<span class="keyword">&gt;</span>(var);</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    }</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <span class="comment">// This conversion is unsafe, therefore the two parameter version of safe_cast_nothrow must be used</span></div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        wistd::enable_if_t&lt;details::is_supported_unsafe_cast_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    &gt;</div>
+<div class="foldopen" id="foldopen00304" data-start="{" data-end="}">
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno"><a class="line" href="namespacewil.html#a9e00fcfc779d400c8f1641861576208c">  304</a></span>    NewT <a class="code hl_function" href="namespacewil.html#a9e00fcfc779d400c8f1641861576208c">safe_cast_nothrow</a>(<span class="keyword">const</span> OldT <span class="comment">/*var*/</span>)</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    {</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        <span class="keyword">static_assert</span>(!wistd::is_same_v&lt;NewT, NewT&gt;, <span class="stringliteral">&quot;This cast has the potential to fail, use the two parameter safe_cast_nothrow instead&quot;</span>);</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    }</div>
+</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span> </div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <span class="comment">// This conversion is always safe, therefore a static_cast is fine.</span></div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>        wistd::enable_if_t&lt;details::is_supported_safe_static_cast_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    &gt;</div>
+<div class="foldopen" id="foldopen00315" data-start="{" data-end="}">
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno"><a class="line" href="namespacewil.html#a015330bf37d28d886c6a1aa7dc920fba">  315</a></span>    NewT <a class="code hl_function" href="namespacewil.html#a9e00fcfc779d400c8f1641861576208c">safe_cast_nothrow</a>(<span class="keyword">const</span> OldT var)</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    {</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>NewT<span class="keyword">&gt;</span>(var);</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    }</div>
+</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span> </div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <span class="comment">// Unsafe conversion where an HRESULT is returned. It is up to the callee to check and handle the HRESULT</span></div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        wistd::enable_if_t&lt;details::is_supported_unsafe_cast_no_wchar_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    &gt;</div>
+<div class="foldopen" id="foldopen00326" data-start="{" data-end="}">
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno"><a class="line" href="namespacewil.html#ae069d9d8499444439894a16eef31c23d">  326</a></span>    HRESULT <a class="code hl_function" href="namespacewil.html#a9e00fcfc779d400c8f1641861576208c">safe_cast_nothrow</a>(<span class="keyword">const</span> OldT var, NewT* newTResult)</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    {</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">details::intsafe_conversion&lt;OldT, NewT&gt;</a>(var, newTResult);</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    }</div>
+</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span> </div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <span class="comment">// Unsafe conversion where an HRESULT is returned. It is up to the callee to check and handle the HRESULT</span></div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        wistd::enable_if_t&lt;details::is_supported_unsafe_cast_from_wchar_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    &gt;</div>
+<div class="foldopen" id="foldopen00337" data-start="{" data-end="}">
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno"><a class="line" href="namespacewil.html#ae069d9d8499444439894a16eef31c23d">  337</a></span>    HRESULT <a class="code hl_function" href="namespacewil.html#a9e00fcfc779d400c8f1641861576208c">safe_cast_nothrow</a>(<span class="keyword">const</span> OldT var, NewT* newTResult)</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    {</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">details::intsafe_conversion&lt;unsigned short, NewT&gt;</a>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">short</span><span class="keyword">&gt;</span>(var), newTResult);</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    }</div>
+</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span> </div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    <span class="comment">// Unsafe conversion where an HRESULT is returned. It is up to the callee to check and handle the HRESULT</span></div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>        wistd::enable_if_t&lt;details::is_supported_unsafe_cast_to_wchar_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    &gt;</div>
+<div class="foldopen" id="foldopen00348" data-start="{" data-end="}">
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno"><a class="line" href="namespacewil.html#ae069d9d8499444439894a16eef31c23d">  348</a></span>    HRESULT <a class="code hl_function" href="namespacewil.html#a9e00fcfc779d400c8f1641861576208c">safe_cast_nothrow</a>(<span class="keyword">const</span> OldT var, NewT* newTResult)</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    {</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">details::intsafe_conversion&lt;OldT, unsigned short&gt;</a>(var, <span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> *<span class="keyword">&gt;</span>(newTResult));</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    }</div>
+</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span> </div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    <span class="comment">// This conversion is always safe, therefore a static_cast is fine. If it can be determined the conversion</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    <span class="comment">// does not involve a variably sized type, then the compilation will fail and say the single parameter version</span></div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    <span class="comment">// of safe_cast_nothrow should be used instead.</span></div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keyword">template</span> &lt;</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        <span class="keyword">typename</span> NewT,</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        <span class="keyword">typename</span> OldT,</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        wistd::enable_if_t&lt;details::is_supported_safe_static_cast_v&lt;NewT, OldT&gt;, <span class="keywordtype">int</span>&gt; = 0</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    &gt;</div>
+<div class="foldopen" id="foldopen00361" data-start="{" data-end="}">
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno"><a class="line" href="namespacewil.html#ae069d9d8499444439894a16eef31c23d">  361</a></span>    HRESULT <a class="code hl_function" href="namespacewil.html#a9e00fcfc779d400c8f1641861576208c">safe_cast_nothrow</a>(<span class="keyword">const</span> OldT var, NewT* newTResult)</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    {</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        <span class="keyword">static_assert</span>(<a class="code hl_variable" href="namespacewil_1_1details.html#a945361bf9d65f280c9c528631126649b">details::is_potentially_variably_sized_cast_v&lt;OldT, NewT&gt;</a>, <span class="stringliteral">&quot;This cast is always safe; use safe_cast_nothrow&lt;T&gt;(value) to avoid unnecessary error handling.&quot;</span>);</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        *newTResult = <span class="keyword">static_cast&lt;</span>NewT<span class="keyword">&gt;</span>(var);</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        <span class="keywordflow">return</span> S_OK;</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    }</div>
+</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>}</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span> </div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span><span class="preprocessor">#endif </span><span class="comment">// __WIL_SAFECAST_INCLUDED</span></div>
+<div class="ttc" id="anamespacewil_1_1details_html"><div class="ttname"><a href="namespacewil_1_1details.html">wil::details</a></div><div class="ttdef"><b>Definicja</b> com.h:1780</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a05d5c0db415864be73ff12af42648458"><div class="ttname"><a href="namespacewil_1_1details.html#a05d5c0db415864be73ff12af42648458">wil::details::is_cast_to_wchar_v</a></div><div class="ttdeci">constexpr bool is_cast_to_wchar_v</div><div class="ttdef"><b>Definicja</b> safecast.h:56</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a08cdf8223b2a00c0018e8a87b07179d6"><div class="ttname"><a href="namespacewil_1_1details.html#a08cdf8223b2a00c0018e8a87b07179d6">wil::details::is_supported_intsafe_cast_v</a></div><div class="ttdeci">constexpr bool is_supported_intsafe_cast_v</div><div class="ttdef"><b>Definicja</b> safecast.h:64</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a1604060725e82d4655dbdd06156dd2ca"><div class="ttname"><a href="namespacewil_1_1details.html#a1604060725e82d4655dbdd06156dd2ca">wil::details::intsafe_conversion</a></div><div class="ttdeci">constexpr wistd::nullptr_t intsafe_conversion</div><div class="ttdef"><b>Definicja</b> safecast.h:24</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a2da6ed9f6c4218e8ed18976651c16bba"><div class="ttname"><a href="namespacewil_1_1details.html#a2da6ed9f6c4218e8ed18976651c16bba">wil::details::is_supported_safe_static_cast_v</a></div><div class="ttdeci">constexpr bool is_supported_safe_static_cast_v</div><div class="ttdef"><b>Definicja</b> safecast.h:68</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a37ab286c6e9a692eb2c2348e215e1c92"><div class="ttname"><a href="namespacewil_1_1details.html#a37ab286c6e9a692eb2c2348e215e1c92">wil::details::is_supported_unsafe_cast_from_wchar_v</a></div><div class="ttdeci">constexpr bool is_supported_unsafe_cast_from_wchar_v</div><div class="ttdef"><b>Definicja</b> safecast.h:91</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a52e1a61883f674518963fd34f15b4f40"><div class="ttname"><a href="namespacewil_1_1details.html#a52e1a61883f674518963fd34f15b4f40">wil::details::is_potentially_variably_sized_type_v</a></div><div class="ttdeci">constexpr bool is_potentially_variably_sized_type_v</div><div class="ttdef"><b>Definicja</b> safecast.h:107</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a5fcc1b5c404bdc1cef6084e91c36fe10"><div class="ttname"><a href="namespacewil_1_1details.html#a5fcc1b5c404bdc1cef6084e91c36fe10">wil::details::is_cast_from_wchar_v</a></div><div class="ttdeci">constexpr bool is_cast_from_wchar_v</div><div class="ttdef"><b>Definicja</b> safecast.h:60</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a612e8b2c56ae6a91d54c182b497599fb"><div class="ttname"><a href="namespacewil_1_1details.html#a612e8b2c56ae6a91d54c182b497599fb">wil::details::is_supported_unsafe_cast_to_wchar_v</a></div><div class="ttdeci">constexpr bool is_supported_unsafe_cast_to_wchar_v</div><div class="ttdef"><b>Definicja</b> safecast.h:82</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a7b463a8cbac5d461dfdc23c58eed4f17"><div class="ttname"><a href="namespacewil_1_1details.html#a7b463a8cbac5d461dfdc23c58eed4f17">wil::details::both_integral_v</a></div><div class="ttdeci">constexpr bool both_integral_v</div><div class="ttdef"><b>Definicja</b> safecast.h:40</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_a945361bf9d65f280c9c528631126649b"><div class="ttname"><a href="namespacewil_1_1details.html#a945361bf9d65f280c9c528631126649b">wil::details::is_potentially_variably_sized_cast_v</a></div><div class="ttdeci">constexpr bool is_potentially_variably_sized_cast_v</div><div class="ttdef"><b>Definicja</b> safecast.h:117</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_aaba53dac85e2860e772242260d2f7135"><div class="ttname"><a href="namespacewil_1_1details.html#aaba53dac85e2860e772242260d2f7135">wil::details::neither_native_wchar_v</a></div><div class="ttdeci">constexpr bool neither_native_wchar_v</div><div class="ttdef"><b>Definicja</b> safecast.h:52</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_abd9d0791e8f5fb7b12e2523bd38d7b9c"><div class="ttname"><a href="namespacewil_1_1details.html#abd9d0791e8f5fb7b12e2523bd38d7b9c">wil::details::is_supported_unsafe_cast_v</a></div><div class="ttdeci">constexpr bool is_supported_unsafe_cast_v</div><div class="ttdef"><b>Definicja</b> safecast.h:100</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_ae21c3e3317a1624f3604b09c449a8894"><div class="ttname"><a href="namespacewil_1_1details.html#ae21c3e3317a1624f3604b09c449a8894">wil::details::is_supported_unsafe_cast_no_wchar_v</a></div><div class="ttdeci">constexpr bool is_supported_unsafe_cast_no_wchar_v</div><div class="ttdef"><b>Definicja</b> safecast.h:73</div></div>
+<div class="ttc" id="anamespacewil_1_1details_html_aeae5cbc0347f500f986e4167ddad98ad"><div class="ttname"><a href="namespacewil_1_1details.html#aeae5cbc0347f500f986e4167ddad98ad">wil::details::is_known_safe_static_cast_v</a></div><div class="ttdeci">constexpr bool is_known_safe_static_cast_v</div><div class="ttdef"><b>Definicja</b> safecast.h:33</div></div>
+<div class="ttc" id="anamespacewil_html"><div class="ttname"><a href="namespacewil.html">wil</a></div><div class="ttdef"><b>Definicja</b> com.h:36</div></div>
+<div class="ttc" id="anamespacewil_html_a71a1d16dbab01cea635bb5ebbcc9297f"><div class="ttname"><a href="namespacewil.html#a71a1d16dbab01cea635bb5ebbcc9297f">wil::safe_cast_failfast</a></div><div class="ttdeci">NewT safe_cast_failfast(const OldT var)</div><div class="ttdef"><b>Definicja</b> safecast.h:202</div></div>
+<div class="ttc" id="anamespacewil_html_a9e00fcfc779d400c8f1641861576208c"><div class="ttname"><a href="namespacewil.html#a9e00fcfc779d400c8f1641861576208c">wil::safe_cast_nothrow</a></div><div class="ttdeci">NewT safe_cast_nothrow(const OldT)</div><div class="ttdef"><b>Definicja</b> safecast.h:304</div></div>
+<div class="ttc" id="aresult__macros_8h_html"><div class="ttname"><a href="result__macros_8h.html">result_macros.h</a></div></div>
+<div class="ttc" id="awistd__config_8h_html"><div class="ttname"><a href="wistd__config_8h.html">wistd_config.h</a></div></div>
+<div class="ttc" id="awistd__type__traits_8h_html"><div class="ttname"><a href="wistd__type__traits_8h.html">wistd_type_traits.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_b4215c49f8c219dcaeafab53151982b0.html">build</a></li><li class="navelem"><a href="dir_141d15ec1282fe3d2af18ff3d391ea5c.html">windows</a></li><li class="navelem"><a href="dir_736ca63bad218723bef57df1b943be4f.html">x64</a></li><li class="navelem"><a href="dir_63ee30e14b5a59c7f2b2667c4171b684.html">packages</a></li><li class="navelem"><a href="dir_f257c9e37607b9b6686fdb9bf652fe95.html">Microsoft.Windows.ImplementationLibrary</a></li><li class="navelem"><a href="dir_db00352d8ddd04073db4ec0099316f00.html">include</a></li><li class="navelem"><a href="dir_2460e4ee8518f21343078b535f02a3e4.html">wil</a></li><li class="navelem"><a href="safecast_8h.html">safecast.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

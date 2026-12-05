@@ -2,7 +2,7 @@
 \hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{}\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
 
 
-Konto w mediach społecznościowych (Facebook, Instagram, Tik\+Tok). Relacje z diagramu: n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} (managerowie konta), 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} (konto docelowe postów) oraz \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} (firma będąca właścicielem konta).  
+Konto w mediach społecznościowych (Facebook, Instagram, Tik\+Tok). Relacje z diagramu: n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} (managerowie konta), 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} (konto docelowe postów) \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} (właściciel konta) oraz \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} (firma zarządzająca po przyjęciu zaproszenia).  
 
 
 
@@ -18,24 +18,36 @@ Diagram współpracy dla Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Acc
 \doxysubsubsection*{Metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a3866e6e82b266ed67626e95817501c47}{Update}} (string account\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}} platform, string external\+Platform\+Id, string account\+Name, string? access\+Token, string? refresh\+Token, Date\+Time token\+Expires\+At, bool is\+Active, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a3866e6e82b266ed67626e95817501c47}{Update}} (string account\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}} platform, string external\+Platform\+Id, string account\+Name, string? access\+Token, string? refresh\+Token, Date\+Time token\+Expires\+At, bool is\+Active, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers)
 \item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a212049dbff1e506e4101c8fbd13dc22d}{Set\+Connection\+Error}} (string? message)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a961f013348ff6a80d0addf22bc7b7351}{Invite}} (Guid company\+Id)
+\begin{DoxyCompactList}\small\item\em Zaproszenie firmy (nowej albo ponowne po odrzuceniu). Przyjętego zaproszenia nie można zmienić. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_ab875941c349f4f4fa7636a5229f49344}{Accept\+Invitation}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_adf3177aa1ae30b0f0468e64282966097}{Decline\+Invitation}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a212049dbff1e506e4101c8fbd13dc22d}{Set\+Connection\+Error}} (string? message)
 \begin{DoxyCompactList}\small\item\em Zapisuje wynik kontroli połączenia (Validate.\+Verify\+Connection): przyczynę błędu albo null, gdy jest poprawne. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Statyczne metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
-static \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a0be8fea432da39ee2a9acbfc6524086a}{Social\+Account}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d}{Create}} (Guid company\+Id, string account\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}} platform, string external\+Platform\+Id, string account\+Name, string access\+Token, string? refresh\+Token, Date\+Time token\+Expires\+At, bool is\+Active, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers)
-\end{DoxyCompactItemize}
+static \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a0be8fea432da39ee2a9acbfc6524086a}{Social\+Account}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c}{Create}} (Guid owner\+Client\+Id, Guid company\+Id, string account\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}} platform, string external\+Platform\+Id, string account\+Name, string access\+Token, string? refresh\+Token, Date\+Time token\+Expires\+At, bool is\+Active, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers)
+\begin{DoxyCompactList}\small\item\em Tworzy konto klienta z zaproszeniem firmy (status Invited). Docelowo konto będzie pobierane z API platformy, a ta fabryka pozostanie punktem wejścia (wystarczy przekazać dane z API zamiast z formularza). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Właściwości}
 \begin{DoxyCompactItemize}
 \item 
 Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_aa4ab362bd8cbbdbdecd54ae0976822f4}{Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
 \item 
-Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_accd6c1936b6e07ef1f9ba0bf10ff62c1}{Company\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a2e742e8caa4eaa880d9c237e388ee651}{Owner\+Client\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Klient, który utworzył konto i jest jego właścicielem (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a60e3bf4a189139e37538070802ef02e6}{Owner\+Client}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
 \item 
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_accd6c1936b6e07ef1f9ba0bf10ff62c1}{Company\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Firma zaproszona przez klienta do zarządzania kontem (po przyjęciu zaproszenia: zarządzająca). \end{DoxyCompactList}\item 
 Company\+User \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_aba037523e477c40841f8f73d559226e9}{Company\+User}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
 \item 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_ab068e974a7580b8929c6a2deab3135a2}{Management\+Status}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a9c9eee5b0354206bd4177cc8127761b3}{Management\+Status}} = Management\+Status.\+Invited\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Stan zaproszenia firmy. Posty i przypisania managerów są możliwe tylko dla Accepted. \end{DoxyCompactList}\item 
 string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a44290edb05b169da6d32733017ee11a5}{Account\+Id}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
 \begin{DoxyCompactList}\small\item\em Identyfikator konta nadawany przez użytkownika systemu; unikalny w obrębie platformy. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a597a4b883c44231d1d22aac95d2525e7}{Platform}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
@@ -67,12 +79,12 @@ IRead\+Only\+List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domai
 \item 
 \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a0be8fea432da39ee2a9acbfc6524086a}{Social\+Account}} ()
 \item 
-void \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a1e92fa73af6803f41c886e56e3f00414}{Apply}} (string account\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}} platform, string external\+Platform\+Id, string account\+Name, string access\+Token, string? refresh\+Token, Date\+Time token\+Expires\+At, bool is\+Active, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers)
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a1e92fa73af6803f41c886e56e3f00414}{Apply}} (string account\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}} platform, string external\+Platform\+Id, string account\+Name, string access\+Token, string? refresh\+Token, Date\+Time token\+Expires\+At, bool is\+Active, IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$ managers)
 \end{DoxyCompactItemize}
 
 
 \doxysubsection{Opis szczegółowy}
-Konto w mediach społecznościowych (Facebook, Instagram, Tik\+Tok). Relacje z diagramu: n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} (managerowie konta), 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} (konto docelowe postów) oraz \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} (firma będąca właścicielem konta). 
+Konto w mediach społecznościowych (Facebook, Instagram, Tik\+Tok). Relacje z diagramu: n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} (managerowie konta), 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} (konto docelowe postów) \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} (właściciel konta) oraz \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} (firma zarządzająca po przyjęciu zaproszenia). 
 
 \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_doc-constructors}
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_doc-constructors}
@@ -96,32 +108,41 @@ Oto graf wywoływań tej funkcji:
 \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_doc-func-members}
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_doc-func-members}
 \doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_ab875941c349f4f4fa7636a5229f49344}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!AcceptInvitation@{AcceptInvitation}}
+\index{AcceptInvitation@{AcceptInvitation}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
+\doxysubsubsection{\texorpdfstring{AcceptInvitation()}{AcceptInvitation()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_ab875941c349f4f4fa7636a5229f49344} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Accept\+Invitation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a1e92fa73af6803f41c886e56e3f00414}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!Apply@{Apply}}
 \index{Apply@{Apply}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
 \doxysubsubsection{\texorpdfstring{Apply()}{Apply()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a1e92fa73af6803f41c886e56e3f00414} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Apply (\begin{DoxyParamCaption}\item[{string}]{account\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}}]{platform}{, }\item[{string}]{external\+Platform\+Id}{, }\item[{string}]{account\+Name}{, }\item[{string}]{access\+Token}{, }\item[{string?}]{refresh\+Token}{, }\item[{Date\+Time}]{token\+Expires\+At}{, }\item[{bool}]{is\+Active}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Apply (\begin{DoxyParamCaption}\item[{string}]{account\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}}]{platform}{, }\item[{string}]{external\+Platform\+Id}{, }\item[{string}]{account\+Name}{, }\item[{string}]{access\+Token}{, }\item[{string?}]{refresh\+Token}{, }\item[{Date\+Time}]{token\+Expires\+At}{, }\item[{bool}]{is\+Active}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
 
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a1e92fa73af6803f41c886e56e3f00414_icgraph}
 \end{center}
 \end{figure}
-\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!Create@{Create}}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!Create@{Create}}
 \index{Create@{Create}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
 \doxysubsubsection{\texorpdfstring{Create()}{Create()}}
-{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d} 
-\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a0be8fea432da39ee2a9acbfc6524086a}{Social\+Account}} Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Create (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{string}]{account\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}}]{platform}{, }\item[{string}]{external\+Platform\+Id}{, }\item[{string}]{account\+Name}{, }\item[{string}]{access\+Token}{, }\item[{string?}]{refresh\+Token}{, }\item[{Date\+Time}]{token\+Expires\+At}{, }\item[{bool}]{is\+Active}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c} 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a0be8fea432da39ee2a9acbfc6524086a}{Social\+Account}} Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Create (\begin{DoxyParamCaption}\item[{Guid}]{owner\+Client\+Id}{, }\item[{Guid}]{company\+Id}{, }\item[{string}]{account\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}}]{platform}{, }\item[{string}]{external\+Platform\+Id}{, }\item[{string}]{account\+Name}{, }\item[{string}]{access\+Token}{, }\item[{string?}]{refresh\+Token}{, }\item[{Date\+Time}]{token\+Expires\+At}{, }\item[{bool}]{is\+Active}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Tworzy konto klienta z zaproszeniem firmy (status Invited). Docelowo konto będzie pobierane z API platformy, a ta fabryka pozostanie punktem wejścia (wystarczy przekazać dane z API zamiast z formularza). 
 
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d_cgraph}
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c_cgraph}
 \end{center}
 \end{figure}
 Oto graf wywoływań tej funkcji:
@@ -129,21 +150,36 @@ Oto graf wywoływań tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a583adbaf40e4ec2206fac38366df525d_icgraph}
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6c2c97030dd83e53d6fbff33a9507c3c_icgraph}
 \end{center}
 \end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_adf3177aa1ae30b0f0468e64282966097}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!DeclineInvitation@{DeclineInvitation}}
+\index{DeclineInvitation@{DeclineInvitation}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
+\doxysubsubsection{\texorpdfstring{DeclineInvitation()}{DeclineInvitation()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_adf3177aa1ae30b0f0468e64282966097} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Decline\+Invitation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a961f013348ff6a80d0addf22bc7b7351}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!Invite@{Invite}}
+\index{Invite@{Invite}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
+\doxysubsubsection{\texorpdfstring{Invite()}{Invite()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a961f013348ff6a80d0addf22bc7b7351} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Invite (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Zaproszenie firmy (nowej albo ponowne po odrzuceniu). Przyjętego zaproszenia nie można zmienić. 
+
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a212049dbff1e506e4101c8fbd13dc22d}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!SetConnectionError@{SetConnectionError}}
 \index{SetConnectionError@{SetConnectionError}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
 \doxysubsubsection{\texorpdfstring{SetConnectionError()}{SetConnectionError()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a212049dbff1e506e4101c8fbd13dc22d} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Set\+Connection\+Error (\begin{DoxyParamCaption}\item[{string?}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Set\+Connection\+Error (\begin{DoxyParamCaption}\item[{string?}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
 Zapisuje wynik kontroli połączenia (Validate.\+Verify\+Connection): przyczynę błędu albo null, gdy jest poprawne. 
 
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -154,7 +190,7 @@ Oto graf wywoływań tej funkcji:
 \index{Update@{Update}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
 \doxysubsubsection{\texorpdfstring{Update()}{Update()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a3866e6e82b266ed67626e95817501c47} 
-void Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Update (\begin{DoxyParamCaption}\item[{string}]{account\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}}]{platform}{, }\item[{string}]{external\+Platform\+Id}{, }\item[{string}]{account\+Name}{, }\item[{string?}]{access\+Token}{, }\item[{string?}]{refresh\+Token}{, }\item[{Date\+Time}]{token\+Expires\+At}{, }\item[{bool}]{is\+Active}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Update (\begin{DoxyParamCaption}\item[{string}]{account\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_af84d315bd8f627a2df46fda79fa38ff4}{Social\+Platform}}}]{platform}{, }\item[{string}]{external\+Platform\+Id}{, }\item[{string}]{account\+Name}{, }\item[{string?}]{access\+Token}{, }\item[{string?}]{refresh\+Token}{, }\item[{Date\+Time}]{token\+Expires\+At}{, }\item[{bool}]{is\+Active}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}} $>$}]{managers}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 \begin{DoxyParams}{Parametry}
@@ -163,8 +199,7 @@ void Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Update (\begi
 {\em refresh\+Token} & null = bez zmian.\\
 \hline
 \end{DoxyParams}
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -208,6 +243,10 @@ string Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Account\+Na
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_accd6c1936b6e07ef1f9ba0bf10ff62c1} 
 Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Company\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
 
+
+
+Firma zaproszona przez klienta do zarządzania kontem (po przyjęciu zaproszenia: zarządzająca). 
+
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_aba037523e477c40841f8f73d559226e9}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!CompanyUser@{CompanyUser}}
 \index{CompanyUser@{CompanyUser}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
 \doxysubsubsection{\texorpdfstring{CompanyUser}{CompanyUser}}
@@ -242,11 +281,37 @@ Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Id\hspace{0.3
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a7ea01e57892de445b45ab44fc9fa84bd} 
 bool Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Is\+Active\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
 
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a9c9eee5b0354206bd4177cc8127761b3}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!ManagementStatus@{ManagementStatus}}
+\index{ManagementStatus@{ManagementStatus}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
+\doxysubsubsection{\texorpdfstring{ManagementStatus}{ManagementStatus}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a9c9eee5b0354206bd4177cc8127761b3} 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_ab068e974a7580b8929c6a2deab3135a2}{Management\+Status}} Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Management\+Status = Management\+Status.\+Invited\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Stan zaproszenia firmy. Posty i przypisania managerów są możliwe tylko dla Accepted. 
+
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6cf63390c4e544af6e2876e99e2cf84a}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!ManagerUsers@{ManagerUsers}}
 \index{ManagerUsers@{ManagerUsers}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
 \doxysubsubsection{\texorpdfstring{ManagerUsers}{ManagerUsers}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a6cf63390c4e544af6e2876e99e2cf84a} 
 List$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}}$>$ Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Manager\+Users = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a60e3bf4a189139e37538070802ef02e6}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!OwnerClient@{OwnerClient}}
+\index{OwnerClient@{OwnerClient}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
+\doxysubsubsection{\texorpdfstring{OwnerClient}{OwnerClient}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a60e3bf4a189139e37538070802ef02e6} 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User}} Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Owner\+Client = null!\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a2e742e8caa4eaa880d9c237e388ee651}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!OwnerClientId@{OwnerClientId}}
+\index{OwnerClientId@{OwnerClientId}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}
+\doxysubsubsection{\texorpdfstring{OwnerClientId}{OwnerClientId}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_a2e742e8caa4eaa880d9c237e388ee651} 
+Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Social\+Account.\+Owner\+Client\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Klient, który utworzył konto i jest jego właścicielem (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}). 
 
 \Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account_acadf86e401d498a211592937657472c1}\index{SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}!Pictures@{Pictures}}
 \index{Pictures@{Pictures}!SocialContent.Api.Domain.Entities.SocialAccount@{SocialContent.Api.Domain.Entities.SocialAccount}}

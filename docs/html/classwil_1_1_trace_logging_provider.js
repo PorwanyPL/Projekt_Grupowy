@@ -1,0 +1,25 @@
+var classwil_1_1_trace_logging_provider =
+[
+    [ "TraceLoggingProvider", "classwil_1_1_trace_logging_provider.html#adeac4267e4364013e491444cb5761f8f", null ],
+    [ "TraceLoggingProvider", "classwil_1_1_trace_logging_provider.html#a40be6558917d07b35f67573e19641c55", null ],
+    [ "~TraceLoggingProvider", "classwil_1_1_trace_logging_provider.html#aafcf66a058bacc47bc35fd8f6cdd434a", null ],
+    [ "AttachProvider", "classwil_1_1_trace_logging_provider.html#aae6d1d47d542d94a6728b4af7761e0db", null ],
+    [ "Initialize", "classwil_1_1_trace_logging_provider.html#a246cafa5574e45c07c26330a9780077a", null ],
+    [ "InternalInitialize", "classwil_1_1_trace_logging_provider.html#ab1538326b2d2e93871f7a957a5f4bd35", null ],
+    [ "IsEnabled_", "classwil_1_1_trace_logging_provider.html#aa07e07526295a87c5ef030e507d0bd30", null ],
+    [ "NotifyFailure", "classwil_1_1_trace_logging_provider.html#ab07b117815a9919c22b5146e6cfbb455", null ],
+    [ "OnErrorReported", "classwil_1_1_trace_logging_provider.html#a0232be59951577bb704794bf93a9f440", null ],
+    [ "operator new", "classwil_1_1_trace_logging_provider.html#a2dc955eb87171a50e72f2921135e1324", null ],
+    [ "operator new[]", "classwil_1_1_trace_logging_provider.html#acaa2f9fd0df7eba4797346b5b20ab9ad", null ],
+    [ "operator=", "classwil_1_1_trace_logging_provider.html#a2998fcdaa8f2370ef786be265e3ee950", null ],
+    [ "Provider_", "classwil_1_1_trace_logging_provider.html#a34441928bfeac810a1413914de3c7ca3", null ],
+    [ "Register", "classwil_1_1_trace_logging_provider.html#a2da6f0e93052328aa5592681f270910f", null ],
+    [ "ReportTelemetryFailure", "classwil_1_1_trace_logging_provider.html#a630c964b83baeebec01f650ba9f1421f", null ],
+    [ "ReportTraceLoggingError", "classwil_1_1_trace_logging_provider.html#ac1248c552908adc7ebac84c7383a5043", null ],
+    [ "ReportTraceLoggingFailure", "classwil_1_1_trace_logging_provider.html#a0368bab6e46ebbac4c29b87f56454bf6", null ],
+    [ "ReportTraceLoggingMessage", "classwil_1_1_trace_logging_provider.html#ab62b4954eea2edf23c882511fd3b62e1", null ],
+    [ "SetErrorReportingType_", "classwil_1_1_trace_logging_provider.html#ac4c9e36988e9752e7e784bba8e27630a", null ],
+    [ "m_errorReportingType", "classwil_1_1_trace_logging_provider.html#a988ee7addb0f2b4d336fcc9f6f800a5b", null ],
+    [ "m_ownsProviderHandle", "classwil_1_1_trace_logging_provider.html#a115b55740786caa565cb10bd5a4e3f87", null ],
+    [ "m_providerHandle", "classwil_1_1_trace_logging_provider.html#a718b4fbc5d9bafbd4b4e9f4f85197f86", null ]
+];

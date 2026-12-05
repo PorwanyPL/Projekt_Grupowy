@@ -33,9 +33,13 @@ Date\+Time? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_
 bool \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_a0435273be04bb7ac14750d2a1f5a6b79}{Publish\+Now}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
 \begin{DoxyCompactList}\small\item\em true = opublikuj od razu po zapisie. Wykluczone z scheduled\+At. Wynik widać w polu status (Published albo Failed). \end{DoxyCompactList}\item 
 Guid? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_a6d819eaed8825caa679c47055cd58fef}{Target\+Account\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
-\begin{DoxyCompactList}\small\item\em Konto docelowe (Social\+Account) -\/ wymagane; manager musi być do niego przypisany, a dla posta platformy konto musi być na tej samej platformie. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Konto docelowe (Social\+Account); manager musi być do niego przypisany. Dla jednego konta; przy wielu kontach użyj Target\+Account\+Ids (można podać oba pola -\/ listy są łączone). \end{DoxyCompactList}\item 
+List$<$ Guid $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_ad0746a11cc980c25af112e1a13d30941}{Target\+Account\+Ids}} = new()\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Konta docelowe: jeden post przeznaczony na kilka platform (wspólna grupa wariantów). Wymagane jest co najmniej jedno konto (tu albo w target\+Account\+Id). \end{DoxyCompactList}\item 
+List$<$ string $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_a46b0fff3dd2a73da81debb03bce02892}{Tags}} = new()\hspace{0.3cm}{\ttfamily  \+[get, set]}
+\begin{DoxyCompactList}\small\item\em Tagi treści (maks. 10, każdy do 30 znaków) -\/ służą do filtrowania postów. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_facebook_post_details_dto}{Facebook\+Post\+Details\+Dto}}? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_a9d71ca7de4bc74bc1c5f81b04a7a7117}{Facebook}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
-\begin{DoxyCompactList}\small\item\em Wypełnij dokładnie jeden z bloków platformy, aby utworzyć post tej platformy; żaden = post ogólny. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Bloki platform: dla jednego konta wypełnij dokładnie jeden blok (post tej platformy) albo żaden (post ogólny). Przy wielu kontach blok dotyczy kont tej platformy, a pozostałe konta dostają posty ogólne. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_instagram_post_details_dto}{Instagram\+Post\+Details\+Dto}}? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_adc945136dca1942d15fa6e92675005f7}{Instagram}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
 \item 
 \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_tik_tok_post_details_dto}{Tik\+Tok\+Post\+Details\+Dto}}? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_a5a9ad9e3f254298e2ef51339ebf9e692}{Tik\+Tok}}\hspace{0.3cm}{\ttfamily  \+[get, set]}
@@ -62,7 +66,7 @@ string Social\+Content.\+Api.\+Dtos.\+Post\+Write\+Dto.\+Description = "{}"{}\hs
 
 
 
-Wypełnij dokładnie jeden z bloków platformy, aby utworzyć post tej platformy; żaden = post ogólny. 
+Bloki platform: dla jednego konta wypełnij dokładnie jeden blok (post tej platformy) albo żaden (post ogólny). Przy wielu kontach blok dotyczy kont tej platformy, a pozostałe konta dostają posty ogólne. 
 
 \Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_adc945136dca1942d15fa6e92675005f7}\index{SocialContent.Api.Dtos.PostWriteDto@{SocialContent.Api.Dtos.PostWriteDto}!Instagram@{Instagram}}
 \index{Instagram@{Instagram}!SocialContent.Api.Dtos.PostWriteDto@{SocialContent.Api.Dtos.PostWriteDto}}
@@ -96,6 +100,16 @@ Date\+Time? Social\+Content.\+Api.\+Dtos.\+Post\+Write\+Dto.\+Scheduled\+At\hspa
 
 Planowany termin publikacji (UTC, w przyszłości) -\/\texorpdfstring{$>$}{>} status Scheduled. Brak (i Publish\+Now = false) = szkic (Draft). 
 
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_a46b0fff3dd2a73da81debb03bce02892}\index{SocialContent.Api.Dtos.PostWriteDto@{SocialContent.Api.Dtos.PostWriteDto}!Tags@{Tags}}
+\index{Tags@{Tags}!SocialContent.Api.Dtos.PostWriteDto@{SocialContent.Api.Dtos.PostWriteDto}}
+\doxysubsubsection{\texorpdfstring{Tags}{Tags}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_a46b0fff3dd2a73da81debb03bce02892} 
+List$<$string$>$ Social\+Content.\+Api.\+Dtos.\+Post\+Write\+Dto.\+Tags = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Tagi treści (maks. 10, każdy do 30 znaków) -\/ służą do filtrowania postów. 
+
 \Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_a6d819eaed8825caa679c47055cd58fef}\index{SocialContent.Api.Dtos.PostWriteDto@{SocialContent.Api.Dtos.PostWriteDto}!TargetAccountId@{TargetAccountId}}
 \index{TargetAccountId@{TargetAccountId}!SocialContent.Api.Dtos.PostWriteDto@{SocialContent.Api.Dtos.PostWriteDto}}
 \doxysubsubsection{\texorpdfstring{TargetAccountId}{TargetAccountId}}
@@ -104,7 +118,17 @@ Guid? Social\+Content.\+Api.\+Dtos.\+Post\+Write\+Dto.\+Target\+Account\+Id\hspa
 
 
 
-Konto docelowe (Social\+Account) -\/ wymagane; manager musi być do niego przypisany, a dla posta platformy konto musi być na tej samej platformie. 
+Konto docelowe (Social\+Account); manager musi być do niego przypisany. Dla jednego konta; przy wielu kontach użyj Target\+Account\+Ids (można podać oba pola -\/ listy są łączone). 
+
+\Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_ad0746a11cc980c25af112e1a13d30941}\index{SocialContent.Api.Dtos.PostWriteDto@{SocialContent.Api.Dtos.PostWriteDto}!TargetAccountIds@{TargetAccountIds}}
+\index{TargetAccountIds@{TargetAccountIds}!SocialContent.Api.Dtos.PostWriteDto@{SocialContent.Api.Dtos.PostWriteDto}}
+\doxysubsubsection{\texorpdfstring{TargetAccountIds}{TargetAccountIds}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_ad0746a11cc980c25af112e1a13d30941} 
+List$<$Guid$>$ Social\+Content.\+Api.\+Dtos.\+Post\+Write\+Dto.\+Target\+Account\+Ids = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [set]}}
+
+
+
+Konta docelowe: jeden post przeznaczony na kilka platform (wspólna grupa wariantów). Wymagane jest co najmniej jedno konto (tu albo w target\+Account\+Id). 
 
 \Hypertarget{class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto_a5a9ad9e3f254298e2ef51339ebf9e692}\index{SocialContent.Api.Dtos.PostWriteDto@{SocialContent.Api.Dtos.PostWriteDto}!TikTok@{TikTok}}
 \index{TikTok@{TikTok}!SocialContent.Api.Dtos.PostWriteDto@{SocialContent.Api.Dtos.PostWriteDto}}

@@ -116,9 +116,9 @@ Diagram dziedziczenia dla SocialContent.Api.Services.SocialAccountService</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_social_account_service_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="a_social_content_8_api_8_services_8_social_account_service_inherit__map" id="a_social_content_8_api_8_services_8_social_account_service_inherit__map">
-<area shape="rect" title=" " alt="" coords="5,245,180,501"/>
-<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html" title="Konta społecznościowe firmy. Odczyt: CompanyUser widzi wszystkie konta firmy, ManagerUser tylko przyp..." alt="" coords="5,5,180,197"/>
-<area shape="poly" title=" " alt="" coords="93,210,95,246,90,245,92,215"/>
+<area shape="rect" title=" " alt="" coords="5,309,180,736"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html" title="Konta społecznościowe. Tworzy je klient (podając e&#45;mail firmy, która ma nimi zarządzać) i zaprasza fi..." alt="" coords="5,5,180,261"/>
+<area shape="poly" title=" " alt="" coords="93,274,95,310,90,309,92,279"/>
 </map>
 </div>
 <div class="dynheader">
@@ -126,32 +126,109 @@ Diagram współpracy dla SocialContent.Api.Services.SocialAccountService:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_social_account_service_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_services_8_social_account_service_coll__map" id="a_social_content_8_api_8_services_8_social_account_service_coll__map">
-<area shape="rect" title=" " alt="" coords="5,245,180,501"/>
-<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html" title="Konta społecznościowe firmy. Odczyt: CompanyUser widzi wszystkie konta firmy, ManagerUser tylko przyp..." alt="" coords="5,5,180,197"/>
-<area shape="poly" title=" " alt="" coords="93,210,95,246,90,245,92,215"/>
+<area shape="rect" title=" " alt="" coords="5,309,180,736"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html" title="Konta społecznościowe. Tworzy je klient (podając e&#45;mail firmy, która ma nimi zarządzać) i zaprasza fi..." alt="" coords="5,5,180,261"/>
+<area shape="poly" title=" " alt="" coords="93,274,95,310,90,309,92,279"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:a490c652f2c38eb907c790dd3762939de" id="r_a490c652f2c38eb907c790dd3762939de"><td class="memItemLeft">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a490c652f2c38eb907c790dd3762939de">GetAllAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
-<tr class="memitem:ae72978372693b3a3b6f3ef2b23108735" id="r_ae72978372693b3a3b6f3ef2b23108735"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae72978372693b3a3b6f3ef2b23108735">GetAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
-<tr class="memitem:a0d6ca12811fce2cbbbc11147ab293d2a" id="r_a0d6ca12811fce2cbbbc11147ab293d2a"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0d6ca12811fce2cbbbc11147ab293d2a">CreateAsync</a> (Guid companyId, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memitem:a5d0c5673692e564fd0608971a56e72f1" id="r_a5d0c5673692e564fd0608971a56e72f1"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5d0c5673692e564fd0608971a56e72f1">UpdateAsync</a> (Guid companyId, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memitem:a75835e6cf8d07e1b73d96a83d933254f" id="r_a75835e6cf8d07e1b73d96a83d933254f"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a75835e6cf8d07e1b73d96a83d933254f">AssignManagersAsync</a> (Guid companyId, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto.html">AssignManagersDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memitem:a7e8d269ee2081973eaf8f1732c68183d" id="r_a7e8d269ee2081973eaf8f1732c68183d"><td class="memItemLeft">async Task&#160;</td><td class="memItemRight"><a class="el" href="#a7e8d269ee2081973eaf8f1732c68183d">DeleteAsync</a> (Guid companyId, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:a3c17b03c6d2e760f4cd4b6a5bcf0d0ec" id="r_a3c17b03c6d2e760f4cd4b6a5bcf0d0ec"><td class="memItemLeft">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3c17b03c6d2e760f4cd4b6a5bcf0d0ec">GetAllAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid? clientId, Guid? companyId, CancellationToken ct)</td></tr>
+<tr class="memitem:ae72978372693b3a3b6f3ef2b23108735" id="r_ae72978372693b3a3b6f3ef2b23108735"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae72978372693b3a3b6f3ef2b23108735">GetAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:aaf5e44b767c44e95ffadee946d674d28" id="r_aaf5e44b767c44e95ffadee946d674d28"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aaf5e44b767c44e95ffadee946d674d28">CreateAsync</a> (Guid clientId, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:a47b41830c3dde61d7a4cfa9455e8ecdf" id="r_a47b41830c3dde61d7a4cfa9455e8ecdf"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a47b41830c3dde61d7a4cfa9455e8ecdf">UpdateAsync</a> (Guid clientId, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html">SocialAccountWriteDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:ab985b6328ae51d0868a700c6273a97f6" id="r_ab985b6328ae51d0868a700c6273a97f6"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab985b6328ae51d0868a700c6273a97f6">InviteAsync</a> (Guid clientId, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto.html">InviteCompanyDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:a76f6afc3a07f41a41d2ce90689626694" id="r_a76f6afc3a07f41a41d2ce90689626694"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a76f6afc3a07f41a41d2ce90689626694">AcceptInvitationAsync</a> (Guid companyId, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:a905bd34dadbbd709680a5ef81f1ae8fe" id="r_a905bd34dadbbd709680a5ef81f1ae8fe"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a905bd34dadbbd709680a5ef81f1ae8fe">DeclineInvitationAsync</a> (Guid companyId, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:a75835e6cf8d07e1b73d96a83d933254f" id="r_a75835e6cf8d07e1b73d96a83d933254f"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a75835e6cf8d07e1b73d96a83d933254f">AssignManagersAsync</a> (Guid companyId, Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto.html">AssignManagersDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:a58157db95c00573053cfa13b1a558006" id="r_a58157db95c00573053cfa13b1a558006"><td class="memItemLeft">async Task&#160;</td><td class="memItemRight"><a class="el" href="#a58157db95c00573053cfa13b1a558006">DeleteAsync</a> (Guid clientId, Guid id, CancellationToken ct)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Metody prywatne</h2></td></tr>
 <tr class="memitem:a1a25186dda726abc908e2874fcb2b33b" id="r_a1a25186dda726abc908e2874fcb2b33b"><td class="memItemLeft">IQueryable&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1a25186dda726abc908e2874fcb2b33b">Query</a> ()</td></tr>
-<tr class="memitem:a90e8133026f1ff5ddf1e72f768aec831" id="r_a90e8133026f1ff5ddf1e72f768aec831"><td class="memItemLeft">async Task&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a90e8133026f1ff5ddf1e72f768aec831">Find</a> (Guid companyId, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:a4a2751f40973bfc5d9ecb34ecd537634" id="r_a4a2751f40973bfc5d9ecb34ecd537634"><td class="memItemLeft">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4a2751f40973bfc5d9ecb34ecd537634">ToDtosAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt; accounts, CancellationToken ct)</td></tr>
+<tr class="memdesc:a4a2751f40973bfc5d9ecb34ecd537634"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera) oraz tryb akceptacji postów wybrany przez klienta.  <br /></td></tr>
+<tr class="memitem:a256302103b7082696a059a01b514d9f8" id="r_a256302103b7082696a059a01b514d9f8"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a256302103b7082696a059a01b514d9f8">ReloadDtoAsync</a> (Guid userId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> role, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:a11d5ae27ed59404efb06509d754f3bfd" id="r_a11d5ae27ed59404efb06509d754f3bfd"><td class="memItemLeft">async Task&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html">CompanyUser</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a11d5ae27ed59404efb06509d754f3bfd">FindCompanyByEmail</a> (string? email, CancellationToken ct)</td></tr>
+<tr class="memitem:a493c9b610156a2d1f8e46f1132e1caee" id="r_a493c9b610156a2d1f8e46f1132e1caee"><td class="memItemLeft">async Task&#160;</td><td class="memItemRight"><a class="el" href="#a493c9b610156a2d1f8e46f1132e1caee">SaveAsync</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> account, CancellationToken ct)</td></tr>
+<tr class="memitem:af85f330801e8ced756257e6e88a0801a" id="r_af85f330801e8ced756257e6e88a0801a"><td class="memItemLeft">async Task&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af85f330801e8ced756257e6e88a0801a">FindOwned</a> (Guid clientId, Guid id, CancellationToken ct)</td></tr>
+<tr class="memitem:af78e7242f0571ae316666b7b15b67cb7" id="r_af78e7242f0571ae316666b7b15b67cb7"><td class="memItemLeft">async Task&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af78e7242f0571ae316666b7b15b67cb7">FindInvitedBy</a> (Guid companyId, Guid id, CancellationToken ct, bool includeAccepted=false)</td></tr>
+<tr class="memdesc:af78e7242f0571ae316666b7b15b67cb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konto, do którego firma została zaproszona (Invited) albo którym zarządza (Accepted, gdy includeAccepted).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Statyczne metody prywatne</h2></td></tr>
 <tr class="memitem:a329382f9c7ef0794b6953deac10a0431" id="r_a329382f9c7ef0794b6953deac10a0431"><td class="memItemLeft">static IQueryable&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a329382f9c7ef0794b6953deac10a0431">VisibleTo</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, IQueryable&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt; query)</td></tr>
-<tr class="memdesc:a329382f9c7ef0794b6953deac10a0431"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a>: konta swojej firmy. <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a>: tylko konta, do których został przypisany.  <br /></td></tr>
+<tr class="memdesc:a329382f9c7ef0794b6953deac10a0431"><td class="mdescLeft">&#160;</td><td class="mdescRight">Klient: własne konta (każdy status). <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a>: konta, do których został zaproszony lub którymi zarządza (odrzucone znikają). <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a>: tylko konta, do których został przypisany.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a76f6afc3a07f41a41d2ce90689626694" name="a76f6afc3a07f41a41d2ce90689626694"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76f6afc3a07f41a41d2ce90689626694">&#9670;&#160;</a></span>AcceptInvitationAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.AcceptInvitationAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#acdca633401837416914b59f303872095">SocialContent.Api.Services.ISocialAccountService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a76f6afc3a07f41a41d2ce90689626694_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a76f6afc3a07f41a41d2ce90689626694_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a76f6afc3a07f41a41d2ce90689626694_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a76f6afc3a07f41a41d2ce90689626694_cgraph">
+<area shape="rect" title=" " alt="" coords="5,84,290,127"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html#a25f1401b5dc91fca0b53191818b6ba8b" title=" " alt="" coords="363,16,565,59"/>
+<area shape="poly" title=" " alt="" coords="249,81,350,61,345,64,251,86"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#af78e7242f0571ae316666b7b15b67cb7" title="Konto, do którego firma została zaproszona (Invited) albo którym zarządza (Accepted,..." alt="" coords="347,84,580,127"/>
+<area shape="poly" title=" " alt="" coords="289,103,334,104,329,106,291,108"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a256302103b7082696a059a01b514d9f8" title=" " alt="" coords="338,151,590,193"/>
+<area shape="poly" title=" " alt="" coords="252,125,347,146,342,148,252,130"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html#a882da3e366085e4bde99c9e62c1d6af4" title=" " alt="" coords="644,5,864,64"/>
+<area shape="poly" title=" " alt="" coords="565,34,631,35,626,37,566,39"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="660,88,848,131"/>
+<area shape="poly" title=" " alt="" coords="581,104,647,107,642,108,581,110"/>
+<area shape="poly" title=" " alt="" coords="565,147,647,132,642,134,566,153"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="925,193,1110,236"/>
+<area shape="poly" title=" " alt="" coords="590,173,726,179,871,191,912,198,907,198,870,196,725,185,591,178"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a4a2751f40973bfc5d9ecb34ecd537634" title="Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera)..." alt="" coords="638,272,870,315"/>
+<area shape="poly" title=" " alt="" coords="503,191,567,225,639,258,659,267,653,266,637,262,564,229,502,196"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a329382f9c7ef0794b6953deac10a0431" title="Klient: własne konta (każdy status). CompanyUser: konta, do których został zaproszony lub którymi zar..." alt="" coords="651,205,857,248"/>
+<area shape="poly" title=" " alt="" coords="581,191,638,204,633,205,581,197"/>
+<area shape="poly" title=" " alt="" coords="968,191,966,183,974,174,991,169,1018,167,1046,169,1064,178,1059,177,1044,174,1017,172,993,174,977,179,971,185,973,194"/>
+<area shape="poly" title=" " alt="" coords="831,269,870,257,929,242,935,241,871,263,832,274"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="918,284,1117,327"/>
+<area shape="poly" title=" " alt="" coords="871,296,905,300,900,300,871,301"/>
+<area shape="poly" title=" " alt="" coords="968,282,966,274,974,265,991,259,1018,257,1046,260,1064,269,1059,268,1044,265,1017,263,993,265,977,269,971,275,973,285"/>
+<area shape="poly" title=" " alt="" coords="858,219,912,219,907,220,858,225"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a75835e6cf8d07e1b73d96a83d933254f" name="a75835e6cf8d07e1b73d96a83d933254f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a75835e6cf8d07e1b73d96a83d933254f">&#9670;&#160;</a></span>AssignManagersAsync()</h2>
 
@@ -162,7 +239,7 @@ Statyczne metody prywatne</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.AssignManagersAsync </td>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.AssignManagersAsync </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
         </tr>
@@ -195,21 +272,33 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a75835e6cf8d07e1b73d96a83d933254f_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a75835e6cf8d07e1b73d96a83d933254f_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a75835e6cf8d07e1b73d96a83d933254f_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a75835e6cf8d07e1b73d96a83d933254f_cgraph">
-<area shape="rect" title=" " alt="" coords="5,51,293,93"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a90e8133026f1ff5ddf1e72f768aec831" title=" " alt="" coords="347,5,532,48"/>
-<area shape="poly" title=" " alt="" coords="289,47,335,43,330,44,290,53"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="341,96,539,139"/>
-<area shape="poly" title=" " alt="" coords="290,91,328,99,323,100,290,97"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="587,5,775,48"/>
-<area shape="poly" title=" " alt="" coords="533,24,574,26,568,27,533,29"/>
-<area shape="poly" title=" " alt="" coords="395,94,392,86,400,77,416,71,440,69,466,72,483,81,477,80,464,77,440,75,417,77,403,81,397,87,399,97"/>
+<area shape="rect" title=" " alt="" coords="5,39,293,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#af78e7242f0571ae316666b7b15b67cb7" title="Konto, do którego firma została zaproszona (Invited) albo którym zarządza (Accepted,..." alt="" coords="350,5,584,48"/>
+<area shape="poly" title=" " alt="" coords="292,42,337,40,332,42,294,47"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a256302103b7082696a059a01b514d9f8" title=" " alt="" coords="341,72,593,115"/>
+<area shape="poly" title=" " alt="" coords="293,72,328,78,323,79,294,78"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="663,5,851,48"/>
+<area shape="poly" title=" " alt="" coords="584,24,650,26,645,27,584,29"/>
+<area shape="poly" title=" " alt="" coords="562,69,650,51,645,52,563,74"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="928,111,1113,153"/>
+<area shape="poly" title=" " alt="" coords="593,93,728,98,874,108,915,115,910,115,873,113,728,103,594,98"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a4a2751f40973bfc5d9ecb34ecd537634" title="Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera)..." alt="" coords="641,189,873,232"/>
+<area shape="poly" title=" " alt="" coords="509,113,571,144,642,175,662,184,657,184,640,180,569,149,508,118"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a329382f9c7ef0794b6953deac10a0431" title="Klient: własne konta (każdy status). CompanyUser: konta, do których został zaproszony lub którymi zar..." alt="" coords="654,123,860,165"/>
+<area shape="poly" title=" " alt="" coords="593,113,641,123,636,123,593,118"/>
+<area shape="poly" title=" " alt="" coords="971,109,969,101,977,92,994,86,1021,84,1049,86,1067,95,1062,95,1047,92,1020,89,996,91,980,96,974,102,976,112"/>
+<area shape="poly" title=" " alt="" coords="834,186,873,175,932,159,938,158,874,180,835,191"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="921,201,1120,244"/>
+<area shape="poly" title=" " alt="" coords="874,213,908,217,903,217,874,219"/>
+<area shape="poly" title=" " alt="" coords="971,199,969,191,977,182,994,177,1021,175,1049,177,1067,186,1062,185,1047,182,1020,180,996,182,980,187,974,193,976,202"/>
+<area shape="poly" title=" " alt="" coords="861,137,915,137,910,137,861,142"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a0d6ca12811fce2cbbbc11147ab293d2a" name="a0d6ca12811fce2cbbbc11147ab293d2a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d6ca12811fce2cbbbc11147ab293d2a">&#9670;&#160;</a></span>CreateAsync()</h2>
+<a id="aaf5e44b767c44e95ffadee946d674d28" name="aaf5e44b767c44e95ffadee946d674d28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf5e44b767c44e95ffadee946d674d28">&#9670;&#160;</a></span>CreateAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -218,9 +307,9 @@ Oto graf wywołań dla tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.CreateAsync </td>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.CreateAsync </td>
           <td>(</td>
-          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -240,27 +329,44 @@ Oto graf wywołań dla tej funkcji:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#a8fe62f2e932b83538bb4d14d7b3ca3ef">SocialContent.Api.Services.ISocialAccountService</a>.</p>
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#ac426d5fda96bc4bb6606e4870c544abf">SocialContent.Api.Services.ISocialAccountService</a>.</p>
 <div class="dynheader">
 Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
-<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a0d6ca12811fce2cbbbc11147ab293d2a_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a0d6ca12811fce2cbbbc11147ab293d2a_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a0d6ca12811fce2cbbbc11147ab293d2a_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a0d6ca12811fce2cbbbc11147ab293d2a_cgraph">
-<area shape="rect" title=" " alt="" coords="5,51,235,93"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a583adbaf40e4ec2206fac38366df525d" title=" " alt="" coords="284,5,480,48"/>
-<area shape="poly" title=" " alt="" coords="234,50,271,46,266,47,236,55"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="283,96,481,139"/>
-<area shape="poly" title=" " alt="" coords="235,89,270,97,265,98,235,95"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a0be8fea432da39ee2a9acbfc6524086a" title=" " alt="" coords="529,5,770,48"/>
-<area shape="poly" title=" " alt="" coords="480,24,516,26,511,27,481,29"/>
-<area shape="poly" title=" " alt="" coords="333,94,331,86,339,77,356,71,382,69,410,72,428,81,423,80,409,77,382,75,357,77,342,81,336,87,337,97"/>
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_aaf5e44b767c44e95ffadee946d674d28_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_aaf5e44b767c44e95ffadee946d674d28_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_aaf5e44b767c44e95ffadee946d674d28_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_aaf5e44b767c44e95ffadee946d674d28_cgraph">
+<area shape="rect" title=" " alt="" coords="5,117,235,160"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a6c2c97030dd83e53d6fbff33a9507c3c" title="Tworzy konto klienta z zaproszeniem firmy (status Invited). Docelowo konto będzie pobierane z API pla..." alt="" coords="311,5,507,48"/>
+<area shape="poly" title=" " alt="" coords="159,115,217,86,282,58,304,52,300,55,284,62,219,90,162,119"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a11d5ae27ed59404efb06509d754f3bfd" title=" " alt="" coords="292,72,526,131"/>
+<area shape="poly" title=" " alt="" coords="234,121,279,117,274,120,236,126"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a256302103b7082696a059a01b514d9f8" title=" " alt="" coords="283,155,535,197"/>
+<area shape="poly" title=" " alt="" coords="235,151,270,157,265,158,236,156"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a493c9b610156a2d1f8e46f1132e1caee" title=" " alt="" coords="299,221,519,264"/>
+<area shape="poly" title=" " alt="" coords="167,158,284,207,307,216,302,217,282,212,166,163"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html#a0be8fea432da39ee2a9acbfc6524086a" title=" " alt="" coords="583,5,824,48"/>
+<area shape="poly" title=" " alt="" coords="507,24,570,26,565,27,508,29"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="879,193,1064,236"/>
+<area shape="poly" title=" " alt="" coords="495,151,534,140,558,131,582,124,650,113,705,107,758,109,825,124,855,135,884,149,935,184,930,183,882,154,853,140,824,129,758,115,705,112,651,118,584,129,560,136,536,145,496,157"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="610,139,798,181"/>
+<area shape="poly" title=" " alt="" coords="535,167,597,165,591,166,536,172"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a4a2751f40973bfc5d9ecb34ecd537634" title="Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera)..." alt="" coords="588,272,820,315"/>
+<area shape="poly" title=" " alt="" coords="512,195,536,207,552,220,561,233,570,246,585,258,595,266,589,265,581,262,566,249,557,236,548,223,534,212,511,201"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a329382f9c7ef0794b6953deac10a0431" title="Klient: własne konta (każdy status). CompanyUser: konta, do których został zaproszony lub którymi zar..." alt="" coords="600,205,807,248"/>
+<area shape="poly" title=" " alt="" coords="535,195,588,206,582,206,535,200"/>
+<area shape="poly" title=" " alt="" coords="921,191,919,183,928,174,945,169,972,167,1001,169,1019,178,1014,178,999,174,971,172,946,174,930,179,924,185,926,194"/>
+<area shape="poly" title=" " alt="" coords="784,269,824,257,884,242,889,241,825,263,785,274"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="872,284,1071,327"/>
+<area shape="poly" title=" " alt="" coords="820,296,859,300,854,300,820,301"/>
+<area shape="poly" title=" " alt="" coords="922,282,919,274,928,265,945,259,972,257,1001,260,1019,269,1014,268,999,265,971,263,946,265,930,269,924,275,926,285"/>
+<area shape="poly" title=" " alt="" coords="807,219,866,219,860,220,807,225"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a7e8d269ee2081973eaf8f1732c68183d" name="a7e8d269ee2081973eaf8f1732c68183d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e8d269ee2081973eaf8f1732c68183d">&#9670;&#160;</a></span>DeleteAsync()</h2>
+<a id="a905bd34dadbbd709680a5ef81f1ae8fe" name="a905bd34dadbbd709680a5ef81f1ae8fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a905bd34dadbbd709680a5ef81f1ae8fe">&#9670;&#160;</a></span>DeclineInvitationAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -269,7 +375,7 @@ Oto graf wywołań dla tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task SocialContent.Api.Services.SocialAccountService.DeleteAsync </td>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.DeclineInvitationAsync </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
         </tr>
@@ -291,12 +397,27 @@ Oto graf wywołań dla tej funkcji:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#a4a76054cce6360a0764083293e212d47">SocialContent.Api.Services.ISocialAccountService</a>.</p>
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#a83196cd1e6450acd6d550d1482cda2ae">SocialContent.Api.Services.ISocialAccountService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a905bd34dadbbd709680a5ef81f1ae8fe_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a905bd34dadbbd709680a5ef81f1ae8fe_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a905bd34dadbbd709680a5ef81f1ae8fe_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a905bd34dadbbd709680a5ef81f1ae8fe_cgraph">
+<area shape="rect" title=" " alt="" coords="5,51,293,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#af78e7242f0571ae316666b7b15b67cb7" title="Konto, do którego firma została zaproszona (Invited) albo którym zarządza (Accepted,..." alt="" coords="341,5,574,48"/>
+<area shape="poly" title=" " alt="" coords="293,48,328,45,323,47,294,53"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="358,96,556,139"/>
+<area shape="poly" title=" " alt="" coords="293,91,345,100,340,101,293,96"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="622,5,810,48"/>
+<area shape="poly" title=" " alt="" coords="574,24,609,26,604,27,575,29"/>
+<area shape="poly" title=" " alt="" coords="409,94,407,86,415,77,432,71,457,69,485,72,503,81,498,80,484,77,457,75,433,77,418,81,412,87,413,97"/>
+</map>
+</div>
 
 </div>
 </div>
-<a id="a90e8133026f1ff5ddf1e72f768aec831" name="a90e8133026f1ff5ddf1e72f768aec831"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a90e8133026f1ff5ddf1e72f768aec831">&#9670;&#160;</a></span>Find()</h2>
+<a id="a58157db95c00573053cfa13b1a558006" name="a58157db95c00573053cfa13b1a558006"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58157db95c00573053cfa13b1a558006">&#9670;&#160;</a></span>DeleteAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -305,9 +426,151 @@ Oto graf wywołań dla tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt; SocialContent.Api.Services.SocialAccountService.Find </td>
+          <td class="memname">async Task SocialContent.Api.Services.SocialAccountService.DeleteAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#ad443482ae368817312b0a9d5c1a8e439">SocialContent.Api.Services.ISocialAccountService</a>.</p>
+
+</div>
+</div>
+<a id="a11d5ae27ed59404efb06509d754f3bfd" name="a11d5ae27ed59404efb06509d754f3bfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11d5ae27ed59404efb06509d754f3bfd">&#9670;&#160;</a></span>FindCompanyByEmail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html">CompanyUser</a> &gt; SocialContent.Api.Services.SocialAccountService.FindCompanyByEmail </td>
+          <td>(</td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>email</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a11d5ae27ed59404efb06509d754f3bfd_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a11d5ae27ed59404efb06509d754f3bfd_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a11d5ae27ed59404efb06509d754f3bfd_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a11d5ae27ed59404efb06509d754f3bfd_icgraph">
+<area shape="rect" title=" " alt="" coords="283,31,517,89"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#aaf5e44b767c44e95ffadee946d674d28" title=" " alt="" coords="5,5,235,48"/>
+<area shape="poly" title=" " alt="" coords="264,45,235,43,235,38,270,44"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ab985b6328ae51d0868a700c6273a97f6" title=" " alt="" coords="9,72,231,115"/>
+<area shape="poly" title=" " alt="" coords="265,76,232,83,231,77,270,75"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af78e7242f0571ae316666b7b15b67cb7" name="af78e7242f0571ae316666b7b15b67cb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af78e7242f0571ae316666b7b15b67cb7">&#9670;&#160;</a></span>FindInvitedBy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt; SocialContent.Api.Services.SocialAccountService.FindInvitedBy </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>includeAccepted</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Konto, do którego firma została zaproszona (Invited) albo którym zarządza (Accepted, gdy includeAccepted). </p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7_cgraph">
+<area shape="rect" title="Konto, do którego firma została zaproszona (Invited) albo którym zarządza (Accepted,..." alt="" coords="5,5,239,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="287,5,475,48"/>
+<area shape="poly" title=" " alt="" coords="239,24,274,27,268,27,239,29"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7_icgraph">
+<area shape="rect" title="Konto, do którego firma została zaproszona (Invited) albo którym zarządza (Accepted,..." alt="" coords="341,72,574,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a76f6afc3a07f41a41d2ce90689626694" title=" " alt="" coords="7,5,291,48"/>
+<area shape="poly" title=" " alt="" coords="338,69,251,51,251,46,343,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a75835e6cf8d07e1b73d96a83d933254f" title=" " alt="" coords="5,72,293,115"/>
+<area shape="poly" title=" " alt="" coords="322,94,293,96,293,91,327,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a905bd34dadbbd709680a5ef81f1ae8fe" title=" " alt="" coords="5,139,293,181"/>
+<area shape="poly" title=" " alt="" coords="343,118,251,141,250,135,338,119"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af85f330801e8ced756257e6e88a0801a" name="af85f330801e8ced756257e6e88a0801a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af85f330801e8ced756257e6e88a0801a">&#9670;&#160;</a></span>FindOwned()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt; SocialContent.Api.Services.SocialAccountService.FindOwned </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -329,30 +592,30 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="dynheader">
 Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
-<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,191,48"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="239,5,427,48"/>
-<area shape="poly" title=" " alt="" coords="191,24,226,26,220,27,191,29"/>
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,225,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="273,5,461,48"/>
+<area shape="poly" title=" " alt="" coords="225,24,259,27,254,27,225,29"/>
 </map>
 </div>
 <div class="dynheader">
 Oto graf wywoływań tej funkcji:</div>
 <div class="dyncontent">
-<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831_icgraph" loading="lazy" alt=""/></div>
-<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831_icgraph">
-<area shape="rect" title=" " alt="" coords="341,39,526,81"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a75835e6cf8d07e1b73d96a83d933254f" title=" " alt="" coords="5,5,293,48"/>
-<area shape="poly" title=" " alt="" coords="322,48,293,46,293,41,328,47"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a5d0c5673692e564fd0608971a56e72f1" title=" " alt="" coords="33,72,265,115"/>
-<area shape="poly" title=" " alt="" coords="323,73,266,82,265,77,328,72"/>
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a_icgraph">
+<area shape="rect" title=" " alt="" coords="286,39,505,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ab985b6328ae51d0868a700c6273a97f6" title=" " alt="" coords="10,5,233,48"/>
+<area shape="poly" title=" " alt="" coords="268,45,233,43,233,38,273,44"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a47b41830c3dde61d7a4cfa9455e8ecdf" title=" " alt="" coords="5,72,238,115"/>
+<area shape="poly" title=" " alt="" coords="268,76,239,82,238,77,273,75"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a490c652f2c38eb907c790dd3762939de" name="a490c652f2c38eb907c790dd3762939de"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a490c652f2c38eb907c790dd3762939de">&#9670;&#160;</a></span>GetAllAsync()</h2>
+<a id="a3c17b03c6d2e760f4cd4b6a5bcf0d0ec" name="a3c17b03c6d2e760f4cd4b6a5bcf0d0ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c17b03c6d2e760f4cd4b6a5bcf0d0ec">&#9670;&#160;</a></span>GetAllAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -361,9 +624,19 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Services.SocialAccountService.GetAllAsync </td>
+          <td class="memname">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Services.SocialAccountService.GetAllAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid?</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid?</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -378,24 +651,27 @@ Oto graf wywoływań tej funkcji:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#a295157100f3bf8dae8779124d8f1bcd2">SocialContent.Api.Services.ISocialAccountService</a>.</p>
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#a2fc69508e50293eb8ba94f51e7f06ea0">SocialContent.Api.Services.ISocialAccountService</a>.</p>
 <div class="dynheader">
 Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
-<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a490c652f2c38eb907c790dd3762939de_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a490c652f2c38eb907c790dd3762939de_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a490c652f2c38eb907c790dd3762939de_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a490c652f2c38eb907c790dd3762939de_cgraph">
-<area shape="rect" title=" " alt="" coords="5,80,232,122"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="534,84,719,126"/>
-<area shape="poly" title=" " alt="" coords="152,77,209,45,244,31,279,20,337,8,383,3,429,7,487,20,541,43,589,74,584,74,539,47,485,25,429,12,383,8,338,13,280,25,245,36,212,50,155,81"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="289,34,477,77"/>
-<area shape="poly" title=" " alt="" coords="231,79,276,73,271,76,233,84"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="284,125,482,168"/>
-<area shape="poly" title=" " alt="" coords="232,118,271,126,266,127,233,123"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a329382f9c7ef0794b6953deac10a0431" title="CompanyUser: konta swojej firmy. ManagerUser: tylko konta, do których został przypisany." alt="" coords="280,192,486,234"/>
-<area shape="poly" title=" " alt="" coords="160,120,281,177,299,186,294,186,279,182,159,125"/>
-<area shape="poly" title=" " alt="" coords="581,82,579,74,586,65,603,59,627,57,653,59,670,68,665,68,651,65,627,62,604,64,589,69,584,75,585,85"/>
-<area shape="poly" title=" " alt="" coords="337,123,335,115,343,106,359,100,383,98,409,101,426,110,421,109,408,106,383,104,360,106,346,110,340,116,342,126"/>
-<area shape="poly" title=" " alt="" coords="456,189,485,177,573,135,579,134,487,182,457,194"/>
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a3c17b03c6d2e760f4cd4b6a5bcf0d0ec_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a3c17b03c6d2e760f4cd4b6a5bcf0d0ec_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a3c17b03c6d2e760f4cd4b6a5bcf0d0ec_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a3c17b03c6d2e760f4cd4b6a5bcf0d0ec_cgraph">
+<area shape="rect" title=" " alt="" coords="5,69,232,112"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="566,90,752,133"/>
+<area shape="poly" title=" " alt="" coords="158,66,215,41,279,21,344,9,396,3,448,7,513,21,543,32,572,47,623,81,617,81,569,51,541,37,511,26,448,12,397,8,345,14,280,26,216,46,161,71"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="302,36,490,78"/>
+<area shape="poly" title=" " alt="" coords="231,74,289,69,284,71,233,79"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a4a2751f40973bfc5d9ecb34ecd537634" title="Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera)..." alt="" coords="280,169,512,212"/>
+<area shape="poly" title=" " alt="" coords="169,110,281,155,303,164,297,164,279,160,168,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a329382f9c7ef0794b6953deac10a0431" title="Klient: własne konta (każdy status). CompanyUser: konta, do których został zaproszony lub którymi zar..." alt="" coords="293,102,499,145"/>
+<area shape="poly" title=" " alt="" coords="232,101,280,109,275,110,232,107"/>
+<area shape="poly" title=" " alt="" coords="610,88,608,80,616,71,633,66,659,64,687,66,706,75,700,75,686,71,659,69,634,71,619,76,613,82,614,91"/>
+<area shape="poly" title=" " alt="" coords="473,166,511,155,571,139,576,138,513,160,474,171"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="560,181,758,224"/>
+<area shape="poly" title=" " alt="" coords="513,193,547,197,542,197,513,198"/>
+<area shape="poly" title=" " alt="" coords="610,179,608,171,616,162,633,156,659,154,687,157,706,166,700,165,686,162,659,160,634,162,619,167,613,172,614,182"/>
+<area shape="poly" title=" " alt="" coords="499,116,554,116,549,117,500,122"/>
 </map>
 </div>
 
@@ -411,7 +687,7 @@ Oto graf wywołań dla tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.GetAsync </td>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.GetAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
         </tr>
@@ -439,18 +715,91 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_ae72978372693b3a3b6f3ef2b23108735_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_ae72978372693b3a3b6f3ef2b23108735_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_ae72978372693b3a3b6f3ef2b23108735_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_ae72978372693b3a3b6f3ef2b23108735_cgraph">
-<area shape="rect" title=" " alt="" coords="5,80,217,123"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="519,84,704,127"/>
-<area shape="poly" title=" " alt="" coords="142,77,197,46,230,31,264,20,322,8,368,3,414,7,472,20,526,43,574,75,569,74,524,48,470,25,414,12,368,8,322,13,265,25,232,36,200,50,145,82"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="274,35,462,77"/>
-<area shape="poly" title=" " alt="" coords="216,80,261,74,256,76,218,85"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="269,125,467,168"/>
-<area shape="poly" title=" " alt="" coords="217,117,256,126,250,127,217,123"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a329382f9c7ef0794b6953deac10a0431" title="CompanyUser: konta swojej firmy. ManagerUser: tylko konta, do których został przypisany." alt="" coords="265,192,471,235"/>
-<area shape="poly" title=" " alt="" coords="151,121,205,149,266,178,283,186,278,186,264,182,203,154,150,126"/>
-<area shape="poly" title=" " alt="" coords="566,82,564,74,571,65,588,59,612,57,638,60,655,69,650,68,636,65,612,63,589,65,574,69,569,75,570,85"/>
-<area shape="poly" title=" " alt="" coords="322,124,320,115,328,106,344,101,368,99,394,101,411,110,406,110,393,106,368,104,345,106,331,111,325,117,327,126"/>
-<area shape="poly" title=" " alt="" coords="441,189,470,178,558,135,564,134,472,182,442,194"/>
+<area shape="rect" title=" " alt="" coords="5,69,217,112"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="552,91,737,133"/>
+<area shape="poly" title=" " alt="" coords="149,67,202,41,264,21,329,9,381,3,433,7,498,21,528,32,557,47,608,82,602,81,554,51,526,37,496,27,433,12,381,8,330,14,265,27,204,46,152,71"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="287,36,475,79"/>
+<area shape="poly" title=" " alt="" coords="216,75,274,70,269,72,218,80"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a4a2751f40973bfc5d9ecb34ecd537634" title="Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera)..." alt="" coords="265,169,497,212"/>
+<area shape="poly" title=" " alt="" coords="158,110,266,155,287,164,282,164,264,160,158,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a329382f9c7ef0794b6953deac10a0431" title="Klient: własne konta (każdy status). CompanyUser: konta, do których został zaproszony lub którymi zar..." alt="" coords="278,103,484,145"/>
+<area shape="poly" title=" " alt="" coords="217,101,265,109,260,110,217,106"/>
+<area shape="poly" title=" " alt="" coords="595,89,593,81,601,72,618,66,644,64,672,66,691,75,685,75,671,72,644,69,619,71,604,76,598,82,599,92"/>
+<area shape="poly" title=" " alt="" coords="458,166,496,155,556,139,561,138,498,160,459,171"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="545,181,743,224"/>
+<area shape="poly" title=" " alt="" coords="498,193,532,197,527,198,498,199"/>
+<area shape="poly" title=" " alt="" coords="595,179,593,171,601,162,618,157,644,155,672,157,691,166,685,165,671,162,644,160,619,162,604,167,598,173,599,182"/>
+<area shape="poly" title=" " alt="" coords="484,117,539,117,534,117,485,122"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ab985b6328ae51d0868a700c6273a97f6" name="ab985b6328ae51d0868a700c6273a97f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab985b6328ae51d0868a700c6273a97f6">&#9670;&#160;</a></span>InviteAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.InviteAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto.html">InviteCompanyDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#ad4fe3a5cb7c7d2b0a7f9218f608d78f9">SocialContent.Api.Services.ISocialAccountService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_ab985b6328ae51d0868a700c6273a97f6_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_ab985b6328ae51d0868a700c6273a97f6_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_ab985b6328ae51d0868a700c6273a97f6_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_ab985b6328ae51d0868a700c6273a97f6_cgraph">
+<area shape="rect" title=" " alt="" coords="5,88,228,131"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a11d5ae27ed59404efb06509d754f3bfd" title=" " alt="" coords="285,5,519,64"/>
+<area shape="poly" title=" " alt="" coords="200,85,275,67,271,70,202,90"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#af85f330801e8ced756257e6e88a0801a" title=" " alt="" coords="292,88,512,131"/>
+<area shape="poly" title=" " alt="" coords="227,107,279,108,274,110,229,112"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a256302103b7082696a059a01b514d9f8" title=" " alt="" coords="276,155,528,197"/>
+<area shape="poly" title=" " alt="" coords="211,129,295,150,290,152,211,134"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="598,88,786,131"/>
+<area shape="poly" title=" " alt="" coords="511,107,585,109,580,110,512,112"/>
+<area shape="poly" title=" " alt="" coords="497,152,585,134,580,135,498,157"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="863,193,1048,236"/>
+<area shape="poly" title=" " alt="" coords="528,175,663,181,809,191,850,198,845,198,808,196,663,186,529,181"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a4a2751f40973bfc5d9ecb34ecd537634" title="Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera)..." alt="" coords="576,272,808,315"/>
+<area shape="poly" title=" " alt="" coords="444,195,506,227,577,258,597,267,592,266,575,262,504,231,443,200"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a329382f9c7ef0794b6953deac10a0431" title="Klient: własne konta (każdy status). CompanyUser: konta, do których został zaproszony lub którymi zar..." alt="" coords="589,205,795,248"/>
+<area shape="poly" title=" " alt="" coords="528,195,576,206,571,206,528,201"/>
+<area shape="poly" title=" " alt="" coords="906,191,904,183,912,174,929,169,956,167,984,169,1002,178,997,177,982,174,955,172,931,174,915,179,909,185,911,194"/>
+<area shape="poly" title=" " alt="" coords="769,269,808,257,867,242,873,241,809,263,770,274"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="856,284,1055,327"/>
+<area shape="poly" title=" " alt="" coords="809,296,843,300,838,300,809,301"/>
+<area shape="poly" title=" " alt="" coords="906,282,904,274,912,265,929,259,956,257,984,260,1002,269,997,268,982,265,955,263,931,265,915,269,909,275,911,285"/>
+<area shape="poly" title=" " alt="" coords="796,219,850,219,845,220,796,225"/>
 </map>
 </div>
 
@@ -483,24 +832,40 @@ Oto graf wywoływań tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a1a25186dda726abc908e2874fcb2b33b_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a1a25186dda726abc908e2874fcb2b33b_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a1a25186dda726abc908e2874fcb2b33b_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a1a25186dda726abc908e2874fcb2b33b_icgraph">
-<area shape="rect" title=" " alt="" coords="615,105,803,148"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a90e8133026f1ff5ddf1e72f768aec831" title=" " alt="" coords="361,39,546,81"/>
-<area shape="poly" title=" " alt="" coords="608,101,538,85,538,79,613,101"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a490c652f2c38eb907c790dd3762939de" title=" " alt="" coords="341,105,567,148"/>
-<area shape="poly" title=" " alt="" coords="597,127,568,129,567,124,602,126"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ae72978372693b3a3b6f3ef2b23108735" title=" " alt="" coords="348,172,560,215"/>
-<area shape="poly" title=" " alt="" coords="613,152,539,174,538,169,608,153"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a75835e6cf8d07e1b73d96a83d933254f" title=" " alt="" coords="5,5,293,48"/>
-<area shape="poly" title=" " alt="" coords="343,49,293,45,293,40,348,48"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a5d0c5673692e564fd0608971a56e72f1" title=" " alt="" coords="33,72,265,115"/>
-<area shape="poly" title=" " alt="" coords="343,73,266,83,265,78,348,71"/>
+<area shape="rect" title=" " alt="" coords="641,272,829,315"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#af78e7242f0571ae316666b7b15b67cb7" title="Konto, do którego firma została zaproszona (Invited) albo którym zarządza (Accepted,..." alt="" coords="350,105,584,148"/>
+<area shape="poly" title=" " alt="" coords="691,263,592,196,512,151,513,146,594,191,696,263"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#af85f330801e8ced756257e6e88a0801a" title=" " alt="" coords="357,272,576,315"/>
+<area shape="poly" title=" " alt="" coords="623,294,577,296,577,291,628,293"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a3c17b03c6d2e760f4cd4b6a5bcf0d0ec" title=" " alt="" coords="354,339,580,381"/>
+<area shape="poly" title=" " alt="" coords="634,318,556,341,555,335,629,319"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ae72978372693b3a3b6f3ef2b23108735" title=" " alt="" coords="361,405,572,448"/>
+<area shape="poly" title=" " alt="" coords="700,324,651,363,594,396,565,407,564,402,592,391,648,358,695,326"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a256302103b7082696a059a01b514d9f8" title=" " alt="" coords="341,205,593,248"/>
+<area shape="poly" title=" " alt="" coords="629,268,556,251,556,246,635,267"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a76f6afc3a07f41a41d2ce90689626694" title=" " alt="" coords="7,72,291,115"/>
+<area shape="poly" title=" " alt="" coords="333,114,292,111,291,106,338,112"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a75835e6cf8d07e1b73d96a83d933254f" title=" " alt="" coords="5,139,293,181"/>
+<area shape="poly" title=" " alt="" coords="333,142,294,147,292,142,337,139"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a905bd34dadbbd709680a5ef81f1ae8fe" title=" " alt="" coords="5,5,293,48"/>
+<area shape="poly" title=" " alt="" coords="398,100,292,63,253,51,251,46,293,57,403,98"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ab985b6328ae51d0868a700c6273a97f6" title=" " alt="" coords="38,272,260,315"/>
+<area shape="poly" title=" " alt="" coords="339,294,261,296,260,291,344,292"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a47b41830c3dde61d7a4cfa9455e8ecdf" title=" " alt="" coords="33,339,265,381"/>
+<area shape="poly" title=" " alt="" coords="345,319,255,341,253,335,350,317"/>
+<area shape="poly" title=" " alt="" coords="405,198,339,162,316,144,291,129,263,118,262,113,294,124,319,140,342,158,410,197"/>
+<area shape="poly" title=" " alt="" coords="345,203,254,185,254,179,349,200"/>
+<area shape="poly" title=" " alt="" coords="345,253,255,274,253,269,349,250"/>
+<area shape="poly" title=" " alt="" coords="350,254,342,262,327,278,319,295,311,312,294,329,267,343,265,338,291,325,307,309,314,292,323,275,339,258,345,257"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#aaf5e44b767c44e95ffadee946d674d28" title=" " alt="" coords="34,205,264,248"/>
+<area shape="poly" title=" " alt="" coords="323,228,265,229,263,224,328,226"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a5d0c5673692e564fd0608971a56e72f1" name="a5d0c5673692e564fd0608971a56e72f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5d0c5673692e564fd0608971a56e72f1">&#9670;&#160;</a></span>UpdateAsync()</h2>
+<a id="a256302103b7082696a059a01b514d9f8" name="a256302103b7082696a059a01b514d9f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a256302103b7082696a059a01b514d9f8">&#9670;&#160;</a></span>ReloadDtoAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -509,9 +874,203 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.UpdateAsync </td>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.ReloadDtoAsync </td>
           <td>(</td>
-          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>userId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>role</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8_cgraph">
+<area shape="rect" title=" " alt="" coords="5,69,258,111"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="592,90,778,133"/>
+<area shape="poly" title=" " alt="" coords="175,66,236,40,305,21,370,9,423,3,474,6,539,21,569,32,598,46,649,81,643,80,595,51,567,37,537,26,474,12,423,9,371,14,306,26,237,45,178,70"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="328,35,516,78"/>
+<area shape="poly" title=" " alt="" coords="257,73,314,68,309,70,259,78"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a4a2751f40973bfc5d9ecb34ecd537634" title="Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera)..." alt="" coords="306,169,538,211"/>
+<area shape="poly" title=" " alt="" coords="187,109,307,154,330,164,325,164,305,159,186,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a329382f9c7ef0794b6953deac10a0431" title="Klient: własne konta (każdy status). CompanyUser: konta, do których został zaproszony lub którymi zar..." alt="" coords="319,102,525,145"/>
+<area shape="poly" title=" " alt="" coords="258,102,305,109,300,110,258,107"/>
+<area shape="poly" title=" " alt="" coords="636,88,634,80,642,71,659,65,685,63,713,66,732,75,726,74,712,71,685,69,660,71,645,75,639,81,640,91"/>
+<area shape="poly" title=" " alt="" coords="499,166,537,154,597,138,602,137,539,159,500,171"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="586,181,784,223"/>
+<area shape="poly" title=" " alt="" coords="539,193,573,197,568,197,539,198"/>
+<area shape="poly" title=" " alt="" coords="636,179,634,171,642,162,659,156,685,154,713,156,732,165,726,165,712,162,685,159,660,161,645,166,639,172,640,182"/>
+<area shape="poly" title=" " alt="" coords="525,116,580,116,575,117,526,121"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8_icgraph">
+<area shape="rect" title=" " alt="" coords="341,139,593,181"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a76f6afc3a07f41a41d2ce90689626694" title=" " alt="" coords="7,5,291,48"/>
+<area shape="poly" title=" " alt="" coords="419,130,361,96,292,62,259,51,259,46,294,58,363,91,424,130"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a75835e6cf8d07e1b73d96a83d933254f" title=" " alt="" coords="5,72,293,115"/>
+<area shape="poly" title=" " alt="" coords="345,136,254,118,254,113,350,134"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#aaf5e44b767c44e95ffadee946d674d28" title=" " alt="" coords="34,139,264,181"/>
+<area shape="poly" title=" " alt="" coords="323,161,265,163,264,157,328,159"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ab985b6328ae51d0868a700c6273a97f6" title=" " alt="" coords="38,205,260,248"/>
+<area shape="poly" title=" " alt="" coords="345,186,255,207,253,202,350,184"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a47b41830c3dde61d7a4cfa9455e8ecdf" title=" " alt="" coords="33,272,265,315"/>
+<area shape="poly" title=" " alt="" coords="424,189,363,229,294,262,260,274,258,269,292,258,361,224,419,191"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a493c9b610156a2d1f8e46f1132e1caee" name="a493c9b610156a2d1f8e46f1132e1caee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a493c9b610156a2d1f8e46f1132e1caee">&#9670;&#160;</a></span>SaveAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task SocialContent.Api.Services.SocialAccountService.SaveAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a></td>          <td class="paramname"><span class="paramname"><em>account</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a493c9b610156a2d1f8e46f1132e1caee_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a493c9b610156a2d1f8e46f1132e1caee_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a493c9b610156a2d1f8e46f1132e1caee_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a493c9b610156a2d1f8e46f1132e1caee_icgraph">
+<area shape="rect" title=" " alt="" coords="286,39,506,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#aaf5e44b767c44e95ffadee946d674d28" title=" " alt="" coords="7,5,236,48"/>
+<area shape="poly" title=" " alt="" coords="267,45,237,43,237,38,273,44"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a47b41830c3dde61d7a4cfa9455e8ecdf" title=" " alt="" coords="5,72,238,115"/>
+<area shape="poly" title=" " alt="" coords="268,76,239,82,238,77,273,75"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a4a2751f40973bfc5d9ecb34ecd537634" name="a4a2751f40973bfc5d9ecb34ecd537634"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a2751f40973bfc5d9ecb34ecd537634">&#9670;&#160;</a></span>ToDtosAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; &gt; SocialContent.Api.Services.SocialAccountService.ToDtosAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>accounts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera) oraz tryb akceptacji postów wybrany przez klienta. </p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634_cgraph">
+<area shape="rect" title="Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera)..." alt="" coords="5,75,238,117"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="292,29,478,72"/>
+<area shape="poly" title=" " alt="" coords="238,73,279,68,274,70,239,79"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="286,120,484,163"/>
+<area shape="poly" title=" " alt="" coords="238,113,273,122,268,122,238,119"/>
+<area shape="poly" title=" " alt="" coords="335,28,333,19,342,10,359,5,385,3,413,5,431,14,426,14,412,10,385,8,360,10,344,15,338,21,340,30"/>
+<area shape="poly" title=" " alt="" coords="336,118,333,110,342,101,359,95,385,93,413,96,431,105,426,104,412,101,385,99,360,101,344,105,338,111,340,121"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634_icgraph">
+<area shape="rect" title="Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera)..." alt="" coords="641,72,873,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a3c17b03c6d2e760f4cd4b6a5bcf0d0ec" title=" " alt="" coords="354,5,580,48"/>
+<area shape="poly" title=" " alt="" coords="644,68,563,51,563,46,649,68"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ae72978372693b3a3b6f3ef2b23108735" title=" " alt="" coords="361,72,572,115"/>
+<area shape="poly" title=" " alt="" coords="623,94,573,96,572,91,628,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a256302103b7082696a059a01b514d9f8" title=" " alt="" coords="341,139,593,181"/>
+<area shape="poly" title=" " alt="" coords="644,119,563,141,562,135,649,118"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a76f6afc3a07f41a41d2ce90689626694" title=" " alt="" coords="7,5,291,48"/>
+<area shape="poly" title=" " alt="" coords="345,131,339,129,323,112,314,94,307,78,291,62,272,51,272,46,294,58,311,75,319,92,327,109,342,125,350,131"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a75835e6cf8d07e1b73d96a83d933254f" title=" " alt="" coords="5,72,293,115"/>
+<area shape="poly" title=" " alt="" coords="345,136,254,118,254,113,350,134"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#aaf5e44b767c44e95ffadee946d674d28" title=" " alt="" coords="34,139,264,181"/>
+<area shape="poly" title=" " alt="" coords="323,161,265,163,264,157,328,159"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ab985b6328ae51d0868a700c6273a97f6" title=" " alt="" coords="38,205,260,248"/>
+<area shape="poly" title=" " alt="" coords="345,186,255,207,253,202,350,184"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a47b41830c3dde61d7a4cfa9455e8ecdf" title=" " alt="" coords="33,272,265,315"/>
+<area shape="poly" title=" " alt="" coords="424,189,363,229,294,262,260,274,258,269,292,258,361,224,419,191"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a47b41830c3dde61d7a4cfa9455e8ecdf" name="a47b41830c3dde61d7a4cfa9455e8ecdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47b41830c3dde61d7a4cfa9455e8ecdf">&#9670;&#160;</a></span>UpdateAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748">SocialAccountDto</a> &gt; SocialContent.Api.Services.SocialAccountService.UpdateAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -536,20 +1095,34 @@ Oto graf wywoływań tej funkcji:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#a624130b0db3bdf55accd288a17be9ad2">SocialContent.Api.Services.ISocialAccountService</a>.</p>
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html#af74841c706e4f56e5df64a2fcaaf51f2">SocialContent.Api.Services.ISocialAccountService</a>.</p>
 <div class="dynheader">
 Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
-<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a5d0c5673692e564fd0608971a56e72f1_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a5d0c5673692e564fd0608971a56e72f1_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a5d0c5673692e564fd0608971a56e72f1_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a5d0c5673692e564fd0608971a56e72f1_cgraph">
-<area shape="rect" title=" " alt="" coords="5,51,238,93"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a90e8133026f1ff5ddf1e72f768aec831" title=" " alt="" coords="292,5,478,48"/>
-<area shape="poly" title=" " alt="" coords="238,49,279,44,274,46,239,55"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a99a34c0a954bf2bdc20fd18a4db6cfd6" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="286,96,484,139"/>
-<area shape="poly" title=" " alt="" coords="238,89,273,98,268,98,238,95"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="532,5,720,48"/>
-<area shape="poly" title=" " alt="" coords="478,24,519,26,513,27,478,29"/>
-<area shape="poly" title=" " alt="" coords="340,94,337,86,345,77,361,71,385,69,411,72,428,81,422,80,409,77,385,75,362,77,348,81,342,87,344,97"/>
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a47b41830c3dde61d7a4cfa9455e8ecdf_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a47b41830c3dde61d7a4cfa9455e8ecdf_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a47b41830c3dde61d7a4cfa9455e8ecdf_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a47b41830c3dde61d7a4cfa9455e8ecdf_cgraph">
+<area shape="rect" title=" " alt="" coords="5,72,238,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#af85f330801e8ced756257e6e88a0801a" title=" " alt="" coords="302,5,522,48"/>
+<area shape="poly" title=" " alt="" coords="216,69,303,51,299,53,218,74"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a256302103b7082696a059a01b514d9f8" title=" " alt="" coords="286,72,538,115"/>
+<area shape="poly" title=" " alt="" coords="238,91,273,92,268,94,239,96"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a493c9b610156a2d1f8e46f1132e1caee" title=" " alt="" coords="302,139,522,181"/>
+<area shape="poly" title=" " alt="" coords="217,113,304,134,299,135,217,118"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a1a25186dda726abc908e2874fcb2b33b" title=" " alt="" coords="608,5,796,48"/>
+<area shape="poly" title=" " alt="" coords="521,24,595,26,590,27,522,29"/>
+<area shape="poly" title=" " alt="" coords="507,69,595,51,590,52,508,74"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="873,111,1058,153"/>
+<area shape="poly" title=" " alt="" coords="538,93,673,98,819,108,860,115,855,115,818,113,673,103,539,98"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a4a2751f40973bfc5d9ecb34ecd537634" title="Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera)..." alt="" coords="586,189,818,232"/>
+<area shape="poly" title=" " alt="" coords="515,113,539,124,555,137,564,150,573,163,588,175,598,183,592,182,584,180,569,167,560,153,551,141,537,129,514,118"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a329382f9c7ef0794b6953deac10a0431" title="Klient: własne konta (każdy status). CompanyUser: konta, do których został zaproszony lub którymi zar..." alt="" coords="599,123,805,165"/>
+<area shape="poly" title=" " alt="" coords="538,113,586,123,581,123,538,118"/>
+<area shape="poly" title=" " alt="" coords="916,109,914,101,922,92,939,86,966,84,994,86,1012,95,1007,95,992,92,965,89,941,91,925,96,919,102,921,112"/>
+<area shape="poly" title=" " alt="" coords="779,186,818,175,877,159,883,158,819,180,780,191"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a149119ebdd56472fb473257c1f371748" title="Konto społecznościowe. Nigdy nie zawiera tokenów (AccessToken, RefreshToken)." alt="" coords="866,201,1065,244"/>
+<area shape="poly" title=" " alt="" coords="819,213,853,217,848,217,819,219"/>
+<area shape="poly" title=" " alt="" coords="916,199,914,191,922,182,939,177,966,175,994,177,1012,186,1007,185,992,182,965,180,941,182,925,187,919,193,921,202"/>
+<area shape="poly" title=" " alt="" coords="806,137,860,137,855,137,806,142"/>
 </map>
 </div>
 
@@ -582,13 +1155,13 @@ Oto graf wywołań dla tej funkcji:</div>
 </table>
 </div><div class="memdoc">
 
-<p><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a>: konta swojej firmy. <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a>: tylko konta, do których został przypisany. </p>
+<p>Klient: własne konta (każdy status). <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a>: konta, do których został zaproszony lub którymi zarządza (odrzucone znikają). <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a>: tylko konta, do których został przypisany. </p>
 <div class="dynheader">
 Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a329382f9c7ef0794b6953deac10a0431_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a329382f9c7ef0794b6953deac10a0431_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a329382f9c7ef0794b6953deac10a0431_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a329382f9c7ef0794b6953deac10a0431_cgraph">
-<area shape="rect" title="CompanyUser: konta swojej firmy. ManagerUser: tylko konta, do których został przypisany." alt="" coords="5,29,212,72"/>
+<area shape="rect" title="Klient: własne konta (każdy status). CompanyUser: konta, do których został zaproszony lub którymi zar..." alt="" coords="5,29,212,72"/>
 <area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="260,29,445,72"/>
 <area shape="poly" title=" " alt="" coords="212,48,247,51,242,51,212,53"/>
 <area shape="poly" title=" " alt="" coords="307,27,304,19,312,10,328,5,352,3,378,5,396,14,390,13,377,10,352,8,329,10,315,15,310,21,311,30"/>
@@ -599,11 +1172,23 @@ Oto graf wywoływań tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_social_account_service_a329382f9c7ef0794b6953deac10a0431_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a329382f9c7ef0794b6953deac10a0431_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a329382f9c7ef0794b6953deac10a0431_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_social_account_service_a329382f9c7ef0794b6953deac10a0431_icgraph">
-<area shape="rect" title="CompanyUser: konta swojej firmy. ManagerUser: tylko konta, do których został przypisany." alt="" coords="280,39,486,81"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a490c652f2c38eb907c790dd3762939de" title=" " alt="" coords="5,5,232,48"/>
-<area shape="poly" title=" " alt="" coords="262,45,232,44,232,38,267,45"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ae72978372693b3a3b6f3ef2b23108735" title=" " alt="" coords="13,72,224,115"/>
-<area shape="poly" title=" " alt="" coords="262,75,225,83,224,77,267,75"/>
+<area shape="rect" title="Klient: własne konta (każdy status). CompanyUser: konta, do których został zaproszony lub którymi zar..." alt="" coords="641,72,847,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a3c17b03c6d2e760f4cd4b6a5bcf0d0ec" title=" " alt="" coords="354,5,580,48"/>
+<area shape="poly" title=" " alt="" coords="635,68,559,51,558,46,640,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ae72978372693b3a3b6f3ef2b23108735" title=" " alt="" coords="361,72,572,115"/>
+<area shape="poly" title=" " alt="" coords="623,94,573,96,572,91,628,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a256302103b7082696a059a01b514d9f8" title=" " alt="" coords="341,139,593,181"/>
+<area shape="poly" title=" " alt="" coords="635,120,559,141,558,135,640,118"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a76f6afc3a07f41a41d2ce90689626694" title=" " alt="" coords="7,5,291,48"/>
+<area shape="poly" title=" " alt="" coords="345,131,339,129,323,112,314,94,307,78,291,62,272,51,272,46,294,58,311,75,319,92,327,109,342,125,350,131"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a75835e6cf8d07e1b73d96a83d933254f" title=" " alt="" coords="5,72,293,115"/>
+<area shape="poly" title=" " alt="" coords="345,136,254,118,254,113,350,134"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#aaf5e44b767c44e95ffadee946d674d28" title=" " alt="" coords="34,139,264,181"/>
+<area shape="poly" title=" " alt="" coords="323,161,265,163,264,157,328,159"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#ab985b6328ae51d0868a700c6273a97f6" title=" " alt="" coords="38,205,260,248"/>
+<area shape="poly" title=" " alt="" coords="345,186,255,207,253,202,350,184"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a47b41830c3dde61d7a4cfa9455e8ecdf" title=" " alt="" coords="33,272,265,315"/>
+<area shape="poly" title=" " alt="" coords="424,189,363,229,294,262,260,274,258,269,292,258,361,224,419,191"/>
 </map>
 </div>
 

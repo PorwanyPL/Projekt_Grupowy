@@ -1,0 +1,173 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+winrt.h}
+\hypertarget{winrt_8h}{}\label{winrt_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/winrt.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/winrt.h}}
+{\ttfamily \+\#include $<$hstring.\+h$>$}\newline
+{\ttfamily \+\#include $<$wrl\textbackslash{}client.\+h$>$}\newline
+{\ttfamily \+\#include $<$wrl\textbackslash{}implements.\+h$>$}\newline
+{\ttfamily \+\#include $<$wrl\textbackslash{}async.\+h$>$}\newline
+{\ttfamily \+\#include $<$wrl\textbackslash{}wrappers\textbackslash{}corewrappers.\+h$>$}\newline
+{\ttfamily \+\#include "{}result.\+h"{}}\newline
+{\ttfamily \+\#include "{}com.\+h"{}}\newline
+{\ttfamily \+\#include "{}resource.\+h"{}}\newline
+{\ttfamily \+\#include $<$windows.\+foundation.\+h$>$}\newline
+{\ttfamily \+\#include $<$windows.\+foundation.\+collections.\+h$>$}\newline
+Wykres zależności załączania dla winrt.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{winrt_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor}{wil::\+\+Two\+Phase\+HString\+Constructor}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1hstring__less}{wil::\+hstring\+\_\+less}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1hstring__insensitive__less}{wil::\+hstring\+\_\+insensitive\+\_\+less}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1vector__range}{wil::\+vector\+\_\+range$<$ Vector\+Type, err\+\_\+policy $>$}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1vector__range_1_1vector__iterator}{wil::\+vector\+\_\+range$<$ Vector\+Type, err\+\_\+policy $>$::\+vector\+\_\+iterator}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow$<$ Vector\+Type $>$}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1vector__range__nothrow_1_1vector__iterator__nothrow}{wil::\+vector\+\_\+range\+\_\+nothrow$<$ Vector\+Type $>$::\+vector\+\_\+iterator\+\_\+nothrow}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1iterable__range}{wil::\+iterable\+\_\+range$<$ T, err\+\_\+policy $>$}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1iterable__range_1_1iterable__iterator}{wil::\+iterable\+\_\+range$<$ T, err\+\_\+policy $>$::\+iterable\+\_\+iterator}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow$<$ T $>$}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_1_1iterable__iterator__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow$<$ T $>$::\+iterable\+\_\+iterator\+\_\+nothrow}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1unique__winrt__event__token}{wil::\+unique\+\_\+winrt\+\_\+event\+\_\+token$<$ T $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_3_01_a_b_i_1_1_windows_1_1_foundatd920e13b868b907d1437972918b39511}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Action \texorpdfstring{$\ast$}{*} $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_3_01_a_b_i_1_1_windo029bbaeb2c8524fcb20122b29b26f776}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Action \texorpdfstring{$\ast$}{*}, P $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_3_01_a_b_i_1_1_windows_1_1_foundata0d237c8a4fa06c7d46cb7c8669c9fb8}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_3_01_a_b_i_1_1_windo9731d8c859c71facdc5c9adb79a5d9bb}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation$<$ T $>$ \texorpdfstring{$\ast$}{*}, P $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_3_01_a_b_i_1_1_windows_1_1_foundatb82974ccd171f468ad775cb4ef82ae5c}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress$<$ T, P $>$ \texorpdfstring{$\ast$}{*} $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_3_01_a_b_i_1_1_windoff76619cfcc5ada8bdb6d66d51ed7c45}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress$<$ T, P $>$ \texorpdfstring{$\ast$}{*}, Z $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_completed_handler_3_01_a_b_i_1_1_wca47e3fa87380ae2f563014ae0a14082}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+Completed\+Handler$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Action \texorpdfstring{$\ast$}{*} $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_completed_handler_3_03393a15497057867a4aa274c69d9d09}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress\+Completed\+Handler$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Action \texorpdfstring{$\ast$}{*}, P $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_completed_handler_3_01_a_b_i_1_1_wd2b6ba515733c43c33f5d6fda4b0c1ac}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+Completed\+Handler$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_completed_handler_3_64ec7e6d25fba4188b957ef4f85327e3}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress\+Completed\+Handler$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation$<$ T $>$ \texorpdfstring{$\ast$}{*}, P $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_completed_handler_3_01_a_b_i_1_1_we9a438fd65e112db0b05025380d79061}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+Completed\+Handler$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress$<$ T, P $>$ \texorpdfstring{$\ast$}{*} $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_completed_handler_3_70f2fa388ae14a49355fe1ecbe4570a7}{ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress\+Completed\+Handler$<$ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress$<$ T, P $>$ \texorpdfstring{$\ast$}{*}, Z $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1details}{wil::\+details}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{winrt_8h_a0ca880dedeac0678b4e50c8a74338f06}{ABI}}
+\item 
+\+\#define \doxymbox{\hyperlink{winrt_8h_a55e811560bad9eafa6b22c0f1aef089e}{WI\+\_\+\+Make\+Unique\+Win\+Rt\+Event\+Token\+No\+Throw}}(\+\_\+event,  \+\_\+object,  \+\_\+handler,  \+\_\+token\+\_\+reference)
+\item 
+\+\#define \doxymbox{\hyperlink{winrt_8h_aae9a8a171c8fd1a48bb2d8ab00d1778f}{WI\+\_\+\+Make\+Unique\+Win\+Rt\+Event\+Token\+Fail\+Fast}}(\+\_\+event,  \+\_\+object,  \+\_\+handler)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+\+\_\+\+\_\+time64\+\_\+t \doxymbox{\hyperlink{namespacewil_aec6085707b175933f4bc168880e0fa19}{wil::\+\+Date\+Time\+\_\+to\+\_\+time\+\_\+t}} (ABI::\+\+Windows::\+\+Foundation::\+\+Date\+Time date\+Time)
+\item 
+ABI::\+\+Windows::\+\+Foundation::\+\+Date\+Time \doxymbox{\hyperlink{namespacewil_a33d1b048908d01a5ed2de1dcc433f969}{wil::\+time\+\_\+t\+\_\+to\+\_\+\+Date\+Time}} (\+\_\+\+\_\+time64\+\_\+t timeT)
+\item 
+bool \doxymbox{\hyperlink{namespacewil_ad5d3562fe2d34ef52cae6f01725a72a0}{wil::\+\+Has\+Embedded\+Null}} (\+\_\+\+In\+\_\+opt\_ HSTRING value)
+\begin{DoxyCompactList}\small\item\em Detects if one or more embedded null is present in an HSTRING. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{classwil_1_1vector__range}{vector\+\_\+range}}$<$ ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IVector$<$ T $>$, err\+\_\+failfast\+\_\+policy $>$ \doxymbox{\hyperlink{namespacewil_a5ad93c8fd24554b8bdc6cc0ebd69bc79}{wil::\+get\+\_\+range\+\_\+failfast}} (ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IVector$<$ T $>$ \texorpdfstring{$\ast$}{*}v)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{classwil_1_1vector__range}{vector\+\_\+range}}$<$ ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IVector\+View$<$ T $>$, err\+\_\+failfast\+\_\+policy $>$ \doxymbox{\hyperlink{namespacewil_add0da42d453e50353a392e8a5bdf324d}{wil::\+get\+\_\+range\+\_\+failfast}} (ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IVector\+View$<$ T $>$ \texorpdfstring{$\ast$}{*}v)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{vector\+\_\+range\+\_\+nothrow}}$<$ ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IVector$<$ T $>$ $>$ \doxymbox{\hyperlink{namespacewil_affdd64b628d0f5008d69bd84d1e79cbd}{wil::\+get\+\_\+range\+\_\+nothrow}} (ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IVector$<$ T $>$ \texorpdfstring{$\ast$}{*}v, HRESULT \texorpdfstring{$\ast$}{*}result=nullptr)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{classwil_1_1vector__range__nothrow}{vector\+\_\+range\+\_\+nothrow}}$<$ ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IVector\+View$<$ T $>$ $>$ \doxymbox{\hyperlink{namespacewil_a43ada78caf74476916637b476fa97650}{wil::\+get\+\_\+range\+\_\+nothrow}} (ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IVector\+View$<$ T $>$ \texorpdfstring{$\ast$}{*}v, HRESULT \texorpdfstring{$\ast$}{*}result=nullptr)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{classwil_1_1iterable__range}{iterable\+\_\+range}}$<$ T, err\+\_\+failfast\+\_\+policy $>$ \doxymbox{\hyperlink{namespacewil_acaa2b8d271c43042eba6d0092c4e39a2}{wil::\+get\+\_\+range\+\_\+failfast}} (ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IIterable$<$ T $>$ \texorpdfstring{$\ast$}{*}v)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$ \doxymbox{\hyperlink{namespacewil_a0f9c8c2a7b0efb28de6405dbe69f1cf6}{wil::\+get\+\_\+range\+\_\+nothrow}} (ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IIterable$<$ T $>$ \texorpdfstring{$\ast$}{*}v, HRESULT \texorpdfstring{$\ast$}{*}result=nullptr)
+\item 
+{\footnotesize template$<$typename TAgility = IUnknown, typename TFunc$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_ae3540a2db05b907dcec1168aa92355da}{wil::\+run\+\_\+when\+\_\+complete\+\_\+nothrow}} (\+\_\+\+In\_ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Action \texorpdfstring{$\ast$}{*}operation, TFunc \&\&func) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Run a fuction when an async operation completes. Use Microsoft::\+\+WRL::\+\+Ftm\+Base for TAgility to make the completion handler agile and run on the async thread. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename TAgility = IUnknown, typename TResult, typename TFunc, typename TAsync\+Result = typename wil::\+details::\+\+Map\+Async\+Op\+Result\+Type$<$\+TResult$>$::\+type$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a464774429c18fb945b3a11f5a78c7a9c}{wil::\+run\+\_\+when\+\_\+complete\+\_\+nothrow}} (\+\_\+\+In\_ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation$<$ TResult $>$ \texorpdfstring{$\ast$}{*}operation, TFunc \&\&func) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename TAgility = IUnknown, typename TResult, typename TProgress, typename TFunc, typename TAsync\+Result = typename wil::\+details::\+\+Map\+Async\+Op\+Progress\+Result\+Type$<$\+TResult, TProgress$>$::\+type$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a0b01f6a295f8eb862ea22b34cd27cd36}{wil::\+run\+\_\+when\+\_\+complete\+\_\+nothrow}} (\+\_\+\+In\_ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation\+With\+Progress$<$ TResult, TProgress $>$ \texorpdfstring{$\ast$}{*}operation, TFunc \&\&func) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename TAgility = IUnknown, typename TProgress, typename TFunc$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_ab7e56e938877a9e27f324bb005d5ca2f}{wil::\+run\+\_\+when\+\_\+complete\+\_\+nothrow}} (\+\_\+\+In\_ ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Action\+With\+Progress$<$ TProgress $>$ \texorpdfstring{$\ast$}{*}operation, TFunc \&\&func) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename TResult$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a8cc736050617f621c43cb5254469149f}{wil::\+make\+\_\+synchronous\+\_\+async\+\_\+operation\+\_\+nothrow}} (ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Operation$<$ TResult $>$ \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}result, const TResult \&value)
+\begin{DoxyCompactList}\small\item\em Creates a Win\+RT async operation object that implements IAsync\+Operation$<$\+TResult$>$. Use mostly for testing and for mocking APIs. \end{DoxyCompactList}\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a59493b3c79e247a1f4e58084ddf89873}{wil::\+make\+\_\+synchronous\+\_\+async\+\_\+action\+\_\+nothrow}} (ABI::\+\+Windows::\+\+Foundation::\+\+IAsync\+Action \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}result)
+\begin{DoxyCompactList}\small\item\em Creates a Win\+RT async operation object that implements IAsync\+Action. Use mostly for testing and for mocking APIs. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename err\+\_\+policy = wil::\+err\+\_\+returncode\+\_\+policy, typename T, typename addition\+\_\+func, typename removal\+\_\+func, typename handler$>$ }\\auto \doxymbox{\hyperlink{namespacewil_1_1details_ab9aa78f2ec4874535bb26153fdc7ffd1}{wil::\+details::\+make\+\_\+unique\+\_\+winrt\+\_\+event\+\_\+token}} (T \texorpdfstring{$\ast$}{*}sender, addition\+\_\+func addition\+Func, removal\+\_\+func removal\+Func, handler h, \doxymbox{\hyperlink{classwil_1_1unique__winrt__event__token}{wil::\+unique\+\_\+winrt\+\_\+event\+\_\+token}}$<$ T $>$ \texorpdfstring{$\ast$}{*}token\+\_\+reference)
+\item 
+{\footnotesize template$<$typename err\+\_\+policy = wil::\+err\+\_\+returncode\+\_\+policy, typename T, typename addition\+\_\+func, typename removal\+\_\+func, typename handler$>$ }\\wistd::\+enable\+\_\+if$<$!wistd::\+is\+\_\+same$<$ err\+\_\+policy, wil::\+err\+\_\+returncode\+\_\+policy $>$::\+value, \doxymbox{\hyperlink{classwil_1_1unique__winrt__event__token}{wil::\+unique\+\_\+winrt\+\_\+event\+\_\+token}}$<$ T $>$ $>$::\+type \doxymbox{\hyperlink{namespacewil_1_1details_af62eb5b60980d975859ae6375ce4f7bf}{wil::\+details::\+make\+\_\+unique\+\_\+winrt\+\_\+event\+\_\+token}} (T \texorpdfstring{$\ast$}{*}sender, addition\+\_\+func addition\+Func, removal\+\_\+func removal\+Func, handler h)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Zmienne}
+\begin{DoxyCompactItemize}
+\item 
+long long const \doxymbox{\hyperlink{namespacewil_ad49cbe63755852d52dd109c4b4c29e46}{wil::\+\+Seconds\+To\+Start\+Of1970}} = 0x2b6109100
+\item 
+long long const \doxymbox{\hyperlink{namespacewil_ad0144ec18fea38ae692743ce028257c5}{wil::\+\+Hundred\+Nano\+Seconds\+In\+Second}} = 10000000\+LL
+\end{DoxyCompactItemize}
+
+
+\label{winrt_8h_doc-define-members}
+\Hypertarget{winrt_8h_doc-define-members}
+\doxysubsection{Dokumentacja definicji}
+\Hypertarget{winrt_8h_a0ca880dedeac0678b4e50c8a74338f06}\index{winrt.h@{winrt.h}!ABI@{ABI}}
+\index{ABI@{ABI}!winrt.h@{winrt.h}}
+\doxysubsubsection{\texorpdfstring{ABI}{ABI}}
+{\footnotesize\ttfamily \label{winrt_8h_a0ca880dedeac0678b4e50c8a74338f06} 
+\+\#define ABI}
+
+\Hypertarget{winrt_8h_aae9a8a171c8fd1a48bb2d8ab00d1778f}\index{winrt.h@{winrt.h}!WI\_MakeUniqueWinRtEventTokenFailFast@{WI\_MakeUniqueWinRtEventTokenFailFast}}
+\index{WI\_MakeUniqueWinRtEventTokenFailFast@{WI\_MakeUniqueWinRtEventTokenFailFast}!winrt.h@{winrt.h}}
+\doxysubsubsection{\texorpdfstring{WI\_MakeUniqueWinRtEventTokenFailFast}{WI\_MakeUniqueWinRtEventTokenFailFast}}
+{\footnotesize\ttfamily \label{winrt_8h_aae9a8a171c8fd1a48bb2d8ab00d1778f} 
+\+\#define WI\+\_\+\+Make\+Unique\+Win\+Rt\+Event\+Token\+Fail\+Fast(\begin{DoxyParamCaption}\item[{}]{\+\_\+event}{, }\item[{}]{\+\_\+object}{, }\item[{}]{\+\_\+handler}{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_ab9aa78f2ec4874535bb26153fdc7ffd1}{wil::details::make\_unique\_winrt\_event\_token<wil::err\_failfast\_policy>}}(\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_object,\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \&wistd::remove\_pointer<\textcolor{keyword}{decltype}(\_object)>::type::add\_\#\#\_event,\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \&wistd::remove\_pointer<\textcolor{keyword}{decltype}(\_object)>::type::remove\_\#\#\_event,\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_handler)}
+
+\end{DoxyCode}
+\Hypertarget{winrt_8h_a55e811560bad9eafa6b22c0f1aef089e}\index{winrt.h@{winrt.h}!WI\_MakeUniqueWinRtEventTokenNoThrow@{WI\_MakeUniqueWinRtEventTokenNoThrow}}
+\index{WI\_MakeUniqueWinRtEventTokenNoThrow@{WI\_MakeUniqueWinRtEventTokenNoThrow}!winrt.h@{winrt.h}}
+\doxysubsubsection{\texorpdfstring{WI\_MakeUniqueWinRtEventTokenNoThrow}{WI\_MakeUniqueWinRtEventTokenNoThrow}}
+{\footnotesize\ttfamily \label{winrt_8h_a55e811560bad9eafa6b22c0f1aef089e} 
+\+\#define WI\+\_\+\+Make\+Unique\+Win\+Rt\+Event\+Token\+No\+Throw(\begin{DoxyParamCaption}\item[{}]{\+\_\+event}{, }\item[{}]{\+\_\+object}{, }\item[{}]{\+\_\+handler}{, }\item[{}]{\+\_\+token\+\_\+reference}{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{namespacewil_1_1details_ab9aa78f2ec4874535bb26153fdc7ffd1}{wil::details::make\_unique\_winrt\_event\_token}}(\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_object,\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \&wistd::remove\_pointer<\textcolor{keyword}{decltype}(\_object)>::type::add\_\#\#\_event,\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \&wistd::remove\_pointer<\textcolor{keyword}{decltype}(\_object)>::type::remove\_\#\#\_event,\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_handler,\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \_token\_reference)}
+
+\end{DoxyCode}

@@ -1,0 +1,165 @@
+\doxysection{Dokumentacja szablonu klasy flutter::Stream\+Handler\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{classflutter_1_1_stream_handler}{}\label{classflutter_1_1_stream_handler}\index{flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}}
+
+
+{\ttfamily \+\#include $<$event\+\_\+stream\+\_\+handler.\+h$>$}
+
+
+
+Diagram współpracy dla flutter::Stream\+Handler\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=207pt]{classflutter_1_1_stream_handler__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_stream_handler_a5b8d5687617c09a309999a623e6e76f2}{Stream\+Handler}} ()=default
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_stream_handler_a5ebcb48d150b13ecdf5165099cb3d765}{\texorpdfstring{$\sim$}{\string~}\+Stream\+Handler}} ()=default
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_stream_handler_acc2a6313d02c30e17005f15d3149a695}{Stream\+Handler}} (Stream\+Handler const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_stream_handler_a5b8d5687617c09a309999a623e6e76f2}{Stream\+Handler}} \& \doxymbox{\hyperlink{classflutter_1_1_stream_handler_ab6899b069a2501f6f405d330a2930b90}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_stream_handler_a5b8d5687617c09a309999a623e6e76f2}{Stream\+Handler}} const \&)=delete
+\item 
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{structflutter_1_1_stream_handler_error}{Stream\+Handler\+Error}}$<$ T $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_a55380e5449f6f8d74e32897661cbb323}{On\+Listen}} (const T \texorpdfstring{$\ast$}{*}arguments, std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_event_sink}{Event\+Sink}}$<$ T $>$ $>$ \&\&events)
+\item 
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{structflutter_1_1_stream_handler_error}{Stream\+Handler\+Error}}$<$ T $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_a1910d03622ae178750d66b728171ed1b}{On\+Cancel}} (const T \texorpdfstring{$\ast$}{*}arguments)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+virtual std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{structflutter_1_1_stream_handler_error}{Stream\+Handler\+Error}}$<$ T $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_a9b16feda99a6de8b51acf2b615d700bc}{On\+Listen\+Internal}} (const T \texorpdfstring{$\ast$}{*}arguments, std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_event_sink}{Event\+Sink}}$<$ T $>$ $>$ \&\&events)=0
+\item 
+virtual std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{structflutter_1_1_stream_handler_error}{Stream\+Handler\+Error}}$<$ T $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_stream_handler_a54fb467f0645a9e83dd01eb6215e2445}{On\+Cancel\+Internal}} (const T \texorpdfstring{$\ast$}{*}arguments)=0
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_stream_handler_doc-constructors}
+\Hypertarget{classflutter_1_1_stream_handler_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_stream_handler_a5b8d5687617c09a309999a623e6e76f2}\index{flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}!StreamHandler@{StreamHandler}}
+\index{StreamHandler@{StreamHandler}!flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{StreamHandler()}{StreamHandler()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_stream_handler_a5b8d5687617c09a309999a623e6e76f2} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_stream_handler}{flutter::\+\+Stream\+Handler}}$<$ T $>$::\+\+Stream\+Handler (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=340pt]{classflutter_1_1_stream_handler_a5b8d5687617c09a309999a623e6e76f2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_stream_handler_a5ebcb48d150b13ecdf5165099cb3d765}\index{flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}!````~StreamHandler@{\texorpdfstring{$\sim$}{\string~}StreamHandler}}
+\index{````~StreamHandler@{\texorpdfstring{$\sim$}{\string~}StreamHandler}!flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}StreamHandler()}{\string~StreamHandler()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_stream_handler_a5ebcb48d150b13ecdf5165099cb3d765} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual \doxymbox{\hyperlink{classflutter_1_1_stream_handler}{flutter::\+\+Stream\+Handler}}$<$ T $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classflutter_1_1_stream_handler_a5b8d5687617c09a309999a623e6e76f2}{Stream\+Handler}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+\Hypertarget{classflutter_1_1_stream_handler_acc2a6313d02c30e17005f15d3149a695}\index{flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}!StreamHandler@{StreamHandler}}
+\index{StreamHandler@{StreamHandler}!flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{StreamHandler()}{StreamHandler()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_stream_handler_acc2a6313d02c30e17005f15d3149a695} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_stream_handler}{flutter::\+\+Stream\+Handler}}$<$ T $>$::\+\+Stream\+Handler (\begin{DoxyParamCaption}\item[{Stream\+Handler$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=340pt]{classflutter_1_1_stream_handler_acc2a6313d02c30e17005f15d3149a695_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_stream_handler_doc-func-members}
+\Hypertarget{classflutter_1_1_stream_handler_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_stream_handler_a1910d03622ae178750d66b728171ed1b}\index{flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}!OnCancel@{OnCancel}}
+\index{OnCancel@{OnCancel}!flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{OnCancel()}{OnCancel()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_stream_handler_a1910d03622ae178750d66b728171ed1b} 
+template$<$typename T = Encodable\+Value$>$ \\
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{structflutter_1_1_stream_handler_error}{Stream\+Handler\+Error}}$<$ T $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_stream_handler}{flutter::\+\+Stream\+Handler}}$<$ T $>$::\+\+On\+Cancel (\begin{DoxyParamCaption}\item[{const T \texorpdfstring{$\ast$}{*}}]{arguments}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=340pt]{classflutter_1_1_stream_handler_a1910d03622ae178750d66b728171ed1b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_stream_handler_a54fb467f0645a9e83dd01eb6215e2445}\index{flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}!OnCancelInternal@{OnCancelInternal}}
+\index{OnCancelInternal@{OnCancelInternal}!flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{OnCancelInternal()}{OnCancelInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_stream_handler_a54fb467f0645a9e83dd01eb6215e2445} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{structflutter_1_1_stream_handler_error}{Stream\+Handler\+Error}}$<$ T $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_stream_handler}{flutter::\+\+Stream\+Handler}}$<$ T $>$::\+\+On\+Cancel\+Internal (\begin{DoxyParamCaption}\item[{const T \texorpdfstring{$\ast$}{*}}]{arguments}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=340pt]{classflutter_1_1_stream_handler_a54fb467f0645a9e83dd01eb6215e2445_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_stream_handler_a55380e5449f6f8d74e32897661cbb323}\index{flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}!OnListen@{OnListen}}
+\index{OnListen@{OnListen}!flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{OnListen()}{OnListen()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_stream_handler_a55380e5449f6f8d74e32897661cbb323} 
+template$<$typename T = Encodable\+Value$>$ \\
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{structflutter_1_1_stream_handler_error}{Stream\+Handler\+Error}}$<$ T $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_stream_handler}{flutter::\+\+Stream\+Handler}}$<$ T $>$::\+\+On\+Listen (\begin{DoxyParamCaption}\item[{const T \texorpdfstring{$\ast$}{*}}]{arguments}{, }\item[{std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_event_sink}{Event\+Sink}}$<$ T $>$ $>$ \&\&}]{events}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=340pt]{classflutter_1_1_stream_handler_a55380e5449f6f8d74e32897661cbb323_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_stream_handler_a9b16feda99a6de8b51acf2b615d700bc}\index{flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}!OnListenInternal@{OnListenInternal}}
+\index{OnListenInternal@{OnListenInternal}!flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{OnListenInternal()}{OnListenInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_stream_handler_a9b16feda99a6de8b51acf2b615d700bc} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{structflutter_1_1_stream_handler_error}{Stream\+Handler\+Error}}$<$ T $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_stream_handler}{flutter::\+\+Stream\+Handler}}$<$ T $>$::\+\+On\+Listen\+Internal (\begin{DoxyParamCaption}\item[{const T \texorpdfstring{$\ast$}{*}}]{arguments}{, }\item[{std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_event_sink}{Event\+Sink}}$<$ T $>$ $>$ \&\&}]{events}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=340pt]{classflutter_1_1_stream_handler_a9b16feda99a6de8b51acf2b615d700bc_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_stream_handler_ab6899b069a2501f6f405d330a2930b90}\index{flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::StreamHandler$<$ T $>$@{flutter::StreamHandler$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_stream_handler_ab6899b069a2501f6f405d330a2930b90} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_stream_handler_a5b8d5687617c09a309999a623e6e76f2}{Stream\+Handler}} \& \doxymbox{\hyperlink{classflutter_1_1_stream_handler}{flutter::\+\+Stream\+Handler}}$<$ T $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_stream_handler_a5b8d5687617c09a309999a623e6e76f2}{Stream\+Handler}}$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=340pt]{classflutter_1_1_stream_handler_ab6899b069a2501f6f405d330a2930b90_cgraph}
+\end{center}
+\end{figure}
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{event__stream__handler_8h}{event\+\_\+stream\+\_\+handler.\+h}}\end{DoxyCompactItemize}

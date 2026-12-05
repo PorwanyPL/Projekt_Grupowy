@@ -1,0 +1,118 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service(App\+Db\+Context db, IPassword\+Hasher hasher, IEmail\+Sender email, Time\+Provider time)}
+\hypertarget{class_social_content_1_1_api_1_1_services_1_1_two_factor_service}{}\label{class_social_content_1_1_api_1_1_services_1_1_two_factor_service}\index{SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}}
+
+
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{class_social_content_1_1_api_1_1_services_1_1_two_factor_service__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{class_social_content_1_1_api_1_1_services_1_1_two_factor_service__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+async Task$<$ Guid $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_ae0b9bbc8e5166c7581b452214be4cc16}{Start\+Async}} (Guid user\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} role, string to, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Tworzy wyzwanie (unieważniając poprzednie), wysyła kod na e-\/mail i zwraca Id wyzwania. \end{DoxyCompactList}\item 
+async Task$<$(Guid User\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role)$>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_a08afc2fbb063ce6ee4f27efa6c07eb48}{Verify\+Async}} (Guid challenge\+Id, string? code, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Sprawdza kod; przy sukcesie zużywa wyzwanie i zwraca konto, którego dotyczyło. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne atrybuty publiczne}
+\begin{DoxyCompactItemize}
+\item 
+const int \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_a3978ab92953b4985e774b862f4dcf868}{Code\+Length}} = 6
+\item 
+const int \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_a80cf46a1612b20c27a52b7dca4b3d84a}{Valid\+Minutes}} = 5
+\item 
+const int \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_adf5cd4f1cfa5de902b0d37552c6949d4}{Max\+Attempts}} = 5
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+const string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_abd2edc711e9f67396d94328c2cb4e97b}{Invalid\+Challenge}} = "{}Kod wygasł lub jest nieprawidłowy. Zaloguj się ponownie."{}
+\end{DoxyCompactItemize}
+
+
+\label{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_doc-func-members}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_ae0b9bbc8e5166c7581b452214be4cc16}\index{SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}!StartAsync@{StartAsync}}
+\index{StartAsync@{StartAsync}!SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}}
+\doxysubsubsection{\texorpdfstring{StartAsync()}{StartAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_ae0b9bbc8e5166c7581b452214be4cc16} 
+async Task$<$ Guid $>$ Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service.\+Start\+Async (\begin{DoxyParamCaption}\item[{Guid}]{user\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{role}{, }\item[{string}]{email}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Tworzy wyzwanie (unieważniając poprzednie), wysyła kod na e-\/mail i zwraca Id wyzwania. 
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service_a4e0285867e57588ecffadbb329e84a15}{Social\+Content.\+Api.\+Services.\+ITwo\+Factor\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_ae0b9bbc8e5166c7581b452214be4cc16_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_a08afc2fbb063ce6ee4f27efa6c07eb48}\index{SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}!VerifyAsync@{VerifyAsync}}
+\index{VerifyAsync@{VerifyAsync}!SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}}
+\doxysubsubsection{\texorpdfstring{VerifyAsync()}{VerifyAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_a08afc2fbb063ce6ee4f27efa6c07eb48} 
+async Task$<$(Guid User\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role)$>$ Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service.\+Verify\+Async (\begin{DoxyParamCaption}\item[{Guid}]{challenge\+Id}{, }\item[{string?}]{code}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sprawdza kod; przy sukcesie zużywa wyzwanie i zwraca konto, którego dotyczyło. 
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service_ac74244193a1e9e962187111c058d3cc5}{Social\+Content.\+Api.\+Services.\+ITwo\+Factor\+Service}}.
+
+
+
+\label{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_doc-variable-members}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_a3978ab92953b4985e774b862f4dcf868}\index{SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}!CodeLength@{CodeLength}}
+\index{CodeLength@{CodeLength}!SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}}
+\doxysubsubsection{\texorpdfstring{CodeLength}{CodeLength}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_a3978ab92953b4985e774b862f4dcf868} 
+const int Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service.\+Code\+Length = 6\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_abd2edc711e9f67396d94328c2cb4e97b}\index{SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}!InvalidChallenge@{InvalidChallenge}}
+\index{InvalidChallenge@{InvalidChallenge}!SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}}
+\doxysubsubsection{\texorpdfstring{InvalidChallenge}{InvalidChallenge}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_abd2edc711e9f67396d94328c2cb4e97b} 
+const string Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service.\+Invalid\+Challenge = "{}Kod wygasł lub jest nieprawidłowy. Zaloguj się ponownie."{}\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_adf5cd4f1cfa5de902b0d37552c6949d4}\index{SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}!MaxAttempts@{MaxAttempts}}
+\index{MaxAttempts@{MaxAttempts}!SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}}
+\doxysubsubsection{\texorpdfstring{MaxAttempts}{MaxAttempts}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_adf5cd4f1cfa5de902b0d37552c6949d4} 
+const int Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service.\+Max\+Attempts = 5\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_a80cf46a1612b20c27a52b7dca4b3d84a}\index{SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}!ValidMinutes@{ValidMinutes}}
+\index{ValidMinutes@{ValidMinutes}!SocialContent.Api.Services.TwoFactorService@{SocialContent.Api.Services.TwoFactorService}}
+\doxysubsubsection{\texorpdfstring{ValidMinutes}{ValidMinutes}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_two_factor_service_a80cf46a1612b20c27a52b7dca4b3d84a} 
+const int Social\+Content.\+Api.\+Services.\+Two\+Factor\+Service.\+Valid\+Minutes = 5\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Services/\doxymbox{\hyperlink{_two_factor_service_8cs}{Two\+Factor\+Service.\+cs}}\end{DoxyCompactItemize}

@@ -1,0 +1,551 @@
+\doxysection{Dokumentacja szablonu klasy wil::unique\+\_\+any\+\_\+array\+\_\+ptr\texorpdfstring{$<$}{<} Value\+Type, Array\+Deleter, Element\+Deleter \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1unique__any__array__ptr}{}\label{classwil_1_1unique__any__array__ptr}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+
+
+{\ttfamily \+\#include $<$resource.\+h$>$}
+
+
+
+Diagram współpracy dla wil::unique\+\_\+any\+\_\+array\+\_\+ptr\texorpdfstring{$<$}{<} Value\+Type, Array\+Deleter, Element\+Deleter \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=222pt]{classwil_1_1unique__any__array__ptr__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1unique__any__array__ptr_1_1size__address__ptr}{size\+\_\+address\+\_\+ptr}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+typedef Value\+Type \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a34a0122a7099b9975133b29e95a3aa8e}{value\+\_\+type}}
+\item 
+typedef size\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}}
+\item 
+typedef ptrdiff\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_afafd5b3d34e2ad0377a459433cf6d3c8}{difference\+\_\+type}}
+\item 
+typedef Value\+Type \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}}
+\item 
+typedef const Value\+Type \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aa2ddd5b234d784170a15e21d32a1754a}{const\+\_\+pointer}}
+\item 
+typedef Value\+Type \& \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_afb5ee30b6418bfd74f1318654d92f8e0}{reference}}
+\item 
+typedef const Value\+Type \& \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a2229a8601bb28b30e68b228f6c39a87f}{const\+\_\+reference}}
+\item 
+typedef Value\+Type \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a54f083332c3242ce5b3f5bd54c94b672}{iterator}}
+\item 
+typedef const Value\+Type \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6}{const\+\_\+iterator}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} ()=default
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a244e25c66dcc3faae41c4cbfea47d524}{unique\+\_\+any\+\_\+array\+\_\+ptr}} (const unique\+\_\+any\+\_\+array\+\_\+ptr \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} \& \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3b1740869c9af01621e870db9b1588fd}{operator=}} (const \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a047cbdc1057e9bf4b891a4bcbf6b2e42}{unique\+\_\+any\+\_\+array\+\_\+ptr}} (wistd::\+nullptr\+\_\+t) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} \& \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_afad73197210bad3a01b41adbbc69145f}{operator=}} (wistd::\+nullptr\+\_\+t) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_af403ecfaa4b5d19f39f5534131748494}{unique\+\_\+any\+\_\+array\+\_\+ptr}} (\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} ptr, size\+\_\+t size) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a1da9171317759344689128346776c38d}{unique\+\_\+any\+\_\+array\+\_\+ptr}} (unique\+\_\+any\+\_\+array\+\_\+ptr \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} \& \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a9fd626d9397810f108b89951e0f3e6e2}{operator=}} (\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_ae3683f410dd69a79242b1171cfee01d4}{\texorpdfstring{$\sim$}{\string~}unique\+\_\+any\+\_\+array\+\_\+ptr}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_ac7a90519b2bedc8688afbeed25b59aa0}{swap}} (\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a54f083332c3242ce5b3f5bd54c94b672}{iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a841abe1abf7080ffb220634517aa44e8}{begin}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6}{const\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a88652c267d16fffda2abbf418038237d}{begin}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a54f083332c3242ce5b3f5bd54c94b672}{iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a288023bcea17e7c95015dda7221373c7}{end}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6}{const\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_abdf3fd0d1bd4bbf67d6f38493f333f77}{end}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6}{const\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aa8fd6cc012206d7aebc4fed87d74adec}{cbegin}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6}{const\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a63d5f6f6a29afaa5c291976a320f0a07}{cend}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a491d6fe36e555679a2581dd76bdeab79}{size}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+bool \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a2df6fc8b2754dd2c169aaaeb8c4241ec}{empty}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_afb5ee30b6418bfd74f1318654d92f8e0}{reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a96a655ff91a8bda8ac20e985178aa7e0}{operator\+[$\,$]}} (\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}} position)
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a2229a8601bb28b30e68b228f6c39a87f}{const\+\_\+reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aaae02daab12e9c8d2566d7dac01998da}{operator\+[$\,$]}} (\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}} position) const
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_afb5ee30b6418bfd74f1318654d92f8e0}{reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a79f96b8d86830b01f442b99ad494065a}{front}} ()
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a2229a8601bb28b30e68b228f6c39a87f}{const\+\_\+reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a432328cdf35b496ba980ffddfc0485a0}{front}} () const
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_afb5ee30b6418bfd74f1318654d92f8e0}{reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3bad4a1d40940bfca86ea03a79b1b77b}{back}} ()
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a2229a8601bb28b30e68b228f6c39a87f}{const\+\_\+reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aedf0a389c67244bb1720b820684521b8}{back}} () const
+\item 
+Value\+Type \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a4fafddc67c526405200ebeb71ec378ee}{data}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+const Value\+Type \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_acaaa750aba5e509ec780620fcef77f2b}{data}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a68986f330d5e4e1496f13f97147ae2a5}{get}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_acd6fd2ad7a748fdf1d9e2f90d9aa41f4}{operator bool}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a37f3833bf611d51fc7eb5b19261dbc47}{release}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aa74d7fd9d447e7ace3a7e22f99478779}{reset}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aeb458cd7f98a648da88a6903a0947c27}{reset}} (\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} ptr, size\+\_\+t size) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_af0b507872407a2f19de71521003c8e97}{addressof}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_acacb43155fec239b54718efb7151a768}{put}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a8fb3380fffd07f70e96b535ca999c374}{operator\&}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a68cf3bff627176d47b608610630f9ad4}{size\+\_\+address}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{structwil_1_1unique__any__array__ptr_1_1size__address__ptr}{size\+\_\+address\+\_\+ptr}}$<$ T $>$ \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a6a8d364f998caa3bceef50eba747d94c}{size\+\_\+address}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a7d7f67eeedc79ac4f4a9a6570ce46834}{reset\+\_\+array}} (const \doxymbox{\hyperlink{structwil_1_1empty__deleter}{empty\+\_\+deleter}} \&)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a48751eb905c062c5918bc882da4a7e57}{reset\+\_\+array}} (const T \&deleter)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3f0c67b6188d0d51b323fe01ccaaf29d}{m\+\_\+ptr}} = nullptr
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a987886933affe3e8113e0c07bb3007ed}{m\+\_\+size}} \{\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+\subsubsection*{template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$\newline
+class wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$}
+\doxylink{classwil_1_1unique__any__array__ptr}{unique\+\_\+any\+\_\+array\+\_\+ptr} is a RAII type for managing conformant arrays that need to be freed and have elements that may need to be freed. The intented use for this RAII type would be to capture out params from API like IProperty\+Value::\+\+Get\+String\+Array. This class also maintains the size of the array, so it can iterate over the members and deallocate them before it deallocates the base array pointer.
+
+If the type you\textquotesingle{}re wrapping is a system type, you can share the code by declaring it in this file (Resource.\+h). Send requests to wildisc. Otherwise, if the type is local to your project, declare it locally.
+
+
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em Value\+Type} & The type of array you want to manage. \\
+\hline
+{\em Array\+Deleter} & The type of the function to clean up the array. Takes one parameter of type T\+[] or T\texorpdfstring{$\ast$}{*}. Return values are ignored. This is called in the destructor and reset functions. \\
+\hline
+{\em Element\+Deleter} & The type of the function to clean up the array elements. Takes one parameter of type T. Return values are ignored. This is called in the destructor and reset functions.\\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ GetSomeArray(\_Out\_\ \textcolor{keywordtype}{size\_t}*,\ \_Out\_\ NOTMYTYPE**);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{struct\ }not\_my\_deleter}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ operator()(NOTMYTYPE\ p)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\textcolor{keyword}{}\{}
+\DoxyCodeLine{destroy(p);}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{wil::unique\_any\_array\_ptr<NOTMYTYPE,\ ::CoTaskMemFree,\ not\_my\_deleter>\ myArray;}
+\DoxyCodeLine{GetSomeArray(myArray.\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a68cf3bff627176d47b608610630f9ad4}{size\_address}}(),\ \&myArray);}
+
+\end{DoxyCode}
+ 
+
+\label{classwil_1_1unique__any__array__ptr_doc-typedef-members}
+\Hypertarget{classwil_1_1unique__any__array__ptr_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!const\_iterator@{const\_iterator}}
+\index{const\_iterator@{const\_iterator}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{const\_iterator}{const\_iterator}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+typedef const Value\+Type\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+const\+\_\+iterator}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_aa2ddd5b234d784170a15e21d32a1754a}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!const\_pointer@{const\_pointer}}
+\index{const\_pointer@{const\_pointer}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{const\_pointer}{const\_pointer}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_aa2ddd5b234d784170a15e21d32a1754a} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+typedef const Value\+Type\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+const\+\_\+pointer}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a2229a8601bb28b30e68b228f6c39a87f}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!const\_reference@{const\_reference}}
+\index{const\_reference@{const\_reference}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{const\_reference}{const\_reference}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a2229a8601bb28b30e68b228f6c39a87f} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+typedef const Value\+Type\& \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+const\+\_\+reference}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_afafd5b3d34e2ad0377a459433cf6d3c8}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!difference\_type@{difference\_type}}
+\index{difference\_type@{difference\_type}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{difference\_type}{difference\_type}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_afafd5b3d34e2ad0377a459433cf6d3c8} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+typedef ptrdiff\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+difference\+\_\+type}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a54f083332c3242ce5b3f5bd54c94b672}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!iterator@{iterator}}
+\index{iterator@{iterator}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{iterator}{iterator}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a54f083332c3242ce5b3f5bd54c94b672} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+typedef Value\+Type\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+iterator}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!pointer@{pointer}}
+\index{pointer@{pointer}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{pointer}{pointer}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+typedef Value\+Type\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+pointer}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_afb5ee30b6418bfd74f1318654d92f8e0}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!reference@{reference}}
+\index{reference@{reference}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{reference}{reference}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_afb5ee30b6418bfd74f1318654d92f8e0} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+typedef Value\+Type\& \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+reference}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!size\_type@{size\_type}}
+\index{size\_type@{size\_type}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{size\_type}{size\_type}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+typedef size\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+size\+\_\+type}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a34a0122a7099b9975133b29e95a3aa8e}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!value\_type@{value\_type}}
+\index{value\_type@{value\_type}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{value\_type}{value\_type}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a34a0122a7099b9975133b29e95a3aa8e} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+typedef Value\+Type \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+value\+\_\+type}
+
+
+
+\label{classwil_1_1unique__any__array__ptr_doc-constructors}
+\Hypertarget{classwil_1_1unique__any__array__ptr_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!unique\_any\_array\_ptr@{unique\_any\_array\_ptr}}
+\index{unique\_any\_array\_ptr@{unique\_any\_array\_ptr}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_any\_array\_ptr()}{unique\_any\_array\_ptr()}\hspace{0.1cm}{\footnotesize\ttfamily [1/5]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+unique\+\_\+any\+\_\+array\+\_\+ptr (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__any__array__ptr_a244e25c66dcc3faae41c4cbfea47d524}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!unique\_any\_array\_ptr@{unique\_any\_array\_ptr}}
+\index{unique\_any\_array\_ptr@{unique\_any\_array\_ptr}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_any\_array\_ptr()}{unique\_any\_array\_ptr()}\hspace{0.1cm}{\footnotesize\ttfamily [2/5]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a244e25c66dcc3faae41c4cbfea47d524} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+unique\+\_\+any\+\_\+array\+\_\+ptr (\begin{DoxyParamCaption}\item[{const unique\+\_\+any\+\_\+array\+\_\+ptr$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a047cbdc1057e9bf4b891a4bcbf6b2e42}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!unique\_any\_array\_ptr@{unique\_any\_array\_ptr}}
+\index{unique\_any\_array\_ptr@{unique\_any\_array\_ptr}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_any\_array\_ptr()}{unique\_any\_array\_ptr()}\hspace{0.1cm}{\footnotesize\ttfamily [3/5]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a047cbdc1057e9bf4b891a4bcbf6b2e42} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+unique\+\_\+any\+\_\+array\+\_\+ptr (\begin{DoxyParamCaption}\item[{wistd::\+nullptr\+\_\+t}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_af403ecfaa4b5d19f39f5534131748494}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!unique\_any\_array\_ptr@{unique\_any\_array\_ptr}}
+\index{unique\_any\_array\_ptr@{unique\_any\_array\_ptr}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_any\_array\_ptr()}{unique\_any\_array\_ptr()}\hspace{0.1cm}{\footnotesize\ttfamily [4/5]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_af403ecfaa4b5d19f39f5534131748494} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+unique\+\_\+any\+\_\+array\+\_\+ptr (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}}}]{ptr}{, }\item[{size\+\_\+t}]{size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a1da9171317759344689128346776c38d}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!unique\_any\_array\_ptr@{unique\_any\_array\_ptr}}
+\index{unique\_any\_array\_ptr@{unique\_any\_array\_ptr}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_any\_array\_ptr()}{unique\_any\_array\_ptr()}\hspace{0.1cm}{\footnotesize\ttfamily [5/5]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a1da9171317759344689128346776c38d} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+unique\+\_\+any\+\_\+array\+\_\+ptr (\begin{DoxyParamCaption}\item[{unique\+\_\+any\+\_\+array\+\_\+ptr$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_ae3683f410dd69a79242b1171cfee01d4}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!````~unique\_any\_array\_ptr@{\texorpdfstring{$\sim$}{\string~}unique\_any\_array\_ptr}}
+\index{````~unique\_any\_array\_ptr@{\texorpdfstring{$\sim$}{\string~}unique\_any\_array\_ptr}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}unique\_any\_array\_ptr()}{\string~unique\_any\_array\_ptr()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_ae3683f410dd69a79242b1171cfee01d4} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{classwil_1_1unique__any__array__ptr_doc-func-members}
+\Hypertarget{classwil_1_1unique__any__array__ptr_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1unique__any__array__ptr_af0b507872407a2f19de71521003c8e97}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!addressof@{addressof}}
+\index{addressof@{addressof}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{addressof()}{addressof()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_af0b507872407a2f19de71521003c8e97} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+addressof (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a3bad4a1d40940bfca86ea03a79b1b77b}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!back@{back}}
+\index{back@{back}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{back()}{back()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a3bad4a1d40940bfca86ea03a79b1b77b} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_afb5ee30b6418bfd74f1318654d92f8e0}{reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+back (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_aedf0a389c67244bb1720b820684521b8}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!back@{back}}
+\index{back@{back}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{back()}{back()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_aedf0a389c67244bb1720b820684521b8} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a2229a8601bb28b30e68b228f6c39a87f}{const\+\_\+reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+back (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a88652c267d16fffda2abbf418038237d}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!begin@{begin}}
+\index{begin@{begin}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a88652c267d16fffda2abbf418038237d} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6}{const\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a841abe1abf7080ffb220634517aa44e8}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!begin@{begin}}
+\index{begin@{begin}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a841abe1abf7080ffb220634517aa44e8} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a54f083332c3242ce5b3f5bd54c94b672}{iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_aa8fd6cc012206d7aebc4fed87d74adec}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!cbegin@{cbegin}}
+\index{cbegin@{cbegin}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{cbegin()}{cbegin()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_aa8fd6cc012206d7aebc4fed87d74adec} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6}{const\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+cbegin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a63d5f6f6a29afaa5c291976a320f0a07}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!cend@{cend}}
+\index{cend@{cend}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{cend()}{cend()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a63d5f6f6a29afaa5c291976a320f0a07} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6}{const\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+cend (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_acaaa750aba5e509ec780620fcef77f2b}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!data@{data}}
+\index{data@{data}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_acaaa750aba5e509ec780620fcef77f2b} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+const Value\+Type \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a4fafddc67c526405200ebeb71ec378ee}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!data@{data}}
+\index{data@{data}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a4fafddc67c526405200ebeb71ec378ee} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+Value\+Type \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a2df6fc8b2754dd2c169aaaeb8c4241ec}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!empty@{empty}}
+\index{empty@{empty}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a2df6fc8b2754dd2c169aaaeb8c4241ec} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+bool \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_abdf3fd0d1bd4bbf67d6f38493f333f77}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!end@{end}}
+\index{end@{end}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_abdf3fd0d1bd4bbf67d6f38493f333f77} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_aba40b1d868e763e34acfd185e96649b6}{const\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a288023bcea17e7c95015dda7221373c7}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!end@{end}}
+\index{end@{end}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a288023bcea17e7c95015dda7221373c7} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a54f083332c3242ce5b3f5bd54c94b672}{iterator}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a79f96b8d86830b01f442b99ad494065a}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!front@{front}}
+\index{front@{front}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{front()}{front()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a79f96b8d86830b01f442b99ad494065a} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_afb5ee30b6418bfd74f1318654d92f8e0}{reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+front (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a432328cdf35b496ba980ffddfc0485a0}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!front@{front}}
+\index{front@{front}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{front()}{front()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a432328cdf35b496ba980ffddfc0485a0} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a2229a8601bb28b30e68b228f6c39a87f}{const\+\_\+reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+front (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a68986f330d5e4e1496f13f97147ae2a5}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!get@{get}}
+\index{get@{get}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a68986f330d5e4e1496f13f97147ae2a5} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+get (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_acd6fd2ad7a748fdf1d9e2f90d9aa41f4}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_acd6fd2ad7a748fdf1d9e2f90d9aa41f4} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a8fb3380fffd07f70e96b535ca999c374}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!operator\&@{operator\&}}
+\index{operator\&@{operator\&}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{operator\&()}{operator\&()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a8fb3380fffd07f70e96b535ca999c374} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+operator\& (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a3b1740869c9af01621e870db9b1588fd}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a3b1740869c9af01621e870db9b1588fd} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} \& \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a9fd626d9397810f108b89951e0f3e6e2}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a9fd626d9397810f108b89951e0f3e6e2} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} \& \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_afad73197210bad3a01b41adbbc69145f}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_afad73197210bad3a01b41adbbc69145f} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}} \& \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+operator= (\begin{DoxyParamCaption}\item[{wistd::\+nullptr\+\_\+t}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a96a655ff91a8bda8ac20e985178aa7e0}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!operator\+[]@{operator[]}}
+\index{operator\+[]@{operator[]}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a96a655ff91a8bda8ac20e985178aa7e0} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_afb5ee30b6418bfd74f1318654d92f8e0}{reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+operator\+[$\,$] (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}}}]{position}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_aaae02daab12e9c8d2566d7dac01998da}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!operator\+[]@{operator[]}}
+\index{operator\+[]@{operator[]}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_aaae02daab12e9c8d2566d7dac01998da} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a2229a8601bb28b30e68b228f6c39a87f}{const\+\_\+reference}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+operator\+[$\,$] (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}}}]{position}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_acacb43155fec239b54718efb7151a768}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!put@{put}}
+\index{put@{put}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{put()}{put()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_acacb43155fec239b54718efb7151a768} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+put (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a37f3833bf611d51fc7eb5b19261dbc47}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!release@{release}}
+\index{release@{release}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{release()}{release()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a37f3833bf611d51fc7eb5b19261dbc47} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+release (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_aa74d7fd9d447e7ace3a7e22f99478779}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!reset@{reset}}
+\index{reset@{reset}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_aa74d7fd9d447e7ace3a7e22f99478779} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_aeb458cd7f98a648da88a6903a0947c27}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!reset@{reset}}
+\index{reset@{reset}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_aeb458cd7f98a648da88a6903a0947c27} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+reset (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}}}]{ptr}{, }\item[{size\+\_\+t}]{size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a7d7f67eeedc79ac4f4a9a6570ce46834}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!reset\_array@{reset\_array}}
+\index{reset\_array@{reset\_array}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{reset\_array()}{reset\_array()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a7d7f67eeedc79ac4f4a9a6570ce46834} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+reset\+\_\+array (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structwil_1_1empty__deleter}{empty\+\_\+deleter}} \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a48751eb905c062c5918bc882da4a7e57}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!reset\_array@{reset\_array}}
+\index{reset\_array@{reset\_array}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{reset\_array()}{reset\_array()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a48751eb905c062c5918bc882da4a7e57} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+reset\+\_\+array (\begin{DoxyParamCaption}\item[{const T \&}]{deleter}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a491d6fe36e555679a2581dd76bdeab79}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!size@{size}}
+\index{size@{size}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a491d6fe36e555679a2581dd76bdeab79} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a6a8d364f998caa3bceef50eba747d94c}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!size\_address@{size\_address}}
+\index{size\_address@{size\_address}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{size\_address()}{size\_address()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a6a8d364f998caa3bceef50eba747d94c} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{structwil_1_1unique__any__array__ptr_1_1size__address__ptr}{size\+\_\+address\+\_\+ptr}}$<$ T $>$ \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+size\+\_\+address (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a68cf3bff627176d47b608610630f9ad4}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!size\_address@{size\_address}}
+\index{size\_address@{size\_address}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{size\_address()}{size\_address()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a68cf3bff627176d47b608610630f9ad4} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+size\+\_\+address (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=339pt]{classwil_1_1unique__any__array__ptr_a68cf3bff627176d47b608610630f9ad4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__any__array__ptr_ac7a90519b2bedc8688afbeed25b59aa0}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!swap@{swap}}
+\index{swap@{swap}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_ac7a90519b2bedc8688afbeed25b59aa0} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+swap (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a45087883c2a7c50e83a86f622e6d8bbd}{unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{classwil_1_1unique__any__array__ptr_doc-variable-members}
+\Hypertarget{classwil_1_1unique__any__array__ptr_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1unique__any__array__ptr_a3f0c67b6188d0d51b323fe01ccaaf29d}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!m\_ptr@{m\_ptr}}
+\index{m\_ptr@{m\_ptr}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{m\_ptr}{m\_ptr}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a3f0c67b6188d0d51b323fe01ccaaf29d} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_adc839447e10900fdb309622c3a00fbe4}{pointer}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+m\+\_\+ptr = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1unique__any__array__ptr_a987886933affe3e8113e0c07bb3007ed}\index{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}!m\_size@{m\_size}}
+\index{m\_size@{m\_size}!wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$@{wil::unique\_any\_array\_ptr$<$ ValueType, ArrayDeleter, ElementDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{m\_size}{m\_size}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__any__array__ptr_a987886933affe3e8113e0c07bb3007ed} 
+template$<$typename Value\+Type, typename Array\+Deleter, typename Element\+Deleter = empty\+\_\+deleter$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr_a3c5e4a2534f509db2a69a5ad0b303036}{size\+\_\+type}} \doxymbox{\hyperlink{classwil_1_1unique__any__array__ptr}{wil::\+unique\+\_\+any\+\_\+array\+\_\+ptr}}$<$ Value\+Type, Array\+Deleter, Element\+Deleter $>$::\+m\+\_\+size \{\}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.\+h}}\end{DoxyCompactItemize}

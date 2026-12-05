@@ -1,0 +1,55 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Services.\+Logging\+Email\+Sender(ILogger\texorpdfstring{$<$}{<} Logging\+Email\+Sender \texorpdfstring{$>$}{>} logger)}
+\hypertarget{class_social_content_1_1_api_1_1_services_1_1_logging_email_sender}{}\label{class_social_content_1_1_api_1_1_services_1_1_logging_email_sender}\index{SocialContent.Api.Services.LoggingEmailSender@{SocialContent.Api.Services.LoggingEmailSender}}
+
+
+Implementacja deweloperska: nie wysyła nic, tylko zapisuje treść wiadomości w logu serwera. Na produkcji należy ją zastąpić implementacją SMTP / dostawcy poczty (rejestracja w \doxylink{_program_8cs}{Program.\+cs}) -\/ kody w logach to ryzyko.  
+
+
+
+
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Services.\+Logging\+Email\+Sender
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{class_social_content_1_1_api_1_1_services_1_1_logging_email_sender__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Services.\+Logging\+Email\+Sender:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{class_social_content_1_1_api_1_1_services_1_1_logging_email_sender__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_logging_email_sender_adf7151bfc66c4a38b7d0b4ad43a7cc47}{Send\+Async}} (string to, string subject, string body, Cancellation\+Token ct)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Implementacja deweloperska: nie wysyła nic, tylko zapisuje treść wiadomości w logu serwera. Na produkcji należy ją zastąpić implementacją SMTP / dostawcy poczty (rejestracja w \doxylink{_program_8cs}{Program.\+cs}) -\/ kody w logach to ryzyko. 
+
+\label{class_social_content_1_1_api_1_1_services_1_1_logging_email_sender_doc-func-members}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_logging_email_sender_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_logging_email_sender_adf7151bfc66c4a38b7d0b4ad43a7cc47}\index{SocialContent.Api.Services.LoggingEmailSender@{SocialContent.Api.Services.LoggingEmailSender}!SendAsync@{SendAsync}}
+\index{SendAsync@{SendAsync}!SocialContent.Api.Services.LoggingEmailSender@{SocialContent.Api.Services.LoggingEmailSender}}
+\doxysubsubsection{\texorpdfstring{SendAsync()}{SendAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_logging_email_sender_adf7151bfc66c4a38b7d0b4ad43a7cc47} 
+Task Social\+Content.\+Api.\+Services.\+Logging\+Email\+Sender.\+Send\+Async (\begin{DoxyParamCaption}\item[{string}]{to}{, }\item[{string}]{subject}{, }\item[{string}]{body}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_email_sender_a2357a43ff696e23bd36c484041babb91}{Social\+Content.\+Api.\+Services.\+IEmail\+Sender}}.
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Services/\doxymbox{\hyperlink{_email_sender_8cs}{Email\+Sender.\+cs}}\end{DoxyCompactItemize}

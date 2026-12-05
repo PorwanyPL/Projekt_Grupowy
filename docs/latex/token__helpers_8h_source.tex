@@ -1,0 +1,385 @@
+\doxysection{token\+\_\+helpers.\+h}
+\hypertarget{token__helpers_8h_source}{}\label{token__helpers_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/token\_helpers.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/token\_helpers.h}}
+\doxymbox{\hyperlink{token__helpers_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_TOKEN\_HELPERS\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_TOKEN\_HELPERS\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#ifdef\ \_KERNEL\_MODE}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#error\ This\ header\ is\ not\ supported\ in\ kernel-\/mode.}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.h}}"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <new>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <lmcons.h>}\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ for\ UNLEN\ and\ DNLEN}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <processthreadsapi.h>}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ for\ GetUserNameEx()}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#ifndef\ SECURITY\_WIN32}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ SECURITY\_WIN32}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ <Security.h>}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00030\ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00033\ \ \ \ \ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Template\ specialization\ for\ TOKEN\_INFORMATION\_CLASS,\ add\ more\ mappings\ here\ as\ needed}}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ TODO:\ The\ mapping\ should\ be\ reversed\ to\ be\ MapTokenInfoClassToStruct\ since\ there\ may}}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ be\ an\ info\ class\ value\ that\ uses\ the\ same\ structure.\ That\ is\ the\ case\ for\ the\ file}}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ system\ information.}}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass;}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_ACCESS\_INFORMATION>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenAccessInformation;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{false};\ \};}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_APPCONTAINER\_INFORMATION>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenAppContainerSid;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{false};\ \};}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_DEFAULT\_DACL>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenDefaultDacl;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{false};\ \};}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_GROUPS\_AND\_PRIVILEGES>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenGroupsAndPrivileges;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{false};\ \};}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_MANDATORY\_LABEL>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenIntegrityLevel;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{false};\ \};}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_OWNER>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenOwner;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{false};\ \ \};}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_PRIMARY\_GROUP>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenPrimaryGroup;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{false};\ \ \};}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_PRIVILEGES>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenPrivileges;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{false};\ \ \};}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_USER>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenUser;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{false};\ \ \};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ fixed\ size\ cases}}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_ELEVATION\_TYPE>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenElevationType;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{true};\ \};}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_MANDATORY\_POLICY>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenMandatoryPolicy;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{true};\ \};}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_ORIGIN>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenOrigin;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{true};\ \};}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_SOURCE>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenSource;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{true};\ \};}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_STATISTICS>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenStatistics;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{true};\ \};}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_TYPE>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenType;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{true};\ \};}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<SECURITY\_IMPERSONATION\_LEVEL>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenImpersonationLevel;\ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{true};\ \};}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }MapTokenStructToInfoClass<TOKEN\_ELEVATION>\ \{\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ TOKEN\_INFORMATION\_CLASS\ infoClass\ =\ TokenElevation;\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ FixedSize\ =\ \textcolor{keyword}{true};\ \};}
+\DoxyCodeLine{00058\ \ \ \ \ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09}{OpenThreadTokenAs}}}
+\DoxyCodeLine{00062\ \ \ \ \ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09a222a267cc5778206b253be35ee3ddab5}{Current}},}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09aad6e7652b1bdfb38783486c2c3d5e806}{Self}}}
+\DoxyCodeLine{00065\ \ \ \ \ \};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ \doxymbox{\hyperlink{namespacewil_a307bf16465d9ab05bd0ce4df0035b65e}{open\_current\_access\_token\_nothrow}}(\_Out\_\ HANDLE*\ tokenHandle,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ access\ =\ TOKEN\_QUERY,\ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09}{OpenThreadTokenAs}}\ openAs\ =\ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09a222a267cc5778206b253be35ee3ddab5}{OpenThreadTokenAs::Current}})}
+\DoxyCodeLine{00099\ \ \ \ \ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ HRESULT\ hr\ =\ (OpenThreadToken(GetCurrentThread(),\ access,\ (openAs\ ==\ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09aad6e7652b1bdfb38783486c2c3d5e806}{OpenThreadTokenAs::Self}}),\ tokenHandle)\ ?\ S\_OK\ :\ HRESULT\_FROM\_WIN32(\doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}()));}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (hr\ ==\ HRESULT\_FROM\_WIN32(ERROR\_NO\_TOKEN))}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ hr\ =\ (OpenProcessToken(GetCurrentProcess(),\ access,\ tokenHandle)\ ?\ S\_OK\ :\ HRESULT\_FROM\_WIN32(\doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}()));}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ hr;}
+\DoxyCodeLine{00106\ \ \ \ \ \}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keyword}{inline}\ wil::unique\_handle\ \doxymbox{\hyperlink{namespacewil_ae4104a7db0250aa0f02d18c61c3cf0ad}{open\_current\_access\_token\_failfast}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ access\ =\ TOKEN\_QUERY,\ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09}{OpenThreadTokenAs}}\ openAs\ =\ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09a222a267cc5778206b253be35ee3ddab5}{OpenThreadTokenAs::Current}})}
+\DoxyCodeLine{00110\ \ \ \ \ \{}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ HANDLE\ rawTokenHandle;}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_a307bf16465d9ab05bd0ce4df0035b65e}{open\_current\_access\_token\_nothrow}}(\&rawTokenHandle,\ access,\ openAs));}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wil::unique\_handle(rawTokenHandle);}
+\DoxyCodeLine{00114\ \ \ \ \ \}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{comment}{//\ Exception\ based\ function\ to\ open\ current\ thread/process\ access\ token\ and\ acquire\ pointer\ to\ it}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keyword}{inline}\ wil::unique\_handle\ open\_current\_access\_token(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ access\ =\ TOKEN\_QUERY,\ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09}{OpenThreadTokenAs}}\ openAs\ =\ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09a222a267cc5778206b253be35ee3ddab5}{OpenThreadTokenAs::Current}})}
+\DoxyCodeLine{00120\ \ \ \ \ \{}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ HANDLE\ rawTokenHandle;}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_a307bf16465d9ab05bd0ce4df0035b65e}{open\_current\_access\_token\_nothrow}}(\&rawTokenHandle,\ access,\ openAs));}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wil::unique\_handle(rawTokenHandle);}
+\DoxyCodeLine{00124\ \ \ \ \ \}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#if\ (\_WIN32\_WINNT\ >=\ \_WIN32\_WINNT\_WIN8)}}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{comment}{//\ Returns\ tokenHandle\ or\ the\ effective\ thread\ token\ if\ tokenHandle\ is\ null.}}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{comment}{//\ Note,\ this\ returns\ an\ token\ handle\ who's\ lifetime\ is\ managed\ independently}}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{comment}{//\ and\ it\ may\ be\ a\ pseudo\ token,\ don't\ free\ it!}}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keyword}{inline}\ HANDLE\ \doxymbox{\hyperlink{namespacewil_a7f1a2d17e59cdf352a7d96edcd8d6e85}{GetCurrentThreadEffectiveTokenWithOverride}}(HANDLE\ tokenHandle)}
+\DoxyCodeLine{00132\ \ \ \ \ \{}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ tokenHandle\ ?\ tokenHandle\ :\ GetCurrentThreadEffectiveToken();}
+\DoxyCodeLine{00134\ \ \ \ \ \}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ template\ <typename\ T,\ wistd::enable\_if\_t<!details::MapTokenStructToInfoClass<T>::FixedSize>*\ =\ \textcolor{keyword}{nullptr}>}
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ \doxymbox{\hyperlink{namespacewil_a7d0a04b0c793f2225ff743369a41dbc0}{get\_token\_information\_nothrow}}(wistd::unique\_ptr<T>\&\ tokenInfo,\ HANDLE\ tokenHandle\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00165\ \ \ \ \ \{}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ tokenInfo.reset();}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ tokenHandle\ =\ \doxymbox{\hyperlink{namespacewil_a7f1a2d17e59cdf352a7d96edcd8d6e85}{GetCurrentThreadEffectiveTokenWithOverride}}(tokenHandle);}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ DWORD\ tokenInfoSize\ =\ 0;}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ infoClass\ =\ details::MapTokenStructToInfoClass<T>::infoClass;}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(!((!GetTokenInformation(tokenHandle,\ infoClass,\ \textcolor{keyword}{nullptr},\ 0,\ \&tokenInfoSize))\ \&\&}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ (\doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}()\ ==\ ERROR\_INSUFFICIENT\_BUFFER)));}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ wistd::unique\_ptr<char>\ tokenInfoClose(}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{char}*\textcolor{keyword}{>}(\textcolor{keyword}{operator}\ \textcolor{keyword}{new}(tokenInfoSize,\ std::nothrow)));}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ RETURN\_IF\_NULL\_ALLOC(tokenInfoClose.get());}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(GetTokenInformation(tokenHandle,\ infoClass,\ tokenInfoClose.get(),\ tokenInfoSize,\ \&tokenInfoSize));}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ tokenInfo.reset(\textcolor{keyword}{reinterpret\_cast<}T\ *\textcolor{keyword}{>}(tokenInfoClose.release()));}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00180\ \ \ \ \ \}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ template\ <typename\ T,\ wistd::enable\_if\_t<details::MapTokenStructToInfoClass<T>::FixedSize>*\ =\ \textcolor{keyword}{nullptr}>}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ \doxymbox{\hyperlink{namespacewil_a7d0a04b0c793f2225ff743369a41dbc0}{get\_token\_information\_nothrow}}(\_Out\_\ T*\ tokenInfo,\ HANDLE\ tokenHandle\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00184\ \ \ \ \ \{}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ *tokenInfo\ =\ \{\};}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ tokenHandle\ =\ \doxymbox{\hyperlink{namespacewil_a7f1a2d17e59cdf352a7d96edcd8d6e85}{GetCurrentThreadEffectiveTokenWithOverride}}(tokenHandle);}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ DWORD\ tokenInfoSize\ =\ \textcolor{keyword}{sizeof}(T);}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ infoClass\ =\ details::MapTokenStructToInfoClass<T>::infoClass;}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(GetTokenInformation(tokenHandle,\ infoClass,\ tokenInfo,\ tokenInfoSize,\ \&tokenInfoSize));}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00193\ \ \ \ \ \}}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00196\ \ \ \ \ \{}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ template<typename\ T,\ typename\ policy,\ wistd::enable\_if\_t<!details::MapTokenStructToInfoClass<T>::FixedSize>*\ =\ \textcolor{keyword}{nullptr}>}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ wistd::unique\_ptr<T>\ \doxymbox{\hyperlink{namespacewil_1_1details_a1d5b4e5d941db7326afa6e80454b7e4f}{GetTokenInfoWrap}}(HANDLE\ token\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::unique\_ptr<T>\ temp;}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ policy::HResult(\doxymbox{\hyperlink{namespacewil_a7d0a04b0c793f2225ff743369a41dbc0}{get\_token\_information\_nothrow}}(temp,\ token));}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ temp;}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ template<typename\ T,\ typename\ policy,\ wistd::enable\_if\_t<details::MapTokenStructToInfoClass<T>::FixedSize>*\ =\ \textcolor{keyword}{nullptr}>}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ T\ \doxymbox{\hyperlink{namespacewil_1_1details_a1d5b4e5d941db7326afa6e80454b7e4f}{GetTokenInfoWrap}}(HANDLE\ token\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ T\ temp\{\};}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ policy::HResult(\doxymbox{\hyperlink{namespacewil_a7d0a04b0c793f2225ff743369a41dbc0}{get\_token\_information\_nothrow}}(\&temp,\ token));}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ temp;}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00212\ \ \ \ \ \}}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_a1b1f9b567c5cfebd32ef43e2119ca049}{get\_token\_information\_failfast}}(HANDLE\ token\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00217\ \ \ \ \ \{}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1d5b4e5d941db7326afa6e80454b7e4f}{details::GetTokenInfoWrap<T,\ err\_failfast\_policy>}}(token);}
+\DoxyCodeLine{00219\ \ \ \ \ \}}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ \doxymbox{\hyperlink{namespacewil_a7d0a04b0c793f2225ff743369a41dbc0}{get\_token\_information\_nothrow}}(unique\_token\_linked\_token\&\ tokenInfo,\ HANDLE\ tokenHandle\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00223\ \ \ \ \ \{}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}(tokenInfo)\ ==\ \textcolor{keyword}{sizeof}(TOKEN\_LINKED\_TOKEN),\ \textcolor{stringliteral}{"{}confusing\ size\ mismatch"{}});}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ tokenHandle\ =\ \doxymbox{\hyperlink{namespacewil_a7f1a2d17e59cdf352a7d96edcd8d6e85}{GetCurrentThreadEffectiveTokenWithOverride}}(tokenHandle);}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ DWORD\ tokenInfoSize\ =\ 0;}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(::GetTokenInformation(tokenHandle,\ TokenLinkedToken,}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ tokenInfo.reset\_and\_addressof(),\ \textcolor{keyword}{sizeof}(tokenInfo),\ \&tokenInfoSize));}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00231\ \ \ \ \ \}}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{keyword}{inline}\ unique\_token\_linked\_token\ \doxymbox{\hyperlink{namespacewil_a0ab1fe903a5edb1e1f97d797ab04db52}{get\_linked\_token\_information\_failfast}}(HANDLE\ token\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00243\ \ \ \ \ \{}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ unique\_token\_linked\_token\ tokenInfo;}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_a7d0a04b0c793f2225ff743369a41dbc0}{get\_token\_information\_nothrow}}(tokenInfo,\ token));}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ tokenInfo;}
+\DoxyCodeLine{00247\ \ \ \ \ \}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00272\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{auto}\ get\_token\_information(HANDLE\ token\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00273\ \ \ \ \ \{}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1d5b4e5d941db7326afa6e80454b7e4f}{details::GetTokenInfoWrap<T,\ err\_exception\_policy>}}(token);}
+\DoxyCodeLine{00275\ \ \ \ \ \}}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{keyword}{inline}\ unique\_token\_linked\_token\ get\_linked\_token\_information(HANDLE\ token\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00287\ \ \ \ \ \{}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ unique\_token\_linked\_token\ tokenInfo;}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_a7d0a04b0c793f2225ff743369a41dbc0}{get\_token\_information\_nothrow}}(tokenInfo,\ token));}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ tokenInfo;}
+\DoxyCodeLine{00291\ \ \ \ \ \}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_WIN32\_WINNT\ >=\ \_WIN32\_WINNT\_WIN8}}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00296\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00297\ \ \ \ \ \{}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ RevertImpersonateToken(\_In\_\ \_Post\_ptr\_invalid\_\ HANDLE\ oldToken)}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ FAIL\_FAST\_IMMEDIATE\_IF(!::SetThreadToken(\textcolor{keyword}{nullptr},\ oldToken));}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (oldToken)}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::CloseHandle(oldToken);}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00307\ \ \ \ \ \}}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00310\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\_token\_reverter}}\ =\ \doxymbox{\hyperlink{namespacewil_abb98ea4ebdb876c95c842ea58e7b4429}{wil::unique\_any}}<}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ HANDLE,}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \textcolor{keyword}{decltype}(\&details::RevertImpersonateToken),}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ details::RevertImpersonateToken,}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ details::pointer\_access\_none,}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ HANDLE,}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ INT\_PTR,}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ -\/1,}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ HANDLE>;}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00341\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ \doxymbox{\hyperlink{namespacewil_a17ec5ace9b382d79223f063fb400d8a3}{impersonate\_token\_nothrow}}(HANDLE\ token,\ \doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\_token\_reverter}}\&\ reverter)}
+\DoxyCodeLine{00342\ \ \ \ \ \{}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ wil::unique\_handle\ currentToken;}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Get\ the\ token\ for\ the\ current\ thread.\ If\ there\ wasn't\ one,\ the\ reset\ will\ clear\ it\ as\ well}}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!OpenThreadToken(GetCurrentThread(),\ TOKEN\_ALL\_ACCESS,\ TRUE,\ \&currentToken))}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(\doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}()\ !=\ ERROR\_NO\_TOKEN);}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Update\ the\ current\ token}}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(::SetThreadToken(\textcolor{keyword}{nullptr},\ token));}
+\DoxyCodeLine{00353\ }
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ reverter.reset(currentToken.release());\ \textcolor{comment}{//\ Ownership\ passed}}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00356\ \ \ \ \ \}}
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00378\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ \doxymbox{\hyperlink{namespacewil_a4cabf9a5468ce1c0c6ab72511a2fc878}{run\_as\_self\_nothrow}}(\doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\_token\_reverter}}\&\ reverter)}
+\DoxyCodeLine{00379\ \ \ \ \ \{}
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a17ec5ace9b382d79223f063fb400d8a3}{impersonate\_token\_nothrow}}(\textcolor{keyword}{nullptr},\ reverter);}
+\DoxyCodeLine{00381\ \ \ \ \ \}}
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00383\ \ \ \ \ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\_token\_reverter}}\ \doxymbox{\hyperlink{namespacewil_a7d292360b8e9ebe31f86991ca0068de5}{impersonate\_token\_failfast}}(HANDLE\ token)}
+\DoxyCodeLine{00384\ \ \ \ \ \{}
+\DoxyCodeLine{00385\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\_token\_reverter}}\ oldToken;}
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_a17ec5ace9b382d79223f063fb400d8a3}{impersonate\_token\_nothrow}}(token,\ oldToken));}
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ oldToken;}
+\DoxyCodeLine{00388\ \ \ \ \ \}}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00390\ \ \ \ \ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\_token\_reverter}}\ \doxymbox{\hyperlink{namespacewil_a769acf83b1df7656c3ea6ed92bd6cfd4}{run\_as\_self\_failfast}}()}
+\DoxyCodeLine{00391\ \ \ \ \ \{}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a7d292360b8e9ebe31f86991ca0068de5}{impersonate\_token\_failfast}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00393\ \ \ \ \ \}}
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00395\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00415\ \ \ \ \ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\_token\_reverter}}\ impersonate\_token(HANDLE\ token\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00416\ \ \ \ \ \{}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\_token\_reverter}}\ oldToken;}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_a17ec5ace9b382d79223f063fb400d8a3}{impersonate\_token\_nothrow}}(token,\ oldToken));}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ oldToken;}
+\DoxyCodeLine{00420\ \ \ \ \ \}}
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00439\ \ \ \ \ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\_token\_reverter}}\ run\_as\_self()}
+\DoxyCodeLine{00440\ \ \ \ \ \{}
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ impersonate\_token(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00442\ \ \ \ \ \}}
+\DoxyCodeLine{00443\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00444\ }
+\DoxyCodeLine{00445\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00446\ \ \ \ \ \{}
+\DoxyCodeLine{00447\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keywordtype}{size\_t}\ AuthorityCount>\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t}{static\_sid\_t}}}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ \ \ BYTE\ \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t_ab64a55811bcea0b36404dbbb45cc442c}{Revision}};}
+\DoxyCodeLine{00450\ \ \ \ \ \ \ \ \ \ \ \ \ BYTE\ \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t_a89fc7ed4ad561c497cd72a9c4ea6bf6c}{SubAuthorityCount}};}
+\DoxyCodeLine{00451\ \ \ \ \ \ \ \ \ \ \ \ \ SID\_IDENTIFIER\_AUTHORITY\ \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t_a2267ca3f4ebadd59ade33f96a7a7e274}{IdentifierAuthority}};}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \ \ \ \ DWORD\ \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t_a48b0edf273ecac45a0efc5255e2d03c2}{SubAuthority}}[AuthorityCount];}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \ \ \ \ PSID\ \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t_a3994b11379118f417a08b282daa65ee3}{get}}()}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{reinterpret\_cast<}PSID\textcolor{keyword}{>}(\textcolor{keyword}{this});}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00458\ }
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keywordtype}{size\_t}\ other>\ \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t}{static\_sid\_t}}\&\ \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t_a850608c4df51a33823ed3e6352480f35}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t}{static\_sid\_t<other>}}\&\ source)}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(other\ <=\ AuthorityCount,\ \textcolor{stringliteral}{"{}Cannot\ assign\ from\ a\ larger\ static\ sid\ to\ a\ smaller\ one"{}});}
+\DoxyCodeLine{00462\ }
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\&this-\/>Revision\ !=\ \&source.\doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t_ab64a55811bcea0b36404dbbb45cc442c}{Revision}})}
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ memcpy(\textcolor{keyword}{this},\ \&source,\ \textcolor{keyword}{sizeof}(source));}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00467\ }
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00471\ \ \ \ \ \}}
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00483\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}...\ Ts>\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_a161917aeb8c2ac8b1ce148d5985f7d6e}{make\_static\_sid}}(\textcolor{keyword}{const}\ SID\_IDENTIFIER\_AUTHORITY\&\ authority,\ Ts\&\&...\ subAuthorities)}
+\DoxyCodeLine{00484\ \ \ \ \ \{}
+\DoxyCodeLine{00485\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }sid\_t\ =\ \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t}{details::static\_sid\_t}}<\textcolor{keyword}{sizeof}...(subAuthorities)>;}
+\DoxyCodeLine{00486\ }
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}...(subAuthorities)\ <=\ SID\_MAX\_SUB\_AUTHORITIES,\ \textcolor{stringliteral}{"{}too\ many\ sub\ authorities"{}});}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(offsetof(sid\_t,\ Revision)\ ==\ offsetof(\_SID,\ Revision),\ \textcolor{stringliteral}{"{}layout\ mismatch"{}});}
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(offsetof(sid\_t,\ SubAuthorityCount)\ ==\ offsetof(\_SID,\ SubAuthorityCount),\ \textcolor{stringliteral}{"{}layout\ mismatch"{}});}
+\DoxyCodeLine{00490\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(offsetof(sid\_t,\ IdentifierAuthority)\ ==\ offsetof(\_SID,\ IdentifierAuthority),\ \textcolor{stringliteral}{"{}layout\ mismatch"{}});}
+\DoxyCodeLine{00491\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(offsetof(sid\_t,\ SubAuthority)\ ==\ offsetof(\_SID,\ SubAuthority),\ \textcolor{stringliteral}{"{}layout\ mismatch"{}});}
+\DoxyCodeLine{00492\ }
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ sid\_t\ \{\ SID\_REVISION,\ \textcolor{keyword}{sizeof}...(subAuthorities),\ authority,\ \{\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(subAuthorities)...\ \}\ \};}
+\DoxyCodeLine{00494\ \ \ \ \ \}}
+\DoxyCodeLine{00495\ }
+\DoxyCodeLine{00497\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}...\ Ts>\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_aad1e2e597c3ae76beaa5aed25008b836}{make\_static\_nt\_sid}}(Ts\&\&\ ...\ subAuthorities)}
+\DoxyCodeLine{00498\ \ \ \ \ \{}
+\DoxyCodeLine{00499\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a161917aeb8c2ac8b1ce148d5985f7d6e}{make\_static\_sid}}(SECURITY\_NT\_AUTHORITY,\ wistd::forward<Ts>(subAuthorities)...);}
+\DoxyCodeLine{00500\ \ \ \ \ \}}
+\DoxyCodeLine{00501\ }
+\DoxyCodeLine{00518\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}...\ Ts>\ HRESULT\ \doxymbox{\hyperlink{namespacewil_aa1722368d7acc22d47fd9e97d611052d}{test\_token\_membership\_nothrow}}(\_Out\_\ \textcolor{keywordtype}{bool}*\ result,\ \_In\_opt\_\ HANDLE\ token,}
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ SID\_IDENTIFIER\_AUTHORITY\&\ sidAuthority,\ Ts\&\&...\ subAuthorities)}
+\DoxyCodeLine{00520\ \ \ \ \ \{}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ *result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ tempSid\ =\ \doxymbox{\hyperlink{namespacewil_a161917aeb8c2ac8b1ce148d5985f7d6e}{make\_static\_sid}}(sidAuthority,\ wistd::forward<Ts>(subAuthorities)...);}
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ BOOL\ isMember;}
+\DoxyCodeLine{00524\ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(CheckTokenMembership(token,\ \&tempSid,\ \&isMember));}
+\DoxyCodeLine{00525\ }
+\DoxyCodeLine{00526\ \ \ \ \ \ \ \ \ *result\ =\ (isMember\ !=\ FALSE);}
+\DoxyCodeLine{00527\ }
+\DoxyCodeLine{00528\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00529\ \ \ \ \ \}}
+\DoxyCodeLine{00530\ }
+\DoxyCodeLine{00531\ \textcolor{preprocessor}{\#if\ (\_WIN32\_WINNT\ >=\ \_WIN32\_WINNT\_WIN8)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00546\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ \doxymbox{\hyperlink{namespacewil_ab7e94559b1307a857724b7a45b8ad2d4}{get\_token\_is\_app\_container\_nothrow}}(\_In\_opt\_\ HANDLE\ token,\ \textcolor{keywordtype}{bool}\&\ value)}
+\DoxyCodeLine{00547\ \ \ \ \ \{}
+\DoxyCodeLine{00548\ \ \ \ \ \ \ \ \ DWORD\ isAppContainer\ =\ 0;}
+\DoxyCodeLine{00549\ \ \ \ \ \ \ \ \ DWORD\ returnLength\ =\ 0;}
+\DoxyCodeLine{00550\ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(::GetTokenInformation(}
+\DoxyCodeLine{00551\ \ \ \ \ \ \ \ \ \ \ \ \ token\ ?\ token\ :\ GetCurrentThreadEffectiveToken(),}
+\DoxyCodeLine{00552\ \ \ \ \ \ \ \ \ \ \ \ \ TokenIsAppContainer,}
+\DoxyCodeLine{00553\ \ \ \ \ \ \ \ \ \ \ \ \ \&isAppContainer,}
+\DoxyCodeLine{00554\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{sizeof}(isAppContainer),}
+\DoxyCodeLine{00555\ \ \ \ \ \ \ \ \ \ \ \ \ \&returnLength));}
+\DoxyCodeLine{00556\ }
+\DoxyCodeLine{00557\ \ \ \ \ \ \ \ \ value\ =\ (isAppContainer\ !=\ 0);}
+\DoxyCodeLine{00558\ }
+\DoxyCodeLine{00559\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00560\ \ \ \ \ \}}
+\DoxyCodeLine{00561\ }
+\DoxyCodeLine{00563\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_a8b36cf9bb92e659436fb035b9027816d}{get\_token\_is\_app\_container\_failfast}}(HANDLE\ token\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00564\ \ \ \ \ \{}
+\DoxyCodeLine{00565\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ value\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00566\ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_ab7e94559b1307a857724b7a45b8ad2d4}{get\_token\_is\_app\_container\_nothrow}}(token,\ value));}
+\DoxyCodeLine{00567\ }
+\DoxyCodeLine{00568\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{00569\ \ \ \ \ \}}
+\DoxyCodeLine{00570\ }
+\DoxyCodeLine{00571\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00573\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ get\_token\_is\_app\_container(HANDLE\ token\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00574\ \ \ \ \ \{}
+\DoxyCodeLine{00575\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ value\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00576\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_ab7e94559b1307a857724b7a45b8ad2d4}{get\_token\_is\_app\_container\_nothrow}}(token,\ value));}
+\DoxyCodeLine{00577\ }
+\DoxyCodeLine{00578\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{00579\ \ \ \ \ \}}
+\DoxyCodeLine{00580\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00581\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_WIN32\_WINNT\ >=\ \_WIN32\_WINNT\_WIN8}}
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00583\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}...\ Ts>\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_a3201b8ab9c75f6a634319091e6bb658a}{test\_token\_membership\_failfast}}(\_In\_opt\_\ HANDLE\ token,}
+\DoxyCodeLine{00584\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ SID\_IDENTIFIER\_AUTHORITY\&\ sidAuthority,\ Ts\&\&...\ subAuthorities)}
+\DoxyCodeLine{00585\ \ \ \ \ \{}
+\DoxyCodeLine{00586\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00587\ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_aa1722368d7acc22d47fd9e97d611052d}{test\_token\_membership\_nothrow}}(\&result,\ token,\ sidAuthority,\ wistd::forward<Ts>(subAuthorities)...));}
+\DoxyCodeLine{00588\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00589\ \ \ \ \ \}}
+\DoxyCodeLine{00590\ }
+\DoxyCodeLine{00591\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00592\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}...\ Ts>\ \textcolor{keywordtype}{bool}\ test\_token\_membership(\_In\_opt\_\ HANDLE\ token,\ \textcolor{keyword}{const}\ SID\_IDENTIFIER\_AUTHORITY\&\ sidAuthority,}
+\DoxyCodeLine{00593\ \ \ \ \ \ \ \ \ Ts\&\&...\ subAuthorities)}
+\DoxyCodeLine{00594\ \ \ \ \ \{}
+\DoxyCodeLine{00595\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00596\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_aa1722368d7acc22d47fd9e97d611052d}{test\_token\_membership\_nothrow}}(\&result,\ token,\ sidAuthority,\ wistd::forward<Ts>(subAuthorities)...));}
+\DoxyCodeLine{00597\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00598\ \ \ \ \ \}}
+\DoxyCodeLine{00599\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00600\ }
+\DoxyCodeLine{00601\ \}\ \textcolor{comment}{//namespace\ wil}}
+\DoxyCodeLine{00602\ }
+\DoxyCodeLine{00603\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_TOKEN\_HELPERS\_INCLUDED}}
+
+\end{DoxyCode}

@@ -1,0 +1,35 @@
+\doxysection{Dokumentacja pliku backend/\+\+Social\+Content.Api/\+\+Dtos/\+\+Chat\+Dtos.cs}
+\hypertarget{_chat_dtos_8cs}{}\label{_chat_dtos_8cs}\index{backend/SocialContent.Api/Dtos/ChatDtos.cs@{backend/SocialContent.Api/Dtos/ChatDtos.cs}}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_open_direct_conversation_dto}{Social\+Content.\+Api.\+Dtos.\+Open\+Direct\+Conversation\+Dto}}
+\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto}{Social\+Content.\+Api.\+Dtos.\+Create\+Group\+Dto}}
+\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_send_chat_message_dto}{Social\+Content.\+Api.\+Dtos.\+Send\+Chat\+Message\+Dto}}
+\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_set_chat_manager_dto}{Social\+Content.\+Api.\+Dtos.\+Set\+Chat\+Manager\+Dto}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content}{Social\+Content}}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content_1_1_api}{Social\+Content.\+Api}}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos}{Social\+Content.\+Api.\+Dtos}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Social\+Content.\+Api.\+Dtos.\+Chat\+Message\+Dto}} (Guid Id, Guid Conversation\+Id, Guid Sender\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Sender\+Role, string Sender\+Name, string Text, Date\+Time Sent\+At)
+\begin{DoxyCompactList}\small\item\em Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie Receive\+Message). \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ab390e1cd8413b3691012fc3c8d472883}{Social\+Content.\+Api.\+Dtos.\+Chat\+Participant\+Dto}} (Guid User\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role, string Name)
+\begin{DoxyCompactList}\small\item\em Uczestnik rozmowy. \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Social\+Content.\+Api.\+Dtos.\+Conversation\+Dto}} (Guid Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a071cf1d3ef8cdfb9c174800648027695}{Conversation\+Kind}} Kind, string Title, List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ab390e1cd8413b3691012fc3c8d472883}{Chat\+Participant\+Dto}} $>$ Participants, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}}? Last\+Message, int Unread\+Count)
+\begin{DoxyCompactList}\small\item\em Rozmowa na liście: tytuł (dla rozmowy 1 na 1 -\/ nazwa rozmówcy), ostatnia wiadomość i liczba nieprzeczytanych. \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca}{Social\+Content.\+Api.\+Dtos.\+Chat\+Contact\+Dto}} (Guid User\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role, string Name, string? Description, string? Email=null)
+\begin{DoxyCompactList}\small\item\em Osoba, z którą zalogowany użytkownik może rozpocząć rozmowę 1 na 1. \end{DoxyCompactList}\item 
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}{Social\+Content.\+Api.\+Dtos.\+Chat\+Manager\+Dto}} (Guid? Manager\+Id, string? Manager\+Name)
+\begin{DoxyCompactList}\small\item\em Manager upoważniony do czatowania ze wszystkimi klientami (null = nikt). \end{DoxyCompactList}\end{DoxyCompactItemize}

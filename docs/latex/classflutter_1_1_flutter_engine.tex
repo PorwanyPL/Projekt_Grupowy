@@ -1,0 +1,455 @@
+\doxysection{Dokumentacja klasy flutter::Flutter\+Engine}
+\hypertarget{classflutter_1_1_flutter_engine}{}\label{classflutter_1_1_flutter_engine}\index{flutter::FlutterEngine@{flutter::FlutterEngine}}
+
+
+{\ttfamily \+\#include $<$flutter\+\_\+engine.\+h$>$}
+
+
+
+Diagram dziedziczenia dla flutter::Flutter\+Engine
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=218pt]{classflutter_1_1_flutter_engine__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla flutter::Flutter\+Engine:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=218pt]{classflutter_1_1_flutter_engine__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{Flutter\+Engine}} (const \doxymbox{\hyperlink{classflutter_1_1_dart_project}{Dart\+Project}} \&project)
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_aee92592b99d7eb89bf4ac5280b4f7025}{\texorpdfstring{$\sim$}{\string~}\+Flutter\+Engine}} ()
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a041a48478b618b30570801247583ac2f}{Flutter\+Engine}} (Flutter\+Engine const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{Flutter\+Engine}} \& \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_ac8a0b7ab286c382c9732141fba827c13}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{Flutter\+Engine}} const \&)=delete
+\item 
+bool \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a4bab5f6796bdd0bd5c5d692adbd61d18}{Run}} ()
+\item 
+bool \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a959ec96ba75f4e4b333e82d6cdc2bde6}{Run}} (const char \texorpdfstring{$\ast$}{*}entry\+\_\+point)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_adae4fc975ccd429fff95e78f91cb5788}{Shut\+Down}} ()
+\item 
+std::\+chrono::\+nanoseconds \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a10c543c2520648dc937dc585c0b55a3d}{Process\+Messages}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a83823ade266a2c767ba59886fad0da46}{Reload\+System\+Fonts}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_aa0e9f03107e8379a3a572e2b5a75466f}{Reload\+Platform\+Brightness}} ()
+\item 
+\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a1db4544111ae446d105025c09c99f764}{Get\+Registrar\+For\+Plugin}} (const std::\+string \&plugin\+\_\+name) override
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a69b49479da1cdcb174ea27bbb08df8cc}{messenger}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acc7ae579961544b75dc36bacec1d0e29}{Set\+Next\+Frame\+Callback}} (std::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}()$>$ callback)
+\item 
+bool \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a3ac673fa173e1e43122d78db8dfa543f}{Is\+Platform\+Thread}} () const
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a238f18e30cfb933f305d5e1d830901da}{Post\+Platform\+Thread\+Task}} (std::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}()$>$ callback)
+\item 
+std::\+optional$<$ LRESULT $>$ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a0308ff81d9908d7e258eba50bec78e10}{Process\+External\+Window\+Message}} (HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam)
+\item 
+bool \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_ab58b8384c5f469124b5d8655cc0c32ea}{Get\+Graphics\+Adapter}} (IDXGIAdapter \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}adapter\+\_\+out)
+\end{DoxyCompactItemize}
+\doxysubsection*{Metody publiczne dziedziczone z \doxymbox{\hyperlink{classflutter_1_1_plugin_registry}{flutter::\+\+Plugin\+Registry}}}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registry_aca6e5e593b41bfac11ca268f5d15415d}{Plugin\+Registry}} ()=default
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_plugin_registry_af8ce0824408f750e336e80fae40d7a96}{\texorpdfstring{$\sim$}{\string~}\+Plugin\+Registry}} ()=default
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registry_a27c92133a1c96d72e685bf86ca69bee5}{Plugin\+Registry}} (Plugin\+Registry const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registry_aca6e5e593b41bfac11ca268f5d15415d}{Plugin\+Registry}} \& \doxymbox{\hyperlink{classflutter_1_1_plugin_registry_a1b9a9fcb5e862e2e30e28169dc486c9f}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_plugin_registry_aca6e5e593b41bfac11ca268f5d15415d}{Plugin\+Registry}} const \&)=delete
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a73d9e77eaf0b4eec80cc6d94746acfc4}{Relinquish\+Engine}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a976f6c16935afd32812e073e9e73b7ef}{engine\_}} = nullptr
+\item 
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} $>$ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_afaa4ce79cb3fcf3b438a51b6c612aef0}{messenger\_}}
+\item 
+bool \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a7a541be562e11b347a07658d2cd9e7a3}{owns\+\_\+engine\_}} = true
+\item 
+bool \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_addc10be98abcb7b9bab46ea4c2758abe}{run\+\_\+succeeded\_}} = false
+\item 
+std::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}()$>$ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_ae306b62e467f16b02cff548ba91a9f98}{next\+\_\+frame\+\_\+callback\_}} = nullptr
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przyjaciele}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classflutter_1_1_flutter_engine_a3203bbad71b58c2f78b32e948aa76073}{Flutter\+View\+Controller}}
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_flutter_engine_doc-constructors}
+\Hypertarget{classflutter_1_1_flutter_engine_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!FlutterEngine@{FlutterEngine}}
+\index{FlutterEngine@{FlutterEngine}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{FlutterEngine()}{FlutterEngine()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83} 
+flutter::\+\+Flutter\+Engine::\+\+Flutter\+Engine (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classflutter_1_1_dart_project}{Dart\+Project}} \&}]{project}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=345pt]{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_aee92592b99d7eb89bf4ac5280b4f7025}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!````~FlutterEngine@{\texorpdfstring{$\sim$}{\string~}FlutterEngine}}
+\index{````~FlutterEngine@{\texorpdfstring{$\sim$}{\string~}FlutterEngine}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}FlutterEngine()}{\string~FlutterEngine()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_aee92592b99d7eb89bf4ac5280b4f7025} 
+flutter::\+\+Flutter\+Engine::\+\texorpdfstring{$\sim$}{\string~}\+Flutter\+Engine (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_aee92592b99d7eb89bf4ac5280b4f7025_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a041a48478b618b30570801247583ac2f}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!FlutterEngine@{FlutterEngine}}
+\index{FlutterEngine@{FlutterEngine}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{FlutterEngine()}{FlutterEngine()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a041a48478b618b30570801247583ac2f} 
+flutter::\+\+Flutter\+Engine::\+\+Flutter\+Engine (\begin{DoxyParamCaption}\item[{Flutter\+Engine const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_a041a48478b618b30570801247583ac2f_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_flutter_engine_doc-func-members}
+\Hypertarget{classflutter_1_1_flutter_engine_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_flutter_engine_ab58b8384c5f469124b5d8655cc0c32ea}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!GetGraphicsAdapter@{GetGraphicsAdapter}}
+\index{GetGraphicsAdapter@{GetGraphicsAdapter}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{GetGraphicsAdapter()}{GetGraphicsAdapter()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_ab58b8384c5f469124b5d8655cc0c32ea} 
+bool flutter::\+\+Flutter\+Engine::\+\+Get\+Graphics\+Adapter (\begin{DoxyParamCaption}\item[{IDXGIAdapter \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{adapter\+\_\+out}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_ab58b8384c5f469124b5d8655cc0c32ea_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a1db4544111ae446d105025c09c99f764}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!GetRegistrarForPlugin@{GetRegistrarForPlugin}}
+\index{GetRegistrarForPlugin@{GetRegistrarForPlugin}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{GetRegistrarForPlugin()}{GetRegistrarForPlugin()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a1db4544111ae446d105025c09c99f764} 
+\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} flutter::\+\+Flutter\+Engine::\+\+Get\+Registrar\+For\+Plugin (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{plugin\+\_\+name}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{classflutter_1_1_plugin_registry_a8e1e7f9bfb87db06b94fe1c43d894c7f}{flutter::\+\+Plugin\+Registry}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_a1db4544111ae446d105025c09c99f764_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_a1db4544111ae446d105025c09c99f764_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a3ac673fa173e1e43122d78db8dfa543f}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!IsPlatformThread@{IsPlatformThread}}
+\index{IsPlatformThread@{IsPlatformThread}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{IsPlatformThread()}{IsPlatformThread()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a3ac673fa173e1e43122d78db8dfa543f} 
+bool flutter::\+\+Flutter\+Engine::\+\+Is\+Platform\+Thread (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_a3ac673fa173e1e43122d78db8dfa543f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a69b49479da1cdcb174ea27bbb08df8cc}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!messenger@{messenger}}
+\index{messenger@{messenger}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{messenger()}{messenger()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a69b49479da1cdcb174ea27bbb08df8cc} 
+\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*} flutter::\+\+Flutter\+Engine::\+messenger (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classflutter_1_1_flutter_engine_ac8a0b7ab286c382c9732141fba827c13}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_ac8a0b7ab286c382c9732141fba827c13} 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{Flutter\+Engine}} \& flutter::\+\+Flutter\+Engine::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_flutter_engine_acb827b4778cbd7fa9816f61bed50bf83}{Flutter\+Engine}} const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classflutter_1_1_flutter_engine_ac8a0b7ab286c382c9732141fba827c13_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a238f18e30cfb933f305d5e1d830901da}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!PostPlatformThreadTask@{PostPlatformThreadTask}}
+\index{PostPlatformThreadTask@{PostPlatformThreadTask}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{PostPlatformThreadTask()}{PostPlatformThreadTask()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a238f18e30cfb933f305d5e1d830901da} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Flutter\+Engine::\+\+Post\+Platform\+Thread\+Task (\begin{DoxyParamCaption}\item[{std::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}()$>$}]{callback}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_a238f18e30cfb933f305d5e1d830901da_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a0308ff81d9908d7e258eba50bec78e10}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!ProcessExternalWindowMessage@{ProcessExternalWindowMessage}}
+\index{ProcessExternalWindowMessage@{ProcessExternalWindowMessage}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{ProcessExternalWindowMessage()}{ProcessExternalWindowMessage()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a0308ff81d9908d7e258eba50bec78e10} 
+std::\+optional$<$ LRESULT $>$ flutter::\+\+Flutter\+Engine::\+\+Process\+External\+Window\+Message (\begin{DoxyParamCaption}\item[{HWND}]{hwnd}{, }\item[{UINT}]{message}{, }\item[{WPARAM}]{wparam}{, }\item[{LPARAM}]{lparam}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_a0308ff81d9908d7e258eba50bec78e10_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a10c543c2520648dc937dc585c0b55a3d}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!ProcessMessages@{ProcessMessages}}
+\index{ProcessMessages@{ProcessMessages}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{ProcessMessages()}{ProcessMessages()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a10c543c2520648dc937dc585c0b55a3d} 
+std::\+chrono::\+nanoseconds flutter::\+\+Flutter\+Engine::\+\+Process\+Messages (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_a10c543c2520648dc937dc585c0b55a3d_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=325pt]{classflutter_1_1_flutter_engine_a10c543c2520648dc937dc585c0b55a3d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a73d9e77eaf0b4eec80cc6d94746acfc4}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!RelinquishEngine@{RelinquishEngine}}
+\index{RelinquishEngine@{RelinquishEngine}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{RelinquishEngine()}{RelinquishEngine()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a73d9e77eaf0b4eec80cc6d94746acfc4} 
+\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} flutter::\+\+Flutter\+Engine::\+\+Relinquish\+Engine (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=334pt]{classflutter_1_1_flutter_engine_a73d9e77eaf0b4eec80cc6d94746acfc4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_aa0e9f03107e8379a3a572e2b5a75466f}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!ReloadPlatformBrightness@{ReloadPlatformBrightness}}
+\index{ReloadPlatformBrightness@{ReloadPlatformBrightness}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{ReloadPlatformBrightness()}{ReloadPlatformBrightness()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_aa0e9f03107e8379a3a572e2b5a75466f} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Flutter\+Engine::\+\+Reload\+Platform\+Brightness (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_aa0e9f03107e8379a3a572e2b5a75466f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a83823ade266a2c767ba59886fad0da46}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!ReloadSystemFonts@{ReloadSystemFonts}}
+\index{ReloadSystemFonts@{ReloadSystemFonts}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{ReloadSystemFonts()}{ReloadSystemFonts()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a83823ade266a2c767ba59886fad0da46} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Flutter\+Engine::\+\+Reload\+System\+Fonts (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_a83823ade266a2c767ba59886fad0da46_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=332pt]{classflutter_1_1_flutter_engine_a83823ade266a2c767ba59886fad0da46_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a4bab5f6796bdd0bd5c5d692adbd61d18}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!Run@{Run}}
+\index{Run@{Run}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{Run()}{Run()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a4bab5f6796bdd0bd5c5d692adbd61d18} 
+bool flutter::\+\+Flutter\+Engine::\+\+Run (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=209pt]{classflutter_1_1_flutter_engine_a4bab5f6796bdd0bd5c5d692adbd61d18_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=349pt]{classflutter_1_1_flutter_engine_a4bab5f6796bdd0bd5c5d692adbd61d18_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_a959ec96ba75f4e4b333e82d6cdc2bde6}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!Run@{Run}}
+\index{Run@{Run}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{Run()}{Run()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a959ec96ba75f4e4b333e82d6cdc2bde6} 
+bool flutter::\+\+Flutter\+Engine::\+\+Run (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{entry\+\_\+point}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_a959ec96ba75f4e4b333e82d6cdc2bde6_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_acc7ae579961544b75dc36bacec1d0e29}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!SetNextFrameCallback@{SetNextFrameCallback}}
+\index{SetNextFrameCallback@{SetNextFrameCallback}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{SetNextFrameCallback()}{SetNextFrameCallback()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_acc7ae579961544b75dc36bacec1d0e29} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Flutter\+Engine::\+\+Set\+Next\+Frame\+Callback (\begin{DoxyParamCaption}\item[{std::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}()$>$}]{callback}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_acc7ae579961544b75dc36bacec1d0e29_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_engine_adae4fc975ccd429fff95e78f91cb5788}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!ShutDown@{ShutDown}}
+\index{ShutDown@{ShutDown}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{ShutDown()}{ShutDown()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_adae4fc975ccd429fff95e78f91cb5788} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Flutter\+Engine::\+\+Shut\+Down (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_engine_adae4fc975ccd429fff95e78f91cb5788_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=325pt]{classflutter_1_1_flutter_engine_adae4fc975ccd429fff95e78f91cb5788_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_flutter_engine_doc-related-members}
+\Hypertarget{classflutter_1_1_flutter_engine_doc-related-members}
+\doxysubsection{Dokumentacja przyjaciół i powiązanych symboli}
+\Hypertarget{classflutter_1_1_flutter_engine_a3203bbad71b58c2f78b32e948aa76073}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!FlutterViewController@{FlutterViewController}}
+\index{FlutterViewController@{FlutterViewController}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{FlutterViewController}{FlutterViewController}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a3203bbad71b58c2f78b32e948aa76073} 
+friend class Flutter\+View\+Controller\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+\label{classflutter_1_1_flutter_engine_doc-variable-members}
+\Hypertarget{classflutter_1_1_flutter_engine_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classflutter_1_1_flutter_engine_a976f6c16935afd32812e073e9e73b7ef}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!engine\_@{engine\_}}
+\index{engine\_@{engine\_}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{engine\_}{engine\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a976f6c16935afd32812e073e9e73b7ef} 
+\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} flutter::\+\+Flutter\+Engine::\+engine\_ = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_flutter_engine_afaa4ce79cb3fcf3b438a51b6c612aef0}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!messenger\_@{messenger\_}}
+\index{messenger\_@{messenger\_}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{messenger\_}{messenger\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_afaa4ce79cb3fcf3b438a51b6c612aef0} 
+std::\+unique\+\_\+ptr$<$\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}}$>$ flutter::\+\+Flutter\+Engine::\+messenger\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_flutter_engine_ae306b62e467f16b02cff548ba91a9f98}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!next\_frame\_callback\_@{next\_frame\_callback\_}}
+\index{next\_frame\_callback\_@{next\_frame\_callback\_}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{next\_frame\_callback\_}{next\_frame\_callback\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_ae306b62e467f16b02cff548ba91a9f98} 
+std::\+function$<$\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}()$>$ flutter::\+\+Flutter\+Engine::\+next\+\_\+frame\+\_\+callback\_ = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_flutter_engine_a7a541be562e11b347a07658d2cd9e7a3}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!owns\_engine\_@{owns\_engine\_}}
+\index{owns\_engine\_@{owns\_engine\_}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{owns\_engine\_}{owns\_engine\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_a7a541be562e11b347a07658d2cd9e7a3} 
+bool flutter::\+\+Flutter\+Engine::\+owns\+\_\+engine\_ = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_flutter_engine_addc10be98abcb7b9bab46ea4c2758abe}\index{flutter::FlutterEngine@{flutter::FlutterEngine}!run\_succeeded\_@{run\_succeeded\_}}
+\index{run\_succeeded\_@{run\_succeeded\_}!flutter::FlutterEngine@{flutter::FlutterEngine}}
+\doxysubsubsection{\texorpdfstring{run\_succeeded\_}{run\_succeeded\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_engine_addc10be98abcb7b9bab46ea4c2758abe} 
+bool flutter::\+\+Flutter\+Engine::\+run\+\_\+succeeded\_ = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{flutter__engine_8h}{flutter\+\_\+engine.\+h}}\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\doxymbox{\hyperlink{flutter__engine_8cc}{flutter\+\_\+engine.\+cc}}\end{DoxyCompactItemize}

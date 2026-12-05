@@ -1,0 +1,63 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Hubs.\+Chat\+Hub(IChat\+Service chat)}
+\hypertarget{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub}{}\label{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub}\index{SocialContent.Api.Hubs.ChatHub@{SocialContent.Api.Hubs.ChatHub}}
+
+
+Hub czatu i powiadomień (/\+hubs/\+chat). Wymaga JWT (przeglądarka i klienci bez nagłówków przekazują token w ?access\+\_\+token=). Serwer -\/\texorpdfstring{$>$}{>} klient: {\ttfamily Receive\+Message} (Chat\+Message\+Dto) i {\ttfamily Receive\+Notification} (Notification\+Dto). Klient -\/\texorpdfstring{$>$}{>} serwer: {\ttfamily Send\+Message(conversation\+Id, text)}. Uprawnienia do rozmowy sprawdza serwis czatu; naruszenie kończy się Hub\+Exception z komunikatem po polsku (połączenie zostaje).  
+
+
+
+
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Hubs.\+Chat\+Hub
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=235pt]{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Hubs.\+Chat\+Hub:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=235pt]{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+override async Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub_a85ab07ae2d6e2bdf323d2a71215fb6b9}{On\+Connected\+Async}} ()
+\item 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub_a3cc575429ec03292f3bf13c22ee31f4b}{Send\+Message}} (Guid conversation\+Id, string text)
+\begin{DoxyCompactList}\small\item\em Wysyła wiadomość do rozmowy; zwraca zapisaną wiadomość (nadawca dostaje też zdarzenie Receive\+Message). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Hub czatu i powiadomień (/\+hubs/\+chat). Wymaga JWT (przeglądarka i klienci bez nagłówków przekazują token w ?access\+\_\+token=). Serwer -\/\texorpdfstring{$>$}{>} klient: {\ttfamily Receive\+Message} (Chat\+Message\+Dto) i {\ttfamily Receive\+Notification} (Notification\+Dto). Klient -\/\texorpdfstring{$>$}{>} serwer: {\ttfamily Send\+Message(conversation\+Id, text)}. Uprawnienia do rozmowy sprawdza serwis czatu; naruszenie kończy się Hub\+Exception z komunikatem po polsku (połączenie zostaje). 
+
+\label{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub_doc-func-members}
+\Hypertarget{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub_a85ab07ae2d6e2bdf323d2a71215fb6b9}\index{SocialContent.Api.Hubs.ChatHub@{SocialContent.Api.Hubs.ChatHub}!OnConnectedAsync@{OnConnectedAsync}}
+\index{OnConnectedAsync@{OnConnectedAsync}!SocialContent.Api.Hubs.ChatHub@{SocialContent.Api.Hubs.ChatHub}}
+\doxysubsubsection{\texorpdfstring{OnConnectedAsync()}{OnConnectedAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub_a85ab07ae2d6e2bdf323d2a71215fb6b9} 
+override async Task Social\+Content.\+Api.\+Hubs.\+Chat\+Hub.\+On\+Connected\+Async (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub_a3cc575429ec03292f3bf13c22ee31f4b}\index{SocialContent.Api.Hubs.ChatHub@{SocialContent.Api.Hubs.ChatHub}!SendMessage@{SendMessage}}
+\index{SendMessage@{SendMessage}!SocialContent.Api.Hubs.ChatHub@{SocialContent.Api.Hubs.ChatHub}}
+\doxysubsubsection{\texorpdfstring{SendMessage()}{SendMessage()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub_a3cc575429ec03292f3bf13c22ee31f4b} 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} $>$ Social\+Content.\+Api.\+Hubs.\+Chat\+Hub.\+Send\+Message (\begin{DoxyParamCaption}\item[{Guid}]{conversation\+Id}{, }\item[{string}]{text}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Wysyła wiadomość do rozmowy; zwraca zapisaną wiadomość (nadawca dostaje też zdarzenie Receive\+Message). 
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Hubs/\doxymbox{\hyperlink{_chat_hub_8cs}{Chat\+Hub.\+cs}}\end{DoxyCompactItemize}

@@ -1,0 +1,38 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+rpc\+\_\+helpers.h}
+\hypertarget{rpc__helpers_8h}{}\label{rpc__helpers_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/rpc\_helpers.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/rpc\_helpers.h}}
+{\ttfamily \+\#include "{}result.\+h"{}}\newline
+{\ttfamily \+\#include "{}resource.\+h"{}}\newline
+{\ttfamily \+\#include "{}wistd\+\_\+functional.\+h"{}}\newline
+{\ttfamily \+\#include "{}wistd\+\_\+type\+\_\+traits.\+h"{}}\newline
+Wykres zależności załączania dla rpc\+\_\+helpers.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{rpc__helpers_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1rpc__closer__t}{wil::\+details::\+rpc\+\_\+closer\+\_\+t$<$ TStorage, close\+\_\+fn\+\_\+t, close\+\_\+fn $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1details}{wil::\+details}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje typów}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename TContext, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn$>$ }\\using \doxymbox{\hyperlink{namespacewil_a153c5a7e7cce048d767a0f12d5238193}{wil::\+unique\+\_\+rpc\+\_\+context\+\_\+handle}} = \doxymbox{\hyperlink{namespacewil_abb98ea4ebdb876c95c842ea58e7b4429}{unique\+\_\+any}}$<$TContext, decltype(\&\doxymbox{\hyperlink{structwil_1_1details_1_1rpc__closer__t}{details::\+rpc\+\_\+closer\+\_\+t}}$<$TContext, close\+\_\+fn\+\_\+t, close\+\_\+fn$>$::\+\+Close), \doxymbox{\hyperlink{structwil_1_1details_1_1rpc__closer__t}{details::\+rpc\+\_\+closer\+\_\+t}}$<$TContext, close\+\_\+fn\+\_\+t, close\+\_\+fn$>$::\+\+Close$>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename... TCall$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a664adf37d2f320b1b31fe467b54ddb38}{wil::\+invoke\+\_\+rpc\+\_\+nothrow}} (TCall \&\&... args) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename TResult, typename... TCall$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_af40b8cfa7855d6630d4b9721cf9e4449}{wil::\+invoke\+\_\+rpc\+\_\+result\+\_\+nothrow}} (TResult \&result, TCall \&\&... args) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}

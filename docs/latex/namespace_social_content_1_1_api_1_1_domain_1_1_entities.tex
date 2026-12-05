@@ -3,10 +3,18 @@
 \doxysubsubsection*{Komponenty}
 \begin{DoxyCompactItemize}
 \item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message}{Chat\+Message}}
+\begin{DoxyCompactList}\small\item\em Wiadomość czatu. Nazwa nadawcy jest zapisana w chwili wysłania (historia nie zależy od późniejszych zmian danych). \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User}}
-\begin{DoxyCompactList}\small\item\em Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firmami (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}). Diagram nie podaje danych logowania klienta -\/ przyjęto te same pola co w \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} (Email, Password\+Hash). \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zarządzania nimi (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}). Diagram nie podaje danych logowania klienta -\/ przyjęto te same pola co w \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} (Email, Password\+Hash). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client}{Company\+Client}}
+\begin{DoxyCompactList}\small\item\em Relacja firma -\/ klient (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User}) jako osobna encja, bo niesie dane relacji: pseudonim klienta nadany przez firmę oraz wybór klienta, kto akceptuje posty przed publikacją. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}}
-\begin{DoxyCompactList}\small\item\em Administrator firmy. Rejestruje się jako pierwszy, tworzy \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} i \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} oraz ustala relacje między nimi. Dane logowania (e-\/mail, hasz hasła) są częścią encji, tak jak na diagramie. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Administrator firmy. Rejestruje się jako pierwszy, tworzy \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}, przyjmuje zaproszenia klientów do zarządzania ich kontami (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}) i przypisuje do nich managerów. Dane logowania (e-\/mail, hasz hasła) są częścią encji, tak jak na diagramie. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation}{Conversation}}
+\begin{DoxyCompactList}\small\item\em Rozmowa czatu (v8). Rozmowa 1 na 1 ma Direct\+Key (para uczestników w stałej kolejności), więc dwóch użytkowników ma najwyżej jedną rozmowę. Grupa jest zawsze w obrębie jednej firmy (Company\+Id) i ma nazwę. Uczestnicy to osoby z trzech tabel użytkowników, dlatego identyfikuje je para (User\+Id, \doxylink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}), jak w powiadomieniach. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant}{Conversation\+Participant}}
+\begin{DoxyCompactList}\small\item\em Uczestnik rozmowy wraz ze znacznikiem ostatnio przeczytanej wiadomości (licznik nieprzeczytanych). \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_facebook_post}{Facebook\+Post}}
 \item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_file_type}{File\+Type}}
@@ -18,7 +26,7 @@ class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}}
 \item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification}{Notification}}
-\begin{DoxyCompactList}\small\item\em Powiadomienie w aplikacji (np. o nieudanej publikacji posta) dla administratora firmy lub managera. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Powiadomienie w aplikacji (post, decyzja klienta, nowa wiadomość czatu) dla firmy, managera lub klienta; może prowadzić do celu (post, rozmowa). \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_picture}{Picture}}
 \item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post}}
@@ -26,8 +34,10 @@ class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock}{Post\+Edit\+Lock}}
 \begin{DoxyCompactList}\small\item\em Blokada edycji posta: w danej chwili post może edytować tylko jedna osoba. Blokada wygasa sama (Expires\+At), więc porzucona sesja edycji nie blokuje posta na zawsze; aktywny edytor ją odnawia. \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}
-\begin{DoxyCompactList}\small\item\em Konto w mediach społecznościowych (Facebook, Instagram, Tik\+Tok). Relacje z diagramu: n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} (managerowie konta), 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} (konto docelowe postów) oraz \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} (firma będąca właścicielem konta). \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Konto w mediach społecznościowych (Facebook, Instagram, Tik\+Tok). Relacje z diagramu: n -\/ m \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User} (managerowie konta), 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post}{Post} (konto docelowe postów) \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user}{Client\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} (właściciel konta) oraz \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User} 1 -\/ n \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account} (firma zarządzająca po przyjęciu zaproszenia). \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_tik_tok_post}{Tik\+Tok\+Post}}
 \item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge}{Two\+Factor\+Challenge}}
+\begin{DoxyCompactList}\small\item\em Jednorazowe wyzwanie weryfikacji dwuetapowej: po poprawnym haśle powstaje wyzwanie z haszem 6-\/cyfrowego kodu. Kod w postaci jawnej nie jest nigdzie zapisywany (trafia tylko do wiadomości e-\/mail). \end{DoxyCompactList}\item 
 class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video}{Video}}
 \end{DoxyCompactItemize}

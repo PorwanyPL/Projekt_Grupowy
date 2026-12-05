@@ -1,0 +1,596 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja pliku frontend/social_content_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/traceloggingconfig.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('traceloggingconfig_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja pliku traceloggingconfig.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><div class="dynheader">
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:</div>
+<div class="dyncontent">
+<div class="center"><img src="traceloggingconfig_8h__dep__incl.png" border="0" usemap="#afrontend_2social__content__app_2build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2traceloggingconfig_8hdep" loading="lazy" alt=""/></div>
+<map name="afrontend_2social__content__app_2build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2traceloggingconfig_8hdep" id="afrontend_2social__content__app_2build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2traceloggingconfig_8hdep">
+<area shape="rect" title=" " alt="" coords="5,5,296,80"/>
+<area shape="rect" href="_tracelogging_8h.html" title=" " alt="" coords="5,128,296,203"/>
+<area shape="poly" title=" " alt="" coords="152,94,153,129,148,127,149,98"/>
+</map>
+</div>
+</div>
+<p><a href="traceloggingconfig_8h_source.html">Idź do kodu źródłowego tego pliku.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definicje</h2></td></tr>
+<tr class="memitem:a634ccb2d4009d1781e6f32a41a3a9cd8" id="r_a634ccb2d4009d1781e6f32a41a3a9cd8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a634ccb2d4009d1781e6f32a41a3a9cd8">__WIL_TRACELOGGING_CONFIG_H</a></td></tr>
+<tr class="memitem:ae7a91aaea5867614aa2bed1ea96fb523" id="r_ae7a91aaea5867614aa2bed1ea96fb523"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae7a91aaea5867614aa2bed1ea96fb523">TraceLoggingOptionMicrosoftTelemetry</a>()</td></tr>
+<tr class="memitem:a4051366496919d2cb3d282e70694f82f" id="r_a4051366496919d2cb3d282e70694f82f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4051366496919d2cb3d282e70694f82f">TraceLoggingOptionWindowsCoreTelemetry</a>()</td></tr>
+<tr class="memitem:a2c3d034e9d71072226404af658b28e25" id="r_a2c3d034e9d71072226404af658b28e25"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2c3d034e9d71072226404af658b28e25">TelemetryPrivacyDataTag</a>(tag)</td></tr>
+<tr class="memitem:ad0f7f93b32eae40cb8d47cd3975652cc" id="r_ad0f7f93b32eae40cb8d47cd3975652cc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad0f7f93b32eae40cb8d47cd3975652cc">PDT_BrowsingHistory</a>&#160;&#160;&#160;0x0000000000000002u</td></tr>
+<tr class="memitem:a68ff3656c1f581d0dc1a5694a6900811" id="r_a68ff3656c1f581d0dc1a5694a6900811"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a68ff3656c1f581d0dc1a5694a6900811">PDT_DeviceConnectivityAndConfiguration</a>&#160;&#160;&#160;0x0000000000000800u</td></tr>
+<tr class="memitem:a2b90c3ef9622c1ca56eaa90bf0bd7850" id="r_a2b90c3ef9622c1ca56eaa90bf0bd7850"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2b90c3ef9622c1ca56eaa90bf0bd7850">PDT_InkingTypingAndSpeechUtterance</a>&#160;&#160;&#160;0x0000000000020000u</td></tr>
+<tr class="memitem:aecc87ed41200b8d5a3e20549a311ee98" id="r_aecc87ed41200b8d5a3e20549a311ee98"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aecc87ed41200b8d5a3e20549a311ee98">PDT_ProductAndServicePerformance</a>&#160;&#160;&#160;0x0000000001000000u</td></tr>
+<tr class="memitem:accce202d060e34654fd9cfcb19311b4f" id="r_accce202d060e34654fd9cfcb19311b4f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#accce202d060e34654fd9cfcb19311b4f">PDT_ProductAndServiceUsage</a>&#160;&#160;&#160;0x0000000002000000u</td></tr>
+<tr class="memitem:a00709425eb309496ed1c772652586910" id="r_a00709425eb309496ed1c772652586910"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a00709425eb309496ed1c772652586910">PDT_SoftwareSetupAndInventory</a>&#160;&#160;&#160;0x0000000080000000u</td></tr>
+<tr class="memitem:a33e6dbce9c575eb5b69d005f24e3c598" id="r_a33e6dbce9c575eb5b69d005f24e3c598"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a33e6dbce9c575eb5b69d005f24e3c598">MICROSOFT_KEYWORD_CRITICAL_DATA</a>&#160;&#160;&#160;0x0000800000000000</td></tr>
+<tr class="memitem:a944baeaa44989dad07d549b324211884" id="r_a944baeaa44989dad07d549b324211884"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a944baeaa44989dad07d549b324211884">MICROSOFT_KEYWORD_MEASURES</a>&#160;&#160;&#160;0x0000400000000000</td></tr>
+<tr class="memitem:a646008e40978a8de149be631aaa6227d" id="r_a646008e40978a8de149be631aaa6227d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a646008e40978a8de149be631aaa6227d">MICROSOFT_KEYWORD_TELEMETRY</a>&#160;&#160;&#160;0x0000200000000000</td></tr>
+<tr class="memitem:a4ab1efe04644ed2f809f10a0f11ee50d" id="r_a4ab1efe04644ed2f809f10a0f11ee50d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4ab1efe04644ed2f809f10a0f11ee50d">MICROSOFT_KEYWORD_RESERVED_44</a>&#160;&#160;&#160;0x0000100000000000</td></tr>
+<tr class="memitem:abfae166650cef693fc3c28dbf5bd032d" id="r_abfae166650cef693fc3c28dbf5bd032d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abfae166650cef693fc3c28dbf5bd032d">MICROSOFT_EVENTTAG_DROP_USER_IDS</a>&#160;&#160;&#160;0x00008000</td></tr>
+<tr class="memitem:a9ab714d790f7f4f82e7d30167ee2e6be" id="r_a9ab714d790f7f4f82e7d30167ee2e6be"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9ab714d790f7f4f82e7d30167ee2e6be">MICROSOFT_EVENTTAG_AGGREGATE</a>&#160;&#160;&#160;0x00010000</td></tr>
+<tr class="memitem:af458c39bf314aaddf3112547481cd907" id="r_af458c39bf314aaddf3112547481cd907"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af458c39bf314aaddf3112547481cd907">MICROSOFT_EVENTTAG_DROP_PII_EXCEPT_IP</a>&#160;&#160;&#160;0x00020000</td></tr>
+<tr class="memitem:ac52e959490273df21767bc753c1a531a" id="r_ac52e959490273df21767bc753c1a531a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac52e959490273df21767bc753c1a531a">MICROSOFT_EVENTTAG_COSTDEFERRED_LATENCY</a>&#160;&#160;&#160;0x00040000</td></tr>
+<tr class="memitem:a494b5c361b16d8ace81fc3dc33a68fd8" id="r_a494b5c361b16d8ace81fc3dc33a68fd8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a494b5c361b16d8ace81fc3dc33a68fd8">MICROSOFT_EVENTTAG_CORE_DATA</a>&#160;&#160;&#160;0x00080000</td></tr>
+<tr class="memitem:a4705a4438b7a1b89268c5877393ada92" id="r_a4705a4438b7a1b89268c5877393ada92"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4705a4438b7a1b89268c5877393ada92">MICROSOFT_EVENTTAG_INJECT_XTOKEN</a>&#160;&#160;&#160;0x00100000</td></tr>
+<tr class="memitem:a00d8165dff4487a9212593574d0f9a32" id="r_a00d8165dff4487a9212593574d0f9a32"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a00d8165dff4487a9212593574d0f9a32">MICROSOFT_EVENTTAG_REALTIME_LATENCY</a>&#160;&#160;&#160;0x00200000</td></tr>
+<tr class="memitem:a9558f793a131fe155b90c46a7bfcac71" id="r_a9558f793a131fe155b90c46a7bfcac71"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9558f793a131fe155b90c46a7bfcac71">MICROSOFT_EVENTTAG_NORMAL_LATENCY</a>&#160;&#160;&#160;0x00400000</td></tr>
+<tr class="memitem:af52ff7ff544c74d491188136d00a2018" id="r_af52ff7ff544c74d491188136d00a2018"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af52ff7ff544c74d491188136d00a2018">MICROSOFT_EVENTTAG_CRITICAL_PERSISTENCE</a>&#160;&#160;&#160;0x00800000</td></tr>
+<tr class="memitem:a8fa74f01f88f83afb68d89d7cb375dbc" id="r_a8fa74f01f88f83afb68d89d7cb375dbc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8fa74f01f88f83afb68d89d7cb375dbc">MICROSOFT_EVENTTAG_NORMAL_PERSISTENCE</a>&#160;&#160;&#160;0x01000000</td></tr>
+<tr class="memitem:af3ace8aca7800a3b9123b03da05de9c1" id="r_af3ace8aca7800a3b9123b03da05de9c1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af3ace8aca7800a3b9123b03da05de9c1">MICROSOFT_EVENTTAG_DROP_PII</a>&#160;&#160;&#160;0x02000000</td></tr>
+<tr class="memitem:a417e02317b07d396e041629a71465ad5" id="r_a417e02317b07d396e041629a71465ad5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a417e02317b07d396e041629a71465ad5">MICROSOFT_EVENTTAG_HASH_PII</a>&#160;&#160;&#160;0x04000000</td></tr>
+<tr class="memitem:a8a49ab12cff50a7edb8241069d5ef9ed" id="r_a8a49ab12cff50a7edb8241069d5ef9ed"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8a49ab12cff50a7edb8241069d5ef9ed">MICROSOFT_EVENTTAG_MARK_PII</a>&#160;&#160;&#160;0x08000000</td></tr>
+<tr class="memitem:a9309f3cbf4f4e02727e1b822536ecc65" id="r_a9309f3cbf4f4e02727e1b822536ecc65"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9309f3cbf4f4e02727e1b822536ecc65">MICROSOFT_FIELDTAG_DROP_PII</a>&#160;&#160;&#160;0x04000000</td></tr>
+<tr class="memitem:a03def9f106e5d8103034f5b9751babf8" id="r_a03def9f106e5d8103034f5b9751babf8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a03def9f106e5d8103034f5b9751babf8">MICROSOFT_FIELDTAG_HASH_PII</a>&#160;&#160;&#160;0x08000000</td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Dokumentacja definicji</h2>
+<a id="a634ccb2d4009d1781e6f32a41a3a9cd8" name="a634ccb2d4009d1781e6f32a41a3a9cd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a634ccb2d4009d1781e6f32a41a3a9cd8">&#9670;&#160;</a></span>__WIL_TRACELOGGING_CONFIG_H</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define __WIL_TRACELOGGING_CONFIG_H</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9ab714d790f7f4f82e7d30167ee2e6be" name="a9ab714d790f7f4f82e7d30167ee2e6be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ab714d790f7f4f82e7d30167ee2e6be">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_AGGREGATE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_AGGREGATE&#160;&#160;&#160;0x00010000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a494b5c361b16d8ace81fc3dc33a68fd8" name="a494b5c361b16d8ace81fc3dc33a68fd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a494b5c361b16d8ace81fc3dc33a68fd8">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_CORE_DATA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_CORE_DATA&#160;&#160;&#160;0x00080000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac52e959490273df21767bc753c1a531a" name="ac52e959490273df21767bc753c1a531a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac52e959490273df21767bc753c1a531a">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_COSTDEFERRED_LATENCY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_COSTDEFERRED_LATENCY&#160;&#160;&#160;0x00040000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af52ff7ff544c74d491188136d00a2018" name="af52ff7ff544c74d491188136d00a2018"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af52ff7ff544c74d491188136d00a2018">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_CRITICAL_PERSISTENCE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_CRITICAL_PERSISTENCE&#160;&#160;&#160;0x00800000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af3ace8aca7800a3b9123b03da05de9c1" name="af3ace8aca7800a3b9123b03da05de9c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3ace8aca7800a3b9123b03da05de9c1">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_DROP_PII</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_DROP_PII&#160;&#160;&#160;0x02000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af458c39bf314aaddf3112547481cd907" name="af458c39bf314aaddf3112547481cd907"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af458c39bf314aaddf3112547481cd907">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_DROP_PII_EXCEPT_IP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_DROP_PII_EXCEPT_IP&#160;&#160;&#160;0x00020000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abfae166650cef693fc3c28dbf5bd032d" name="abfae166650cef693fc3c28dbf5bd032d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfae166650cef693fc3c28dbf5bd032d">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_DROP_USER_IDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_DROP_USER_IDS&#160;&#160;&#160;0x00008000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a417e02317b07d396e041629a71465ad5" name="a417e02317b07d396e041629a71465ad5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a417e02317b07d396e041629a71465ad5">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_HASH_PII</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_HASH_PII&#160;&#160;&#160;0x04000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4705a4438b7a1b89268c5877393ada92" name="a4705a4438b7a1b89268c5877393ada92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4705a4438b7a1b89268c5877393ada92">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_INJECT_XTOKEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_INJECT_XTOKEN&#160;&#160;&#160;0x00100000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8a49ab12cff50a7edb8241069d5ef9ed" name="a8a49ab12cff50a7edb8241069d5ef9ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a49ab12cff50a7edb8241069d5ef9ed">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_MARK_PII</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_MARK_PII&#160;&#160;&#160;0x08000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9558f793a131fe155b90c46a7bfcac71" name="a9558f793a131fe155b90c46a7bfcac71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9558f793a131fe155b90c46a7bfcac71">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_NORMAL_LATENCY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_NORMAL_LATENCY&#160;&#160;&#160;0x00400000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8fa74f01f88f83afb68d89d7cb375dbc" name="a8fa74f01f88f83afb68d89d7cb375dbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fa74f01f88f83afb68d89d7cb375dbc">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_NORMAL_PERSISTENCE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_NORMAL_PERSISTENCE&#160;&#160;&#160;0x01000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a00d8165dff4487a9212593574d0f9a32" name="a00d8165dff4487a9212593574d0f9a32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00d8165dff4487a9212593574d0f9a32">&#9670;&#160;</a></span>MICROSOFT_EVENTTAG_REALTIME_LATENCY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_EVENTTAG_REALTIME_LATENCY&#160;&#160;&#160;0x00200000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9309f3cbf4f4e02727e1b822536ecc65" name="a9309f3cbf4f4e02727e1b822536ecc65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9309f3cbf4f4e02727e1b822536ecc65">&#9670;&#160;</a></span>MICROSOFT_FIELDTAG_DROP_PII</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_FIELDTAG_DROP_PII&#160;&#160;&#160;0x04000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a03def9f106e5d8103034f5b9751babf8" name="a03def9f106e5d8103034f5b9751babf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03def9f106e5d8103034f5b9751babf8">&#9670;&#160;</a></span>MICROSOFT_FIELDTAG_HASH_PII</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_FIELDTAG_HASH_PII&#160;&#160;&#160;0x08000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a33e6dbce9c575eb5b69d005f24e3c598" name="a33e6dbce9c575eb5b69d005f24e3c598"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33e6dbce9c575eb5b69d005f24e3c598">&#9670;&#160;</a></span>MICROSOFT_KEYWORD_CRITICAL_DATA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_KEYWORD_CRITICAL_DATA&#160;&#160;&#160;0x0000800000000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a944baeaa44989dad07d549b324211884" name="a944baeaa44989dad07d549b324211884"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a944baeaa44989dad07d549b324211884">&#9670;&#160;</a></span>MICROSOFT_KEYWORD_MEASURES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_KEYWORD_MEASURES&#160;&#160;&#160;0x0000400000000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4ab1efe04644ed2f809f10a0f11ee50d" name="a4ab1efe04644ed2f809f10a0f11ee50d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ab1efe04644ed2f809f10a0f11ee50d">&#9670;&#160;</a></span>MICROSOFT_KEYWORD_RESERVED_44</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_KEYWORD_RESERVED_44&#160;&#160;&#160;0x0000100000000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a646008e40978a8de149be631aaa6227d" name="a646008e40978a8de149be631aaa6227d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a646008e40978a8de149be631aaa6227d">&#9670;&#160;</a></span>MICROSOFT_KEYWORD_TELEMETRY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROSOFT_KEYWORD_TELEMETRY&#160;&#160;&#160;0x0000200000000000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad0f7f93b32eae40cb8d47cd3975652cc" name="ad0f7f93b32eae40cb8d47cd3975652cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0f7f93b32eae40cb8d47cd3975652cc">&#9670;&#160;</a></span>PDT_BrowsingHistory</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PDT_BrowsingHistory&#160;&#160;&#160;0x0000000000000002u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a68ff3656c1f581d0dc1a5694a6900811" name="a68ff3656c1f581d0dc1a5694a6900811"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68ff3656c1f581d0dc1a5694a6900811">&#9670;&#160;</a></span>PDT_DeviceConnectivityAndConfiguration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PDT_DeviceConnectivityAndConfiguration&#160;&#160;&#160;0x0000000000000800u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2b90c3ef9622c1ca56eaa90bf0bd7850" name="a2b90c3ef9622c1ca56eaa90bf0bd7850"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b90c3ef9622c1ca56eaa90bf0bd7850">&#9670;&#160;</a></span>PDT_InkingTypingAndSpeechUtterance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PDT_InkingTypingAndSpeechUtterance&#160;&#160;&#160;0x0000000000020000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aecc87ed41200b8d5a3e20549a311ee98" name="aecc87ed41200b8d5a3e20549a311ee98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecc87ed41200b8d5a3e20549a311ee98">&#9670;&#160;</a></span>PDT_ProductAndServicePerformance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PDT_ProductAndServicePerformance&#160;&#160;&#160;0x0000000001000000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="accce202d060e34654fd9cfcb19311b4f" name="accce202d060e34654fd9cfcb19311b4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accce202d060e34654fd9cfcb19311b4f">&#9670;&#160;</a></span>PDT_ProductAndServiceUsage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PDT_ProductAndServiceUsage&#160;&#160;&#160;0x0000000002000000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a00709425eb309496ed1c772652586910" name="a00709425eb309496ed1c772652586910"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00709425eb309496ed1c772652586910">&#9670;&#160;</a></span>PDT_SoftwareSetupAndInventory</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PDT_SoftwareSetupAndInventory&#160;&#160;&#160;0x0000000080000000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2c3d034e9d71072226404af658b28e25" name="a2c3d034e9d71072226404af658b28e25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c3d034e9d71072226404af658b28e25">&#9670;&#160;</a></span>TelemetryPrivacyDataTag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TelemetryPrivacyDataTag</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>tag</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Wartość:</b><div class="fragment"><div class="line">TraceLoggingUInt64((tag), <span class="stringliteral">&quot;PartA_PrivTags&quot;</span>)</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ae7a91aaea5867614aa2bed1ea96fb523" name="ae7a91aaea5867614aa2bed1ea96fb523"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7a91aaea5867614aa2bed1ea96fb523">&#9670;&#160;</a></span>TraceLoggingOptionMicrosoftTelemetry</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TraceLoggingOptionMicrosoftTelemetry</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Wartość:</b><div class="fragment"><div class="line">\</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a4051366496919d2cb3d282e70694f82f" name="a4051366496919d2cb3d282e70694f82f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4051366496919d2cb3d282e70694f82f">&#9670;&#160;</a></span>TraceLoggingOptionWindowsCoreTelemetry</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TraceLoggingOptionWindowsCoreTelemetry</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Wartość:</b><div class="fragment"><div class="line">\</div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_b4215c49f8c219dcaeafab53151982b0.html">build</a></li><li class="navelem"><a href="dir_141d15ec1282fe3d2af18ff3d391ea5c.html">windows</a></li><li class="navelem"><a href="dir_736ca63bad218723bef57df1b943be4f.html">x64</a></li><li class="navelem"><a href="dir_63ee30e14b5a59c7f2b2667c4171b684.html">packages</a></li><li class="navelem"><a href="dir_f257c9e37607b9b6686fdb9bf652fe95.html">Microsoft.Windows.ImplementationLibrary</a></li><li class="navelem"><a href="dir_db00352d8ddd04073db4ec0099316f00.html">include</a></li><li class="navelem"><a href="dir_2460e4ee8518f21343078b535f02a3e4.html">wil</a></li><li class="navelem"><a href="traceloggingconfig_8h.html">traceloggingconfig.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

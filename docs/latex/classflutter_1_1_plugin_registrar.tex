@@ -1,0 +1,224 @@
+\doxysection{Dokumentacja klasy flutter::Plugin\+Registrar}
+\hypertarget{classflutter_1_1_plugin_registrar}{}\label{classflutter_1_1_plugin_registrar}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+
+
+{\ttfamily \+\#include $<$plugin\+\_\+registrar.\+h$>$}
+
+
+
+Diagram dziedziczenia dla flutter::Plugin\+Registrar
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classflutter_1_1_plugin_registrar__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla flutter::Plugin\+Registrar:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=186pt]{classflutter_1_1_plugin_registrar__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}{Plugin\+Registrar}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} core\+\_\+registrar)
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_acbceb4505001813af8d41b26a6fe2e88}{\texorpdfstring{$\sim$}{\string~}\+Plugin\+Registrar}} ()
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_aedfda9dc374d0c8beb79d511895d10a2}{Plugin\+Registrar}} (Plugin\+Registrar const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}{Plugin\+Registrar}} \& \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a5bcf3b1a3e090dbbbe91b1d35d70d3ad}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}{Plugin\+Registrar}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_ae05dfa45ce3ce6d04f045a5c18374be2}{messenger}} ()
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_texture_registrar}{Texture\+Registrar}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a080d5c5ad74d6af35439eae31db0ea7f}{texture\+\_\+registrar}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a070dc133e75a161f1108e1db8f3af300}{Add\+Plugin}} (std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_plugin}{Plugin}} $>$ plugin)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2}{registrar}} () const
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_aec626cd56885b1e91daf447fc58f5b95}{Clear\+Plugins}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a34b115c229d6c8ec7675a074b70af85e}{registrar\_}}
+\item 
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} $>$ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_aeb64127793cf651288fbeb229d3a383c}{messenger\_}}
+\item 
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_texture_registrar}{Texture\+Registrar}} $>$ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a5b4a3f40eeba353bd89c89b75e5276c5}{texture\+\_\+registrar\_}}
+\item 
+std::\+set$<$ std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_plugin}{Plugin}} $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a3a03790cdfbf42275e74dfe581f4af2e}{plugins\_}}
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_plugin_registrar_doc-constructors}
+\Hypertarget{classflutter_1_1_plugin_registrar_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!PluginRegistrar@{PluginRegistrar}}
+\index{PluginRegistrar@{PluginRegistrar}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{PluginRegistrar()}{PluginRegistrar()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78} 
+flutter::\+\+Plugin\+Registrar::\+\+Plugin\+Registrar (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}]{core\+\_\+registrar}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_acbceb4505001813af8d41b26a6fe2e88}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!````~PluginRegistrar@{\texorpdfstring{$\sim$}{\string~}PluginRegistrar}}
+\index{````~PluginRegistrar@{\texorpdfstring{$\sim$}{\string~}PluginRegistrar}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}PluginRegistrar()}{\string~PluginRegistrar()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_acbceb4505001813af8d41b26a6fe2e88} 
+flutter::\+\+Plugin\+Registrar::\+\texorpdfstring{$\sim$}{\string~}\+Plugin\+Registrar (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=343pt]{classflutter_1_1_plugin_registrar_acbceb4505001813af8d41b26a6fe2e88_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_aedfda9dc374d0c8beb79d511895d10a2}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!PluginRegistrar@{PluginRegistrar}}
+\index{PluginRegistrar@{PluginRegistrar}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{PluginRegistrar()}{PluginRegistrar()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_aedfda9dc374d0c8beb79d511895d10a2} 
+flutter::\+\+Plugin\+Registrar::\+\+Plugin\+Registrar (\begin{DoxyParamCaption}\item[{Plugin\+Registrar const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_aedfda9dc374d0c8beb79d511895d10a2_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_plugin_registrar_doc-func-members}
+\Hypertarget{classflutter_1_1_plugin_registrar_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_plugin_registrar_a070dc133e75a161f1108e1db8f3af300}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!AddPlugin@{AddPlugin}}
+\index{AddPlugin@{AddPlugin}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{AddPlugin()}{AddPlugin()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_a070dc133e75a161f1108e1db8f3af300} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Plugin\+Registrar::\+\+Add\+Plugin (\begin{DoxyParamCaption}\item[{std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_plugin}{Plugin}} $>$}]{plugin}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classflutter_1_1_plugin_registrar_aec626cd56885b1e91daf447fc58f5b95}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!ClearPlugins@{ClearPlugins}}
+\index{ClearPlugins@{ClearPlugins}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{ClearPlugins()}{ClearPlugins()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_aec626cd56885b1e91daf447fc58f5b95} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Plugin\+Registrar::\+\+Clear\+Plugins (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_aec626cd56885b1e91daf447fc58f5b95_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_ae05dfa45ce3ce6d04f045a5c18374be2}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!messenger@{messenger}}
+\index{messenger@{messenger}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{messenger()}{messenger()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_ae05dfa45ce3ce6d04f045a5c18374be2} 
+\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*} flutter::\+\+Plugin\+Registrar::\+messenger (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classflutter_1_1_plugin_registrar_a5bcf3b1a3e090dbbbe91b1d35d70d3ad}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_a5bcf3b1a3e090dbbbe91b1d35d70d3ad} 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}{Plugin\+Registrar}} \& flutter::\+\+Plugin\+Registrar::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}{Plugin\+Registrar}} const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_a5bcf3b1a3e090dbbbe91b1d35d70d3ad_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!registrar@{registrar}}
+\index{registrar@{registrar}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{registrar()}{registrar()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2} 
+\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} flutter::\+\+Plugin\+Registrar::\+registrar (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_a080d5c5ad74d6af35439eae31db0ea7f}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!texture\_registrar@{texture\_registrar}}
+\index{texture\_registrar@{texture\_registrar}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{texture\_registrar()}{texture\_registrar()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_a080d5c5ad74d6af35439eae31db0ea7f} 
+\doxymbox{\hyperlink{classflutter_1_1_texture_registrar}{Texture\+Registrar}} \texorpdfstring{$\ast$}{*} flutter::\+\+Plugin\+Registrar::\+texture\+\_\+registrar (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_a080d5c5ad74d6af35439eae31db0ea7f_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_plugin_registrar_doc-variable-members}
+\Hypertarget{classflutter_1_1_plugin_registrar_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classflutter_1_1_plugin_registrar_aeb64127793cf651288fbeb229d3a383c}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!messenger\_@{messenger\_}}
+\index{messenger\_@{messenger\_}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{messenger\_}{messenger\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_aeb64127793cf651288fbeb229d3a383c} 
+std::\+unique\+\_\+ptr$<$\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}}$>$ flutter::\+\+Plugin\+Registrar::\+messenger\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_plugin_registrar_a3a03790cdfbf42275e74dfe581f4af2e}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!plugins\_@{plugins\_}}
+\index{plugins\_@{plugins\_}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{plugins\_}{plugins\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_a3a03790cdfbf42275e74dfe581f4af2e} 
+std::\+set$<$std::\+unique\+\_\+ptr$<$\doxymbox{\hyperlink{classflutter_1_1_plugin}{Plugin}}$>$ $>$ flutter::\+\+Plugin\+Registrar::\+plugins\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_plugin_registrar_a34b115c229d6c8ec7675a074b70af85e}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!registrar\_@{registrar\_}}
+\index{registrar\_@{registrar\_}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{registrar\_}{registrar\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_a34b115c229d6c8ec7675a074b70af85e} 
+\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} flutter::\+\+Plugin\+Registrar::\+registrar\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_plugin_registrar_a5b4a3f40eeba353bd89c89b75e5276c5}\index{flutter::PluginRegistrar@{flutter::PluginRegistrar}!texture\_registrar\_@{texture\_registrar\_}}
+\index{texture\_registrar\_@{texture\_registrar\_}!flutter::PluginRegistrar@{flutter::PluginRegistrar}}
+\doxysubsubsection{\texorpdfstring{texture\_registrar\_}{texture\_registrar\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_a5b4a3f40eeba353bd89c89b75e5276c5} 
+std::\+unique\+\_\+ptr$<$\doxymbox{\hyperlink{classflutter_1_1_texture_registrar}{Texture\+Registrar}}$>$ flutter::\+\+Plugin\+Registrar::\+texture\+\_\+registrar\_\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{plugin__registrar_8h}{plugin\+\_\+registrar.\+h}}\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\doxymbox{\hyperlink{plugin__registrar_8cc}{plugin\+\_\+registrar.\+cc}}\end{DoxyCompactItemize}

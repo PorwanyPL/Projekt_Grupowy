@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['weburl_2ecs_0',['WebUrl.cs',['../_web_url_8cs.html',1,'']]],
-  ['win32_5fwindow_2ecpp_1',['win32_window.cpp',['../win32__window_8cpp.html',1,'']]],
-  ['win32_5fwindow_2eh_2',['win32_window.h',['../win32__window_8h.html',1,'']]]
+  ['unauthorizedexception_2ecs_0',['UnauthorizedException.cs',['../_unauthorized_exception_8cs.html',1,'']]],
+  ['userprofiledto_2ecs_1',['UserProfileDto.cs',['../_user_profile_dto_8cs.html',1,'']]],
+  ['userrole_2ecs_2',['UserRole.cs',['../_user_role_8cs.html',1,'']]],
+  ['utils_2ecpp_3',['utils.cpp',['../utils_8cpp.html',1,'']]],
+  ['utils_2eh_4',['utils.h',['../utils_8h.html',1,'']]]
 ];

@@ -1,0 +1,547 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja klasy SocialContent.Api.Data.NotificationPushInterceptor(IServiceProvider services, ILogger&lt; NotificationPushInterceptor &gt; logger)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html','','class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy SocialContent.Api.Data.NotificationPushInterceptor(IServiceProvider services, ILogger&lt; NotificationPushInterceptor &gt; logger)<span class="mlabels"><span class="mlabel sealed">sealed</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Dostarcza powiadomienia w czasie rzeczywistym po UDANYM zapisie. Powiadomienia powstają w wielu miejscach (<a class="el" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html">NotificationService</a>, publikacja, worker), a zapisuje je wywołujący, więc jedno miejsce nasłuchujące na SaveChanges pokrywa wszystkie przypadki: przed zapisem zbiera dodane wiersze <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html" title="Powiadomienie w aplikacji (post, decyzja klienta, nowa wiadomość czatu) dla firmy,...">Notification</a>, po zapisie wysyła je przez IRealtimeNotifier (SignalR). Gdy zapis się nie powiedzie, nic nie jest wysyłane.  
+ <a href="#details">Więcej...</a></p>
+<div class="dynheader">
+Diagram dziedziczenia dla SocialContent.Api.Data.NotificationPushInterceptor</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_data_8_notification_push_interceptor_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="a_social_content_8_api_8_data_8_notification_push_interceptor_inherit__map" id="a_social_content_8_api_8_data_8_notification_push_interceptor_inherit__map">
+<area shape="rect" title="Dostarcza powiadomienia w czasie rzeczywistym po UDANYM zapisie. Powiadomienia powstają w wielu miejs..." alt="" coords="5,123,223,357"/>
+<area shape="rect" title=" " alt="" coords="37,5,192,75"/>
+<area shape="poly" title=" " alt="" coords="115,87,117,123,112,122,114,92"/>
+</map>
+</div>
+<div class="dynheader">
+Diagram współpracy dla SocialContent.Api.Data.NotificationPushInterceptor:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_data_8_notification_push_interceptor_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="a_social_content_8_api_8_data_8_notification_push_interceptor_coll__map" id="a_social_content_8_api_8_data_8_notification_push_interceptor_coll__map">
+<area shape="rect" title="Dostarcza powiadomienia w czasie rzeczywistym po UDANYM zapisie. Powiadomienia powstają w wielu miejs..." alt="" coords="5,123,223,357"/>
+<area shape="rect" title=" " alt="" coords="37,5,192,75"/>
+<area shape="poly" title=" " alt="" coords="115,87,117,123,112,122,114,92"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:ae0ac974e48df322d06c9d7d6db34bb57" id="r_ae0ac974e48df322d06c9d7d6db34bb57"><td class="memItemLeft">override InterceptionResult&lt; int &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae0ac974e48df322d06c9d7d6db34bb57">SavingChanges</a> (DbContextEventData eventData, InterceptionResult&lt; int &gt; result)</td></tr>
+<tr class="memitem:aab21b404fb869eeb68ed0d5ed218dc75" id="r_aab21b404fb869eeb68ed0d5ed218dc75"><td class="memItemLeft">override ValueTask&lt; InterceptionResult&lt; int &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aab21b404fb869eeb68ed0d5ed218dc75">SavingChangesAsync</a> (DbContextEventData eventData, InterceptionResult&lt; int &gt; result, CancellationToken cancellationToken=default)</td></tr>
+<tr class="memitem:a29280d3d8e2fd3814200aa5150a6d24f" id="r_a29280d3d8e2fd3814200aa5150a6d24f"><td class="memItemLeft">override int&#160;</td><td class="memItemRight"><a class="el" href="#a29280d3d8e2fd3814200aa5150a6d24f">SavedChanges</a> (SaveChangesCompletedEventData eventData, int result)</td></tr>
+<tr class="memitem:a94c18b944f769b77861762fb85eaac7e" id="r_a94c18b944f769b77861762fb85eaac7e"><td class="memItemLeft">override async ValueTask&lt; int &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a94c18b944f769b77861762fb85eaac7e">SavedChangesAsync</a> (SaveChangesCompletedEventData eventData, int result, CancellationToken cancellationToken=default)</td></tr>
+<tr class="memitem:affb810fed2b9fde2c70f48fb08677138" id="r_affb810fed2b9fde2c70f48fb08677138"><td class="memItemLeft">override <a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#affb810fed2b9fde2c70f48fb08677138">SaveChangesFailed</a> (DbContextErrorEventData eventData)</td></tr>
+<tr class="memitem:acc31312646238d8423d6ea866de0641a" id="r_acc31312646238d8423d6ea866de0641a"><td class="memItemLeft">override Task&#160;</td><td class="memItemRight"><a class="el" href="#acc31312646238d8423d6ea866de0641a">SaveChangesFailedAsync</a> (DbContextErrorEventData eventData, CancellationToken cancellationToken=default)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Metody prywatne</h2></td></tr>
+<tr class="memitem:a5c3f69619d58ce262fe707970b54bf22" id="r_a5c3f69619d58ce262fe707970b54bf22"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5c3f69619d58ce262fe707970b54bf22">Collect</a> (DbContext? context)</td></tr>
+<tr class="memitem:abf3e79863a765efba4134df3782e8c19" id="r_abf3e79863a765efba4134df3782e8c19"><td class="memItemLeft">async Task&#160;</td><td class="memItemRight"><a class="el" href="#abf3e79863a765efba4134df3782e8c19">PushAsync</a> (DbContext? context, CancellationToken ct)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Atrybuty prywatne</h2></td></tr>
+<tr class="memitem:a4a748a9a2137cedcf53cabbc5187a3b0" id="r_a4a748a9a2137cedcf53cabbc5187a3b0"><td class="memItemLeft">readonly ConditionalWeakTable&lt; DbContext, List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html">Notification</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4a748a9a2137cedcf53cabbc5187a3b0">_pending</a> = new()</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Dostarcza powiadomienia w czasie rzeczywistym po UDANYM zapisie. Powiadomienia powstają w wielu miejscach (<a class="el" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html">NotificationService</a>, publikacja, worker), a zapisuje je wywołujący, więc jedno miejsce nasłuchujące na SaveChanges pokrywa wszystkie przypadki: przed zapisem zbiera dodane wiersze <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html" title="Powiadomienie w aplikacji (post, decyzja klienta, nowa wiadomość czatu) dla firmy,...">Notification</a>, po zapisie wysyła je przez IRealtimeNotifier (SignalR). Gdy zapis się nie powiedzie, nic nie jest wysyłane. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a5c3f69619d58ce262fe707970b54bf22" name="a5c3f69619d58ce262fe707970b54bf22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c3f69619d58ce262fe707970b54bf22">&#9670;&#160;</a></span>Collect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Data.NotificationPushInterceptor.Collect </td>
+          <td>(</td>
+          <td class="paramtype">DbContext?</td>          <td class="paramname"><span class="paramname"><em>context</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a5c3f69619d58ce262fe707970b54bf22_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a5c3f69619d58ce262fe707970b54bf22_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a5c3f69619d58ce262fe707970b54bf22_icgraph" id="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a5c3f69619d58ce262fe707970b54bf22_icgraph">
+<area shape="rect" title=" " alt="" coords="300,39,528,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html#ae0ac974e48df322d06c9d7d6db34bb57" title=" " alt="" coords="14,5,243,48"/>
+<area shape="poly" title=" " alt="" coords="281,45,243,43,243,37,287,44"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html#aab21b404fb869eeb68ed0d5ed218dc75" title=" " alt="" coords="5,72,252,115"/>
+<area shape="poly" title=" " alt="" coords="281,75,252,82,252,76,287,75"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="abf3e79863a765efba4134df3782e8c19" name="abf3e79863a765efba4134df3782e8c19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf3e79863a765efba4134df3782e8c19">&#9670;&#160;</a></span>PushAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task SocialContent.Api.Data.NotificationPushInterceptor.PushAsync </td>
+          <td>(</td>
+          <td class="paramtype">DbContext?</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19_cgraph" id="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19_cgraph">
+<area shape="rect" title=" " alt="" coords="5,35,234,77"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier.html#a86cb0481e7b7a42a07a82c47e5553d47" title=" " alt="" coords="282,5,508,48"/>
+<area shape="poly" title=" " alt="" coords="234,41,269,40,263,41,234,46"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#add51996b5fde77bed3a4a9df3a10c01c" title="Powiadomienie. TargetType + TargetId wskazują, dokąd prowadzi kliknięcie (Post: GroupId posta,..." alt="" coords="556,43,805,69"/>
+<area shape="poly" title=" " alt="" coords="234,57,282,57,508,57,543,59,537,60,508,63,282,63,234,62"/>
+<area shape="poly" title=" " alt="" coords="509,36,543,42,538,42,508,41"/>
+<area shape="poly" title=" " alt="" coords="632,41,624,34,631,24,650,18,681,16,715,19,734,28,729,27,714,24,681,21,650,23,634,28,630,33,637,43"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19_icgraph" id="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19_icgraph">
+<area shape="rect" title=" " alt="" coords="297,39,525,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html#a29280d3d8e2fd3814200aa5150a6d24f" title=" " alt="" coords="13,5,241,48"/>
+<area shape="poly" title=" " alt="" coords="279,45,242,43,242,37,284,44"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html#a94c18b944f769b77861762fb85eaac7e" title=" " alt="" coords="5,72,249,115"/>
+<area shape="poly" title=" " alt="" coords="279,76,249,82,249,76,284,75"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="affb810fed2b9fde2c70f48fb08677138" name="affb810fed2b9fde2c70f48fb08677138"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affb810fed2b9fde2c70f48fb08677138">&#9670;&#160;</a></span>SaveChangesFailed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">override <a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Data.NotificationPushInterceptor.SaveChangesFailed </td>
+          <td>(</td>
+          <td class="paramtype">DbContextErrorEventData</td>          <td class="paramname"><span class="paramname"><em>eventData</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_affb810fed2b9fde2c70f48fb08677138_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_affb810fed2b9fde2c70f48fb08677138_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_affb810fed2b9fde2c70f48fb08677138_icgraph" id="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_affb810fed2b9fde2c70f48fb08677138_icgraph">
+<area shape="rect" title=" " alt="" coords="325,5,559,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html#acc31312646238d8423d6ea866de0641a" title=" " alt="" coords="5,5,277,48"/>
+<area shape="poly" title=" " alt="" coords="307,27,277,29,277,24,312,27"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="acc31312646238d8423d6ea866de0641a" name="acc31312646238d8423d6ea866de0641a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc31312646238d8423d6ea866de0641a">&#9670;&#160;</a></span>SaveChangesFailedAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">override Task SocialContent.Api.Data.NotificationPushInterceptor.SaveChangesFailedAsync </td>
+          <td>(</td>
+          <td class="paramtype">DbContextErrorEventData</td>          <td class="paramname"><span class="paramname"><em>eventData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>cancellationToken</em></span><span class="paramdefsep"> = </span><span class="paramdefval">default</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_acc31312646238d8423d6ea866de0641a_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_acc31312646238d8423d6ea866de0641a_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_acc31312646238d8423d6ea866de0641a_cgraph" id="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_acc31312646238d8423d6ea866de0641a_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,277,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html#affb810fed2b9fde2c70f48fb08677138" title=" " alt="" coords="325,5,559,48"/>
+<area shape="poly" title=" " alt="" coords="277,24,312,27,307,27,277,29"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a29280d3d8e2fd3814200aa5150a6d24f" name="a29280d3d8e2fd3814200aa5150a6d24f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29280d3d8e2fd3814200aa5150a6d24f">&#9670;&#160;</a></span>SavedChanges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">override int SocialContent.Api.Data.NotificationPushInterceptor.SavedChanges </td>
+          <td>(</td>
+          <td class="paramtype">SaveChangesCompletedEventData</td>          <td class="paramname"><span class="paramname"><em>eventData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a29280d3d8e2fd3814200aa5150a6d24f_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a29280d3d8e2fd3814200aa5150a6d24f_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a29280d3d8e2fd3814200aa5150a6d24f_cgraph" id="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a29280d3d8e2fd3814200aa5150a6d24f_cgraph">
+<area shape="rect" title=" " alt="" coords="5,35,234,77"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html#abf3e79863a765efba4134df3782e8c19" title=" " alt="" coords="282,35,510,77"/>
+<area shape="poly" title=" " alt="" coords="234,53,269,56,264,56,234,59"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier.html#a86cb0481e7b7a42a07a82c47e5553d47" title=" " alt="" coords="558,5,784,48"/>
+<area shape="poly" title=" " alt="" coords="510,41,540,41,545,40,511,46"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#add51996b5fde77bed3a4a9df3a10c01c" title="Powiadomienie. TargetType + TargetId wskazują, dokąd prowadzi kliknięcie (Post: GroupId posta,..." alt="" coords="832,43,1082,69"/>
+<area shape="poly" title=" " alt="" coords="510,57,558,57,784,57,819,59,814,60,784,63,558,63,511,62"/>
+<area shape="poly" title=" " alt="" coords="785,36,819,42,814,42,785,41"/>
+<area shape="poly" title=" " alt="" coords="909,41,901,34,907,24,926,18,957,16,991,19,1011,28,1005,27,990,24,957,21,927,23,910,28,906,33,914,43"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a94c18b944f769b77861762fb85eaac7e" name="a94c18b944f769b77861762fb85eaac7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94c18b944f769b77861762fb85eaac7e">&#9670;&#160;</a></span>SavedChangesAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">override async ValueTask&lt; int &gt; SocialContent.Api.Data.NotificationPushInterceptor.SavedChangesAsync </td>
+          <td>(</td>
+          <td class="paramtype">SaveChangesCompletedEventData</td>          <td class="paramname"><span class="paramname"><em>eventData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>cancellationToken</em></span><span class="paramdefsep"> = </span><span class="paramdefval">default</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a94c18b944f769b77861762fb85eaac7e_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a94c18b944f769b77861762fb85eaac7e_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a94c18b944f769b77861762fb85eaac7e_cgraph" id="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a94c18b944f769b77861762fb85eaac7e_cgraph">
+<area shape="rect" title=" " alt="" coords="5,35,249,77"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html#abf3e79863a765efba4134df3782e8c19" title=" " alt="" coords="297,35,525,77"/>
+<area shape="poly" title=" " alt="" coords="249,53,284,56,279,56,249,59"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier.html#a86cb0481e7b7a42a07a82c47e5553d47" title=" " alt="" coords="573,5,799,48"/>
+<area shape="poly" title=" " alt="" coords="525,41,555,41,560,40,526,46"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#add51996b5fde77bed3a4a9df3a10c01c" title="Powiadomienie. TargetType + TargetId wskazują, dokąd prowadzi kliknięcie (Post: GroupId posta,..." alt="" coords="847,43,1097,69"/>
+<area shape="poly" title=" " alt="" coords="525,57,573,57,799,57,834,59,829,60,799,63,573,63,526,62"/>
+<area shape="poly" title=" " alt="" coords="800,36,834,42,829,42,800,41"/>
+<area shape="poly" title=" " alt="" coords="924,41,916,34,922,24,941,18,972,16,1006,19,1026,28,1020,27,1005,24,972,21,942,23,925,28,921,33,929,43"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae0ac974e48df322d06c9d7d6db34bb57" name="ae0ac974e48df322d06c9d7d6db34bb57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0ac974e48df322d06c9d7d6db34bb57">&#9670;&#160;</a></span>SavingChanges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">override InterceptionResult&lt; int &gt; SocialContent.Api.Data.NotificationPushInterceptor.SavingChanges </td>
+          <td>(</td>
+          <td class="paramtype">DbContextEventData</td>          <td class="paramname"><span class="paramname"><em>eventData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InterceptionResult&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_ae0ac974e48df322d06c9d7d6db34bb57_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_ae0ac974e48df322d06c9d7d6db34bb57_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_ae0ac974e48df322d06c9d7d6db34bb57_cgraph" id="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_ae0ac974e48df322d06c9d7d6db34bb57_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,234,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html#a5c3f69619d58ce262fe707970b54bf22" title=" " alt="" coords="282,5,510,48"/>
+<area shape="poly" title=" " alt="" coords="234,24,269,27,264,27,234,29"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aab21b404fb869eeb68ed0d5ed218dc75" name="aab21b404fb869eeb68ed0d5ed218dc75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab21b404fb869eeb68ed0d5ed218dc75">&#9670;&#160;</a></span>SavingChangesAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">override ValueTask&lt; InterceptionResult&lt; int &gt; &gt; SocialContent.Api.Data.NotificationPushInterceptor.SavingChangesAsync </td>
+          <td>(</td>
+          <td class="paramtype">DbContextEventData</td>          <td class="paramname"><span class="paramname"><em>eventData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InterceptionResult&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>cancellationToken</em></span><span class="paramdefsep"> = </span><span class="paramdefval">default</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_aab21b404fb869eeb68ed0d5ed218dc75_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_aab21b404fb869eeb68ed0d5ed218dc75_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_aab21b404fb869eeb68ed0d5ed218dc75_cgraph" id="aclass_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_aab21b404fb869eeb68ed0d5ed218dc75_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,252,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html#a5c3f69619d58ce262fe707970b54bf22" title=" " alt="" coords="300,5,528,48"/>
+<area shape="poly" title=" " alt="" coords="252,24,287,27,282,27,252,29"/>
+</map>
+</div>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentacja atrybutów składowych</h2>
+<a id="a4a748a9a2137cedcf53cabbc5187a3b0" name="a4a748a9a2137cedcf53cabbc5187a3b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a748a9a2137cedcf53cabbc5187a3b0">&#9670;&#160;</a></span>_pending</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly ConditionalWeakTable&lt;DbContext, List&lt;<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html">Notification</a>&gt; &gt; SocialContent.Api.Data.NotificationPushInterceptor._pending = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>backend/SocialContent.Api/Data/<a class="el" href="_notification_push_interceptor_8cs.html">NotificationPushInterceptor.cs</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_social_content.html">SocialContent</a></li><li class="navelem"><a href="namespace_social_content_1_1_api.html">Api</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_data.html">Data</a></li><li class="navelem"><a href="class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html">NotificationPushInterceptor</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

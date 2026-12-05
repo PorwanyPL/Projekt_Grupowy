@@ -1,4 +1,4 @@
-\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Services.\+Auth\+Service(App\+Db\+Context db, IPassword\+Hasher hasher, IToken\+Service tokens, IMapper mapper)}
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Services.\+Auth\+Service(App\+Db\+Context db, IPassword\+Hasher hasher, IToken\+Service tokens, IMapper mapper, ITwo\+Factor\+Service two\+Factor)}
 \hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service}{}\label{class_social_content_1_1_api_1_1_services_1_1_auth_service}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
 
 
@@ -7,7 +7,7 @@ Diagram dziedziczenia dla Social\+Content.\+Api.\+Services.\+Auth\+Service
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=211pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service__inherit__graph}
+\includegraphics[height=550pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service__inherit__graph}
 \end{center}
 \end{figure}
 
@@ -17,24 +17,32 @@ Diagram współpracy dla Social\+Content.\+Api.\+Services.\+Auth\+Service:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=211pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service__coll__graph}
+\includegraphics[height=550pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service__coll__graph}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310}{Auth\+Response\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_a023fc51622813b439600fe9980546f1a}{Register\+Company\+Async}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_register_company_dto}{Register\+Company\+Dto}} dto, Cancellation\+Token ct)
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_a023fc51622813b439600fe9980546f1a}{Register\+Company\+Async}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_register_company_dto}{Register\+Company\+Dto}} dto, Cancellation\+Token ct)
 \item 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310}{Auth\+Response\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_ac7fd31b220f6512ca8728d56f7942772}{Register\+Client\+Async}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_register_client_dto}{Register\+Client\+Dto}} dto, Cancellation\+Token ct)
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_ac7fd31b220f6512ca8728d56f7942772}{Register\+Client\+Async}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_register_client_dto}{Register\+Client\+Dto}} dto, Cancellation\+Token ct)
 \item 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310}{Auth\+Response\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_a520b5961e33ce83c2c1543eeabeaee06}{Login\+Async}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_login_dto}{Login\+Dto}} dto, Cancellation\+Token ct)
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_a520b5961e33ce83c2c1543eeabeaee06}{Login\+Async}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_login_dto}{Login\+Dto}} dto, Cancellation\+Token ct)
 \item 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a54fa4a1178843b0d4b61dbaa9a6c64f9}{User\+Profile\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_a49e8f07b052c290edffcf5e20c13a4c8}{Get\+Profile\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Cancellation\+Token ct)
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_abafd32dcdddd793569dc7fc97062b545}{Verify\+Code\+Async}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_verify_code_dto}{Verify\+Code\+Dto}} dto, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Drugi krok logowania z weryfikacją dwuetapową: kod z e-\/maila. \end{DoxyCompactList}\item 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}{User\+Profile\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_a2c2be17d667e4986f18b119ce83c909d}{Set\+Two\+Factor\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_two_factor_setting_dto}{Two\+Factor\+Setting\+Dto}} dto, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Włącza lub wyłącza weryfikację dwuetapową (po potwierdzeniu hasłem). \end{DoxyCompactList}\item 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}{User\+Profile\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_a49e8f07b052c290edffcf5e20c13a4c8}{Get\+Profile\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Cancellation\+Token ct)
 \item 
 async Task$<$ bool $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_a9b4431451c1612f9dd28396cf2713f85}{Is\+Session\+Valid\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Cancellation\+Token ct)
 \begin{DoxyCompactList}\small\item\em Czy konto z tokenu nadal istnieje i nie jest zablokowane (sprawdzane przy każdym żądaniu). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Metody prywatne}
 \begin{DoxyCompactItemize}
+\item 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434}{Finish\+Login\+Async}} (Guid id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} role, string email, bool two\+Factor\+Enabled, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}{User\+Profile\+Dto}} profile, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Hasło jest już sprawdzone: bez 2FA wydaje token, z 2FA wysyła kod i zwraca wyzwanie. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_ac83693ff342089ebf3d396cd89f0562c}{Require\+Password}} (string? password, string hash)
 \item 
 async Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_a3fb8d2c31df1398b5de93bc7152a13cd}{Ensure\+Email\+Free\+Async}} (string email, Cancellation\+Token ct)
 \item 
@@ -43,6 +51,8 @@ async Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_au
 \doxysubsubsection*{Statyczne metody prywatne}
 \begin{DoxyCompactItemize}
 \item 
+static string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_a0be5824581a87ffd322526268633a101}{Mask\+Email}} (string email)
+\begin{DoxyCompactList}\small\item\em "{}kowalski@demo.\+pl"{} -\/\texorpdfstring{$>$}{>} "{}k\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}@demo.\+pl"{}. \end{DoxyCompactList}\item 
 static string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_auth_service_af3daa7b17c91cc74a302a16bb48d75fb}{Validate\+Credentials}} (string? raw\+Email, string? password)
 \begin{DoxyCompactList}\small\item\em Normalizuje i waliduje e-\/mail oraz hasło; zwraca znormalizowany e-\/mail. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Statyczne atrybuty prywatne}
@@ -65,19 +75,44 @@ static readonly string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_ser
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_a3fb8d2c31df1398b5de93bc7152a13cd} 
 async Task Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Ensure\+Email\+Free\+Async (\begin{DoxyParamCaption}\item[{string}]{email}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
 
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_a3fb8d2c31df1398b5de93bc7152a13cd_icgraph}
 \end{center}
 \end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!FinishLoginAsync@{FinishLoginAsync}}
+\index{FinishLoginAsync@{FinishLoginAsync}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
+\doxysubsubsection{\texorpdfstring{FinishLoginAsync()}{FinishLoginAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434} 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Finish\+Login\+Async (\begin{DoxyParamCaption}\item[{Guid}]{id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{role}{, }\item[{string}]{email}{, }\item[{bool}]{two\+Factor\+Enabled}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}{User\+Profile\+Dto}}}]{profile}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Hasło jest już sprawdzone: bez 2FA wydaje token, z 2FA wysyła kod i zwraca wyzwanie. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434_icgraph}
+\end{center}
+\end{figure}
 \Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_a49e8f07b052c290edffcf5e20c13a4c8}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!GetProfileAsync@{GetProfileAsync}}
 \index{GetProfileAsync@{GetProfileAsync}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
 \doxysubsubsection{\texorpdfstring{GetProfileAsync()}{GetProfileAsync()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_a49e8f07b052c290edffcf5e20c13a4c8} 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a54fa4a1178843b0d4b61dbaa9a6c64f9}{User\+Profile\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Get\+Profile\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}{User\+Profile\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Get\+Profile\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
@@ -89,6 +124,14 @@ Oto graf wywołań dla tej funkcji:
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_a49e8f07b052c290edffcf5e20c13a4c8_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_a49e8f07b052c290edffcf5e20c13a4c8_icgraph}
 \end{center}
 \end{figure}
 \Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_a9b4431451c1612f9dd28396cf2713f85}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!IsSessionValidAsync@{IsSessionValidAsync}}
@@ -105,8 +148,7 @@ Czy konto z tokenu nadal istnieje i nie jest zablokowane (sprawdzane przy każdy
 
 Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_auth_service_ad9433d01fc7c86c0e353c0ad4e8733ab}{Social\+Content.\+Api.\+Services.\+IAuth\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -117,7 +159,7 @@ Oto graf wywołań dla tej funkcji:
 \index{LoginAsync@{LoginAsync}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
 \doxysubsubsection{\texorpdfstring{LoginAsync()}{LoginAsync()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_a520b5961e33ce83c2c1543eeabeaee06} 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310}{Auth\+Response\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Login\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_login_dto}{Login\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Login\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_login_dto}{Login\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
@@ -131,11 +173,29 @@ Oto graf wywołań dla tej funkcji:
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_a520b5961e33ce83c2c1543eeabeaee06_cgraph}
 \end{center}
 \end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_a0be5824581a87ffd322526268633a101}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!MaskEmail@{MaskEmail}}
+\index{MaskEmail@{MaskEmail}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
+\doxysubsubsection{\texorpdfstring{MaskEmail()}{MaskEmail()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_a0be5824581a87ffd322526268633a101} 
+string Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Mask\+Email (\begin{DoxyParamCaption}\item[{string}]{email}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+"{}kowalski@demo.\+pl"{} -\/\texorpdfstring{$>$}{>} "{}k\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}@demo.\+pl"{}. 
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_a0be5824581a87ffd322526268633a101_icgraph}
+\end{center}
+\end{figure}
 \Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_ac7fd31b220f6512ca8728d56f7942772}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!RegisterClientAsync@{RegisterClientAsync}}
 \index{RegisterClientAsync@{RegisterClientAsync}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
 \doxysubsubsection{\texorpdfstring{RegisterClientAsync()}{RegisterClientAsync()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_ac7fd31b220f6512ca8728d56f7942772} 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310}{Auth\+Response\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Register\+Client\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_register_client_dto}{Register\+Client\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Register\+Client\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_register_client_dto}{Register\+Client\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
@@ -153,7 +213,7 @@ Oto graf wywołań dla tej funkcji:
 \index{RegisterCompanyAsync@{RegisterCompanyAsync}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
 \doxysubsubsection{\texorpdfstring{RegisterCompanyAsync()}{RegisterCompanyAsync()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_a023fc51622813b439600fe9980546f1a} 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310}{Auth\+Response\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Register\+Company\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_register_company_dto}{Register\+Company\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Register\+Company\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_register_company_dto}{Register\+Company\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
@@ -167,18 +227,53 @@ Oto graf wywołań dla tej funkcji:
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_a023fc51622813b439600fe9980546f1a_cgraph}
 \end{center}
 \end{figure}
-\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_ae541ee433369e1593657d2791b6ea7a4}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!SaveRegistrationAsync@{SaveRegistrationAsync}}
-\index{SaveRegistrationAsync@{SaveRegistrationAsync}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
-\doxysubsubsection{\texorpdfstring{SaveRegistrationAsync()}{SaveRegistrationAsync()}}
-{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_ae541ee433369e1593657d2791b6ea7a4} 
-async Task Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Save\+Registration\+Async (\begin{DoxyParamCaption}\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_ac83693ff342089ebf3d396cd89f0562c}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!RequirePassword@{RequirePassword}}
+\index{RequirePassword@{RequirePassword}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
+\doxysubsubsection{\texorpdfstring{RequirePassword()}{RequirePassword()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_ac83693ff342089ebf3d396cd89f0562c} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Require\+Password (\begin{DoxyParamCaption}\item[{string?}]{password}{, }\item[{string}]{hash}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
 
 Oto graf wywoływań tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_ac83693ff342089ebf3d396cd89f0562c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_ae541ee433369e1593657d2791b6ea7a4}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!SaveRegistrationAsync@{SaveRegistrationAsync}}
+\index{SaveRegistrationAsync@{SaveRegistrationAsync}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
+\doxysubsubsection{\texorpdfstring{SaveRegistrationAsync()}{SaveRegistrationAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_ae541ee433369e1593657d2791b6ea7a4} 
+async Task Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Save\+Registration\+Async (\begin{DoxyParamCaption}\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_ae541ee433369e1593657d2791b6ea7a4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_a2c2be17d667e4986f18b119ce83c909d}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!SetTwoFactorAsync@{SetTwoFactorAsync}}
+\index{SetTwoFactorAsync@{SetTwoFactorAsync}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
+\doxysubsubsection{\texorpdfstring{SetTwoFactorAsync()}{SetTwoFactorAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_a2c2be17d667e4986f18b119ce83c909d} 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}{User\+Profile\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Set\+Two\+Factor\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_two_factor_setting_dto}{Two\+Factor\+Setting\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Włącza lub wyłącza weryfikację dwuetapową (po potwierdzeniu hasłem). 
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_auth_service_a0317e8efbe46bda0341db0be91c5d95f}{Social\+Content.\+Api.\+Services.\+IAuth\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_a2c2be17d667e4986f18b119ce83c909d_cgraph}
 \end{center}
 \end{figure}
 \Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_af3daa7b17c91cc74a302a16bb48d75fb}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!ValidateCredentials@{ValidateCredentials}}
@@ -191,12 +286,33 @@ string Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Validate\+Credentials 
 
 Normalizuje i waliduje e-\/mail oraz hasło; zwraca znormalizowany e-\/mail. 
 
-Oto graf wywoływań tej funkcji:
-\nopagebreak
+Oto graf wywoływań tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_af3daa7b17c91cc74a302a16bb48d75fb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_auth_service_abafd32dcdddd793569dc7fc97062b545}\index{SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}!VerifyCodeAsync@{VerifyCodeAsync}}
+\index{VerifyCodeAsync@{VerifyCodeAsync}!SocialContent.Api.Services.AuthService@{SocialContent.Api.Services.AuthService}}
+\doxysubsubsection{\texorpdfstring{VerifyCodeAsync()}{VerifyCodeAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_auth_service_abafd32dcdddd793569dc7fc97062b545} 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Auth\+Response\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Auth\+Service.\+Verify\+Code\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_verify_code_dto}{Verify\+Code\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Drugi krok logowania z weryfikacją dwuetapową: kod z e-\/maila. 
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_auth_service_a953d093866841216a1e9e4fcf39eb1a0}{Social\+Content.\+Api.\+Services.\+IAuth\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_auth_service_abafd32dcdddd793569dc7fc97062b545_cgraph}
 \end{center}
 \end{figure}
 

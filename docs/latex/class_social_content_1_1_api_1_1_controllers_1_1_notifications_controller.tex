@@ -7,8 +7,7 @@ Powiadomienia zalogowanego użytkownika (np. o nieudanej publikacji posta).
 
 
 
-Diagram dziedziczenia dla Social\+Content.\+Api.\+Controllers.\+Notifications\+Controller
-\nopagebreak
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Controllers.\+Notifications\+Controller\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -17,8 +16,7 @@ Diagram dziedziczenia dla Social\+Content.\+Api.\+Controllers.\+Notifications\+C
 \end{figure}
 
 
-Diagram współpracy dla Social\+Content.\+Api.\+Controllers.\+Notifications\+Controller:
-\nopagebreak
+Diagram współpracy dla Social\+Content.\+Api.\+Controllers.\+Notifications\+Controller:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -28,7 +26,7 @@ Diagram współpracy dla Social\+Content.\+Api.\+Controllers.\+Notifications\+Co
 \doxysubsubsection*{Metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
-async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_addd0ac2428a8305592b699a2d4e56a59}{Notification\+Dto}} $>$ $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_notifications_controller_af3dc1fd0114269ab26b130d9d1c0b4f4}{Get\+All}} (Cancellation\+Token ct)
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c}{Notification\+Dto}} $>$ $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_notifications_controller_af3dc1fd0114269ab26b130d9d1c0b4f4}{Get\+All}} (Cancellation\+Token ct)
 \begin{DoxyCompactList}\small\item\em Pobierz swoje powiadomienia. \end{DoxyCompactList}\item 
 async Task$<$ IAction\+Result $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_notifications_controller_a3c117fce0fd2b89732a75387996aa971}{Mark\+Read}} (Guid id, Cancellation\+Token ct)
 \begin{DoxyCompactList}\small\item\em Oznacz powiadomienie jako przeczytane. \end{DoxyCompactList}\item 
@@ -46,13 +44,13 @@ Powiadomienia zalogowanego użytkownika (np. o nieudanej publikacji posta).
 \index{GetAll@{GetAll}!SocialContent.Api.Controllers.NotificationsController@{SocialContent.Api.Controllers.NotificationsController}}
 \doxysubsubsection{\texorpdfstring{GetAll()}{GetAll()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_notifications_controller_af3dc1fd0114269ab26b130d9d1c0b4f4} 
-async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_addd0ac2428a8305592b699a2d4e56a59}{Notification\+Dto}} $>$ $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Notifications\+Controller.\+Get\+All (\begin{DoxyParamCaption}\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c}{Notification\+Dto}} $>$ $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Notifications\+Controller.\+Get\+All (\begin{DoxyParamCaption}\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
 Pobierz swoje powiadomienia. 
 
-Od najnowszych. Powiadomienia dostają firma i autorzy posta, którego publikacja się nie udała.
+Od najnowszych. Powiadomienia dostają: firma i autorzy posta (nieudana publikacja, decyzja klienta), klient (post czeka na jego akceptację).
 
 $<$response code="{}200"{}$>$Lista powiadomień.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_notifications_controller_a36d115f7bc380ba6e20b8d339e79fd9c}\index{SocialContent.Api.Controllers.NotificationsController@{SocialContent.Api.Controllers.NotificationsController}!MarkAllRead@{MarkAllRead}}
 \index{MarkAllRead@{MarkAllRead}!SocialContent.Api.Controllers.NotificationsController@{SocialContent.Api.Controllers.NotificationsController}}

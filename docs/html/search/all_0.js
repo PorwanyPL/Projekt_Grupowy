@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['_5f_5fpad0_5f_5f_0',['__pad0__',['../_program_8cs.html#a5dc4d4d086df133c4e7c08e07e0cd8ea',1,'Program.cs']]],
-  ['_5foptions_1',['_options',['../class_social_content_1_1_api_1_1_services_1_1_jwt_token_service.html#a5a8fb8f8f5a918eab9c281426668b2aa',1,'SocialContent::Api::Services::JwtTokenService']]]
+  ['_2enetcoreapp_2cversion_3dv8_2e0_2eassemblyattributes_2ecs_0',['.NETCoreApp,Version=v8.0.AssemblyAttributes.cs',['../_8_n_e_t_core_app_00_version_0av8_80_8_assembly_attributes_8cs.html',1,'']]]
 ];

@@ -1,0 +1,98 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+token\+\_\+helpers.h}
+\hypertarget{token__helpers_8h}{}\label{token__helpers_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/token\_helpers.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/token\_helpers.h}}
+{\ttfamily \+\#include "{}resource.\+h"{}}\newline
+{\ttfamily \+\#include $<$new$>$}\newline
+{\ttfamily \+\#include $<$lmcons.\+h$>$}\newline
+{\ttfamily \+\#include $<$processthreadsapi.\+h$>$}\newline
+{\ttfamily \+\#include $<$Security.\+h$>$}\newline
+Wykres zależności załączania dla token\+\_\+helpers.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{token__helpers_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1static__sid__t}{wil::\+details::\+static\+\_\+sid\+\_\+t$<$ Authority\+Count $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1details}{wil::\+details}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{token__helpers_8h_a1859fb1234511b94993fe8566eba866b}{SECURITY\+\_\+\+WIN32}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje typów}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{wil::\+unique\+\_\+token\+\_\+reverter}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Wyliczenia}
+\begin{DoxyCompactItemize}
+\item 
+enum class \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09}{wil::\+\+Open\+Thread\+Token\+As}} \{ \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09a222a267cc5778206b253be35ee3ddab5}{wil::\+\+Current}}
+, \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09aad6e7652b1bdfb38783486c2c3d5e806}{wil::\+\+Self}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a307bf16465d9ab05bd0ce4df0035b65e}{wil::\+open\+\_\+current\+\_\+access\+\_\+token\+\_\+nothrow}} (\+\_\+\+Out\_ HANDLE \texorpdfstring{$\ast$}{*}token\+Handle, unsigned long access=TOKEN\+\_\+\+QUERY, \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09}{Open\+Thread\+Token\+As}} open\+As=\doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09a222a267cc5778206b253be35ee3ddab5}{Open\+Thread\+Token\+As::\+\+Current}})
+\item 
+wil::\+unique\+\_\+handle \doxymbox{\hyperlink{namespacewil_ae4104a7db0250aa0f02d18c61c3cf0ad}{wil::\+open\+\_\+current\+\_\+access\+\_\+token\+\_\+failfast}} (unsigned long access=TOKEN\+\_\+\+QUERY, \doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09}{Open\+Thread\+Token\+As}} open\+As=\doxymbox{\hyperlink{namespacewil_af4f8bc8470ec56ca57ed6ff27c5a2a09a222a267cc5778206b253be35ee3ddab5}{Open\+Thread\+Token\+As::\+\+Current}})
+\begin{DoxyCompactList}\small\item\em Current thread or process token, consider using Get\+Current\+Thread\+Effective\+Token() instead. \end{DoxyCompactList}\item 
+HANDLE \doxymbox{\hyperlink{namespacewil_a7f1a2d17e59cdf352a7d96edcd8d6e85}{wil::\+\+Get\+Current\+Thread\+Effective\+Token\+With\+Override}} (HANDLE token\+Handle)
+\item 
+{\footnotesize template$<$typename T, wistd::\+enable\+\_\+if\+\_\+t$<$!details::\+\+Map\+Token\+Struct\+To\+Info\+Class$<$ T $>$::\+\+Fixed\+Size $>$ \texorpdfstring{$\ast$}{*} = nullptr$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a7d0a04b0c793f2225ff743369a41dbc0}{wil::\+get\+\_\+token\+\_\+information\+\_\+nothrow}} (wistd::\+unique\+\_\+ptr$<$ T $>$ \&token\+Info, HANDLE token\+Handle=nullptr)
+\item 
+{\footnotesize template$<$typename T, wistd::\+enable\+\_\+if\+\_\+t$<$ details::\+\+Map\+Token\+Struct\+To\+Info\+Class$<$ T $>$::\+\+Fixed\+Size $>$ \texorpdfstring{$\ast$}{*} = nullptr$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a7a00e6249db831c3ecb6c1e71d7ff30a}{wil::\+get\+\_\+token\+\_\+information\+\_\+nothrow}} (\+\_\+\+Out\_ T \texorpdfstring{$\ast$}{*}token\+Info, HANDLE token\+Handle=nullptr)
+\item 
+{\footnotesize template$<$typename T, typename policy, wistd::\+enable\+\_\+if\+\_\+t$<$!details::\+\+Map\+Token\+Struct\+To\+Info\+Class$<$ T $>$::\+\+Fixed\+Size $>$ \texorpdfstring{$\ast$}{*} = nullptr$>$ }\\wistd::\+unique\+\_\+ptr$<$ T $>$ \doxymbox{\hyperlink{namespacewil_1_1details_a1d5b4e5d941db7326afa6e80454b7e4f}{wil::\+details::\+\+Get\+Token\+Info\+Wrap}} (HANDLE token=nullptr)
+\item 
+{\footnotesize template$<$typename T, typename policy, wistd::\+enable\+\_\+if\+\_\+t$<$ details::\+\+Map\+Token\+Struct\+To\+Info\+Class$<$ T $>$::\+\+Fixed\+Size $>$ \texorpdfstring{$\ast$}{*} = nullptr$>$ }\\T \doxymbox{\hyperlink{namespacewil_1_1details_a865609ec61ad777ef7119ed198ab8baa}{wil::\+details::\+\+Get\+Token\+Info\+Wrap}} (HANDLE token=nullptr)
+\item 
+{\footnotesize template$<$typename T$>$ }\\auto \doxymbox{\hyperlink{namespacewil_a1b1f9b567c5cfebd32ef43e2119ca049}{wil::\+get\+\_\+token\+\_\+information\+\_\+failfast}} (HANDLE token=nullptr)
+\begin{DoxyCompactList}\small\item\em A variant of get\+\_\+token\+\_\+information$<$\+T$>$ that fails-\/fast on errors retrieving the token. \end{DoxyCompactList}\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a7735ebfd5a4817c8b750e1f3bfa096ec}{wil::\+get\+\_\+token\+\_\+information\+\_\+nothrow}} (unique\+\_\+token\+\_\+linked\+\_\+token \&token\+Info, HANDLE token\+Handle=nullptr)
+\begin{DoxyCompactList}\small\item\em Overload of Get\+Token\+Information\+No\+Throw that retrieves a token linked from the provided token. \end{DoxyCompactList}\item 
+unique\+\_\+token\+\_\+linked\+\_\+token \doxymbox{\hyperlink{namespacewil_a0ab1fe903a5edb1e1f97d797ab04db52}{wil::\+get\+\_\+linked\+\_\+token\+\_\+information\+\_\+failfast}} (HANDLE token=nullptr)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a17ec5ace9b382d79223f063fb400d8a3}{wil::\+impersonate\+\_\+token\+\_\+nothrow}} (HANDLE token, \doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\+\_\+token\+\_\+reverter}} \&reverter)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_a4cabf9a5468ce1c0c6ab72511a2fc878}{wil::\+run\+\_\+as\+\_\+self\+\_\+nothrow}} (\doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\+\_\+token\+\_\+reverter}} \&reverter)
+\item 
+\doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\+\_\+token\+\_\+reverter}} \doxymbox{\hyperlink{namespacewil_a7d292360b8e9ebe31f86991ca0068de5}{wil::\+impersonate\+\_\+token\+\_\+failfast}} (HANDLE token)
+\item 
+\doxymbox{\hyperlink{namespacewil_a866fde84e3c041f009ec8a166d3b7569}{unique\+\_\+token\+\_\+reverter}} \doxymbox{\hyperlink{namespacewil_a769acf83b1df7656c3ea6ed92bd6cfd4}{wil::\+run\+\_\+as\+\_\+self\+\_\+failfast}} ()
+\item 
+{\footnotesize template$<$typename... Ts$>$ }\\constexpr auto \doxymbox{\hyperlink{namespacewil_a161917aeb8c2ac8b1ce148d5985f7d6e}{wil::\+make\+\_\+static\+\_\+sid}} (const SID\+\_\+\+IDENTIFIER\+\_\+\+AUTHORITY \&authority, Ts \&\&... sub\+Authorities)
+\item 
+{\footnotesize template$<$typename... Ts$>$ }\\constexpr auto \doxymbox{\hyperlink{namespacewil_aad1e2e597c3ae76beaa5aed25008b836}{wil::\+make\+\_\+static\+\_\+nt\+\_\+sid}} (Ts \&\&... sub\+Authorities)
+\begin{DoxyCompactList}\small\item\em Variant of static\+\_\+sid that defaults to the NT authority. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... Ts$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_aa1722368d7acc22d47fd9e97d611052d}{wil::\+test\+\_\+token\+\_\+membership\+\_\+nothrow}} (\+\_\+\+Out\_ bool \texorpdfstring{$\ast$}{*}result, \+\_\+\+In\+\_\+opt\_ HANDLE token, const SID\+\_\+\+IDENTIFIER\+\_\+\+AUTHORITY \&sid\+Authority, Ts \&\&... sub\+Authorities)
+\item 
+HRESULT \doxymbox{\hyperlink{namespacewil_ab7e94559b1307a857724b7a45b8ad2d4}{wil::\+get\+\_\+token\+\_\+is\+\_\+app\+\_\+container\+\_\+nothrow}} (\+\_\+\+In\+\_\+opt\_ HANDLE token, bool \&value)
+\item 
+bool \doxymbox{\hyperlink{namespacewil_a8b36cf9bb92e659436fb035b9027816d}{wil::\+get\+\_\+token\+\_\+is\+\_\+app\+\_\+container\+\_\+failfast}} (HANDLE token=nullptr)
+\begin{DoxyCompactList}\small\item\em A variant of get\+\_\+token\+\_\+is\+\_\+app\+\_\+container\+\_\+nothrow that fails-\/fast on errors retrieving the token information. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... Ts$>$ }\\bool \doxymbox{\hyperlink{namespacewil_a3201b8ab9c75f6a634319091e6bb658a}{wil::\+test\+\_\+token\+\_\+membership\+\_\+failfast}} (\+\_\+\+In\+\_\+opt\_ HANDLE token, const SID\+\_\+\+IDENTIFIER\+\_\+\+AUTHORITY \&sid\+Authority, Ts \&\&... sub\+Authorities)
+\end{DoxyCompactItemize}
+
+
+\label{token__helpers_8h_doc-define-members}
+\Hypertarget{token__helpers_8h_doc-define-members}
+\doxysubsection{Dokumentacja definicji}
+\Hypertarget{token__helpers_8h_a1859fb1234511b94993fe8566eba866b}\index{token\_helpers.h@{token\_helpers.h}!SECURITY\_WIN32@{SECURITY\_WIN32}}
+\index{SECURITY\_WIN32@{SECURITY\_WIN32}!token\_helpers.h@{token\_helpers.h}}
+\doxysubsubsection{\texorpdfstring{SECURITY\_WIN32}{SECURITY\_WIN32}}
+{\footnotesize\ttfamily \label{token__helpers_8h_a1859fb1234511b94993fe8566eba866b} 
+\+\#define SECURITY\+\_\+\+WIN32}
+

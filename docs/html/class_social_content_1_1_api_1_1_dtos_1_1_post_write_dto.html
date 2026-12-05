@@ -119,7 +119,7 @@ Diagram współpracy dla SocialContent.Api.Dtos.PostWriteDto:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_dtos_8_post_write_dto_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_dtos_8_post_write_dto_coll__map" id="a_social_content_8_api_8_dtos_8_post_write_dto_coll__map">
-<area shape="rect" title="Dane posta przy tworzeniu i pełnej aktualizacji." alt="" coords="5,5,184,304"/>
+<area shape="rect" title="Dane posta przy tworzeniu i pełnej aktualizacji." alt="" coords="5,5,184,347"/>
 </map>
 </div>
 <table class="memberdecls">
@@ -136,9 +136,13 @@ Właściwości</h2></td></tr>
 <tr class="memitem:a0435273be04bb7ac14750d2a1f5a6b79" id="r_a0435273be04bb7ac14750d2a1f5a6b79"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0435273be04bb7ac14750d2a1f5a6b79">PublishNow</a><code> [get, set]</code></td></tr>
 <tr class="memdesc:a0435273be04bb7ac14750d2a1f5a6b79"><td class="mdescLeft">&#160;</td><td class="mdescRight">true = opublikuj od razu po zapisie. Wykluczone z scheduledAt. Wynik widać w polu status (Published albo Failed).  <br /></td></tr>
 <tr class="memitem:a6d819eaed8825caa679c47055cd58fef" id="r_a6d819eaed8825caa679c47055cd58fef"><td class="memItemLeft">Guid?&#160;</td><td class="memItemRight"><a class="el" href="#a6d819eaed8825caa679c47055cd58fef">TargetAccountId</a><code> [get, set]</code></td></tr>
-<tr class="memdesc:a6d819eaed8825caa679c47055cd58fef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konto docelowe (SocialAccount) - wymagane; manager musi być do niego przypisany, a dla posta platformy konto musi być na tej samej platformie.  <br /></td></tr>
+<tr class="memdesc:a6d819eaed8825caa679c47055cd58fef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konto docelowe (SocialAccount); manager musi być do niego przypisany. Dla jednego konta; przy wielu kontach użyj TargetAccountIds (można podać oba pola - listy są łączone).  <br /></td></tr>
+<tr class="memitem:ad0746a11cc980c25af112e1a13d30941" id="r_ad0746a11cc980c25af112e1a13d30941"><td class="memItemLeft">List&lt; Guid &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad0746a11cc980c25af112e1a13d30941">TargetAccountIds</a> = new()<code> [get, set]</code></td></tr>
+<tr class="memdesc:ad0746a11cc980c25af112e1a13d30941"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konta docelowe: jeden post przeznaczony na kilka platform (wspólna grupa wariantów). Wymagane jest co najmniej jedno konto (tu albo w targetAccountId).  <br /></td></tr>
+<tr class="memitem:a46b0fff3dd2a73da81debb03bce02892" id="r_a46b0fff3dd2a73da81debb03bce02892"><td class="memItemLeft">List&lt; string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a46b0fff3dd2a73da81debb03bce02892">Tags</a> = new()<code> [get, set]</code></td></tr>
+<tr class="memdesc:a46b0fff3dd2a73da81debb03bce02892"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tagi treści (maks. 10, każdy do 30 znaków) - służą do filtrowania postów.  <br /></td></tr>
 <tr class="memitem:a9d71ca7de4bc74bc1c5f81b04a7a7117" id="r_a9d71ca7de4bc74bc1c5f81b04a7a7117"><td class="memItemLeft"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_facebook_post_details_dto.html">FacebookPostDetailsDto</a>?&#160;</td><td class="memItemRight"><a class="el" href="#a9d71ca7de4bc74bc1c5f81b04a7a7117">Facebook</a><code> [get, set]</code></td></tr>
-<tr class="memdesc:a9d71ca7de4bc74bc1c5f81b04a7a7117"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wypełnij dokładnie jeden z bloków platformy, aby utworzyć post tej platformy; żaden = post ogólny.  <br /></td></tr>
+<tr class="memdesc:a9d71ca7de4bc74bc1c5f81b04a7a7117"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bloki platform: dla jednego konta wypełnij dokładnie jeden blok (post tej platformy) albo żaden (post ogólny). Przy wielu kontach blok dotyczy kont tej platformy, a pozostałe konta dostają posty ogólne.  <br /></td></tr>
 <tr class="memitem:adc945136dca1942d15fa6e92675005f7" id="r_adc945136dca1942d15fa6e92675005f7"><td class="memItemLeft"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_instagram_post_details_dto.html">InstagramPostDetailsDto</a>?&#160;</td><td class="memItemRight"><a class="el" href="#adc945136dca1942d15fa6e92675005f7">Instagram</a><code> [get, set]</code></td></tr>
 <tr class="memitem:a5a9ad9e3f254298e2ef51339ebf9e692" id="r_a5a9ad9e3f254298e2ef51339ebf9e692"><td class="memItemLeft"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_tik_tok_post_details_dto.html">TikTokPostDetailsDto</a>?&#160;</td><td class="memItemRight"><a class="el" href="#a5a9ad9e3f254298e2ef51339ebf9e692">TikTok</a><code> [get, set]</code></td></tr>
 </table>
@@ -187,7 +191,7 @@ Właściwości</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Wypełnij dokładnie jeden z bloków platformy, aby utworzyć post tej platformy; żaden = post ogólny. </p>
+<p>Bloki platform: dla jednego konta wypełnij dokładnie jeden blok (post tej platformy) albo żaden (post ogólny). Przy wielu kontach blok dotyczy kont tej platformy, a pozostałe konta dostają posty ogólne. </p>
 
 </div>
 </div>
@@ -283,6 +287,30 @@ Właściwości</h2></td></tr>
 
 </div>
 </div>
+<a id="a46b0fff3dd2a73da81debb03bce02892" name="a46b0fff3dd2a73da81debb03bce02892"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46b0fff3dd2a73da81debb03bce02892">&#9670;&#160;</a></span>Tags</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt;string&gt; SocialContent.Api.Dtos.PostWriteDto.Tags = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tagi treści (maks. 10, każdy do 30 znaków) - służą do filtrowania postów. </p>
+
+</div>
+</div>
 <a id="a6d819eaed8825caa679c47055cd58fef" name="a6d819eaed8825caa679c47055cd58fef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6d819eaed8825caa679c47055cd58fef">&#9670;&#160;</a></span>TargetAccountId</h2>
 
@@ -303,7 +331,31 @@ Właściwości</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Konto docelowe (SocialAccount) - wymagane; manager musi być do niego przypisany, a dla posta platformy konto musi być na tej samej platformie. </p>
+<p>Konto docelowe (SocialAccount); manager musi być do niego przypisany. Dla jednego konta; przy wielu kontach użyj TargetAccountIds (można podać oba pola - listy są łączone). </p>
+
+</div>
+</div>
+<a id="ad0746a11cc980c25af112e1a13d30941" name="ad0746a11cc980c25af112e1a13d30941"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0746a11cc980c25af112e1a13d30941">&#9670;&#160;</a></span>TargetAccountIds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt;Guid&gt; SocialContent.Api.Dtos.PostWriteDto.TargetAccountIds = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Konta docelowe: jeden post przeznaczony na kilka platform (wspólna grupa wariantów). Wymagane jest co najmniej jedno konto (tu albo w targetAccountId). </p>
 
 </div>
 </div>

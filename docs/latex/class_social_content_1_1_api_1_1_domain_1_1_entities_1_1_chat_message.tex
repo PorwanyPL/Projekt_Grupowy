@@ -1,0 +1,161 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message}
+\hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message}{}\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+
+
+Wiadomość czatu. Nazwa nadawcy jest zapisana w chwili wysłania (historia nie zależy od późniejszych zmian danych).  
+
+
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=207pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Statyczne metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a92e099630e2bd59c8ef51be76e469431}{Chat\+Message}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a9607ed75657fba50d1457d328f316267}{Create}} (Guid conversation\+Id, Guid sender\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} sender\+Role, string sender\+Name, string? text, Date\+Time? sent\+At=null)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne atrybuty publiczne}
+\begin{DoxyCompactItemize}
+\item 
+const int \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_aeff770b235e560031fe4c1ab992ee4a1}{Max\+Text\+Length}} = 2000
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Właściwości}
+\begin{DoxyCompactItemize}
+\item 
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_aec59c17d3bddba8ea37095b362e6ae1b}{Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a894d8b2e34658312ae7fd74be33fc8ae}{Conversation\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a7d766331e81c3219a5189751528b7e1a}{Sender\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a763bb43a69accc9190472cf9abcd44e4}{Sender\+Role}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a1a47b684aae08b73c2bc0265123c9c49}{Sender\+Name}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a488acd675609a1e2c2ec51541ebb2e05}{Text}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Date\+Time \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a8e104e1616808f20baf619ee7c6814ab}{Sent\+At}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a92e099630e2bd59c8ef51be76e469431}{Chat\+Message}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Wiadomość czatu. Nazwa nadawcy jest zapisana w chwili wysłania (historia nie zależy od późniejszych zmian danych). 
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_doc-constructors}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a92e099630e2bd59c8ef51be76e469431}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}!ChatMessage@{ChatMessage}}
+\index{ChatMessage@{ChatMessage}!SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+\doxysubsubsection{\texorpdfstring{ChatMessage()}{ChatMessage()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a92e099630e2bd59c8ef51be76e469431} 
+Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message.\+Chat\+Message (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a92e099630e2bd59c8ef51be76e469431_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_doc-func-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a9607ed75657fba50d1457d328f316267}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}!Create@{Create}}
+\index{Create@{Create}!SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+\doxysubsubsection{\texorpdfstring{Create()}{Create()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a9607ed75657fba50d1457d328f316267} 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a92e099630e2bd59c8ef51be76e469431}{Chat\+Message}} Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message.\+Create (\begin{DoxyParamCaption}\item[{Guid}]{conversation\+Id}{, }\item[{Guid}]{sender\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{sender\+Role}{, }\item[{string}]{sender\+Name}{, }\item[{string?}]{text}{, }\item[{Date\+Time?}]{sent\+At}{ = {\ttfamily null}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a9607ed75657fba50d1457d328f316267_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a9607ed75657fba50d1457d328f316267_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_doc-variable-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_aeff770b235e560031fe4c1ab992ee4a1}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}!MaxTextLength@{MaxTextLength}}
+\index{MaxTextLength@{MaxTextLength}!SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+\doxysubsubsection{\texorpdfstring{MaxTextLength}{MaxTextLength}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_aeff770b235e560031fe4c1ab992ee4a1} 
+const int Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message.\+Max\+Text\+Length = 2000\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_doc-property-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_doc-property-members}
+\doxysubsection{Dokumentacja właściwości}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a894d8b2e34658312ae7fd74be33fc8ae}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}!ConversationId@{ConversationId}}
+\index{ConversationId@{ConversationId}!SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+\doxysubsubsection{\texorpdfstring{ConversationId}{ConversationId}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a894d8b2e34658312ae7fd74be33fc8ae} 
+Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message.\+Conversation\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_aec59c17d3bddba8ea37095b362e6ae1b}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}!Id@{Id}}
+\index{Id@{Id}!SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+\doxysubsubsection{\texorpdfstring{Id}{Id}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_aec59c17d3bddba8ea37095b362e6ae1b} 
+Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message.\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a7d766331e81c3219a5189751528b7e1a}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}!SenderId@{SenderId}}
+\index{SenderId@{SenderId}!SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+\doxysubsubsection{\texorpdfstring{SenderId}{SenderId}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a7d766331e81c3219a5189751528b7e1a} 
+Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message.\+Sender\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a1a47b684aae08b73c2bc0265123c9c49}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}!SenderName@{SenderName}}
+\index{SenderName@{SenderName}!SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+\doxysubsubsection{\texorpdfstring{SenderName}{SenderName}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a1a47b684aae08b73c2bc0265123c9c49} 
+string Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message.\+Sender\+Name = null!\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a763bb43a69accc9190472cf9abcd44e4}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}!SenderRole@{SenderRole}}
+\index{SenderRole@{SenderRole}!SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+\doxysubsubsection{\texorpdfstring{SenderRole}{SenderRole}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a763bb43a69accc9190472cf9abcd44e4} 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message.\+Sender\+Role\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a8e104e1616808f20baf619ee7c6814ab}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}!SentAt@{SentAt}}
+\index{SentAt@{SentAt}!SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+\doxysubsubsection{\texorpdfstring{SentAt}{SentAt}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a8e104e1616808f20baf619ee7c6814ab} 
+Date\+Time Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message.\+Sent\+At\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a488acd675609a1e2c2ec51541ebb2e05}\index{SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}!Text@{Text}}
+\index{Text@{Text}!SocialContent.Api.Domain.Entities.ChatMessage@{SocialContent.Api.Domain.Entities.ChatMessage}}
+\doxysubsubsection{\texorpdfstring{Text}{Text}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message_a488acd675609a1e2c2ec51541ebb2e05} 
+string Social\+Content.\+Api.\+Domain.\+Entities.\+Chat\+Message.\+Text = null!\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Domain/\+\+Entities/\doxymbox{\hyperlink{_conversation_8cs}{Conversation.\+cs}}\end{DoxyCompactItemize}

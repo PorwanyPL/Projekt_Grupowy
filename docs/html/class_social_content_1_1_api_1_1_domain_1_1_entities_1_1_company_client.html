@@ -1,0 +1,472 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja klasy SocialContent.Api.Domain.Entities.CompanyClient</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html','','class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy SocialContent.Api.Domain.Entities.CompanyClient</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Relacja firma - klient (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a>) jako osobna encja, bo niesie dane relacji: pseudonim klienta nadany przez firmę oraz wybór klienta, kto akceptuje posty przed publikacją.  
+ <a href="#details">Więcej...</a></p>
+<div class="dynheader">
+Diagram współpracy dla SocialContent.Api.Domain.Entities.CompanyClient:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_domain_8_entities_8_company_client_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="a_social_content_8_api_8_domain_8_entities_8_company_client_coll__map" id="a_social_content_8_api_8_domain_8_entities_8_company_client_coll__map">
+<area shape="rect" title="Relacja firma &#45; klient (CompanyUser n &#45; m ClientUser) jako osobna encja, bo niesie dane relacji: pseu..." alt="" coords="5,5,174,283"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:a65e1b9e823bf68527aa7518d2bdff07c" id="r_a65e1b9e823bf68527aa7518d2bdff07c"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a65e1b9e823bf68527aa7518d2bdff07c">SetAlias</a> (string? alias)</td></tr>
+<tr class="memitem:a57dcc84c8af0dd4970ff1c0d22043482" id="r_a57dcc84c8af0dd4970ff1c0d22043482"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a57dcc84c8af0dd4970ff1c0d22043482">SetApprovalMode</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a27bbe04bfcb7191c44ce727157874d46">PostApprovalMode</a> mode)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Statyczne metody publiczne</h2></td></tr>
+<tr class="memitem:a25f1401b5dc91fca0b53191818b6ba8b" id="r_a25f1401b5dc91fca0b53191818b6ba8b"><td class="memItemLeft">static <a class="el" href="#a882da3e366085e4bde99c9e62c1d6af4">CompanyClient</a>&#160;</td><td class="memItemRight"><a class="el" href="#a25f1401b5dc91fca0b53191818b6ba8b">Create</a> (Guid companyId, Guid clientId)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
+Właściwości</h2></td></tr>
+<tr class="memitem:a2164d2c4d56f599f49b9b9642e63987a" id="r_a2164d2c4d56f599f49b9b9642e63987a"><td class="memItemLeft">Guid&#160;</td><td class="memItemRight"><a class="el" href="#a2164d2c4d56f599f49b9b9642e63987a">CompanyId</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:a3c5de9822d056abd96710546611a9990" id="r_a3c5de9822d056abd96710546611a9990"><td class="memItemLeft">CompanyUser&#160;</td><td class="memItemRight"><a class="el" href="#a3c5de9822d056abd96710546611a9990">CompanyUser</a> = null!<code> [get, private set]</code></td></tr>
+<tr class="memitem:a34a4d58e29a963c0848d1af5133f5be4" id="r_a34a4d58e29a963c0848d1af5133f5be4"><td class="memItemLeft">Guid&#160;</td><td class="memItemRight"><a class="el" href="#a34a4d58e29a963c0848d1af5133f5be4">ClientId</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:ad60858c529cfdb09643b0602699ce5da" id="r_ad60858c529cfdb09643b0602699ce5da"><td class="memItemLeft">ClientUser&#160;</td><td class="memItemRight"><a class="el" href="#ad60858c529cfdb09643b0602699ce5da">ClientUser</a> = null!<code> [get, private set]</code></td></tr>
+<tr class="memitem:af5006b7f3cb8ca02ca40daa4b21ae4c6" id="r_af5006b7f3cb8ca02ca40daa4b21ae4c6"><td class="memItemLeft">string?&#160;</td><td class="memItemRight"><a class="el" href="#af5006b7f3cb8ca02ca40daa4b21ae4c6">Alias</a><code> [get, private set]</code></td></tr>
+<tr class="memdesc:af5006b7f3cb8ca02ca40daa4b21ae4c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nazwa lub pseudonim klienta widoczny w widokach firmy i jej managerów; null = imię i nazwisko.  <br /></td></tr>
+<tr class="memitem:a2db79277067ba69e1dfd2a0f78af9f3e" id="r_a2db79277067ba69e1dfd2a0f78af9f3e"><td class="memItemLeft"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a27bbe04bfcb7191c44ce727157874d46">PostApprovalMode</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2db79277067ba69e1dfd2a0f78af9f3e">ApprovalMode</a> = PostApprovalMode.Manager<code> [get, private set]</code></td></tr>
+<tr class="memitem:ae0b567f60b881ce781d47b7c9fc0e3f0" id="r_ae0b567f60b881ce781d47b7c9fc0e3f0"><td class="memItemLeft">DateTime&#160;</td><td class="memItemRight"><a class="el" href="#ae0b567f60b881ce781d47b7c9fc0e3f0">CreatedAt</a><code> [get, private set]</code></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Metody prywatne</h2></td></tr>
+<tr class="memitem:a882da3e366085e4bde99c9e62c1d6af4" id="r_a882da3e366085e4bde99c9e62c1d6af4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a882da3e366085e4bde99c9e62c1d6af4">CompanyClient</a> ()</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Relacja firma - klient (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a>) jako osobna encja, bo niesie dane relacji: pseudonim klienta nadany przez firmę oraz wybór klienta, kto akceptuje posty przed publikacją. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Dokumentacja konstruktora i destruktora</h2>
+<a id="a882da3e366085e4bde99c9e62c1d6af4" name="a882da3e366085e4bde99c9e62c1d6af4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a882da3e366085e4bde99c9e62c1d6af4">&#9670;&#160;</a></span>CompanyClient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">SocialContent.Api.Domain.Entities.CompanyClient.CompanyClient </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a882da3e366085e4bde99c9e62c1d6af4_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a882da3e366085e4bde99c9e62c1d6af4_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a882da3e366085e4bde99c9e62c1d6af4_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a882da3e366085e4bde99c9e62c1d6af4_icgraph">
+<area shape="rect" title=" " alt="" coords="588,31,807,89"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html#a25f1401b5dc91fca0b53191818b6ba8b" title=" " alt="" coords="338,39,540,81"/>
+<area shape="poly" title=" " alt="" coords="570,60,541,63,540,57,575,60"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a76f6afc3a07f41a41d2ce90689626694" title=" " alt="" coords="5,5,290,48"/>
+<area shape="poly" title=" " alt="" coords="320,47,290,46,290,40,325,46"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html#a81477dbfda64ef3e853e138a7b52ea53" title="Dodaje klienta do firmy; ponowne dodanie tego samego klienta jest błędem." alt="" coords="40,72,255,115"/>
+<area shape="poly" title=" " alt="" coords="320,74,256,84,255,78,325,73"/>
+</map>
+</div>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a25f1401b5dc91fca0b53191818b6ba8b" name="a25f1401b5dc91fca0b53191818b6ba8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25f1401b5dc91fca0b53191818b6ba8b">&#9670;&#160;</a></span>Create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a882da3e366085e4bde99c9e62c1d6af4">CompanyClient</a> SocialContent.Api.Domain.Entities.CompanyClient.Create </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b_cgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b_cgraph">
+<area shape="rect" title=" " alt="" coords="5,13,208,56"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html#a882da3e366085e4bde99c9e62c1d6af4" title=" " alt="" coords="256,5,475,64"/>
+<area shape="poly" title=" " alt="" coords="208,32,243,34,237,35,208,37"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client_a25f1401b5dc91fca0b53191818b6ba8b_icgraph">
+<area shape="rect" title=" " alt="" coords="338,39,540,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_social_account_service.html#a76f6afc3a07f41a41d2ce90689626694" title=" " alt="" coords="5,5,290,48"/>
+<area shape="poly" title=" " alt="" coords="320,47,290,46,290,40,325,46"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html#a81477dbfda64ef3e853e138a7b52ea53" title="Dodaje klienta do firmy; ponowne dodanie tego samego klienta jest błędem." alt="" coords="40,72,255,115"/>
+<area shape="poly" title=" " alt="" coords="320,74,256,84,255,78,325,73"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a65e1b9e823bf68527aa7518d2bdff07c" name="a65e1b9e823bf68527aa7518d2bdff07c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65e1b9e823bf68527aa7518d2bdff07c">&#9670;&#160;</a></span>SetAlias()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.CompanyClient.SetAlias </td>
+          <td>(</td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>alias</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a57dcc84c8af0dd4970ff1c0d22043482" name="a57dcc84c8af0dd4970ff1c0d22043482"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57dcc84c8af0dd4970ff1c0d22043482">&#9670;&#160;</a></span>SetApprovalMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.CompanyClient.SetApprovalMode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a27bbe04bfcb7191c44ce727157874d46">PostApprovalMode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="groupheader">Dokumentacja właściwości</h2>
+<a id="af5006b7f3cb8ca02ca40daa4b21ae4c6" name="af5006b7f3cb8ca02ca40daa4b21ae4c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5006b7f3cb8ca02ca40daa4b21ae4c6">&#9670;&#160;</a></span>Alias</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string? SocialContent.Api.Domain.Entities.CompanyClient.Alias</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Nazwa lub pseudonim klienta widoczny w widokach firmy i jej managerów; null = imię i nazwisko. </p>
+
+</div>
+</div>
+<a id="a2db79277067ba69e1dfd2a0f78af9f3e" name="a2db79277067ba69e1dfd2a0f78af9f3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2db79277067ba69e1dfd2a0f78af9f3e">&#9670;&#160;</a></span>ApprovalMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a27bbe04bfcb7191c44ce727157874d46">PostApprovalMode</a> SocialContent.Api.Domain.Entities.CompanyClient.ApprovalMode = PostApprovalMode.Manager</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a34a4d58e29a963c0848d1af5133f5be4" name="a34a4d58e29a963c0848d1af5133f5be4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34a4d58e29a963c0848d1af5133f5be4">&#9670;&#160;</a></span>ClientId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Guid SocialContent.Api.Domain.Entities.CompanyClient.ClientId</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad60858c529cfdb09643b0602699ce5da" name="ad60858c529cfdb09643b0602699ce5da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad60858c529cfdb09643b0602699ce5da">&#9670;&#160;</a></span>ClientUser</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ClientUser SocialContent.Api.Domain.Entities.CompanyClient.ClientUser = null!</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2164d2c4d56f599f49b9b9642e63987a" name="a2164d2c4d56f599f49b9b9642e63987a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2164d2c4d56f599f49b9b9642e63987a">&#9670;&#160;</a></span>CompanyId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Guid SocialContent.Api.Domain.Entities.CompanyClient.CompanyId</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3c5de9822d056abd96710546611a9990" name="a3c5de9822d056abd96710546611a9990"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c5de9822d056abd96710546611a9990">&#9670;&#160;</a></span>CompanyUser</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">CompanyUser SocialContent.Api.Domain.Entities.CompanyClient.CompanyUser = null!</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae0b567f60b881ce781d47b7c9fc0e3f0" name="ae0b567f60b881ce781d47b7c9fc0e3f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0b567f60b881ce781d47b7c9fc0e3f0">&#9670;&#160;</a></span>CreatedAt</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DateTime SocialContent.Api.Domain.Entities.CompanyClient.CreatedAt</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>backend/SocialContent.Api/Domain/Entities/<a class="el" href="_company_client_8cs.html">CompanyClient.cs</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_social_content.html">SocialContent</a></li><li class="navelem"><a href="namespace_social_content_1_1_api.html">Api</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_domain.html">Domain</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_domain_1_1_entities.html">Entities</a></li><li class="navelem"><a href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html">CompanyClient</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

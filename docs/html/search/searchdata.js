@@ -1,18 +1,19 @@
 var indexSectionsWithContent =
 {
-  0: "_abcdefghijklmnopqrstuvwxy~",
-  1: "acefijlmnprstvw",
-  2: "s",
-  3: "acdefgijlmnprstuvw",
-  4: "abcdefghilmnopqrstuvw~",
-  5: "_abcdefhijkpqstvwxy",
-  6: "s",
-  7: "fimpstu",
-  8: "cdfgijmprstvw",
-  9: "abcdefhiklmnprstuv",
-  10: "w",
-  11: "di",
-  12: "gs"
+  0: ".[_abcdefghijklmnopqrstuvwxyz~",
+  1: "[_abcdefghijlmnoprstuvw",
+  2: "fisw",
+  3: ".abcdefgijlmnprstuvw",
+  4: "_abcdefghiklmnopqrstuvwz~",
+  5: "_abcdefghijklmnopqrstuvwxy",
+  6: "bcdefimopqrstuvw",
+  7: "acefgimnoprstuw",
+  8: "acdefghijklmnprstvw",
+  9: "abcdefghiklmnoprstuv",
+  10: "bdfow",
+  11: "_abcdefghimnprstw",
+  12: "cm",
+  13: "agls"
 };
 
 var indexSectionNames =
@@ -29,7 +30,8 @@ var indexSectionNames =
   9: "properties",
   10: "related",
   11: "defines",
-  12: "pages"
+  12: "groups",
+  13: "pages"
 };
 
 var indexSectionLabels =
@@ -46,6 +48,7 @@ var indexSectionLabels =
   9: "Właściwości",
   10: "Przyjaciele",
   11: "Definicje",
-  12: "Strony"
+  12: "Grupay",
+  13: "Strony"
 };
 

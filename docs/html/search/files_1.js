@@ -1,14 +1,11 @@
 var searchData=
 [
-  ['clientuser_2ecs_0',['ClientUser.cs',['../_client_user_8cs.html',1,'']]],
-  ['clientuserdto_2ecs_1',['ClientUserDto.cs',['../_client_user_dto_8cs.html',1,'']]],
-  ['clientuserprofile_2ecs_2',['ClientUserProfile.cs',['../_client_user_profile_8cs.html',1,'']]],
-  ['clientuserscontroller_2ecs_3',['ClientUsersController.cs',['../_client_users_controller_8cs.html',1,'']]],
-  ['clientuserservice_2ecs_4',['ClientUserService.cs',['../_client_user_service_8cs.html',1,'']]],
-  ['companydto_2ecs_5',['CompanyDto.cs',['../_company_dto_8cs.html',1,'']]],
-  ['companyuser_2ecs_6',['CompanyUser.cs',['../_company_user_8cs.html',1,'']]],
-  ['companyuserprofile_2ecs_7',['CompanyUserProfile.cs',['../_company_user_profile_8cs.html',1,'']]],
-  ['conflictexception_2ecs_8',['ConflictException.cs',['../_conflict_exception_8cs.html',1,'']]],
-  ['createdat_2ecs_9',['CreatedAt.cs',['../_created_at_8cs.html',1,'']]],
-  ['currentuser_2ecs_10',['CurrentUser.cs',['../_current_user_8cs.html',1,'']]]
+  ['age_2ecs_0',['Age.cs',['../_age_8cs.html',1,'']]],
+  ['appdbcontext_2ecs_1',['AppDbContext.cs',['../_app_db_context_8cs.html',1,'']]],
+  ['approvalmodedto_2ecs_2',['ApprovalModeDto.cs',['../_approval_mode_dto_8cs.html',1,'']]],
+  ['assignmanagersdto_2ecs_3',['AssignManagersDto.cs',['../_assign_managers_dto_8cs.html',1,'']]],
+  ['authcontroller_2ecs_4',['AuthController.cs',['../_auth_controller_8cs.html',1,'']]],
+  ['authorizeoperationfilter_2ecs_5',['AuthorizeOperationFilter.cs',['../_authorize_operation_filter_8cs.html',1,'']]],
+  ['authresponsedto_2ecs_6',['AuthResponseDto.cs',['../_auth_response_dto_8cs.html',1,'']]],
+  ['authservice_2ecs_7',['AuthService.cs',['../_auth_service_8cs.html',1,'']]]
 ];

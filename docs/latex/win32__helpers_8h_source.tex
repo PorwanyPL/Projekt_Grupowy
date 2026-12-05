@@ -1,0 +1,721 @@
+\doxysection{win32\+\_\+helpers.\+h}
+\hypertarget{win32__helpers_8h_source}{}\label{win32__helpers_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/win32\_helpers.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/win32\_helpers.h}}
+\doxymbox{\hyperlink{win32__helpers_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_WIN32\_HELPERS\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_WIN32\_HELPERS\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <minwindef.h>}\ \textcolor{comment}{//\ FILETIME,\ HINSTANCE}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <sysinfoapi.h>}\ \textcolor{comment}{//\ GetSystemTimeAsFileTime}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <libloaderapi.h>}\ \textcolor{comment}{//\ GetProcAddress}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <Psapi.h>}\ \textcolor{comment}{//\ GetModuleFileNameExW\ (macro),\ K32GetModuleFileNameExW}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <winreg.h>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <objbase.h>}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ detect\ std::bit\_cast}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#ifdef\ \_\_has\_include}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#\ \ if\ (\_\_cplusplus\ >=\ 202002L\ ||\ \_MSVC\_LANG\ >=\ 202002L)\ \&\&\ \_\_has\_include(<bit>)}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#\ \ \ \ include\ <bit>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#\ \ endif}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#if\ \_\_cpp\_lib\_bit\_cast\ >=\ 201806L}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_CONSTEXPR\_BIT\_CAST\ constexpr}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_CONSTEXPR\_BIT\_CAST\ inline}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result_8h}{result.h}}"{}}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.h}}"{}}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{wistd__functional_8h}{wistd\_functional.h}}"{}}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{wistd__type__traits_8h}{wistd\_type\_traits.h}}"{}}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#if\ \_HAS\_CXX20\ \&\&\ defined(\_STRING\_VIEW\_)\ \&\&\ defined(\_COMPARE\_)}}
+\DoxyCodeLine{00040\ \textcolor{comment}{//\ If\ we're\ using\ c++20,\ then\ <compare>\ must\ be\ included\ to\ use\ the\ string\ ordinal\ functions}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_DEFINE\_STRING\_ORDINAL\_FUNCTIONS}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#elif\ !\_HAS\_CXX20\ \&\&\ defined(\_STRING\_VIEW\_)}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#\ \ define\ \_\_WI\_DEFINE\_STRING\_ORDINAL\_FUNCTIONS}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewistd}{wistd}}}
+\DoxyCodeLine{00047\ \{}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#if\ defined(\_\_WI\_DEFINE\_STRING\_ORDINAL\_FUNCTIONS)}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#if\ \_HAS\_CXX20}}
+\DoxyCodeLine{00051\ \ \ \ \ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{using\ }weak\_ordering\ =\ std::weak\_ordering;}
+\DoxyCodeLine{00053\ \ \ \ \ }
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ \_HAS\_CXX20}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{struct\ }weak\_ordering}
+\DoxyCodeLine{00057\ \ \ \ \ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ weak\_ordering\ less;}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ weak\_ordering\ equivalent;}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ weak\_ordering\ greater;}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator==(\textcolor{keyword}{const}\ weak\_ordering\ left,\ std::nullptr\_t)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ left.m\_value\ ==\ 0;}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator!=(\textcolor{keyword}{const}\ weak\_ordering\ left,\ std::nullptr\_t)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ left.m\_value\ !=\ 0;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator<(\textcolor{keyword}{const}\ weak\_ordering\ left,\ std::nullptr\_t)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ left.m\_value\ <\ 0;}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator>(\textcolor{keyword}{const}\ weak\_ordering\ left,\ std::nullptr\_t)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ left.m\_value\ >\ 0;}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator<=(\textcolor{keyword}{const}\ weak\_ordering\ left,\ std::nullptr\_t)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ left.m\_value\ <=\ 0;}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator>=(\textcolor{keyword}{const}\ weak\_ordering\ left,\ std::nullptr\_t)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ left.m\_value\ >=\ 0;}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator==(std::nullptr\_t,\ \textcolor{keyword}{const}\ weak\_ordering\ right)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ right\ ==\ 0;}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator!=(std::nullptr\_t,\ \textcolor{keyword}{const}\ weak\_ordering\ right)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ right\ !=\ 0;}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator<(std::nullptr\_t,\ \textcolor{keyword}{const}\ weak\_ordering\ right)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ right\ >\ 0;}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator>(std::nullptr\_t,\ \textcolor{keyword}{const}\ weak\_ordering\ right)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ right\ <\ 0;}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator<=(std::nullptr\_t,\ \textcolor{keyword}{const}\ weak\_ordering\ right)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ right\ >=\ 0;}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{friend}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ operator>=(std::nullptr\_t,\ \textcolor{keyword}{const}\ weak\_ordering\ right)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ right\ <=\ 0;}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}\ m\_value;}
+\DoxyCodeLine{00123\ \ \ \ \ \};}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ weak\_ordering\ weak\_ordering::less\{\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}\textcolor{keyword}{>}(-\/1)\};}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ weak\_ordering\ weak\_ordering::equivalent\{\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}\textcolor{keyword}{>}(0)\};}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{constexpr}\ weak\_ordering\ weak\_ordering::greater\{\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}\textcolor{keyword}{>}(1)\};}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ !\_HAS\_CXX20}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ defined(\_\_WI\_DEFINE\_STRING\_ORDINAL\_FUNCTIONS)}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \}}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00136\ \{}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_a4ca9fa93e4ca2651c786cfd0a3731cc5}{max\_path\_segment\_length}}\ =\ 255;}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_a5be854b5b6ab48308deefa15314005a9}{max\_path\_length}}\ =\ 259;}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_aabb5ae69db157e4ea452834951746ee9}{max\_extended\_path\_length}}\ =\ 0x7FFF\ -\/\ 24;}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_a983e1d7291436a7db05056f5aa6a7e87}{guid\_string\_buffer\_length}}\ =\ 39;}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_a5ccac101888810d2c9a1911d814f18dc}{guid\_string\_length}}\ =\ 38;}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#pragma\ region\ String\ and\ identifier\ comparisons}}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{comment}{//\ Using\ CompareStringOrdinal\ functions:}}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{comment}{//\ Indentifiers\ require\ a\ locale-\/less\ (ordinal),\ and\ often\ case-\/insensitive,\ comparison\ (filenames,\ registry\ keys,\ XML\ node\ names,\ etc).}}
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{comment}{//\ DO\ NOT\ use\ locale-\/sensitive\ (lexical)\ comparisons\ for\ resource\ identifiers\ (e.g.wcs*()\ functions\ in\ the\ CRT).}}
+\DoxyCodeLine{00160\ \ \ \ \ }
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#if\ defined(\_\_WI\_DEFINE\_STRING\_ORDINAL\_FUNCTIONS)}}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00164\ \ \ \ \ \{}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ CompareStringOrdinal(std::wstring\_view\ left,\ std::wstring\_view\ right,\ \textcolor{keywordtype}{bool}\ caseInsensitive)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Casting\ from\ size\_t\ (unsigned)\ to\ int\ (signed)\ should\ be\ safe\ from\ overrun\ to\ a\ negative,}}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ merely\ truncating\ the\ string.\ \ CompareStringOrdinal\ should\ be\ resilient\ to\ negatives.}}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ return\ ::CompareStringOrdinal(left.data(),\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(left.size()),\ right.data(),\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(right.size()),\ caseInsensitive);}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00171\ \ \ \ \ \}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{inline}\ wistd::weak\_ordering\ compare\_string\_ordinal(std::wstring\_view\ left,\ std::wstring\_view\ right,\ \textcolor{keywordtype}{bool}\ caseInsensitive)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00174\ \ \ \ \ \{}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (wil::details::CompareStringOrdinal(left,\ right,\ caseInsensitive))}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ CSTR\_LESS\_THAN:}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wistd::weak\_ordering::less;}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ CSTR\_GREATER\_THAN:}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wistd::weak\_ordering::greater;}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wistd::weak\_ordering::equivalent;}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00184\ \ \ \ \ \}}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ defined(\_\_WI\_DEFINE\_STRING\_ORDINAL\_FUNCTIONS)}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#pragma\ endregion}}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#pragma\ region\ FILETIME\ helpers}}
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{comment}{//\ FILETIME\ duration\ values.\ FILETIME\ is\ in\ 100\ nanosecond\ units.}}
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1filetime__duration}{filetime\_duration}}}
+\DoxyCodeLine{00193\ \ \ \ \ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_ae9719a58b5d82670ceab0bea7e786ccf}{one\_millisecond}}\ =\ 10000LL;}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_a82eb5fcce057361cbc7244a9b60f9966}{one\_second}}\ \ \ \ \ \ =\ 10000000LL;}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_a9b1c0f7442635cda2959409cc53cea06}{one\_minute}}\ \ \ \ \ \ =\ 10000000LL\ *\ 60;\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 600000000\ \ \ \ or\ 600000000LL}}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_a725ca593012682364ec624abebf80606}{one\_hour}}\ \ \ \ \ \ \ \ =\ 10000000LL\ *\ 60\ *\ 60;\ \ \ \ \ \ \textcolor{comment}{//\ 36000000000\ \ or\ 36000000000LL}}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_ac79b57d562c1000e0a9070db30caa73d}{one\_day}}\ \ \ \ \ \ \ \ \ =\ 10000000LL\ *\ 60\ *\ 60\ *\ 24;\ \textcolor{comment}{//\ 864000000000\ or\ 864000000000LL}}
+\DoxyCodeLine{00199\ \ \ \ \ \};}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1filetime}{filetime}}}
+\DoxyCodeLine{00202\ \ \ \ \ \{}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{namespacewil_1_1filetime_a8369766921762184a668ee607abb42b2}{to\_int64}}(\textcolor{keyword}{const}\ FILETIME\ \&ft)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\#if\ \_\_cpp\_lib\_bit\_cast\ >=\ 201806L}}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::bit\_cast<unsigned\ long\ long>(ft);}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Cannot\ reinterpret\_cast\ FILETIME*\ to\ unsigned\ long\ long*}}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ due\ to\ alignment\ differences.}}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\textcolor{keyword}{>}(ft.dwHighDateTime)\ <<\ 32)\ +\ ft.dwLowDateTime;}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13}{\_\_WI\_CONSTEXPR\_BIT\_CAST}}\ FILETIME\ \doxymbox{\hyperlink{namespacewil_1_1filetime_a5f6d45661459d46b9ca88c5a7a6f11c8}{from\_int64}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ i64)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#if\ \_\_cpp\_lib\_bit\_cast\ >=\ 201806L}}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::bit\_cast<FILETIME>(i64);}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}(i64)\ ==\ \textcolor{keyword}{sizeof}(FILETIME),\ \textcolor{stringliteral}{"{}sizes\ don't\ match"{}});}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\_\_alignof(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long})\ >=\ \_\_alignof(FILETIME),\ \textcolor{stringliteral}{"{}alignment\ not\ compatible\ with\ type\ pun"{}});}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{reinterpret\_cast<}FILETIME\ *\textcolor{keyword}{>}(\&i64);}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13}{\_\_WI\_CONSTEXPR\_BIT\_CAST}}\ FILETIME\ \doxymbox{\hyperlink{namespacewil_1_1filetime_a6dde8e0f54b28ca0c3ef2da0958acd16}{add}}(\_In\_\ FILETIME\ \textcolor{keyword}{const}\ \&ft,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ delta100ns)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_1_1filetime_a5f6d45661459d46b9ca88c5a7a6f11c8}{from\_int64}}(\doxymbox{\hyperlink{namespacewil_1_1filetime_a8369766921762184a668ee607abb42b2}{to\_int64}}(ft)\ +\ delta100ns);}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1filetime_af84e083943434c7e0469ab32509f0e35}{is\_empty}}(\textcolor{keyword}{const}\ FILETIME\ \&ft)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (ft.dwHighDateTime\ ==\ 0)\ \&\&\ (ft.dwLowDateTime\ ==\ 0);}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ FILETIME\ \doxymbox{\hyperlink{namespacewil_1_1filetime_a7281209b2bf206845e35c4903480e3fd}{get\_system\_time}}()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ FILETIME\ ft;}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ GetSystemTimeAsFileTime(\&ft);}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ft;}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{namespacewil_1_1filetime_a4757380580f8722c7477ab4bfcaa669c}{convert\_100ns\_to\_msec}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ time100ns)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ time100ns\ /\ \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_ae9719a58b5d82670ceab0bea7e786ccf}{filetime\_duration::one\_millisecond}};}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{namespacewil_1_1filetime_a5f282d83308a35523650000f208c09ff}{convert\_msec\_to\_100ns}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ timeMsec)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ timeMsec\ *\ \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_ae9719a58b5d82670ceab0bea7e786ccf}{filetime\_duration::one\_millisecond}};}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\#if\ defined(\_APISETREALTIME\_)\ \&\&\ (\_WIN32\_WINNT\ >=\ \_WIN32\_WINNT\_WIN7)}}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ QueryUnbiasedInterruptTimeAs100ns()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ ULONGLONG\ now\{\};}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ QueryUnbiasedInterruptTime(\&now);}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ now;}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ QueryUnbiasedInterruptTimeAsMSec()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_1_1filetime_a4757380580f8722c7477ab4bfcaa669c}{convert\_100ns\_to\_msec}}(QueryUnbiasedInterruptTimeAs100ns());}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00285\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_APISETREALTIME\_}}
+\DoxyCodeLine{00286\ \ \ \ \ \}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#pragma\ endregion}}
+\DoxyCodeLine{00288\ }
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{comment}{//\ Use\ to\ adapt\ Win32\ APIs\ that\ take\ a\ fixed\ size\ buffer\ into\ forms\ that\ return}}
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{comment}{//\ an\ allocated\ buffer.\ Supports\ many\ types\ of\ string\ representation.}}
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{comment}{//\ See\ comments\ below\ on\ the\ expected\ behavior\ of\ the\ callback.}}
+\DoxyCodeLine{00292\ \ \ \ \ \textcolor{comment}{//\ Adjust\ stackBufferLength\ based\ on\ typical\ result\ sizes\ to\ optimize\ use\ and}}
+\DoxyCodeLine{00293\ \ \ \ \ \textcolor{comment}{//\ to\ test\ the\ boundary\ cases.}}
+\DoxyCodeLine{00294\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00295\ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{AdaptFixedSizeToAllocatedResult}}(string\_type\&\ result,\ wistd::function<HRESULT(PWSTR,\ \textcolor{keywordtype}{size\_t},\ \textcolor{keywordtype}{size\_t}*)>\ callback)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00296\ \ \ \ \ \{}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structwil_1_1details_1_1string__maker}{details::string\_maker<string\_type>}}\ maker;}
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ value[stackBufferLength];}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ value[0]\ =\ L\textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ valueLengthNeededWithNull\{\};\ \textcolor{comment}{//\ callback\ returns\ the\ number\ of\ characters\ needed\ including\ the\ null\ terminator.}}
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED\_EXPECTED(callback(value,\ ARRAYSIZE(value),\ \&valueLengthNeededWithNull));}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ WI\_ASSERT(valueLengthNeededWithNull\ >\ 0);}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (valueLengthNeededWithNull\ <=\ ARRAYSIZE(value))}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Success\ case\ as\ described\ above,\ make()\ adds\ the\ space\ for\ the\ null.}}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(maker.make(value,\ valueLengthNeededWithNull\ -\/\ 1));}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Did\ not\ fit\ in\ the\ stack\ allocated\ buffer,\ need\ to\ do\ 2\ phase\ construction.}}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ May\ need\ to\ loop\ more\ than\ once\ if\ external\ conditions\ cause\ the\ value\ to\ change.}}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ bufferLength;}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{do}}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ bufferLength\ =\ valueLengthNeededWithNull;}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ bufferLength\ includes\ the\ null\ so\ subtract\ that\ as\ make()\ will\ add\ space\ for\ it.}}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(maker.make(\textcolor{keyword}{nullptr},\ bufferLength\ -\/\ 1));}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED\_EXPECTED(callback(maker.buffer(),\ bufferLength,\ \&valueLengthNeededWithNull));}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT(valueLengthNeededWithNull\ >\ 0);}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ value\ shrunk,\ then\ adjust\ the\ string\ to\ trim\ off\ the\ excess\ buffer.}}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (valueLengthNeededWithNull\ <\ bufferLength)}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(maker.trim\_at\_existing\_null(valueLengthNeededWithNull\ -\/\ 1));}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (valueLengthNeededWithNull\ >\ bufferLength);}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ result\ =\ maker.release();}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00333\ \ \ \ \ \}}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00336\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00337\ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{namespacewil_a4cb46563197e79223f3ad998b2ba3105}{ExpandEnvironmentStringsW}}(\_In\_\ PCWSTR\ input,\ string\_type\&\ result)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00338\ \ \ \ \ \{}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{wil::AdaptFixedSizeToAllocatedResult<string\_type,\ stackBufferLength>}}(result,}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \ \ \ \ [\&](\_Out\_writes\_(valueLength)\ PWSTR\ value,\ \textcolor{keywordtype}{size\_t}\ valueLength,\ \_Out\_\ \textcolor{keywordtype}{size\_t}*\ valueLengthNeededWithNul)\ -\/>\ HRESULT}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ *valueLengthNeededWithNul\ =\ \doxymbox{\hyperlink{namespacewil_a4cb46563197e79223f3ad998b2ba3105}{::ExpandEnvironmentStringsW}}(input,\ value,\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(valueLength));}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(*valueLengthNeededWithNul\ ==\ 0);}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00346\ \ \ \ \ \}}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00348\ \textcolor{preprocessor}{\#if\ WINAPI\_FAMILY\_PARTITION(WINAPI\_PARTITION\_DESKTOP\ |\ WINAPI\_PARTITION\_SYSTEM\ |\ WINAPI\_PARTITION\_GAMES)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00350\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00351\ \ \ \ \ HRESULT\ SearchPathW(\_In\_opt\_\ PCWSTR\ path,\ \_In\_\ PCWSTR\ fileName,\ \_In\_opt\_\ PCWSTR\ extension,\ string\_type\&\ result)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00352\ \ \ \ \ \{}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{wil::AdaptFixedSizeToAllocatedResult<string\_type,\ stackBufferLength>}}(result,}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ [\&](\_Out\_writes\_(valueLength)\ PWSTR\ value,\ \textcolor{keywordtype}{size\_t}\ valueLength,\ \_Out\_\ \textcolor{keywordtype}{size\_t}*\ valueLengthNeededWithNul)\ -\/>\ HRESULT}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ *valueLengthNeededWithNul\ =\ ::SearchPathW(path,\ fileName,\ extension,\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(valueLength),\ value,\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (*valueLengthNeededWithNul\ ==\ 0)}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ERROR\_FILE\_NOT\_FOUND\ is\ an\ expected\ return\ value\ for\ SearchPathW}}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ HRESULT\ searchResult\ =\ HRESULT\_FROM\_WIN32(\doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}());}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_HR\_IF\_EXPECTED(searchResult,\ searchResult\ ==\ HRESULT\_FROM\_WIN32(ERROR\_FILE\_NOT\_FOUND));}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(searchResult);}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ AdaptFixedSizeToAllocatedResult\ expects\ that\ the\ length\ will\ always\ include\ the\ NUL.}}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ result\ is\ copied\ to\ the\ buffer,\ SearchPathW\ returns\ the\ length\ of\ copied\ string,\ WITHOUT\ the\ NUL.}}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ buffer\ is\ too\ small\ to\ hold\ the\ result,\ SearchPathW\ returns\ the\ length\ of\ the\ required\ buffer\ WITH\ the\ nul.}}
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (*valueLengthNeededWithNul\ <\ valueLength)}
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (*valueLengthNeededWithNul)++;\ \textcolor{comment}{//\ It\ fit,\ account\ for\ the\ null.}}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00373\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00375\ \ \ \ \ \}}
+\DoxyCodeLine{00376\ }
+\DoxyCodeLine{00377\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00378\ \ \ \ \ HRESULT\ QueryFullProcessImageNameW(HANDLE\ processHandle,\ \_In\_\ DWORD\ flags,\ string\_type\&\ result)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00379\ \ \ \ \ \{}
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{wil::AdaptFixedSizeToAllocatedResult<string\_type,\ stackBufferLength>}}(result,}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \ \ \ \ [\&](\_Out\_writes\_(valueLength)\ PWSTR\ value,\ \textcolor{keywordtype}{size\_t}\ valueLength,\ \_Out\_\ \textcolor{keywordtype}{size\_t}*\ valueLengthNeededWithNul)\ -\/>\ HRESULT}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ \ \ \ \ DWORD\ lengthToUse\ =\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(valueLength);}
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ \ \ \ \ BOOL\ \textcolor{keyword}{const}\ success\ =\ ::QueryFullProcessImageNameW(processHandle,\ flags,\ value,\ \&lengthToUse);}
+\DoxyCodeLine{00385\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF((success\ ==\ FALSE)\ \&\&\ (\doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}()\ !=\ ERROR\_INSUFFICIENT\_BUFFER));}
+\DoxyCodeLine{00386\ }
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ On\ success,\ return\ the\ amount\ used;\ on\ failure,\ try\ doubling}}
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \ \ \ \ *valueLengthNeededWithNul\ =\ success\ ?\ (lengthToUse\ +\ 1)\ :\ (lengthToUse\ *\ 2);}
+\DoxyCodeLine{00389\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00390\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00391\ \ \ \ \ \}}
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00394\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00395\ \ \ \ \ HRESULT\ ExpandEnvAndSearchPath(\_In\_\ PCWSTR\ input,\ string\_type\&\ result)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00396\ \ \ \ \ \{}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ wil::unique\_cotaskmem\_string\ expandedName;}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_a4cb46563197e79223f3ad998b2ba3105}{wil::ExpandEnvironmentStringsW<string\_type,\ stackBufferLength>}}(input,\ expandedName)));}
+\DoxyCodeLine{00399\ }
+\DoxyCodeLine{00400\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ERROR\_FILE\_NOT\_FOUND\ is\ an\ expected\ return\ value\ for\ SearchPathW}}
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ HRESULT\ searchResult\ =\ (wil::SearchPathW<string\_type,\ stackBufferLength>(\textcolor{keyword}{nullptr},\ expandedName.get(),\ \textcolor{keyword}{nullptr},\ result));}
+\DoxyCodeLine{00402\ \ \ \ \ \ \ \ \ RETURN\_HR\_IF\_EXPECTED(searchResult,\ searchResult\ ==\ HRESULT\_FROM\_WIN32(ERROR\_FILE\_NOT\_FOUND));}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(searchResult);}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00406\ \ \ \ \ \}}
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00408\ }
+\DoxyCodeLine{00410\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ initialBufferLength\ =\ 128>}
+\DoxyCodeLine{00411\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ \doxymbox{\hyperlink{namespacewil_a09b81f7bfc77623420c1d1b2f9c59560}{GetEnvironmentVariableW}}(\_In\_\ PCWSTR\ key,\ string\_type\&\ result)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00412\ \ \ \ \ \{}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{wil::AdaptFixedSizeToAllocatedResult<string\_type,\ initialBufferLength>}}(result,}
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ \ \ \ \ [\&](\_Out\_writes\_(valueLength)\ PWSTR\ value,\ \textcolor{keywordtype}{size\_t}\ valueLength,\ \_Out\_\ \textcolor{keywordtype}{size\_t}*\ valueLengthNeededWithNul)\ -\/>\ HRESULT}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ function\ succeeds,\ the\ return\ value\ is\ the\ number\ of\ characters\ stored\ in\ the\ buffer}}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ pointed\ to\ by\ lpBuffer,\ not\ including\ the\ terminating\ null\ character.}}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ lpBuffer\ is\ not\ large\ enough\ to\ hold\ the\ data,\ the\ return\ value\ is\ the\ buffer\ size,\ in}}
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ characters,\ required\ to\ hold\ the\ string\ and\ its\ terminating\ null\ character\ and\ the\ contents\ of}}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ lpBuffer\ are\ undefined.}}
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ function\ fails,\ the\ return\ value\ is\ zero.\ If\ the\ specified\ environment\ variable\ was\ not}}
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ found\ in\ the\ environment\ block,\ GetLastError\ returns\ ERROR\_ENVVAR\_NOT\_FOUND.}}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00426\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a27c6359845719b0ec5367db31829c522}{::SetLastError}}(ERROR\_SUCCESS);}
+\DoxyCodeLine{00427\ }
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \ \ \ \ *valueLengthNeededWithNul\ =\ \doxymbox{\hyperlink{namespacewil_a09b81f7bfc77623420c1d1b2f9c59560}{::GetEnvironmentVariableW}}(key,\ value,\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(valueLength));}
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF\_EXPECTED((*valueLengthNeededWithNul\ ==\ 0)\ \&\&\ (\doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}()\ !=\ ERROR\_SUCCESS));}
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (*valueLengthNeededWithNul\ <\ valueLength)}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (*valueLengthNeededWithNul)++;\ \textcolor{comment}{//\ It\ fit,\ account\ for\ the\ null.}}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00436\ \ \ \ \ \}}
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00439\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ initialBufferLength\ =\ 128>}
+\DoxyCodeLine{00440\ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{namespacewil_a1574b65679dddc7d5a501da3e7292cf4}{TryGetEnvironmentVariableW}}(\_In\_\ PCWSTR\ key,\ string\_type\&\ result)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00441\ \ \ \ \ \{}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ hr\ =\ \doxymbox{\hyperlink{namespacewil_a09b81f7bfc77623420c1d1b2f9c59560}{wil::GetEnvironmentVariableW<string\_type,\ initialBufferLength>}}(key,\ result);}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ RETURN\_HR\_IF(hr,\ FAILED(hr)\ \&\&\ (hr\ !=\ HRESULT\_FROM\_WIN32(ERROR\_ENVVAR\_NOT\_FOUND)));}
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00445\ \ \ \ \ \}}
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00449\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ initialBufferLength\ =\ 128>}
+\DoxyCodeLine{00450\ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{namespacewil_a2f58731013f77a38fa5af5c90d2b378c}{GetModuleFileNameExW}}(\_In\_opt\_\ HANDLE\ process,\ \_In\_opt\_\ HMODULE\ module,\ string\_type\&\ path)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00451\ \ \ \ \ \{}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ adapter\ =\ [\&](\_Out\_writes\_(valueLength)\ PWSTR\ value,\ \textcolor{keywordtype}{size\_t}\ valueLength,\ \_Out\_\ \textcolor{keywordtype}{size\_t}*\ valueLengthNeededWithNul)\ -\/>\ HRESULT}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \ \ \ \ DWORD\ copiedCount;}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ valueUsedWithNul;}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ copyFailed;}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ copySucceededWithNoTruncation;}
+\DoxyCodeLine{00458\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (process\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ GetModuleFileNameExW\ truncates\ and\ provides\ no\ error\ or\ other\ indication\ it\ has\ done\ so.}}
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ only\ way\ to\ be\ sure\ it\ didn't\ truncate\ is\ if\ it\ didn't\ need\ the\ whole\ buffer.\ The}}
+\DoxyCodeLine{00462\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ count\ copied\ to\ the\ buffer\ includes\ the\ nul-\/character\ as\ well.}}
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ copiedCount\ =\ \doxymbox{\hyperlink{namespacewil_a2f58731013f77a38fa5af5c90d2b378c}{::GetModuleFileNameExW}}(process,\ module,\ value,\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(valueLength));}
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ valueUsedWithNul\ =\ copiedCount\ +\ 1;}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ copyFailed\ =\ (0\ ==\ copiedCount);}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ copySucceededWithNoTruncation\ =\ !copyFailed\ \&\&\ (copiedCount\ <\ valueLength\ -\/\ 1);}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ In\ cases\ of\ insufficient\ buffer,\ GetModuleFileNameW\ will\ return\ a\ value\ equal\ to\ lengthWithNull}}
+\DoxyCodeLine{00471\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ and\ set\ the\ last\ error\ to\ ERROR\_INSUFFICIENT\_BUFFER.\ The\ count\ returned\ does\ not\ include}}
+\DoxyCodeLine{00472\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ nul-\/character}}
+\DoxyCodeLine{00473\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ copiedCount\ =\ \doxymbox{\hyperlink{namespacewil_a95d7fae22a4ebce63059bff0e3dc846c}{::GetModuleFileNameW}}(module,\ value,\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(valueLength));}
+\DoxyCodeLine{00474\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ valueUsedWithNul\ =\ copiedCount\ +\ 1;}
+\DoxyCodeLine{00475\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ copyFailed\ =\ (0\ ==\ copiedCount);}
+\DoxyCodeLine{00476\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ copySucceededWithNoTruncation\ =\ !copyFailed\ \&\&\ (copiedCount\ <\ valueLength);}
+\DoxyCodeLine{00477\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(copyFailed);}
+\DoxyCodeLine{00480\ }
+\DoxyCodeLine{00481\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ When\ the\ copy\ truncated,\ request\ another\ try\ with\ more\ space.}}
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ \ \ \ \ *valueLengthNeededWithNul\ =\ copySucceededWithNoTruncation\ ?\ valueUsedWithNul\ :\ (valueLength\ *\ 2);}
+\DoxyCodeLine{00483\ }
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00485\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00486\ }
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{wil::AdaptFixedSizeToAllocatedResult<string\_type,\ initialBufferLength>}}(path,\ wistd::move(adapter));}
+\DoxyCodeLine{00488\ \ \ \ \ \}}
+\DoxyCodeLine{00489\ }
+\DoxyCodeLine{00494\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ initialBufferLength\ =\ 128>}
+\DoxyCodeLine{00495\ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{namespacewil_a95d7fae22a4ebce63059bff0e3dc846c}{GetModuleFileNameW}}(HMODULE\ module,\ string\_type\&\ path)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00496\ \ \ \ \ \{}
+\DoxyCodeLine{00497\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a2f58731013f77a38fa5af5c90d2b378c}{wil::GetModuleFileNameExW<string\_type,\ initialBufferLength>}}(\textcolor{keyword}{nullptr},\ module,\ path);}
+\DoxyCodeLine{00498\ \ \ \ \ \}}
+\DoxyCodeLine{00499\ }
+\DoxyCodeLine{00500\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00501\ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{namespacewil_a1e2c150f9c4de638df3f76f8df67cc9c}{GetSystemDirectoryW}}(string\_type\&\ result)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00502\ \ \ \ \ \{}
+\DoxyCodeLine{00503\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{wil::AdaptFixedSizeToAllocatedResult<string\_type,\ stackBufferLength>}}(result,}
+\DoxyCodeLine{00504\ \ \ \ \ \ \ \ \ \ \ \ \ [\&](\_Out\_writes\_(valueLength)\ PWSTR\ value,\ \textcolor{keywordtype}{size\_t}\ valueLength,\ \_Out\_\ \textcolor{keywordtype}{size\_t}*\ valueLengthNeededWithNul)\ -\/>\ HRESULT}
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00506\ \ \ \ \ \ \ \ \ \ \ \ \ *valueLengthNeededWithNul\ =\ \doxymbox{\hyperlink{namespacewil_a1e2c150f9c4de638df3f76f8df67cc9c}{::GetSystemDirectoryW}}(value,\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(valueLength));}
+\DoxyCodeLine{00507\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(*valueLengthNeededWithNul\ ==\ 0);}
+\DoxyCodeLine{00508\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (*valueLengthNeededWithNul\ <\ valueLength)}
+\DoxyCodeLine{00509\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (*valueLengthNeededWithNul)++;\ \textcolor{comment}{//\ it\ fit,\ account\ for\ the\ null}}
+\DoxyCodeLine{00511\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00513\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00514\ \ \ \ \ \}}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00516\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00518\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type\ =\ wil::unique\_cotaskmem\_\textcolor{keywordtype}{string},\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00519\ \ \ \ \ string\_type\ \doxymbox{\hyperlink{namespacewil_a4cb46563197e79223f3ad998b2ba3105}{ExpandEnvironmentStringsW}}(\_In\_\ PCWSTR\ input)}
+\DoxyCodeLine{00520\ \ \ \ \ \{}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ string\_type\ result;}
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_a4cb46563197e79223f3ad998b2ba3105}{wil::ExpandEnvironmentStringsW<string\_type,\ stackBufferLength>}}(input,\ result)));}
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00524\ \ \ \ \ \}}
+\DoxyCodeLine{00525\ }
+\DoxyCodeLine{00526\ \textcolor{preprocessor}{\#if\ WINAPI\_FAMILY\_PARTITION(WINAPI\_PARTITION\_DESKTOP\ |\ WINAPI\_PARTITION\_SYSTEM\ |\ WINAPI\_PARTITION\_GAMES)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00528\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type\ =\ wil::unique\_cotaskmem\_\textcolor{keywordtype}{string},\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00529\ \ \ \ \ string\_type\ TrySearchPathW(\_In\_opt\_\ PCWSTR\ path,\ \_In\_\ PCWSTR\ fileName,\ PCWSTR\ \_In\_opt\_\ extension)}
+\DoxyCodeLine{00530\ \ \ \ \ \{}
+\DoxyCodeLine{00531\ \ \ \ \ \ \ \ \ string\_type\ result;}
+\DoxyCodeLine{00532\ \ \ \ \ \ \ \ \ HRESULT\ searchHR\ =\ wil::SearchPathW<string\_type,\ stackBufferLength>(path,\ fileName,\ extension,\ result);}
+\DoxyCodeLine{00533\ \ \ \ \ \ \ \ \ THROW\_HR\_IF(searchHR,\ FAILED(searchHR)\ \&\&\ (searchHR\ !=\ HRESULT\_FROM\_WIN32(ERROR\_FILE\_NOT\_FOUND)));}
+\DoxyCodeLine{00534\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00535\ \ \ \ \ \}}
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00539\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type\ =\ wil::unique\_cotaskmem\_\textcolor{keywordtype}{string},\ \textcolor{keywordtype}{size\_t}\ initialBufferLength\ =\ 128>}
+\DoxyCodeLine{00540\ \ \ \ \ string\_type\ \doxymbox{\hyperlink{namespacewil_a09b81f7bfc77623420c1d1b2f9c59560}{GetEnvironmentVariableW}}(\_In\_\ PCWSTR\ key)}
+\DoxyCodeLine{00541\ \ \ \ \ \{}
+\DoxyCodeLine{00542\ \ \ \ \ \ \ \ \ string\_type\ result;}
+\DoxyCodeLine{00543\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_a09b81f7bfc77623420c1d1b2f9c59560}{wil::GetEnvironmentVariableW<string\_type,\ initialBufferLength>}}(key,\ result)));}
+\DoxyCodeLine{00544\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00545\ \ \ \ \ \}}
+\DoxyCodeLine{00546\ }
+\DoxyCodeLine{00548\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type\ =\ wil::unique\_cotaskmem\_\textcolor{keywordtype}{string},\ \textcolor{keywordtype}{size\_t}\ initialBufferLength\ =\ 128>}
+\DoxyCodeLine{00549\ \ \ \ \ string\_type\ \doxymbox{\hyperlink{namespacewil_a1574b65679dddc7d5a501da3e7292cf4}{TryGetEnvironmentVariableW}}(\_In\_\ PCWSTR\ key)}
+\DoxyCodeLine{00550\ \ \ \ \ \{}
+\DoxyCodeLine{00551\ \ \ \ \ \ \ \ \ string\_type\ result;}
+\DoxyCodeLine{00552\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_a1574b65679dddc7d5a501da3e7292cf4}{wil::TryGetEnvironmentVariableW<string\_type,\ initialBufferLength>}}(key,\ result)));}
+\DoxyCodeLine{00553\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00554\ \ \ \ \ \}}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00556\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type\ =\ wil::unique\_cotaskmem\_\textcolor{keywordtype}{string},\ \textcolor{keywordtype}{size\_t}\ initialBufferLength\ =\ 128>}
+\DoxyCodeLine{00557\ \ \ \ \ string\_type\ \doxymbox{\hyperlink{namespacewil_a95d7fae22a4ebce63059bff0e3dc846c}{GetModuleFileNameW}}(HMODULE\ module\ =\ \textcolor{keyword}{nullptr}\ \textcolor{comment}{/*\ current\ process\ module\ */})}
+\DoxyCodeLine{00558\ \ \ \ \ \{}
+\DoxyCodeLine{00559\ \ \ \ \ \ \ \ \ string\_type\ result;}
+\DoxyCodeLine{00560\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_a95d7fae22a4ebce63059bff0e3dc846c}{wil::GetModuleFileNameW<string\_type,\ initialBufferLength>}}(module,\ result)));}
+\DoxyCodeLine{00561\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00562\ \ \ \ \ \}}
+\DoxyCodeLine{00563\ }
+\DoxyCodeLine{00564\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type\ =\ wil::unique\_cotaskmem\_\textcolor{keywordtype}{string},\ \textcolor{keywordtype}{size\_t}\ initialBufferLength\ =\ 128>}
+\DoxyCodeLine{00565\ \ \ \ \ string\_type\ \doxymbox{\hyperlink{namespacewil_a2f58731013f77a38fa5af5c90d2b378c}{GetModuleFileNameExW}}(HANDLE\ process,\ HMODULE\ module)}
+\DoxyCodeLine{00566\ \ \ \ \ \{}
+\DoxyCodeLine{00567\ \ \ \ \ \ \ \ \ string\_type\ result;}
+\DoxyCodeLine{00568\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_a2f58731013f77a38fa5af5c90d2b378c}{wil::GetModuleFileNameExW<string\_type,\ initialBufferLength>}}(process,\ module,\ result)));}
+\DoxyCodeLine{00569\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00570\ \ \ \ \ \}}
+\DoxyCodeLine{00571\ }
+\DoxyCodeLine{00572\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type\ =\ wil::unique\_cotaskmem\_\textcolor{keywordtype}{string},\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00573\ \ \ \ \ string\_type\ QueryFullProcessImageNameW(HANDLE\ processHandle\ =\ GetCurrentProcess(),\ DWORD\ flags\ =\ 0)}
+\DoxyCodeLine{00574\ \ \ \ \ \{}
+\DoxyCodeLine{00575\ \ \ \ \ \ \ \ \ string\_type\ result;}
+\DoxyCodeLine{00576\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((wil::QueryFullProcessImageNameW<string\_type,\ stackBufferLength>(processHandle,\ flags,\ result)));}
+\DoxyCodeLine{00577\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00578\ \ \ \ \ \}}
+\DoxyCodeLine{00579\ }
+\DoxyCodeLine{00580\ \textcolor{preprocessor}{\#if\ WINAPI\_FAMILY\_PARTITION(WINAPI\_PARTITION\_DESKTOP\ |\ WINAPI\_PARTITION\_SYSTEM)}}
+\DoxyCodeLine{00581\ }
+\DoxyCodeLine{00582\ \ \ \ \ \textcolor{comment}{//\ Lookup\ a\ DWORD\ value\ under\ HKLM\(\backslash\)...\(\backslash\)Image\ File\ Execution\ Options\(\backslash\)<current\ process\ name>}}
+\DoxyCodeLine{00583\ \ \ \ \ \textcolor{keyword}{inline}\ DWORD\ GetCurrentProcessExecutionOption(PCWSTR\ valueName,\ DWORD\ defaultValue\ =\ 0)}
+\DoxyCodeLine{00584\ \ \ \ \ \{}
+\DoxyCodeLine{00585\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ filePath\ =\ \doxymbox{\hyperlink{namespacewil_a95d7fae22a4ebce63059bff0e3dc846c}{wil::GetModuleFileNameW<wil::unique\_cotaskmem\_string>}}();}
+\DoxyCodeLine{00586\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{auto}\ lastSlash\ =\ wcsrchr(filePath.get(),\ L\textcolor{charliteral}{'\(\backslash\)\(\backslash\)'}))}
+\DoxyCodeLine{00587\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00588\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ fileName\ =\ lastSlash\ +\ 1;}
+\DoxyCodeLine{00589\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ keyPath\ =\ wil::str\_concat<wil::unique\_cotaskmem\_string>(LR\textcolor{stringliteral}{"{}(SOFTWARE\(\backslash\)Microsoft\(\backslash\)Windows\ NT\(\backslash\)CurrentVersion\(\backslash\)Image\ File\ Execution\ Options\(\backslash\))"{},}}
+\DoxyCodeLine{00590\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fileName);}}
+\DoxyCodeLine{00591\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ DWORD\ value\{\},\ sizeofValue\ =\ }\textcolor{keyword}{sizeof}(value);}
+\DoxyCodeLine{00592\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (::RegGetValueW(HKEY\_LOCAL\_MACHINE,\ keyPath.get(),\ valueName,}
+\DoxyCodeLine{00593\ \#ifdef\ RRF\_SUBKEY\_WOW6464KEY}
+\DoxyCodeLine{00594\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RRF\_RT\_REG\_DWORD\ |\ RRF\_SUBKEY\_WOW6464KEY,}
+\DoxyCodeLine{00595\ \#\textcolor{keywordflow}{else}}
+\DoxyCodeLine{00596\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RRF\_RT\_REG\_DWORD,}
+\DoxyCodeLine{00597\ \#endif}
+\DoxyCodeLine{00598\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{nullptr},\ \&value,\ \&sizeofValue)\ ==\ ERROR\_SUCCESS)}
+\DoxyCodeLine{00599\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00600\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{00601\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00602\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00603\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ defaultValue;}
+\DoxyCodeLine{00604\ \ \ \ \ \}}
+\DoxyCodeLine{00605\ }
+\DoxyCodeLine{00606\ \ \ \ \ \textcolor{comment}{//\ Waits\ for\ a\ debugger\ to\ attach\ to\ the\ current\ process\ based\ on\ registry\ configuration.}}
+\DoxyCodeLine{00607\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00608\ \ \ \ \ \textcolor{comment}{//\ Example:}}
+\DoxyCodeLine{00609\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ HKLM\(\backslash\)SOFTWARE\(\backslash\)Microsoft\(\backslash\)Windows\ NT\(\backslash\)CurrentVersion\(\backslash\)Image\ File\ Execution\ Options\(\backslash\)explorer.exe}}
+\DoxyCodeLine{00610\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ WaitForDebuggerPresent=1}}
+\DoxyCodeLine{00611\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00612\ \ \ \ \ \textcolor{comment}{//\ REG\_DWORD\ value\ of}}
+\DoxyCodeLine{00613\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ missing\ or\ 0\ -\/>\ don't\ break}}
+\DoxyCodeLine{00614\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ 1\ -\/>\ wait\ for\ the\ debugger,\ continue\ execution\ once\ it\ is\ attached}}
+\DoxyCodeLine{00615\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ 2\ -\/>\ wait\ for\ the\ debugger,\ break\ here\ once\ attached.}}
+\DoxyCodeLine{00616\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ WaitForDebuggerPresent(\textcolor{keywordtype}{bool}\ checkRegistryConfig\ =\ \textcolor{keyword}{true})}
+\DoxyCodeLine{00617\ \ \ \ \ \{}
+\DoxyCodeLine{00618\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (;;)}
+\DoxyCodeLine{00619\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00620\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ configValue\ =\ checkRegistryConfig\ ?\ GetCurrentProcessExecutionOption(L\textcolor{stringliteral}{"{}WaitForDebuggerPresent"{}})\ :\ 1;}
+\DoxyCodeLine{00621\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (configValue\ ==\ 0)}
+\DoxyCodeLine{00622\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00623\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};\ \textcolor{comment}{//\ not\ configured,\ don't\ wait}}
+\DoxyCodeLine{00624\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00625\ }
+\DoxyCodeLine{00626\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (IsDebuggerPresent())}
+\DoxyCodeLine{00627\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00628\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (configValue\ ==\ 2)}
+\DoxyCodeLine{00629\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00630\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DebugBreak();\ \textcolor{comment}{//\ debugger\ attached,\ SHIFT+F11\ to\ return\ to\ the\ caller}}
+\DoxyCodeLine{00631\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00632\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};\ \textcolor{comment}{//\ debugger\ now\ attached,\ continue\ executing}}
+\DoxyCodeLine{00633\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00634\ \ \ \ \ \ \ \ \ \ \ \ \ Sleep(500);}
+\DoxyCodeLine{00635\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00636\ \ \ \ \ \}}
+\DoxyCodeLine{00637\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WINAPI\_FAMILY\_PARTITION(WINAPI\_PARTITION\_DESKTOP\ |\ WINAPI\_PARTITION\_SYSTEM)}}
+\DoxyCodeLine{00638\ }
+\DoxyCodeLine{00639\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00640\ }
+\DoxyCodeLine{00644\ \ \ \ \ EXTERN\_C\ IMAGE\_DOS\_HEADER\ \doxymbox{\hyperlink{namespacewil_ab9d6e05ca2717d882de5a9b9daa9da2a}{\_\_ImageBase}};}
+\DoxyCodeLine{00645\ \ \ \ \ \textcolor{keyword}{inline}\ HINSTANCE\ \doxymbox{\hyperlink{namespacewil_ae892ee585dd9fb96a6c5dbdb9ce2e92b}{GetModuleInstanceHandle}}()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{reinterpret\_cast<}HINSTANCE\textcolor{keyword}{>}(\&\doxymbox{\hyperlink{namespacewil_ab9d6e05ca2717d882de5a9b9daa9da2a}{\_\_ImageBase}});\ \}}
+\DoxyCodeLine{00646\ }
+\DoxyCodeLine{00647\ \ \ \ \ \textcolor{comment}{//\ GetModuleHandleExW\ was\ added\ to\ the\ app\ partition\ in\ version\ 22000\ of\ the\ SDK}}
+\DoxyCodeLine{00648\ \textcolor{preprocessor}{\#if\ defined(NTDDI\_WIN10\_CO)\ ?\ \(\backslash\)}}
+\DoxyCodeLine{00649\ \textcolor{preprocessor}{\ \ \ \ WINAPI\_FAMILY\_PARTITION(WINAPI\_PARTITION\_APP\ |\ WINAPI\_PARTITION\_SYSTEM\ |\ WINAPI\_PARTITION\_GAMES)\ :\ \(\backslash\)}}
+\DoxyCodeLine{00650\ \textcolor{preprocessor}{\ \ \ \ WINAPI\_FAMILY\_PARTITION(WINAPI\_PARTITION\_DESKTOP\ |\ WINAPI\_PARTITION\_SYSTEM\ |\ WINAPI\_PARTITION\_GAMES)}}
+\DoxyCodeLine{00651\ \ \ \ \ \textcolor{comment}{//\ Use\ this\ in\ threads\ that\ can\ outlive\ the\ object\ or\ API\ call\ that\ created\ them.}}
+\DoxyCodeLine{00652\ \ \ \ \ \textcolor{comment}{//\ Without\ this\ COM,\ or\ the\ API\ caller,\ can\ unload\ the\ DLL,\ resulting\ in\ a\ crash.}}
+\DoxyCodeLine{00653\ \ \ \ \ \textcolor{comment}{//\ It\ is\ very\ important\ that\ this\ be\ the\ first\ object\ created\ in\ the\ thread\ proc}}
+\DoxyCodeLine{00654\ \ \ \ \ \textcolor{comment}{//\ as\ when\ this\ runs\ down\ the\ thread\ exits\ and\ no\ destructors\ of\ objects\ created\ before}}
+\DoxyCodeLine{00655\ \ \ \ \ \textcolor{comment}{//\ it\ will\ run.}}
+\DoxyCodeLine{00656\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{inline}\ \textcolor{keyword}{auto}\ get\_module\_reference\_for\_thread()\ \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}}
+\DoxyCodeLine{00657\ \ \ \ \ \{}
+\DoxyCodeLine{00658\ \ \ \ \ \ \ \ \ HMODULE\ thisModule\{\};}
+\DoxyCodeLine{00659\ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF(!GetModuleHandleExW(GET\_MODULE\_HANDLE\_EX\_FLAG\_FROM\_ADDRESS,\ L\textcolor{stringliteral}{"{}"{}},\ \&thisModule));}
+\DoxyCodeLine{00660\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a02125e01da225aa4daccdc8feea50ff3}{wil::scope\_exit}}([thisModule]}
+\DoxyCodeLine{00661\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00662\ \ \ \ \ \ \ \ \ \ \ \ \ FreeLibraryAndExitThread(thisModule,\ 0);}
+\DoxyCodeLine{00663\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00664\ \ \ \ \ \}}
+\DoxyCodeLine{00665\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00666\ }
+\DoxyCodeLine{00668\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00669\ \ \ \ \ \{}
+\DoxyCodeLine{00670\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }init\_once\_completer}
+\DoxyCodeLine{00671\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00672\ \ \ \ \ \ \ \ \ \ \ \ \ INIT\_ONCE\&\ m\_once;}
+\DoxyCodeLine{00673\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ m\_flags\ =\ INIT\_ONCE\_INIT\_FAILED;}
+\DoxyCodeLine{00674\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00675\ \ \ \ \ \ \ \ \ \ \ \ \ init\_once\_completer(\_In\_\ INIT\_ONCE\&\ once)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :\ m\_once(once)}
+\DoxyCodeLine{00676\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00677\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00678\ }
+\DoxyCodeLine{00679\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \#pragma\ warning(push)}}
+\DoxyCodeLine{00680\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \#pragma\ warning(disable:4702)\ }\textcolor{comment}{//\ https://github.com/Microsoft/wil/issues/2}}
+\DoxyCodeLine{00681\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ success()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00682\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00683\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_flags\ =\ 0;}
+\DoxyCodeLine{00684\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00685\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \#pragma\ warning(pop)}}
+\DoxyCodeLine{00686\ }
+\DoxyCodeLine{00687\ \ \ \ \ \ \ \ \ \ \ \ \ \string~init\_once\_completer()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00688\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00689\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::InitOnceComplete(\&m\_once,\ m\_flags,\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00690\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00691\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00692\ \ \ \ \ \}}
+\DoxyCodeLine{00694\ }
+\DoxyCodeLine{00725\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>\ HRESULT\ \doxymbox{\hyperlink{namespacewil_a52c3237c24893e353c8a222243f8f5f1}{init\_once\_nothrow}}(\_Inout\_\ INIT\_ONCE\&\ initOnce,\ T\ func,\ \_Out\_opt\_\ \textcolor{keywordtype}{bool}*\ callerCompleted\ =\ \textcolor{keyword}{nullptr})\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00726\ \ \ \ \ \{}
+\DoxyCodeLine{00727\ \ \ \ \ \ \ \ \ BOOL\ pending\ =\ FALSE;}
+\DoxyCodeLine{00728\ \ \ \ \ \ \ \ \ wil::assign\_to\_opt\_param(callerCompleted,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00729\ }
+\DoxyCodeLine{00730\ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_WIN32\_BOOL\_FALSE(InitOnceBeginInitialize(\&initOnce,\ 0,\ \&pending,\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00731\ }
+\DoxyCodeLine{00732\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pending)}
+\DoxyCodeLine{00733\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00734\ \ \ \ \ \ \ \ \ \ \ \ \ details::init\_once\_completer\ completion(initOnce);}
+\DoxyCodeLine{00735\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WIL\_PRIVATE\_RETURN\_IF\_FAILED(func());}
+\DoxyCodeLine{00736\ \ \ \ \ \ \ \ \ \ \ \ \ completion.success();}
+\DoxyCodeLine{00737\ \ \ \ \ \ \ \ \ \ \ \ \ wil::assign\_to\_opt\_param(callerCompleted,\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00738\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00739\ }
+\DoxyCodeLine{00740\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00741\ \ \ \ \ \}}
+\DoxyCodeLine{00742\ }
+\DoxyCodeLine{00745\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_ac48991ced601989266b8e96cb58ae50d}{init\_once\_failfast}}(\_Inout\_\ \ INIT\_ONCE\&\ initOnce,\ T\&\&\ func)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00746\ \ \ \ \ \{}
+\DoxyCodeLine{00747\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ callerCompleted;}
+\DoxyCodeLine{00748\ }
+\DoxyCodeLine{00749\ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_a52c3237c24893e353c8a222243f8f5f1}{init\_once\_nothrow}}(initOnce,\ wistd::forward<T>(func),\ \&callerCompleted));}
+\DoxyCodeLine{00750\ }
+\DoxyCodeLine{00751\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ callerCompleted;}
+\DoxyCodeLine{00752\ \ \ \ \ \};}
+\DoxyCodeLine{00753\ }
+\DoxyCodeLine{00755\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_a3277dc99dd630bcce330e28d220f291a}{init\_once\_initialized}}(\_Inout\_\ \ INIT\_ONCE\&\ initOnce)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00756\ \ \ \ \ \{}
+\DoxyCodeLine{00757\ \ \ \ \ \ \ \ \ BOOL\ pending\ =\ FALSE;}
+\DoxyCodeLine{00758\ \ \ \ \ \ \ \ \ return\ ::InitOnceBeginInitialize(\&initOnce,\ INIT\_ONCE\_CHECK\_ONLY,\ \&pending,\ \textcolor{keyword}{nullptr})\ \&\&\ !pending;}
+\DoxyCodeLine{00759\ \ \ \ \ \}}
+\DoxyCodeLine{00760\ }
+\DoxyCodeLine{00761\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00790\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>\ \textcolor{keywordtype}{bool}\ init\_once(\_Inout\_\ \ INIT\_ONCE\&\ initOnce,\ T\ func)}
+\DoxyCodeLine{00791\ \ \ \ \ \{}
+\DoxyCodeLine{00792\ \ \ \ \ \ \ \ \ BOOL\ pending\ =\ FALSE;}
+\DoxyCodeLine{00793\ }
+\DoxyCodeLine{00794\ \ \ \ \ \ \ \ \ THROW\_IF\_WIN32\_BOOL\_FALSE(::InitOnceBeginInitialize(\&initOnce,\ 0,\ \&pending,\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00795\ }
+\DoxyCodeLine{00796\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pending)}
+\DoxyCodeLine{00797\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00798\ \ \ \ \ \ \ \ \ \ \ \ \ details::init\_once\_completer\ completion(initOnce);}
+\DoxyCodeLine{00799\ \ \ \ \ \ \ \ \ \ \ \ \ func();}
+\DoxyCodeLine{00800\ \ \ \ \ \ \ \ \ \ \ \ \ completion.success();}
+\DoxyCodeLine{00801\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00802\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00803\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00804\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00805\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00806\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00807\ \ \ \ \ \}}
+\DoxyCodeLine{00808\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00809\ \}}
+\DoxyCodeLine{00810\ }
+\DoxyCodeLine{00811\ \textcolor{comment}{//\ Macro\ for\ calling\ GetProcAddress(),\ with\ type\ safety\ for\ C++\ clients}}
+\DoxyCodeLine{00812\ \textcolor{comment}{//\ using\ the\ type\ information\ from\ the\ specified\ function.}}
+\DoxyCodeLine{00813\ \textcolor{comment}{//\ The\ return\ value\ is\ automatically\ cast\ to\ match\ the\ function\ prototype\ of\ the\ input\ function.}}
+\DoxyCodeLine{00814\ \textcolor{comment}{//}}
+\DoxyCodeLine{00815\ \textcolor{comment}{//\ Sample\ usage:}}
+\DoxyCodeLine{00816\ \textcolor{comment}{//}}
+\DoxyCodeLine{00817\ \textcolor{comment}{//\ auto\ sendMail\ =\ GetProcAddressByFunctionDeclaration(hinstMAPI,\ MAPISendMailW);}}
+\DoxyCodeLine{00818\ \textcolor{comment}{//\ if\ (sendMail)}}
+\DoxyCodeLine{00819\ \textcolor{comment}{//\ \{}}
+\DoxyCodeLine{00820\ \textcolor{comment}{//\ \ \ \ sendMail(0,\ 0,\ pmm,\ MAPI\_USE\_DEFAULT,\ 0);}}
+\DoxyCodeLine{00821\ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00822\ \textcolor{comment}{//\ \ Declaration}}
+\DoxyCodeLine{00823\ \textcolor{preprocessor}{\#define\ GetProcAddressByFunctionDeclaration(hinst,\ fn)\ reinterpret\_cast<decltype(::fn)*>(GetProcAddress(hinst,\ \#fn))}}
+\DoxyCodeLine{00824\ }
+\DoxyCodeLine{00825\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_WIN32\_HELPERS\_INCLUDED}}
+
+\end{DoxyCode}

@@ -1,0 +1,110 @@
+\doxysection{Macro Composition }
+\hypertarget{group__macrobuilding}{}\label{group__macrobuilding}\index{Macro Composition@{Macro Composition}}
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{group__macrobuilding_gae1d2ca902ff578d34fcb872365a1ff0b}{WI\+\_\+\+FLATTEN}}(...)
+\begin{DoxyCompactList}\small\item\em Re-\/state a macro value (indirection for composition). \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{group__macrobuilding_ga2cb10db69e412ecff6f365e23070bcf3}{WI\+\_\+\+PASTE}}(a,  b)
+\begin{DoxyCompactList}\small\item\em This macro is for use in other macros to paste two tokens together, such as a constant and the {\bfseries{LINE}} macro. \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{group__macrobuilding_gaaf1f56551105d7409f6f8a9fdb14f9a3}{WI\+\_\+\+HAS\+\_\+\+VA\+\_\+\+OPT}}~\+\_\+\+\_\+\+WI\+\_\+\+HAS\+\_\+\+VA\+\_\+\+OPT\_(unused)
+\begin{DoxyCompactList}\small\item\em Evaluates to \textquotesingle{}1\textquotesingle{} when support for \textquotesingle{}{\bfseries{VA\+\_\+\+OPT}}\textquotesingle{} is available, else \textquotesingle{}0\textquotesingle{}. \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{group__macrobuilding_ga47250883be4d46a617461b47b4073d1c}{WI\+\_\+\+ARGS\+\_\+\+COUNT}}(...)
+\begin{DoxyCompactList}\small\item\em This variadic macro returns the number of arguments passed to it (up to 99). \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{group__macrobuilding_ga0d0ead018a3f994efd8faa8f896c455c}{WI\+\_\+\+FOREACH}}(fn, ...)
+\begin{DoxyCompactList}\small\item\em Iterates through each of the given arguments invoking the specified macro against each one. \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{group__macrobuilding_ga5e3280598def63dc32d1da1c3346e9ef}{WI\+\_\+\+MACRO\+\_\+\+DISPATCH}}(name, ...)
+\begin{DoxyCompactList}\small\item\em Dispatches a single macro name to separate macros based on the number of arguments passed to it. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+The following macros are building blocks primarily intended for authoring other macros. 
+
+\label{group__macrobuilding_doc-define-members}
+\Hypertarget{group__macrobuilding_doc-define-members}
+\doxysubsection{Dokumentacja definicji}
+\Hypertarget{group__macrobuilding_ga47250883be4d46a617461b47b4073d1c}\index{Macro Composition@{Macro Composition}!WI\_ARGS\_COUNT@{WI\_ARGS\_COUNT}}
+\index{WI\_ARGS\_COUNT@{WI\_ARGS\_COUNT}!Macro Composition@{Macro Composition}}
+\doxysubsubsection{\texorpdfstring{WI\_ARGS\_COUNT}{WI\_ARGS\_COUNT}}
+{\footnotesize\ttfamily \label{group__macrobuilding_ga47250883be4d46a617461b47b4073d1c} 
+\+\#define WI\+\_\+\+ARGS\+\_\+\+COUNT(\begin{DoxyParamCaption}\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_WI\_ARGS\_COUNT0(\_\_WI\_ARGS\_COUNT\_PREFIX(\_\_VA\_ARGS\_\_))}
+
+\end{DoxyCode}
+
+
+This variadic macro returns the number of arguments passed to it (up to 99). 
+
+\Hypertarget{group__macrobuilding_gae1d2ca902ff578d34fcb872365a1ff0b}\index{Macro Composition@{Macro Composition}!WI\_FLATTEN@{WI\_FLATTEN}}
+\index{WI\_FLATTEN@{WI\_FLATTEN}!Macro Composition@{Macro Composition}}
+\doxysubsubsection{\texorpdfstring{WI\_FLATTEN}{WI\_FLATTEN}}
+{\footnotesize\ttfamily \label{group__macrobuilding_gae1d2ca902ff578d34fcb872365a1ff0b} 
+\+\#define WI\+\_\+\+FLATTEN(\begin{DoxyParamCaption}\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_VA\_ARGS\_\_}
+
+\end{DoxyCode}
+
+
+Re-\/state a macro value (indirection for composition). 
+
+\Hypertarget{group__macrobuilding_ga0d0ead018a3f994efd8faa8f896c455c}\index{Macro Composition@{Macro Composition}!WI\_FOREACH@{WI\_FOREACH}}
+\index{WI\_FOREACH@{WI\_FOREACH}!Macro Composition@{Macro Composition}}
+\doxysubsubsection{\texorpdfstring{WI\_FOREACH}{WI\_FOREACH}}
+{\footnotesize\ttfamily \label{group__macrobuilding_ga0d0ead018a3f994efd8faa8f896c455c} 
+\+\#define WI\+\_\+\+FOREACH(\begin{DoxyParamCaption}\item[{}]{fn}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_WI\_FOR\_imp(\doxymbox{\hyperlink{group__macrobuilding_ga47250883be4d46a617461b47b4073d1c}{WI\_ARGS\_COUNT}}(\_\_VA\_ARGS\_\_),\ (fn,\ \#\#\_\_VA\_ARGS\_\_))}
+
+\end{DoxyCode}
+
+
+Iterates through each of the given arguments invoking the specified macro against each one. 
+
+\Hypertarget{group__macrobuilding_gaaf1f56551105d7409f6f8a9fdb14f9a3}\index{Macro Composition@{Macro Composition}!WI\_HAS\_VA\_OPT@{WI\_HAS\_VA\_OPT}}
+\index{WI\_HAS\_VA\_OPT@{WI\_HAS\_VA\_OPT}!Macro Composition@{Macro Composition}}
+\doxysubsubsection{\texorpdfstring{WI\_HAS\_VA\_OPT}{WI\_HAS\_VA\_OPT}}
+{\footnotesize\ttfamily \label{group__macrobuilding_gaaf1f56551105d7409f6f8a9fdb14f9a3} 
+\+\#define WI\+\_\+\+HAS\+\_\+\+VA\+\_\+\+OPT~\+\_\+\+\_\+\+WI\+\_\+\+HAS\+\_\+\+VA\+\_\+\+OPT\_(unused)}
+
+
+
+Evaluates to \textquotesingle{}1\textquotesingle{} when support for \textquotesingle{}{\bfseries{VA\+\_\+\+OPT}}\textquotesingle{} is available, else \textquotesingle{}0\textquotesingle{}. 
+
+\Hypertarget{group__macrobuilding_ga5e3280598def63dc32d1da1c3346e9ef}\index{Macro Composition@{Macro Composition}!WI\_MACRO\_DISPATCH@{WI\_MACRO\_DISPATCH}}
+\index{WI\_MACRO\_DISPATCH@{WI\_MACRO\_DISPATCH}!Macro Composition@{Macro Composition}}
+\doxysubsubsection{\texorpdfstring{WI\_MACRO\_DISPATCH}{WI\_MACRO\_DISPATCH}}
+{\footnotesize\ttfamily \label{group__macrobuilding_ga5e3280598def63dc32d1da1c3346e9ef} 
+\+\#define WI\+\_\+\+MACRO\+\_\+\+DISPATCH(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{group__macrobuilding_ga2cb10db69e412ecff6f365e23070bcf3}{WI\_PASTE}}(\doxymbox{\hyperlink{group__macrobuilding_ga2cb10db69e412ecff6f365e23070bcf3}{WI\_PASTE}}(name,\ \doxymbox{\hyperlink{group__macrobuilding_ga47250883be4d46a617461b47b4073d1c}{WI\_ARGS\_COUNT}}(\_\_VA\_ARGS\_\_)),\ (\_\_VA\_ARGS\_\_))}
+
+\end{DoxyCode}
+
+
+Dispatches a single macro name to separate macros based on the number of arguments passed to it. 
+
+\Hypertarget{group__macrobuilding_ga2cb10db69e412ecff6f365e23070bcf3}\index{Macro Composition@{Macro Composition}!WI\_PASTE@{WI\_PASTE}}
+\index{WI\_PASTE@{WI\_PASTE}!Macro Composition@{Macro Composition}}
+\doxysubsubsection{\texorpdfstring{WI\_PASTE}{WI\_PASTE}}
+{\footnotesize\ttfamily \label{group__macrobuilding_ga2cb10db69e412ecff6f365e23070bcf3} 
+\+\#define WI\+\_\+\+PASTE(\begin{DoxyParamCaption}\item[{}]{a}{, }\item[{}]{b}{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_WI\_PASTE\_imp(a,\ b)}
+
+\end{DoxyCode}
+
+
+This macro is for use in other macros to paste two tokens together, such as a constant and the {\bfseries{LINE}} macro. 
+

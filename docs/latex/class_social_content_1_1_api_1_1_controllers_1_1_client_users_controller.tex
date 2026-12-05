@@ -2,7 +2,7 @@
 \hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller}{}\label{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller}\index{SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}}
 
 
-Relacja firma -\/ klient (n -\/ m). Firma zarządza swoimi klientami, klient widzi firmy, z którymi jest powiązany.  
+Relacja firma -\/ klient (n -\/ m). Powstaje tylko po przyjęciu zaproszenia klienta (firmy nie dodają klientów same). Firma i jej managerowie widzą klientów (z pseudonimami nadanymi przez firmę), klient widzi swoje firmy i wybiera tryb akceptacji postów.  
 
 
 
@@ -28,18 +28,20 @@ Diagram współpracy dla Social\+Content.\+Api.\+Controllers.\+Client\+Users\+Co
 \doxysubsubsection*{Metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
-async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a5c9de00e9eabf295a07d0cc25a6595af}{Client\+User\+Dto}} $>$ $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a817f6a6a7f54b180baed9156e2fcd735}{Get\+For\+Company}} (Cancellation\+Token ct)
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ada68ed1c326413c9a7e795ed9ba9fb36}{Client\+User\+Dto}} $>$ $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a817f6a6a7f54b180baed9156e2fcd735}{Get\+For\+Company}} (Cancellation\+Token ct)
 \begin{DoxyCompactList}\small\item\em Pobierz klientów firmy. \end{DoxyCompactList}\item 
-async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a5c9de00e9eabf295a07d0cc25a6595af}{Client\+User\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a140a37b074048a8652d3da704705d6cc}{Link}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_link_client_dto}{Link\+Client\+Dto}} dto, Cancellation\+Token ct)
-\begin{DoxyCompactList}\small\item\em Powiąż klienta z firmą \end{DoxyCompactList}\item 
 async Task$<$ IAction\+Result $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_afb8f43a22d314de9fa2b083a76e1df6c}{Unlink}} (Guid id, Cancellation\+Token ct)
 \begin{DoxyCompactList}\small\item\em Odepnij klienta od firmy. \end{DoxyCompactList}\item 
-async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a202be65eb42639bc1ac4e7ca83249ff2}{Company\+Dto}} $>$ $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a74777841f90a9a4c5e8bf2514334510d}{My\+Companies}} (Cancellation\+Token ct)
-\begin{DoxyCompactList}\small\item\em Pobierz firmy zalogowanego klienta. \end{DoxyCompactList}\end{DoxyCompactItemize}
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_abae35596da748f4235eaad402262fc9d}{Company\+Dto}} $>$ $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a74777841f90a9a4c5e8bf2514334510d}{My\+Companies}} (Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Pobierz firmy zalogowanego klienta. \end{DoxyCompactList}\item 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ada68ed1c326413c9a7e795ed9ba9fb36}{Client\+User\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_acd5697ad441a2a9b0fbb2c54131035a7}{Set\+Alias}} (Guid id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_client_alias_dto}{Client\+Alias\+Dto}} dto, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Nadaj klientowi pseudonim (firma). \end{DoxyCompactList}\item 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_abae35596da748f4235eaad402262fc9d}{Company\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_aead63dc8351b9e653475ea62f257de2b}{Set\+Approval\+Mode}} (Guid company\+Id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_approval_mode_dto}{Approval\+Mode\+Dto}} dto, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Wybierz, kto akceptuje posty (klient). \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Opis szczegółowy}
-Relacja firma -\/ klient (n -\/ m). Firma zarządza swoimi klientami, klient widzi firmy, z którymi jest powiązany. 
+Relacja firma -\/ klient (n -\/ m). Powstaje tylko po przyjęciu zaproszenia klienta (firmy nie dodają klientów same). Firma i jej managerowie widzą klientów (z pseudonimami nadanymi przez firmę), klient widzi swoje firmy i wybiera tryb akceptacji postów. 
 
 \label{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_doc-func-members}
 \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_doc-func-members}
@@ -48,44 +50,65 @@ Relacja firma -\/ klient (n -\/ m). Firma zarządza swoimi klientami, klient wid
 \index{GetForCompany@{GetForCompany}!SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}}
 \doxysubsubsection{\texorpdfstring{GetForCompany()}{GetForCompany()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a817f6a6a7f54b180baed9156e2fcd735} 
-async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a5c9de00e9eabf295a07d0cc25a6595af}{Client\+User\+Dto}} $>$ $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Client\+Users\+Controller.\+Get\+For\+Company (\begin{DoxyParamCaption}\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ada68ed1c326413c9a7e795ed9ba9fb36}{Client\+User\+Dto}} $>$ $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Client\+Users\+Controller.\+Get\+For\+Company (\begin{DoxyParamCaption}\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
 Pobierz klientów firmy. 
 
-Zwraca klientów powiązanych z zalogowaną firmą, alfabetycznie. Tylko dla Company\+User.
+Company\+User dostaje klientów powiązanych z firmą oraz tych, którzy czekają z zaproszeniem (pending\+Invitations), a Manager\+User -\/ tylko klientów, do których kont jest przypisany (bez adresów e-\/mail). Pole display\+Name to pseudonim nadany przez firmę albo imię i nazwisko; wynik jest alfabetyczny.
 
-$<$response code="{}200"{}$>$Lista klientów firmy; pusta tablica, gdy nikogo nie powiązano.$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik nie ma roli Company\+User.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a140a37b074048a8652d3da704705d6cc}\index{SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}!Link@{Link}}
-\index{Link@{Link}!SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}}
-\doxysubsubsection{\texorpdfstring{Link()}{Link()}}
-{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a140a37b074048a8652d3da704705d6cc} 
-async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a5c9de00e9eabf295a07d0cc25a6595af}{Client\+User\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Client\+Users\+Controller.\+Link (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_link_client_dto}{Link\+Client\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
-
-
-
-Powiąż klienta z firmą 
-
-Dodaje do firmy klienta, który wcześniej sam się zarejestrował (POST /\+api/\+\+Auth/\+register-\/client). Klienta wskazuje się adresem e-\/mail użytym przy rejestracji. Klient może być powiązany z wieloma firmami, a firma z wieloma klientami.
-
-
-\begin{DoxyParams}{Parametry}
-{\em dto} & Adres e-\/mail klienta.\\
-\hline
-\end{DoxyParams}
-$<$response code="{}201"{}$>$Klient został powiązany z firmą.$<$/\+response$>$ $<$response code="{}400"{}$>$Błędny adres e-\/mail.$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik nie ma roli Company\+User.$<$/\+response$>$ $<$response code="{}404"{}$>$Nie ma zarejestrowanego klienta o takim adresie e-\/mail.$<$/\+response$>$ $<$response code="{}409"{}$>$Klient jest już powiązany z tą firmą.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a74777841f90a9a4c5e8bf2514334510d}\index{SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}!MyCompanies@{MyCompanies}}
+$<$response code="{}200"{}$>$Lista klientów firmy; pusta tablica, gdy nikogo nie powiązano.$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik jest klientem.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a74777841f90a9a4c5e8bf2514334510d}\index{SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}!MyCompanies@{MyCompanies}}
 \index{MyCompanies@{MyCompanies}!SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}}
 \doxysubsubsection{\texorpdfstring{MyCompanies()}{MyCompanies()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_a74777841f90a9a4c5e8bf2514334510d} 
-async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a202be65eb42639bc1ac4e7ca83249ff2}{Company\+Dto}} $>$ $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Client\+Users\+Controller.\+My\+Companies (\begin{DoxyParamCaption}\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+async Task$<$ Action\+Result$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_abae35596da748f4235eaad402262fc9d}{Company\+Dto}} $>$ $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Client\+Users\+Controller.\+My\+Companies (\begin{DoxyParamCaption}\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
 Pobierz firmy zalogowanego klienta. 
 
-Zwraca firmy, z którymi powiązany jest zalogowany klient. Tylko dla Client\+User.
+Zwraca firmy, z którymi współpracuje zalogowany klient (relacja powstaje po przyjęciu zaproszenia do zarządzania kontem), wraz z wybranym trybem akceptacji postów. Tylko dla Client\+User.
 
-$<$response code="{}200"{}$>$Lista firm; pusta tablica, gdy żadna firma jeszcze nie dodała klienta.$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo konto nie istnieje.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik nie ma roli Client\+User.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_afb8f43a22d314de9fa2b083a76e1df6c}\index{SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}!Unlink@{Unlink}}
+$<$response code="{}200"{}$>$Lista firm; pusta tablica, gdy żadna firma jeszcze nie dodała klienta.$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo konto nie istnieje.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik nie ma roli Client\+User.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_acd5697ad441a2a9b0fbb2c54131035a7}\index{SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}!SetAlias@{SetAlias}}
+\index{SetAlias@{SetAlias}!SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}}
+\doxysubsubsection{\texorpdfstring{SetAlias()}{SetAlias()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_acd5697ad441a2a9b0fbb2c54131035a7} 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_ada68ed1c326413c9a7e795ed9ba9fb36}{Client\+User\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Client\+Users\+Controller.\+Set\+Alias (\begin{DoxyParamCaption}\item[{Guid}]{id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_client_alias_dto}{Client\+Alias\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Nadaj klientowi pseudonim (firma). 
+
+Pseudonim jest widoczny tylko w widokach tej firmy i jej managerów (listy klientów i kont). Pusty usuwa pseudonim.
+
+
+\begin{DoxyParams}{Parametry}
+{\em id} & Identyfikator klienta (GUID).\\
+\hline
+{\em dto} & Pseudonim (do 100 znaków).\\
+\hline
+\end{DoxyParams}
+$<$response code="{}200"{}$>$Klient z nowym pseudonimem.$<$/\+response$>$ $<$response code="{}404"{}$>$Klient nie jest powiązany z tą firmą.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_aead63dc8351b9e653475ea62f257de2b}\index{SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}!SetApprovalMode@{SetApprovalMode}}
+\index{SetApprovalMode@{SetApprovalMode}!SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}}
+\doxysubsubsection{\texorpdfstring{SetApprovalMode()}{SetApprovalMode()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_aead63dc8351b9e653475ea62f257de2b} 
+async Task$<$ Action\+Result$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_abae35596da748f4235eaad402262fc9d}{Company\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Controllers.\+Client\+Users\+Controller.\+Set\+Approval\+Mode (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_approval_mode_dto}{Approval\+Mode\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Wybierz, kto akceptuje posty (klient). 
+
+Dla wskazanej firmy klient wybiera: Client -\/ sam akceptuje każdy post przed publikacją (post trafia w status Awaiting\+Approval), Manager -\/ powierza to menedżerowi/\+firmie (posty publikują się bez jego zgody). Dotyczy postów tworzonych od tej chwili.
+
+
+\begin{DoxyParams}{Parametry}
+{\em company\+Id} & Identyfikator firmy (GUID).\\
+\hline
+{\em dto} & Tryb akceptacji.\\
+\hline
+\end{DoxyParams}
+$<$response code="{}200"{}$>$Firma z zapisanym trybem.$<$/\+response$>$ $<$response code="{}404"{}$>$Klient nie współpracuje z tą firmą.$<$/\+response$>$ \Hypertarget{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_afb8f43a22d314de9fa2b083a76e1df6c}\index{SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}!Unlink@{Unlink}}
 \index{Unlink@{Unlink}!SocialContent.Api.Controllers.ClientUsersController@{SocialContent.Api.Controllers.ClientUsersController}}
 \doxysubsubsection{\texorpdfstring{Unlink()}{Unlink()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller_afb8f43a22d314de9fa2b083a76e1df6c} 
@@ -95,14 +118,14 @@ async Task$<$ IAction\+Result $>$ Social\+Content.\+Api.\+Controllers.\+Client\+
 
 Odepnij klienta od firmy. 
 
-Usuwa powiązanie firma -\/ klient; konto klienta zostaje, a powiązania z innymi firmami nie są zmieniane.
+Usuwa powiązanie firma -\/ klient; konto klienta zostaje, a powiązania z innymi firmami nie są zmieniane. Klienta, którego konta firma nadal obsługuje, nie można odpiąć (409).
 
 
 \begin{DoxyParams}{Parametry}
 {\em id} & Identyfikator klienta (GUID).\\
 \hline
 \end{DoxyParams}
-$<$response code="{}204"{}$>$Powiązanie zostało usunięte.$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik nie ma roli Company\+User.$<$/\+response$>$ $<$response code="{}404"{}$>$Klient nie jest powiązany z tą firmą.$<$/\+response$>$ 
+$<$response code="{}204"{}$>$Powiązanie zostało usunięte.$<$/\+response$>$ $<$response code="{}401"{}$>$Brak tokenu, token nieprawidłowy lub wygasły albo dostęp konta został zablokowany.$<$/\+response$>$ $<$response code="{}403"{}$>$Zalogowany użytkownik nie ma roli Company\+User.$<$/\+response$>$ $<$response code="{}404"{}$>$Klient nie jest powiązany z tą firmą.$<$/\+response$>$ $<$response code="{}409"{}$>$Firma zarządza kontami tego klienta.$<$/\+response$>$ 
 
 Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
 \item 

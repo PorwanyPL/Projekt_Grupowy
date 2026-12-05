@@ -1,0 +1,100 @@
+\doxysection{Dokumentacja klasy flutter::Texture\+Registrar}
+\hypertarget{classflutter_1_1_texture_registrar}{}\label{classflutter_1_1_texture_registrar}\index{flutter::TextureRegistrar@{flutter::TextureRegistrar}}
+
+
+{\ttfamily \+\#include $<$texture\+\_\+registrar.\+h$>$}
+
+
+
+Diagram dziedziczenia dla flutter::Texture\+Registrar
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{classflutter_1_1_texture_registrar__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla flutter::Texture\+Registrar:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{classflutter_1_1_texture_registrar__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_texture_registrar_a4d3f935b48be5a60260d5318352db40e}{\texorpdfstring{$\sim$}{\string~}\+Texture\+Registrar}} ()=default
+\item 
+virtual int64\+\_\+t \doxymbox{\hyperlink{classflutter_1_1_texture_registrar_af58691c97e0e0d426077c4bd6ad608b3}{Register\+Texture}} (\doxymbox{\hyperlink{namespaceflutter_ab9479cef3756b449535afe53b9e70e4d}{Texture\+Variant}} \texorpdfstring{$\ast$}{*}texture)=0
+\item 
+virtual bool \doxymbox{\hyperlink{classflutter_1_1_texture_registrar_a7c2fb5152f99563ac3f2a919fc0df836}{Mark\+Texture\+Frame\+Available}} (int64\+\_\+t texture\+\_\+id)=0
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_texture_registrar_a5263aadf26b9cafcfac2542c84eebe11}{Unregister\+Texture}} (int64\+\_\+t texture\+\_\+id, std::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}()$>$ callback)=0
+\item 
+virtual bool \doxymbox{\hyperlink{classflutter_1_1_texture_registrar_a1aab7cdce594f344fa29f10257b2aa40}{Unregister\+Texture}} (int64\+\_\+t texture\+\_\+id)=0
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_texture_registrar_doc-constructors}
+\Hypertarget{classflutter_1_1_texture_registrar_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_texture_registrar_a4d3f935b48be5a60260d5318352db40e}\index{flutter::TextureRegistrar@{flutter::TextureRegistrar}!````~TextureRegistrar@{\texorpdfstring{$\sim$}{\string~}TextureRegistrar}}
+\index{````~TextureRegistrar@{\texorpdfstring{$\sim$}{\string~}TextureRegistrar}!flutter::TextureRegistrar@{flutter::TextureRegistrar}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}TextureRegistrar()}{\string~TextureRegistrar()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_texture_registrar_a4d3f935b48be5a60260d5318352db40e} 
+virtual flutter::\+\+Texture\+Registrar::\+\texorpdfstring{$\sim$}{\string~}\+Texture\+Registrar (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+
+
+\label{classflutter_1_1_texture_registrar_doc-func-members}
+\Hypertarget{classflutter_1_1_texture_registrar_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_texture_registrar_a7c2fb5152f99563ac3f2a919fc0df836}\index{flutter::TextureRegistrar@{flutter::TextureRegistrar}!MarkTextureFrameAvailable@{MarkTextureFrameAvailable}}
+\index{MarkTextureFrameAvailable@{MarkTextureFrameAvailable}!flutter::TextureRegistrar@{flutter::TextureRegistrar}}
+\doxysubsubsection{\texorpdfstring{MarkTextureFrameAvailable()}{MarkTextureFrameAvailable()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_texture_registrar_a7c2fb5152f99563ac3f2a919fc0df836} 
+virtual bool flutter::\+\+Texture\+Registrar::\+\+Mark\+Texture\+Frame\+Available (\begin{DoxyParamCaption}\item[{int64\+\_\+t}]{texture\+\_\+id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_texture_registrar_impl_a21b1310b61d7e90c17a6c4719dbf6a4c}{flutter::\+\+Texture\+Registrar\+Impl}}.
+
+\Hypertarget{classflutter_1_1_texture_registrar_af58691c97e0e0d426077c4bd6ad608b3}\index{flutter::TextureRegistrar@{flutter::TextureRegistrar}!RegisterTexture@{RegisterTexture}}
+\index{RegisterTexture@{RegisterTexture}!flutter::TextureRegistrar@{flutter::TextureRegistrar}}
+\doxysubsubsection{\texorpdfstring{RegisterTexture()}{RegisterTexture()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_texture_registrar_af58691c97e0e0d426077c4bd6ad608b3} 
+virtual int64\+\_\+t flutter::\+\+Texture\+Registrar::\+\+Register\+Texture (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespaceflutter_ab9479cef3756b449535afe53b9e70e4d}{Texture\+Variant}} \texorpdfstring{$\ast$}{*}}]{texture}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_texture_registrar_impl_a0423a592c2ad7f5a2a834b0481e734d8}{flutter::\+\+Texture\+Registrar\+Impl}}.
+
+\Hypertarget{classflutter_1_1_texture_registrar_a1aab7cdce594f344fa29f10257b2aa40}\index{flutter::TextureRegistrar@{flutter::TextureRegistrar}!UnregisterTexture@{UnregisterTexture}}
+\index{UnregisterTexture@{UnregisterTexture}!flutter::TextureRegistrar@{flutter::TextureRegistrar}}
+\doxysubsubsection{\texorpdfstring{UnregisterTexture()}{UnregisterTexture()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_texture_registrar_a1aab7cdce594f344fa29f10257b2aa40} 
+virtual bool flutter::\+\+Texture\+Registrar::\+\+Unregister\+Texture (\begin{DoxyParamCaption}\item[{int64\+\_\+t}]{texture\+\_\+id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_texture_registrar_impl_abf031f80fb2e016f00dde75210a5008d}{flutter::\+\+Texture\+Registrar\+Impl}}.
+
+\Hypertarget{classflutter_1_1_texture_registrar_a5263aadf26b9cafcfac2542c84eebe11}\index{flutter::TextureRegistrar@{flutter::TextureRegistrar}!UnregisterTexture@{UnregisterTexture}}
+\index{UnregisterTexture@{UnregisterTexture}!flutter::TextureRegistrar@{flutter::TextureRegistrar}}
+\doxysubsubsection{\texorpdfstring{UnregisterTexture()}{UnregisterTexture()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_texture_registrar_a5263aadf26b9cafcfac2542c84eebe11} 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Texture\+Registrar::\+\+Unregister\+Texture (\begin{DoxyParamCaption}\item[{int64\+\_\+t}]{texture\+\_\+id}{, }\item[{std::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}()$>$}]{callback}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_texture_registrar_impl_a87f53a14aafce11f025dc83bf1b120a0}{flutter::\+\+Texture\+Registrar\+Impl}}.
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{texture__registrar_8h}{texture\+\_\+registrar.\+h}}\end{DoxyCompactItemize}

@@ -112,23 +112,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_c
 </div><!--header-->
 <div class="contents">
 
-<p>Administrator firmy. Rejestruje się jako pierwszy, tworzy <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> i <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a> oraz ustala relacje między nimi. Dane logowania (e-mail, hasz hasła) są częścią encji, tak jak na diagramie.  
+<p>Administrator firmy. Rejestruje się jako pierwszy, tworzy <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a>, przyjmuje zaproszenia klientów do zarządzania ich kontami (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a>) i przypisuje do nich managerów. Dane logowania (e-mail, hasz hasła) są częścią encji, tak jak na diagramie.  
  <a href="#details">Więcej...</a></p>
 <div class="dynheader">
 Diagram współpracy dla SocialContent.Api.Domain.Entities.CompanyUser:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_domain_8_entities_8_company_user_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_domain_8_entities_8_company_user_coll__map" id="a_social_content_8_api_8_domain_8_entities_8_company_user_coll__map">
-<area shape="rect" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel..." alt="" coords="5,5,174,325"/>
+<area shape="rect" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów..." alt="" coords="5,5,174,411"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:a38720300fa31a43c63e3bab0d182c25a" id="r_a38720300fa31a43c63e3bab0d182c25a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a38720300fa31a43c63e3bab0d182c25a">SetAccessBlocked</a> (bool blocked)</td></tr>
-<tr class="memitem:acf7474c7f54ec1a9342af8834dc33fa2" id="r_acf7474c7f54ec1a9342af8834dc33fa2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acf7474c7f54ec1a9342af8834dc33fa2">AddClient</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html">ClientUser</a> client)</td></tr>
-<tr class="memdesc:acf7474c7f54ec1a9342af8834dc33fa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dodaje klienta do firmy; ponowne dodanie tego samego klienta jest błędem.  <br /></td></tr>
-<tr class="memitem:addaf921b03ece1138838d7bc75927fca" id="r_addaf921b03ece1138838d7bc75927fca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#addaf921b03ece1138838d7bc75927fca">RemoveClient</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html">ClientUser</a> client)</td></tr>
+<tr class="memitem:a38720300fa31a43c63e3bab0d182c25a" id="r_a38720300fa31a43c63e3bab0d182c25a"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a38720300fa31a43c63e3bab0d182c25a">SetAccessBlocked</a> (bool blocked)</td></tr>
+<tr class="memitem:aecbc7f29cf0261b6c9f175bd257ea638" id="r_aecbc7f29cf0261b6c9f175bd257ea638"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#aecbc7f29cf0261b6c9f175bd257ea638">SetTwoFactorEnabled</a> (bool enabled)</td></tr>
+<tr class="memitem:aaf116afee43787435352d574ffa728c4" id="r_aaf116afee43787435352d574ffa728c4"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaf116afee43787435352d574ffa728c4">SetChatManager</a> (Guid? managerId)</td></tr>
+<tr class="memitem:a81477dbfda64ef3e853e138a7b52ea53" id="r_a81477dbfda64ef3e853e138a7b52ea53"><td class="memItemLeft"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html">CompanyClient</a>&#160;</td><td class="memItemRight"><a class="el" href="#a81477dbfda64ef3e853e138a7b52ea53">AddClient</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html">ClientUser</a> client)</td></tr>
+<tr class="memdesc:a81477dbfda64ef3e853e138a7b52ea53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dodaje klienta do firmy; ponowne dodanie tego samego klienta jest błędem.  <br /></td></tr>
+<tr class="memitem:a79aaf312fba9812c7e9e2a205803b12d" id="r_a79aaf312fba9812c7e9e2a205803b12d"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a79aaf312fba9812c7e9e2a205803b12d">RemoveClient</a> (Guid clientId)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Statyczne metody publiczne</h2></td></tr>
@@ -143,17 +145,21 @@ Właściwości</h2></td></tr>
 <tr class="memitem:ae8a59ab50e05ea6525ee3e54066bffad" id="r_ae8a59ab50e05ea6525ee3e54066bffad"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#ae8a59ab50e05ea6525ee3e54066bffad">PasswordHash</a> = null!<code> [get, private set]</code></td></tr>
 <tr class="memdesc:ae8a59ab50e05ea6525ee3e54066bffad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hasz PBKDF2 w formacie "v1.iteracje.sól.hasz". Nigdy nie opuszcza warstwy serwisów.  <br /></td></tr>
 <tr class="memitem:ab0f0564f066a3bd6a15196a0a234155f" id="r_ab0f0564f066a3bd6a15196a0a234155f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab0f0564f066a3bd6a15196a0a234155f">IsAccessBlocked</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:ad33ba27ea7a32408784c166700772913" id="r_ad33ba27ea7a32408784c166700772913"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad33ba27ea7a32408784c166700772913">TwoFactorEnabled</a><code> [get, private set]</code></td></tr>
+<tr class="memdesc:ad33ba27ea7a32408784c166700772913"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weryfikacja dwuetapowa: gdy true, logowanie wymaga dodatkowo kodu wysłanego na adres e-mail.  <br /></td></tr>
+<tr class="memitem:a2ae6770b31c9ee8bc60682e8482e5ed8" id="r_a2ae6770b31c9ee8bc60682e8482e5ed8"><td class="memItemLeft">Guid?&#160;</td><td class="memItemRight"><a class="el" href="#a2ae6770b31c9ee8bc60682e8482e5ed8">ChatManagerId</a><code> [get, private set]</code></td></tr>
+<tr class="memdesc:a2ae6770b31c9ee8bc60682e8482e5ed8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manager upoważniony przez właściciela do czatowania ze wszystkimi klientami (także niewspółpracującymi z firmą). Brak wartości = żaden manager nie ma tego uprawnienia. Zwykła kolumna bez klucza obcego; serwis czatu sprawdza, czy wskazany manager nadal istnieje, należy do firmy i nie jest zablokowany.  <br /></td></tr>
 <tr class="memitem:adc0919b7210b3c62f0f92681db2fe7b1" id="r_adc0919b7210b3c62f0f92681db2fe7b1"><td class="memItemLeft">List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adc0919b7210b3c62f0f92681db2fe7b1">ManagerUsers</a> = new()<code> [get, private set]</code></td></tr>
 <tr class="memitem:a73038e241d591f9bc17497abab0e841a" id="r_a73038e241d591f9bc17497abab0e841a"><td class="memItemLeft">List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a73038e241d591f9bc17497abab0e841a">SocialAccounts</a> = new()<code> [get, private set]</code></td></tr>
-<tr class="memitem:a1c1e015d26b6bd8e71106b757b239335" id="r_a1c1e015d26b6bd8e71106b757b239335"><td class="memItemLeft">List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html">ClientUser</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1c1e015d26b6bd8e71106b757b239335">ClientUsers</a> = new()<code> [get, private set]</code></td></tr>
-<tr class="memdesc:a1c1e015d26b6bd8e71106b757b239335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Klienci firmy (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firmami (ClientUser n - m Com...">ClientUser</a>).  <br /></td></tr>
+<tr class="memitem:aa34886a928aae7bc84086d7c013fa200" id="r_aa34886a928aae7bc84086d7c013fa200"><td class="memItemLeft">List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html">CompanyClient</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa34886a928aae7bc84086d7c013fa200">Clients</a> = new()<code> [get, private set]</code></td></tr>
+<tr class="memdesc:aa34886a928aae7bc84086d7c013fa200"><td class="mdescLeft">&#160;</td><td class="mdescRight">Relacje z klientami firmy (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a>) wraz z pseudonimem i ustawieniem akceptacji.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Metody prywatne</h2></td></tr>
 <tr class="memitem:a76d7f6c0744d141596c86093a3f7e3cb" id="r_a76d7f6c0744d141596c86093a3f7e3cb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a76d7f6c0744d141596c86093a3f7e3cb">CompanyUser</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
-<div class="textblock"><p>Administrator firmy. Rejestruje się jako pierwszy, tworzy <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> i <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a> oraz ustala relacje między nimi. Dane logowania (e-mail, hasz hasła) są częścią encji, tak jak na diagramie. </p>
+<div class="textblock"><p>Administrator firmy. Rejestruje się jako pierwszy, tworzy <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a>, przyjmuje zaproszenia klientów do zarządzania ich kontami (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a>) i przypisuje do nich managerów. Dane logowania (e-mail, hasz hasła) są częścią encji, tak jak na diagramie. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Dokumentacja konstruktora i destruktora</h2>
 <a id="a76d7f6c0744d141596c86093a3f7e3cb" name="a76d7f6c0744d141596c86093a3f7e3cb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a76d7f6c0744d141596c86093a3f7e3cb">&#9670;&#160;</a></span>CompanyUser()</h2>
@@ -193,8 +199,8 @@ Oto graf wywoływań tej funkcji:</div>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
-<a id="acf7474c7f54ec1a9342af8834dc33fa2" name="acf7474c7f54ec1a9342af8834dc33fa2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acf7474c7f54ec1a9342af8834dc33fa2">&#9670;&#160;</a></span>AddClient()</h2>
+<a id="a81477dbfda64ef3e853e138a7b52ea53" name="a81477dbfda64ef3e853e138a7b52ea53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81477dbfda64ef3e853e138a7b52ea53">&#9670;&#160;</a></span>AddClient()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -203,7 +209,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Domain.Entities.CompanyUser.AddClient </td>
+          <td class="memname"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html">CompanyClient</a> SocialContent.Api.Domain.Entities.CompanyUser.AddClient </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html">ClientUser</a></td>          <td class="paramname"><span class="paramname"><em>client</em></span></td><td>)</td>
           <td></td>
@@ -217,6 +223,18 @@ Oto graf wywoływań tej funkcji:</div>
 </div><div class="memdoc">
 
 <p>Dodaje klienta do firmy; ponowne dodanie tego samego klienta jest błędem. </p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user_a81477dbfda64ef3e853e138a7b52ea53_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user_a81477dbfda64ef3e853e138a7b52ea53_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user_a81477dbfda64ef3e853e138a7b52ea53_cgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user_a81477dbfda64ef3e853e138a7b52ea53_cgraph">
+<area shape="rect" title="Dodaje klienta do firmy; ponowne dodanie tego samego klienta jest błędem." alt="" coords="5,13,220,56"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html#a25f1401b5dc91fca0b53191818b6ba8b" title=" " alt="" coords="268,13,470,56"/>
+<area shape="poly" title=" " alt="" coords="220,32,255,34,250,35,220,37"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html#a882da3e366085e4bde99c9e62c1d6af4" title=" " alt="" coords="518,5,737,64"/>
+<area shape="poly" title=" " alt="" coords="470,32,505,35,500,35,470,37"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -274,8 +292,8 @@ Oto graf wywoływań tej funkcji:</div>
 
 </div>
 </div>
-<a id="addaf921b03ece1138838d7bc75927fca" name="addaf921b03ece1138838d7bc75927fca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#addaf921b03ece1138838d7bc75927fca">&#9670;&#160;</a></span>RemoveClient()</h2>
+<a id="a79aaf312fba9812c7e9e2a205803b12d" name="a79aaf312fba9812c7e9e2a205803b12d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79aaf312fba9812c7e9e2a205803b12d">&#9670;&#160;</a></span>RemoveClient()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -284,9 +302,9 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Domain.Entities.CompanyUser.RemoveClient </td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.CompanyUser.RemoveClient </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html">ClientUser</a></td>          <td class="paramname"><span class="paramname"><em>client</em></span></td><td>)</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -309,7 +327,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Domain.Entities.CompanyUser.SetAccessBlocked </td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.CompanyUser.SetAccessBlocked </td>
           <td>(</td>
           <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>blocked</em></span></td><td>)</td>
           <td></td>
@@ -324,9 +342,8 @@ Oto graf wywoływań tej funkcji:</div>
 
 </div>
 </div>
-<a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="groupheader">Dokumentacja właściwości</h2>
-<a id="a1c1e015d26b6bd8e71106b757b239335" name="a1c1e015d26b6bd8e71106b757b239335"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1c1e015d26b6bd8e71106b757b239335">&#9670;&#160;</a></span>ClientUsers</h2>
+<a id="aaf116afee43787435352d574ffa728c4" name="aaf116afee43787435352d574ffa728c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf116afee43787435352d574ffa728c4">&#9670;&#160;</a></span>SetChatManager()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -335,7 +352,58 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">List&lt;<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html">ClientUser</a>&gt; SocialContent.Api.Domain.Entities.CompanyUser.ClientUsers = new()</td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.CompanyUser.SetChatManager </td>
+          <td>(</td>
+          <td class="paramtype">Guid?</td>          <td class="paramname"><span class="paramname"><em>managerId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aecbc7f29cf0261b6c9f175bd257ea638" name="aecbc7f29cf0261b6c9f175bd257ea638"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecbc7f29cf0261b6c9f175bd257ea638">&#9670;&#160;</a></span>SetTwoFactorEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.CompanyUser.SetTwoFactorEnabled </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-property-members" id="doc-property-members"></a><h2 id="header-doc-property-members" class="groupheader">Dokumentacja właściwości</h2>
+<a id="a2ae6770b31c9ee8bc60682e8482e5ed8" name="a2ae6770b31c9ee8bc60682e8482e5ed8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ae6770b31c9ee8bc60682e8482e5ed8">&#9670;&#160;</a></span>ChatManagerId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Guid? SocialContent.Api.Domain.Entities.CompanyUser.ChatManagerId</td>
         </tr>
       </table>
   </td>
@@ -345,7 +413,31 @@ Oto graf wywoływań tej funkcji:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Klienci firmy (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firmami (ClientUser n - m Com...">ClientUser</a>). </p>
+<p>Manager upoważniony przez właściciela do czatowania ze wszystkimi klientami (także niewspółpracującymi z firmą). Brak wartości = żaden manager nie ma tego uprawnienia. Zwykła kolumna bez klucza obcego; serwis czatu sprawdza, czy wskazany manager nadal istnieje, należy do firmy i nie jest zablokowany. </p>
+
+</div>
+</div>
+<a id="aa34886a928aae7bc84086d7c013fa200" name="aa34886a928aae7bc84086d7c013fa200"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa34886a928aae7bc84086d7c013fa200">&#9670;&#160;</a></span>Clients</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt;<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html">CompanyClient</a>&gt; SocialContent.Api.Domain.Entities.CompanyUser.Clients = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Relacje z klientami firmy (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a>) wraz z pseudonimem i ustawieniem akceptacji. </p>
 
 </div>
 </div>
@@ -504,6 +596,30 @@ Oto graf wywoływań tej funkcji:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad33ba27ea7a32408784c166700772913" name="ad33ba27ea7a32408784c166700772913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad33ba27ea7a32408784c166700772913">&#9670;&#160;</a></span>TwoFactorEnabled</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SocialContent.Api.Domain.Entities.CompanyUser.TwoFactorEnabled</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Weryfikacja dwuetapowa: gdy true, logowanie wymaga dodatkowo kodu wysłanego na adres e-mail. </p>
 
 </div>
 </div>

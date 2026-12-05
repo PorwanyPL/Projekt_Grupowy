@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['telemetry_5fwrite_5factivity_5fstart_0',['TELEMETRY_WRITE_ACTIVITY_START',['../_tracelogging_8h.html#aa8ae827a70ace581d82d6685741a91be',1,'Tracelogging.h']]],
+  ['telemetry_5fwrite_5factivity_5fstop_1',['TELEMETRY_WRITE_ACTIVITY_STOP',['../_tracelogging_8h.html#a91f343657e60e3106aa83e4cb9704ce9',1,'Tracelogging.h']]],
+  ['telemetry_5fwrite_5fevent_2',['TELEMETRY_WRITE_EVENT',['../_tracelogging_8h.html#aeb7072943402ef606c6fbc592c45fdfc',1,'Tracelogging.h']]],
+  ['telemetry_5fwrite_5ftagged_5fevent_3',['TELEMETRY_WRITE_TAGGED_EVENT',['../_tracelogging_8h.html#a3afb92f6bdd646901f1f8a70f95de160',1,'Tracelogging.h']]],
+  ['telemetryprivacydatatag_4',['TelemetryPrivacyDataTag',['../traceloggingconfig_8h.html#a2c3d034e9d71072226404af658b28e25',1,'traceloggingconfig.h']]],
+  ['tracelogging_5fwrite_5factivity_5fstart_5',['TRACELOGGING_WRITE_ACTIVITY_START',['../_tracelogging_8h.html#af92861d890e3d1c4ee1a6e19a8d290de',1,'Tracelogging.h']]],
+  ['tracelogging_5fwrite_5factivity_5fstop_6',['TRACELOGGING_WRITE_ACTIVITY_STOP',['../_tracelogging_8h.html#a3e6114dab466316f7591b2b96d9b747b',1,'Tracelogging.h']]],
+  ['tracelogging_5fwrite_5fevent_7',['TRACELOGGING_WRITE_EVENT',['../_tracelogging_8h.html#adb1de66cc4539f4e1854dd0addf26dd0',1,'Tracelogging.h']]],
+  ['tracelogging_5fwrite_5ftagged_5fevent_8',['TRACELOGGING_WRITE_TAGGED_EVENT',['../_tracelogging_8h.html#ae57af3b4fd5dcb086021f961cab28ff0',1,'Tracelogging.h']]],
+  ['traceloggingclasswrite_9',['TraceLoggingClassWrite',['../_tracelogging_8h.html#a86acfc7d19d5d6d84221bdb0d3171856',1,'Tracelogging.h']]],
+  ['traceloggingclasswritecriticaldata_10',['TraceLoggingClassWriteCriticalData',['../_tracelogging_8h.html#a24de9b40fc4c4890137d1fe1ed1f56e2',1,'Tracelogging.h']]],
+  ['traceloggingclasswritemeasure_11',['TraceLoggingClassWriteMeasure',['../_tracelogging_8h.html#aaa2720c0e505d1468438d0d300cd9871',1,'Tracelogging.h']]],
+  ['traceloggingclasswritestart_12',['TraceLoggingClassWriteStart',['../_tracelogging_8h.html#a6f2840e23f04aa248e82ef4b33d5524c',1,'Tracelogging.h']]],
+  ['traceloggingclasswritestop_13',['TraceLoggingClassWriteStop',['../_tracelogging_8h.html#a8cdf02829fbe31056cf998c9b79e78de',1,'Tracelogging.h']]],
+  ['traceloggingclasswritetagged_14',['TraceLoggingClassWriteTagged',['../_tracelogging_8h.html#a0d13db5246caa7fde8eb106f30162528',1,'Tracelogging.h']]],
+  ['traceloggingclasswritetaggedcriticaldata_15',['TraceLoggingClassWriteTaggedCriticalData',['../_tracelogging_8h.html#a8560feafb8fe2659283075783fd4b617',1,'Tracelogging.h']]],
+  ['traceloggingclasswritetaggedmeasure_16',['TraceLoggingClassWriteTaggedMeasure',['../_tracelogging_8h.html#a0f746e756e4a931b98517e4730a2b523',1,'Tracelogging.h']]],
+  ['traceloggingclasswritetaggedtelemetry_17',['TraceLoggingClassWriteTaggedTelemetry',['../_tracelogging_8h.html#ad536ba48ae1894eea895937bc2107955',1,'Tracelogging.h']]],
+  ['traceloggingclasswritetelemetry_18',['TraceLoggingClassWriteTelemetry',['../_tracelogging_8h.html#ad7a4a9feeb4e9e09f9487792b0205334',1,'Tracelogging.h']]],
+  ['traceloggingoptionmicrosofttelemetry_19',['TraceLoggingOptionMicrosoftTelemetry',['../traceloggingconfig_8h.html#ae7a91aaea5867614aa2bed1ea96fb523',1,'traceloggingconfig.h']]],
+  ['traceloggingoptionwindowscoretelemetry_20',['TraceLoggingOptionWindowsCoreTelemetry',['../traceloggingconfig_8h.html#a4051366496919d2cb3d282e70694f82f',1,'traceloggingconfig.h']]],
+  ['traceloggingproviderwrite_21',['TraceLoggingProviderWrite',['../_tracelogging_8h.html#a53dc65482d6ec41d40a794c7faf438d7',1,'Tracelogging.h']]],
+  ['traceloggingproviderwritecriticaldata_22',['TraceLoggingProviderWriteCriticalData',['../_tracelogging_8h.html#aa393cc06a083563bc8f14e9b7f47d9d3',1,'Tracelogging.h']]],
+  ['traceloggingproviderwritemeasure_23',['TraceLoggingProviderWriteMeasure',['../_tracelogging_8h.html#ad1d0cfba6b05b6f7a445d2f1ad012b46',1,'Tracelogging.h']]],
+  ['traceloggingproviderwritetelemetry_24',['TraceLoggingProviderWriteTelemetry',['../_tracelogging_8h.html#ae255dfb34107da8bc4110eb010764274',1,'Tracelogging.h']]]
+];

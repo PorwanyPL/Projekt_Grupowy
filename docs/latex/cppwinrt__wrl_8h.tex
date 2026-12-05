@@ -1,0 +1,49 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+cppwinrt\+\_\+wrl.h}
+\hypertarget{cppwinrt__wrl_8h}{}\label{cppwinrt__wrl_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/cppwinrt\_wrl.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/cppwinrt\_wrl.h}}
+{\ttfamily \+\#include "{}cppwinrt.\+h"{}}\newline
+{\ttfamily \+\#include $<$winrt\textbackslash{}base.\+h$>$}\newline
+{\ttfamily \+\#include "{}result\+\_\+macros.\+h"{}}\newline
+{\ttfamily \+\#include $<$wrl\textbackslash{}module.\+h$>$}\newline
+Wykres zależności załączania dla cppwinrt\+\_\+wrl.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{cppwinrt__wrl_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1details_1_1module__count__wrapper}{wil::\+details::\+module\+\_\+count\+\_\+wrapper$<$ TCpp\+Win\+RTClass $>$}}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1wrl__factory__for__winrt__com__class}{wil::\+wrl\+\_\+factory\+\_\+for\+\_\+winrt\+\_\+com\+\_\+class$<$ TCpp\+Win\+RTClass $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1details}{wil::\+details}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{cppwinrt__wrl_8h_ade9009d854ca40802c92920ed913678d}{Co\+Creatable\+Cpp\+Win\+Rt\+Class}}(class\+Name)
+\end{DoxyCompactItemize}
+
+
+\label{cppwinrt__wrl_8h_doc-define-members}
+\Hypertarget{cppwinrt__wrl_8h_doc-define-members}
+\doxysubsection{Dokumentacja definicji}
+\Hypertarget{cppwinrt__wrl_8h_ade9009d854ca40802c92920ed913678d}\index{cppwinrt\_wrl.h@{cppwinrt\_wrl.h}!CoCreatableCppWinRtClass@{CoCreatableCppWinRtClass}}
+\index{CoCreatableCppWinRtClass@{CoCreatableCppWinRtClass}!cppwinrt\_wrl.h@{cppwinrt\_wrl.h}}
+\doxysubsubsection{\texorpdfstring{CoCreatableCppWinRtClass}{CoCreatableCppWinRtClass}}
+{\footnotesize\ttfamily \label{cppwinrt__wrl_8h_ade9009d854ca40802c92920ed913678d} 
+\+\#define Co\+Creatable\+Cpp\+Win\+Rt\+Class(\begin{DoxyParamCaption}\item[{}]{class\+Name}{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CoCreatableClassWithFactory(className,\ \doxymbox{\hyperlink{classwil_1_1wrl__factory__for__winrt__com__class}{::wil::wrl\_factory\_for\_winrt\_com\_class<className>}})}
+
+\end{DoxyCode}

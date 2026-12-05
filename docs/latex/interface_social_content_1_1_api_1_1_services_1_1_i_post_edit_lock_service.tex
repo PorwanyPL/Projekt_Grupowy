@@ -2,7 +2,7 @@
 \hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_edit_lock_service}{}\label{interface_social_content_1_1_api_1_1_services_1_1_i_post_edit_lock_service}\index{SocialContent.Api.Services.IPostEditLockService@{SocialContent.Api.Services.IPostEditLockService}}
 
 
-Blokada edycji posta: jedna osoba naraz. Blokada ma czas życia (Post\+Edit\+Lock\+Service.\+Ttl); edytor odnawia ją co jakiś czas, a zamknięcie formularza ją zwalnia. Porzucona sesja wygasa sama, więc nikt nie zostaje zablokowany na stałe. Serwer wymusza blokadę przy zapisie i usuwaniu posta (\doxylink{class_social_content_1_1_api_1_1_services_1_1_post_service}{Post\+Service}), nie tylko w widoku.  
+Blokada edycji posta (logicznego -\/ klucz to Group\+Id): jedna osoba naraz. Blokada ma czas życia (Post\+Edit\+Lock\+Service.\+Ttl); edytor odnawia ją co jakiś czas, a zamknięcie formularza ją zwalnia. Porzucona sesja wygasa sama, więc nikt nie zostaje zablokowany na stałe. Serwer wymusza blokadę przy zapisie i usuwaniu posta (\doxylink{class_social_content_1_1_api_1_1_services_1_1_post_service}{Post\+Service}), nie tylko w widoku.  
 
 
 
@@ -35,7 +35,7 @@ Task \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_po
 
 
 \doxysubsection{Opis szczegółowy}
-Blokada edycji posta: jedna osoba naraz. Blokada ma czas życia (Post\+Edit\+Lock\+Service.\+Ttl); edytor odnawia ją co jakiś czas, a zamknięcie formularza ją zwalnia. Porzucona sesja wygasa sama, więc nikt nie zostaje zablokowany na stałe. Serwer wymusza blokadę przy zapisie i usuwaniu posta (\doxylink{class_social_content_1_1_api_1_1_services_1_1_post_service}{Post\+Service}), nie tylko w widoku. 
+Blokada edycji posta (logicznego -\/ klucz to Group\+Id): jedna osoba naraz. Blokada ma czas życia (Post\+Edit\+Lock\+Service.\+Ttl); edytor odnawia ją co jakiś czas, a zamknięcie formularza ją zwalnia. Porzucona sesja wygasa sama, więc nikt nie zostaje zablokowany na stałe. Serwer wymusza blokadę przy zapisie i usuwaniu posta (\doxylink{class_social_content_1_1_api_1_1_services_1_1_post_service}{Post\+Service}), nie tylko w widoku. 
 
 \label{interface_social_content_1_1_api_1_1_services_1_1_i_post_edit_lock_service_doc-func-members}
 \Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_post_edit_lock_service_doc-func-members}
@@ -54,8 +54,7 @@ Przejmuje lub odnawia blokadę; 409, gdy post edytuje ktoś inny.
 
 Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_edit_lock_service_aef5b07d66fc3317f30b0b3c75e6b5116}{Social\+Content.\+Api.\+Services.\+Post\+Edit\+Lock\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -76,8 +75,7 @@ Zwalnia blokadę, jeśli należy do użytkownika (inaczej nic nie robi).
 
 Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_post_edit_lock_service_ac653981125691ee3b695d80c5ecbda31}{Social\+Content.\+Api.\+Services.\+Post\+Edit\+Lock\+Service}}.
 
-Oto graf wywołań dla tej funkcji:
-\nopagebreak
+Oto graf wywołań dla tej funkcji:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

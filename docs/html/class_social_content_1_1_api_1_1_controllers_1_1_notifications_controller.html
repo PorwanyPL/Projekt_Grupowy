@@ -137,7 +137,7 @@ Diagram współpracy dla SocialContent.Api.Controllers.NotificationsController:<
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:af3dc1fd0114269ab26b130d9d1c0b4f4" id="r_af3dc1fd0114269ab26b130d9d1c0b4f4"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#addd0ac2428a8305592b699a2d4e56a59">NotificationDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af3dc1fd0114269ab26b130d9d1c0b4f4">GetAll</a> (CancellationToken ct)</td></tr>
+<tr class="memitem:af3dc1fd0114269ab26b130d9d1c0b4f4" id="r_af3dc1fd0114269ab26b130d9d1c0b4f4"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#add51996b5fde77bed3a4a9df3a10c01c">NotificationDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af3dc1fd0114269ab26b130d9d1c0b4f4">GetAll</a> (CancellationToken ct)</td></tr>
 <tr class="memdesc:af3dc1fd0114269ab26b130d9d1c0b4f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobierz swoje powiadomienia.  <br /></td></tr>
 <tr class="memitem:a3c117fce0fd2b89732a75387996aa971" id="r_a3c117fce0fd2b89732a75387996aa971"><td class="memItemLeft">async Task&lt; IActionResult &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3c117fce0fd2b89732a75387996aa971">MarkRead</a> (Guid id, CancellationToken ct)</td></tr>
 <tr class="memdesc:a3c117fce0fd2b89732a75387996aa971"><td class="mdescLeft">&#160;</td><td class="mdescRight">Oznacz powiadomienie jako przeczytane.  <br /></td></tr>
@@ -157,7 +157,7 @@ Metody publiczne</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#addd0ac2428a8305592b699a2d4e56a59">NotificationDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.NotificationsController.GetAll </td>
+          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#add51996b5fde77bed3a4a9df3a10c01c">NotificationDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.NotificationsController.GetAll </td>
           <td>(</td>
           <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span></td><td>)</td>
           <td></td>
@@ -171,7 +171,7 @@ Metody publiczne</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Pobierz swoje powiadomienia. </p>
-<p>Od najnowszych. Powiadomienia dostają firma i autorzy posta, którego publikacja się nie udała.</p>
+<p>Od najnowszych. Powiadomienia dostają: firma i autorzy posta (nieudana publikacja, decyzja klienta), klient (post czeka na jego akceptację).</p>
 <p>&lt;response code="200"&gt;Lista powiadomień.&lt;/response&gt; </p>
 
 </div>

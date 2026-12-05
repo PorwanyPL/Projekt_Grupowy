@@ -1,0 +1,309 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/include/flutter/flutter_engine.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('flutter__engine_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">flutter_engine.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="flutter__engine_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2013 The Flutter Authors. All rights reserved.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Use of this source code is governed by a BSD-style license that can be</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// found in the LICENSE file.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_FLUTTER_ENGINE_H_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_FLUTTER_ENGINE_H_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;<a class="code" href="flutter__windows_8h.html">flutter_windows.h</a>&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="binary__messenger_8h.html">binary_messenger.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="dart__project_8h.html">dart_project.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="plugin__registrar_8h.html">plugin_registrar.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="plugin__registry_8h.html">plugin_registry.h</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceflutter.html">flutter</a> {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// An instance of a Flutter engine.</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">//</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">// In the future, this will be the API surface used for all interactions with</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">// the engine, rather than having them duplicated on FlutterViewController.</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">// For now it is only used in the rare case where you need a headless Flutter</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">// engine.</span></div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html">   28</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_flutter_engine.html#acb827b4778cbd7fa9816f61bed50bf83">FlutterEngine</a> : <span class="keyword">public</span> <a class="code hl_function" href="classflutter_1_1_plugin_registry.html#aca6e5e593b41bfac11ca268f5d15415d">PluginRegistry</a> {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="comment">// Creates a new engine for running the given project.</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#acb827b4778cbd7fa9816f61bed50bf83">FlutterEngine</a>(<span class="keyword">const</span> <a class="code hl_class" href="classflutter_1_1_dart_project.html">DartProject</a>&amp; project);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  <span class="keyword">virtual</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#acb827b4778cbd7fa9816f61bed50bf83">~FlutterEngine</a>();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="comment">// Prevent copying.</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#a041a48478b618b30570801247583ac2f">   36</a></span>  <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a041a48478b618b30570801247583ac2f">FlutterEngine</a>(<a class="code hl_function" href="classflutter_1_1_flutter_engine.html#acb827b4778cbd7fa9816f61bed50bf83">FlutterEngine</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#ac8a0b7ab286c382c9732141fba827c13">   37</a></span>  <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#acb827b4778cbd7fa9816f61bed50bf83">FlutterEngine</a>&amp; <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#ac8a0b7ab286c382c9732141fba827c13">operator=</a>(<a class="code hl_function" href="classflutter_1_1_flutter_engine.html#acb827b4778cbd7fa9816f61bed50bf83">FlutterEngine</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  <span class="comment">// Starts running the engine at the entrypoint function specified in the</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <span class="comment">// DartProject used to configure the engine, or main() by default.</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a4bab5f6796bdd0bd5c5d692adbd61d18">Run</a>();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="comment">// Starts running the engine, with an optional entry point.</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="comment">// If provided, entry_point must be the name of a top-level function from the</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="comment">// same Dart library that contains the app&#39;s main() function, and must be</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="comment">// decorated with `@pragma(vm:entry-point)` to ensure the method is not</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="comment">// tree-shaken by the Dart compiler. If not provided, defaults to main().</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a4bab5f6796bdd0bd5c5d692adbd61d18">Run</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* entry_point);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="comment">// Terminates the running engine.</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#adae4fc975ccd429fff95e78f91cb5788">ShutDown</a>();</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="comment">// Processes any pending events in the Flutter engine, and returns the</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="comment">// nanosecond delay until the next scheduled event (or  max, if none).</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="comment">// This should be called on every run of the application-level runloop, and</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="comment">// a wait for native events in the runloop should never be longer than the</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="comment">// last return value from this function.</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  std::chrono::nanoseconds <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a10c543c2520648dc937dc585c0b55a3d">ProcessMessages</a>();</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  <span class="comment">// Tells the engine that the system font list has changed. Should be called</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="comment">// by clients when OS-level font changes happen (e.g., WM_FONTCHANGE in a</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="comment">// Win32 application).</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a83823ade266a2c767ba59886fad0da46">ReloadSystemFonts</a>();</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="comment">// Tells the engine that the platform brightness value has changed. Should be</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="comment">// called by clients when OS-level theme changes happen (e.g.,</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  <span class="comment">// WM_DWMCOLORIZATIONCOLORCHANGED in a Win32 application).</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#aa0e9f03107e8379a3a572e2b5a75466f">   70</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#aa0e9f03107e8379a3a572e2b5a75466f">ReloadPlatformBrightness</a>();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <span class="comment">// flutter::PluginRegistry:</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  <a class="code hl_typedef" href="flutter__plugin__registrar_8h.html#a14d8082bd462b15eb9b6504529f87d6d">FlutterDesktopPluginRegistrarRef</a> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a1db4544111ae446d105025c09c99f764">GetRegistrarForPlugin</a>(</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>      <span class="keyword">const</span> std::string&amp; plugin_name) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <span class="comment">// Returns the messenger to use for creating channels to communicate with the</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  <span class="comment">// Flutter engine.</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="comment">// This pointer will remain valid for the lifetime of this instance.</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#a69b49479da1cdcb174ea27bbb08df8cc">   80</a></span>  <a class="code hl_class" href="classflutter_1_1_binary_messenger.html">BinaryMessenger</a>* <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a69b49479da1cdcb174ea27bbb08df8cc">messenger</a>() { <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_flutter_engine.html#afaa4ce79cb3fcf3b438a51b6c612aef0">messenger_</a>.get(); }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="comment">// Schedule a callback to be called after the next frame is drawn.</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  <span class="comment">// This must be called from the platform thread. The callback is executed only</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="comment">// once on the platform thread.</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#acc7ae579961544b75dc36bacec1d0e29">SetNextFrameCallback</a>(std::function&lt;<span class="keywordtype">void</span>()&gt; callback);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  <span class="comment">// Returns true if the current thread is the platform thread.</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a3ac673fa173e1e43122d78db8dfa543f">IsPlatformThread</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  <span class="comment">// Schedule a callback to be called on the platform thread.</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  <span class="comment">// This can be called on any thread. The callback is executed only</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <span class="comment">// once on the platform thread.</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a238f18e30cfb933f305d5e1d830901da">PostPlatformThreadTask</a>(std::function&lt;<span class="keywordtype">void</span>()&gt; callback);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  <span class="comment">// Called to pass an external window message to the engine for lifecycle</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  <span class="comment">// state updates. Non-Flutter windows must call this method in their WndProc</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="comment">// in order to be included in the logic for application lifecycle state</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  <span class="comment">// updates. Returns a result if the message should be consumed.</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>  std::optional&lt;LRESULT&gt; <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a0308ff81d9908d7e258eba50bec78e10">ProcessExternalWindowMessage</a>(HWND hwnd,</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                                                      UINT message,</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>                                                      WPARAM wparam,</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>                                                      LPARAM lparam);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  <span class="comment">// Retrieves the DXGI adapter used for rendering. Returns true if the adapter</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  <span class="comment">// was successfully retrieved, or false if an error occured.</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <span class="comment">// The caller must provide a valid pointer to an IDXGIAdapter* and is</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <span class="comment">// responsible for releasing the adapter.</span></div>
+<div class="foldopen" id="foldopen00110" data-start="{" data-end="}">
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#ab58b8384c5f469124b5d8655cc0c32ea">  110</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#ab58b8384c5f469124b5d8655cc0c32ea">GetGraphicsAdapter</a>(IDXGIAdapter** adapter_out) {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="flutter__windows_8h.html#ac328cfd6c3f02a153df8ddf6fcb8950a">FlutterDesktopEngineGetGraphicsAdapter</a>(<a class="code hl_variable" href="classflutter_1_1_flutter_engine.html#a976f6c16935afd32812e073e9e73b7ef">engine_</a>, adapter_out);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  }</div>
+</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  <span class="comment">// For access to the engine handle.</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#a3203bbad71b58c2f78b32e948aa76073">  116</a></span>  <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_friend" href="classflutter_1_1_flutter_engine.html#a3203bbad71b58c2f78b32e948aa76073">FlutterViewController</a>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>  <span class="comment">// Gives up ownership of |engine_|, but keeps a weak reference to it.</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>  <span class="comment">// This is intended to be used by FlutterViewController, since the underlying</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>  <span class="comment">// C API for view controllers takes over engine ownership.</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>  <a class="code hl_typedef" href="flutter__windows_8h.html#a1add5213a9dc0315e63957fcba3117b9">FlutterDesktopEngineRef</a> <a class="code hl_function" href="classflutter_1_1_flutter_engine.html#a73d9e77eaf0b4eec80cc6d94746acfc4">RelinquishEngine</a>();</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>  <span class="comment">// Handle for interacting with the C API&#39;s engine reference.</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#a976f6c16935afd32812e073e9e73b7ef">  125</a></span>  <a class="code hl_typedef" href="flutter__windows_8h.html#a1add5213a9dc0315e63957fcba3117b9">FlutterDesktopEngineRef</a> <a class="code hl_variable" href="classflutter_1_1_flutter_engine.html#a976f6c16935afd32812e073e9e73b7ef">engine_</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>  <span class="comment">// Messenger for communicating with the engine.</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#afaa4ce79cb3fcf3b438a51b6c612aef0">  128</a></span>  std::unique_ptr&lt;BinaryMessenger&gt; <a class="code hl_variable" href="classflutter_1_1_flutter_engine.html#afaa4ce79cb3fcf3b438a51b6c612aef0">messenger_</a>;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>  <span class="comment">// Whether or not this wrapper owns |engine_|.</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#a7a541be562e11b347a07658d2cd9e7a3">  131</a></span>  <span class="keywordtype">bool</span> <a class="code hl_variable" href="classflutter_1_1_flutter_engine.html#a7a541be562e11b347a07658d2cd9e7a3">owns_engine_</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>  <span class="comment">// Whether |Run| has been called successfully.</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>  <span class="comment">// This is used to improve error messages. This can be false while the engine</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>  <span class="comment">// is running if the engine was started by creating a view.</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#addc10be98abcb7b9bab46ea4c2758abe">  137</a></span>  <span class="keywordtype">bool</span> <a class="code hl_variable" href="classflutter_1_1_flutter_engine.html#addc10be98abcb7b9bab46ea4c2758abe">run_succeeded_</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>  <span class="comment">// The callback to execute once the next frame is drawn.</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="classflutter_1_1_flutter_engine.html#ae306b62e467f16b02cff548ba91a9f98">  140</a></span>  std::function&lt;<a class="code hl_function" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>()&gt; <a class="code hl_variable" href="classflutter_1_1_flutter_engine.html#ae306b62e467f16b02cff548ba91a9f98">next_frame_callback_</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>};</div>
+</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>}  <span class="comment">// namespace flutter</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="preprocessor">#endif  </span><span class="comment">// FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_FLUTTER_ENGINE_H_</span></div>
+<div class="ttc" id="abinary__messenger_8h_html"><div class="ttname"><a href="binary__messenger_8h.html">binary_messenger.h</a></div></div>
+<div class="ttc" id="aclassflutter_1_1_binary_messenger_html"><div class="ttname"><a href="classflutter_1_1_binary_messenger.html">flutter::BinaryMessenger</a></div><div class="ttdef"><b>Definicja</b> binary_messenger.h:29</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html"><div class="ttname"><a href="classflutter_1_1_dart_project.html">flutter::DartProject</a></div><div class="ttdef"><b>Definicja</b> dart_project.h:60</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a0308ff81d9908d7e258eba50bec78e10"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a0308ff81d9908d7e258eba50bec78e10">flutter::FlutterEngine::ProcessExternalWindowMessage</a></div><div class="ttdeci">std::optional&lt; LRESULT &gt; ProcessExternalWindowMessage(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam)</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:143</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a041a48478b618b30570801247583ac2f"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a041a48478b618b30570801247583ac2f">flutter::FlutterEngine::FlutterEngine</a></div><div class="ttdeci">FlutterEngine(FlutterEngine const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a10c543c2520648dc937dc585c0b55a3d"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a10c543c2520648dc937dc585c0b55a3d">flutter::FlutterEngine::ProcessMessages</a></div><div class="ttdeci">std::chrono::nanoseconds ProcessMessages()</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:83</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a1db4544111ae446d105025c09c99f764"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a1db4544111ae446d105025c09c99f764">flutter::FlutterEngine::GetRegistrarForPlugin</a></div><div class="ttdeci">FlutterDesktopPluginRegistrarRef GetRegistrarForPlugin(const std::string &amp;plugin_name) override</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:91</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a238f18e30cfb933f305d5e1d830901da"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a238f18e30cfb933f305d5e1d830901da">flutter::FlutterEngine::PostPlatformThreadTask</a></div><div class="ttdeci">void PostPlatformThreadTask(std::function&lt; void()&gt; callback)</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:124</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a3203bbad71b58c2f78b32e948aa76073"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a3203bbad71b58c2f78b32e948aa76073">flutter::FlutterEngine::FlutterViewController</a></div><div class="ttdeci">friend class FlutterViewController</div><div class="ttdef"><b>Definicja</b> flutter_engine.h:116</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a3ac673fa173e1e43122d78db8dfa543f"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a3ac673fa173e1e43122d78db8dfa543f">flutter::FlutterEngine::IsPlatformThread</a></div><div class="ttdeci">bool IsPlatformThread() const</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:114</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a4bab5f6796bdd0bd5c5d692adbd61d18"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a4bab5f6796bdd0bd5c5d692adbd61d18">flutter::FlutterEngine::Run</a></div><div class="ttdeci">bool Run()</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:55</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a69b49479da1cdcb174ea27bbb08df8cc"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a69b49479da1cdcb174ea27bbb08df8cc">flutter::FlutterEngine::messenger</a></div><div class="ttdeci">BinaryMessenger * messenger()</div><div class="ttdef"><b>Definicja</b> flutter_engine.h:80</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a73d9e77eaf0b4eec80cc6d94746acfc4"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a73d9e77eaf0b4eec80cc6d94746acfc4">flutter::FlutterEngine::RelinquishEngine</a></div><div class="ttdeci">FlutterDesktopEngineRef RelinquishEngine()</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:156</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a7a541be562e11b347a07658d2cd9e7a3"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a7a541be562e11b347a07658d2cd9e7a3">flutter::FlutterEngine::owns_engine_</a></div><div class="ttdeci">bool owns_engine_</div><div class="ttdef"><b>Definicja</b> flutter_engine.h:131</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a83823ade266a2c767ba59886fad0da46"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a83823ade266a2c767ba59886fad0da46">flutter::FlutterEngine::ReloadSystemFonts</a></div><div class="ttdeci">void ReloadSystemFonts()</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:87</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_a976f6c16935afd32812e073e9e73b7ef"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#a976f6c16935afd32812e073e9e73b7ef">flutter::FlutterEngine::engine_</a></div><div class="ttdeci">FlutterDesktopEngineRef engine_</div><div class="ttdef"><b>Definicja</b> flutter_engine.h:125</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_aa0e9f03107e8379a3a572e2b5a75466f"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#aa0e9f03107e8379a3a572e2b5a75466f">flutter::FlutterEngine::ReloadPlatformBrightness</a></div><div class="ttdeci">void ReloadPlatformBrightness()</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_ab58b8384c5f469124b5d8655cc0c32ea"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#ab58b8384c5f469124b5d8655cc0c32ea">flutter::FlutterEngine::GetGraphicsAdapter</a></div><div class="ttdeci">bool GetGraphicsAdapter(IDXGIAdapter **adapter_out)</div><div class="ttdef"><b>Definicja</b> flutter_engine.h:110</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_ac8a0b7ab286c382c9732141fba827c13"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#ac8a0b7ab286c382c9732141fba827c13">flutter::FlutterEngine::operator=</a></div><div class="ttdeci">FlutterEngine &amp; operator=(FlutterEngine const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_acb827b4778cbd7fa9816f61bed50bf83"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#acb827b4778cbd7fa9816f61bed50bf83">flutter::FlutterEngine::FlutterEngine</a></div><div class="ttdeci">FlutterEngine(const DartProject &amp;project)</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:15</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_acc7ae579961544b75dc36bacec1d0e29"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#acc7ae579961544b75dc36bacec1d0e29">flutter::FlutterEngine::SetNextFrameCallback</a></div><div class="ttdeci">void SetNextFrameCallback(std::function&lt; void()&gt; callback)</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:102</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_adae4fc975ccd429fff95e78f91cb5788"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#adae4fc975ccd429fff95e78f91cb5788">flutter::FlutterEngine::ShutDown</a></div><div class="ttdeci">void ShutDown()</div><div class="ttdef"><b>Definicja</b> flutter_engine.cc:76</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_addc10be98abcb7b9bab46ea4c2758abe"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#addc10be98abcb7b9bab46ea4c2758abe">flutter::FlutterEngine::run_succeeded_</a></div><div class="ttdeci">bool run_succeeded_</div><div class="ttdef"><b>Definicja</b> flutter_engine.h:137</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_ae306b62e467f16b02cff548ba91a9f98"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#ae306b62e467f16b02cff548ba91a9f98">flutter::FlutterEngine::next_frame_callback_</a></div><div class="ttdeci">std::function&lt; void()&gt; next_frame_callback_</div><div class="ttdef"><b>Definicja</b> flutter_engine.h:140</div></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_engine_html_afaa4ce79cb3fcf3b438a51b6c612aef0"><div class="ttname"><a href="classflutter_1_1_flutter_engine.html#afaa4ce79cb3fcf3b438a51b6c612aef0">flutter::FlutterEngine::messenger_</a></div><div class="ttdeci">std::unique_ptr&lt; BinaryMessenger &gt; messenger_</div><div class="ttdef"><b>Definicja</b> flutter_engine.h:128</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registry_html_aca6e5e593b41bfac11ca268f5d15415d"><div class="ttname"><a href="classflutter_1_1_plugin_registry.html#aca6e5e593b41bfac11ca268f5d15415d">flutter::PluginRegistry::PluginRegistry</a></div><div class="ttdeci">PluginRegistry()=default</div></div>
+<div class="ttc" id="acppwinrt_8h_html_a1d70f717c61bf0b3eb27a9bf628a9355"><div class="ttname"><a href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a></div><div class="ttdeci">void(__stdcall *winrt_throw_hresult_handler)(uint32_t</div></div>
+<div class="ttc" id="adart__project_8h_html"><div class="ttname"><a href="dart__project_8h.html">dart_project.h</a></div></div>
+<div class="ttc" id="aflutter__plugin__registrar_8h_html_a14d8082bd462b15eb9b6504529f87d6d"><div class="ttname"><a href="flutter__plugin__registrar_8h.html#a14d8082bd462b15eb9b6504529f87d6d">FlutterDesktopPluginRegistrarRef</a></div><div class="ttdeci">struct FlutterDesktopPluginRegistrar * FlutterDesktopPluginRegistrarRef</div><div class="ttdef"><b>Definicja</b> flutter_plugin_registrar.h:20</div></div>
+<div class="ttc" id="aflutter__windows_8h_html"><div class="ttname"><a href="flutter__windows_8h.html">flutter_windows.h</a></div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a1add5213a9dc0315e63957fcba3117b9"><div class="ttname"><a href="flutter__windows_8h.html#a1add5213a9dc0315e63957fcba3117b9">FlutterDesktopEngineRef</a></div><div class="ttdeci">struct FlutterDesktopEngine * FlutterDesktopEngineRef</div><div class="ttdef"><b>Definicja</b> flutter_windows.h:33</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_ac328cfd6c3f02a153df8ddf6fcb8950a"><div class="ttname"><a href="flutter__windows_8h.html#ac328cfd6c3f02a153df8ddf6fcb8950a">FlutterDesktopEngineGetGraphicsAdapter</a></div><div class="ttdeci">FLUTTER_EXPORT bool FlutterDesktopEngineGetGraphicsAdapter(FlutterDesktopEngineRef engine, IDXGIAdapter **adapter_out)</div></div>
+<div class="ttc" id="anamespaceflutter_html"><div class="ttname"><a href="namespaceflutter.html">flutter</a></div><div class="ttdef"><b>Definicja</b> binary_messenger_impl.h:15</div></div>
+<div class="ttc" id="aplugin__registrar_8h_html"><div class="ttname"><a href="plugin__registrar_8h.html">plugin_registrar.h</a></div></div>
+<div class="ttc" id="aplugin__registry_8h_html"><div class="ttname"><a href="plugin__registry_8h.html">plugin_registry.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="dir_1f79792809c9a1f2e135da2cca27c4ca.html">include</a></li><li class="navelem"><a href="dir_141e10fab89ee74546cf62f9ec9db89f.html">flutter</a></li><li class="navelem"><a href="flutter__engine_8h.html">flutter_engine.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,190 @@
+\doxysection{Dokumentacja szablonu klasy flutter::Message\+Codec\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{classflutter_1_1_message_codec}{}\label{classflutter_1_1_message_codec}\index{flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}}
+
+
+{\ttfamily \+\#include $<$message\+\_\+codec.\+h$>$}
+
+
+
+Diagram współpracy dla flutter::Message\+Codec\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=210pt]{classflutter_1_1_message_codec__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_message_codec_af9b57e012578aca2a008cbd3537c55c1}{Message\+Codec}} ()=default
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_message_codec_adab547cf845a4050a6a5069ab97a68e2}{\texorpdfstring{$\sim$}{\string~}\+Message\+Codec}} ()=default
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_message_codec_aefd1f722ddd961dbea287b2864f1732c}{Message\+Codec}} (Message\+Codec$<$ T $>$ const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_message_codec_af9b57e012578aca2a008cbd3537c55c1}{Message\+Codec}} \& \doxymbox{\hyperlink{classflutter_1_1_message_codec_a211fd88fe587d4ec499678de463e7c77}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_message_codec_af9b57e012578aca2a008cbd3537c55c1}{Message\+Codec}}$<$ T $>$ const \&)=delete
+\item 
+std::\+unique\+\_\+ptr$<$ T $>$ \doxymbox{\hyperlink{classflutter_1_1_message_codec_a0512d54e88a15486ad073e50d56e2ed8}{Decode\+Message}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}binary\+\_\+message, const size\+\_\+t message\+\_\+size) const
+\item 
+std::\+unique\+\_\+ptr$<$ T $>$ \doxymbox{\hyperlink{classflutter_1_1_message_codec_a99c8b5eb84468415db1a0afa3e1655d4}{Decode\+Message}} (const std::\+vector$<$ uint8\+\_\+t $>$ \&binary\+\_\+message) const
+\item 
+std::\+unique\+\_\+ptr$<$ std::\+vector$<$ uint8\+\_\+t $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_message_codec_a816e540f2a99a23ba5842c22bb24d120}{Encode\+Message}} (const T \&message) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+virtual std::\+unique\+\_\+ptr$<$ T $>$ \doxymbox{\hyperlink{classflutter_1_1_message_codec_a496c3774b18fe427abdaf215b4ea5e13}{Decode\+Message\+Internal}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}binary\+\_\+message, const size\+\_\+t message\+\_\+size) const =0
+\item 
+virtual std::\+unique\+\_\+ptr$<$ std::\+vector$<$ uint8\+\_\+t $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_message_codec_a4db9c8ec3cee498a5add78236481ca0f}{Encode\+Message\+Internal}} (const T \&message) const =0
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_message_codec_doc-constructors}
+\Hypertarget{classflutter_1_1_message_codec_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_message_codec_af9b57e012578aca2a008cbd3537c55c1}\index{flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}!MessageCodec@{MessageCodec}}
+\index{MessageCodec@{MessageCodec}!flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{MessageCodec()}{MessageCodec()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_message_codec_af9b57e012578aca2a008cbd3537c55c1} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_message_codec}{flutter::\+\+Message\+Codec}}$<$ T $>$::\+\+Message\+Codec (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=346pt]{classflutter_1_1_message_codec_af9b57e012578aca2a008cbd3537c55c1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_message_codec_adab547cf845a4050a6a5069ab97a68e2}\index{flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}!````~MessageCodec@{\texorpdfstring{$\sim$}{\string~}MessageCodec}}
+\index{````~MessageCodec@{\texorpdfstring{$\sim$}{\string~}MessageCodec}!flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}MessageCodec()}{\string~MessageCodec()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_message_codec_adab547cf845a4050a6a5069ab97a68e2} 
+template$<$typename T$>$ \\
+virtual \doxymbox{\hyperlink{classflutter_1_1_message_codec}{flutter::\+\+Message\+Codec}}$<$ T $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classflutter_1_1_message_codec_af9b57e012578aca2a008cbd3537c55c1}{Message\+Codec}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+\Hypertarget{classflutter_1_1_message_codec_aefd1f722ddd961dbea287b2864f1732c}\index{flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}!MessageCodec@{MessageCodec}}
+\index{MessageCodec@{MessageCodec}!flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{MessageCodec()}{MessageCodec()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_message_codec_aefd1f722ddd961dbea287b2864f1732c} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_message_codec}{flutter::\+\+Message\+Codec}}$<$ T $>$::\+\+Message\+Codec (\begin{DoxyParamCaption}\item[{Message\+Codec$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=346pt]{classflutter_1_1_message_codec_aefd1f722ddd961dbea287b2864f1732c_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_message_codec_doc-func-members}
+\Hypertarget{classflutter_1_1_message_codec_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_message_codec_a99c8b5eb84468415db1a0afa3e1655d4}\index{flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}!DecodeMessage@{DecodeMessage}}
+\index{DecodeMessage@{DecodeMessage}!flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{DecodeMessage()}{DecodeMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_message_codec_a99c8b5eb84468415db1a0afa3e1655d4} 
+template$<$typename T$>$ \\
+std::\+unique\+\_\+ptr$<$ T $>$ \doxymbox{\hyperlink{classflutter_1_1_message_codec}{flutter::\+\+Message\+Codec}}$<$ T $>$::\+\+Decode\+Message (\begin{DoxyParamCaption}\item[{const std::\+vector$<$ uint8\+\_\+t $>$ \&}]{binary\+\_\+message}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_message_codec_a99c8b5eb84468415db1a0afa3e1655d4_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_message_codec_a0512d54e88a15486ad073e50d56e2ed8}\index{flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}!DecodeMessage@{DecodeMessage}}
+\index{DecodeMessage@{DecodeMessage}!flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{DecodeMessage()}{DecodeMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_message_codec_a0512d54e88a15486ad073e50d56e2ed8} 
+template$<$typename T$>$ \\
+std::\+unique\+\_\+ptr$<$ T $>$ \doxymbox{\hyperlink{classflutter_1_1_message_codec}{flutter::\+\+Message\+Codec}}$<$ T $>$::\+\+Decode\+Message (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{binary\+\_\+message}{, }\item[{const size\+\_\+t}]{message\+\_\+size}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_message_codec_a0512d54e88a15486ad073e50d56e2ed8_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_message_codec_a496c3774b18fe427abdaf215b4ea5e13}\index{flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}!DecodeMessageInternal@{DecodeMessageInternal}}
+\index{DecodeMessageInternal@{DecodeMessageInternal}!flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{DecodeMessageInternal()}{DecodeMessageInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_message_codec_a496c3774b18fe427abdaf215b4ea5e13} 
+template$<$typename T$>$ \\
+virtual std::\+unique\+\_\+ptr$<$ T $>$ \doxymbox{\hyperlink{classflutter_1_1_message_codec}{flutter::\+\+Message\+Codec}}$<$ T $>$::\+\+Decode\+Message\+Internal (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{binary\+\_\+message}{, }\item[{const size\+\_\+t}]{message\+\_\+size}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_standard_message_codec_ad3070f61ad66f8febe96c386934ef48b}{flutter::\+\+Standard\+Message\+Codec}}.
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_message_codec_a496c3774b18fe427abdaf215b4ea5e13_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_message_codec_a816e540f2a99a23ba5842c22bb24d120}\index{flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}!EncodeMessage@{EncodeMessage}}
+\index{EncodeMessage@{EncodeMessage}!flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{EncodeMessage()}{EncodeMessage()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_message_codec_a816e540f2a99a23ba5842c22bb24d120} 
+template$<$typename T$>$ \\
+std::\+unique\+\_\+ptr$<$ std::\+vector$<$ uint8\+\_\+t $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_message_codec}{flutter::\+\+Message\+Codec}}$<$ T $>$::\+\+Encode\+Message (\begin{DoxyParamCaption}\item[{const T \&}]{message}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_message_codec_a816e540f2a99a23ba5842c22bb24d120_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_message_codec_a4db9c8ec3cee498a5add78236481ca0f}\index{flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}!EncodeMessageInternal@{EncodeMessageInternal}}
+\index{EncodeMessageInternal@{EncodeMessageInternal}!flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{EncodeMessageInternal()}{EncodeMessageInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_message_codec_a4db9c8ec3cee498a5add78236481ca0f} 
+template$<$typename T$>$ \\
+virtual std::\+unique\+\_\+ptr$<$ std::\+vector$<$ uint8\+\_\+t $>$ $>$ \doxymbox{\hyperlink{classflutter_1_1_message_codec}{flutter::\+\+Message\+Codec}}$<$ T $>$::\+\+Encode\+Message\+Internal (\begin{DoxyParamCaption}\item[{const T \&}]{message}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_standard_message_codec_ade30bb7e4343a56caf7383dd69c79009}{flutter::\+\+Standard\+Message\+Codec}}.
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_message_codec_a4db9c8ec3cee498a5add78236481ca0f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_message_codec_a211fd88fe587d4ec499678de463e7c77}\index{flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::MessageCodec$<$ T $>$@{flutter::MessageCodec$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_message_codec_a211fd88fe587d4ec499678de463e7c77} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_message_codec_af9b57e012578aca2a008cbd3537c55c1}{Message\+Codec}} \& \doxymbox{\hyperlink{classflutter_1_1_message_codec}{flutter::\+\+Message\+Codec}}$<$ T $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_message_codec_af9b57e012578aca2a008cbd3537c55c1}{Message\+Codec}}$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=346pt]{classflutter_1_1_message_codec_a211fd88fe587d4ec499678de463e7c77_cgraph}
+\end{center}
+\end{figure}
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{message__codec_8h}{message\+\_\+codec.\+h}}\end{DoxyCompactItemize}

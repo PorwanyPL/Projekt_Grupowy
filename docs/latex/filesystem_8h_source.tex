@@ -1,0 +1,1007 @@
+\doxysection{filesystem.\+h}
+\hypertarget{filesystem_8h_source}{}\label{filesystem_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/filesystem.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/filesystem.h}}
+\doxymbox{\hyperlink{filesystem_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_FILESYSTEM\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_FILESYSTEM\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#ifdef\ \_KERNEL\_MODE}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#error\ This\ header\ is\ not\ supported\ in\ kernel-\/mode.}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <new>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <combaseapi.h>}\ \textcolor{comment}{//\ Needed\ for\ CoTaskMemFree()\ used\ in\ output\ of\ some\ helpers.}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <winbase.h>}\ \textcolor{comment}{//\ LocalAlloc}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <PathCch.h>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result_8h}{result.h}}"{}}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{win32__helpers_8h}{win32\_helpers.h}}"{}}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.h}}"{}}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00027\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_adc87f9153c15fb81f621326e751fb356}{is\_extended\_length\_path}}(\_In\_\ PCWSTR\ path)}
+\DoxyCodeLine{00030\ \ \ \ \ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wcsncmp(path,\ L\textcolor{stringliteral}{"{}\(\backslash\)\(\backslash\)\(\backslash\)\(\backslash\)?\(\backslash\)\(\backslash\)"{}},\ 4)\ ==\ 0;}
+\DoxyCodeLine{00032\ \ \ \ \ \}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#if\ (\_WIN32\_WINNT\ >=\ \_WIN32\_WINNT\_WIN7)}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{inline}\ PCWSTR\ \doxymbox{\hyperlink{namespacewil_ae9160e8eca3d8777b448e72305e2f1b2}{find\_last\_path\_segment}}(\_In\_\ PCWSTR\ path)}
+\DoxyCodeLine{00038\ \ \ \ \ \{}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ pathLength\ =\ wcslen(path);}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ there\ is\ a\ trailing\ slash\ ignore\ that\ in\ the\ search.}}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ limitedLength\ =\ ((pathLength\ >\ 0)\ \&\&\ (path[pathLength\ -\/\ 1]\ ==\ L\textcolor{charliteral}{'\(\backslash\)\(\backslash\)'}))\ ?\ (pathLength\ -\/\ 1)\ :\ pathLength;}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ PCWSTR\ result;}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ offset\ =\ FindStringOrdinal(FIND\_FROMEND,\ path,\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(limitedLength),\ L\textcolor{stringliteral}{"{}\(\backslash\)\(\backslash\)"{}},\ 1,\ TRUE);}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (offset\ ==\ -\/1)}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ path\ +\ pathLength;\ \textcolor{comment}{//\ null\ terminator}}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ path\ +\ offset\ +\ 1;\ \textcolor{comment}{//\ just\ past\ the\ slash}}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00054\ \ \ \ \ \}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_a0285e9e6f9cc2fdc7d82720d50d8fa9c}{path\_is\_dot\_or\_dotdot}}(\_In\_\ PCWSTR\ fileName)}
+\DoxyCodeLine{00059\ \ \ \ \ \{}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ((fileName[0]\ ==\ L\textcolor{charliteral}{'.'})\ \&\&}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((fileName[1]\ ==\ L\textcolor{charliteral}{'\(\backslash\)0'})\ ||\ ((fileName[1]\ ==\ L\textcolor{charliteral}{'.'})\ \&\&\ (fileName[2]\ ==\ L\textcolor{charliteral}{'\(\backslash\)0'}))));}
+\DoxyCodeLine{00062\ \ \ \ \ \}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_a01a4b190cea9396188b05a2d0ad19e9c}{try\_get\_drive\_letter\_number}}(\_In\_\ PCWSTR\ path,\ \_Out\_\ \textcolor{keywordtype}{int}*\ driveNumber)}
+\DoxyCodeLine{00066\ \ \ \ \ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (path[0]\ ==\ L\textcolor{charliteral}{'\(\backslash\)\(\backslash\)'}\ \&\&\ path[1]\ ==\ L\textcolor{charliteral}{'\(\backslash\)\(\backslash\)'}\ \&\&\ path[2]\ ==\ L\textcolor{charliteral}{'?'}\ \&\&\ path[3]\ ==\ L\textcolor{charliteral}{'\(\backslash\)\(\backslash\)'})}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ path\ +=\ 4;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (path[0]\ \&\&\ (path[1]\ ==\ L\textcolor{charliteral}{':'}))}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((path[0]\ >=\ L\textcolor{charliteral}{'a'})\ \&\&\ (path[0]\ <=\ L\textcolor{charliteral}{'z'}))}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *driveNumber\ =\ path[0]\ -\/\ L\textcolor{charliteral}{'a'};}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((path[0]\ >=\ L\textcolor{charliteral}{'A'})\ \&\&\ (path[0]\ <=\ L\textcolor{charliteral}{'Z'}))}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *driveNumber\ =\ path[0]\ -\/\ L\textcolor{charliteral}{'A'};}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ *driveNumber\ =\ -\/1;}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00086\ \ \ \ \ \}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#if\ WINAPI\_FAMILY\_PARTITION(WINAPI\_PARTITION\_DESKTOP)\ \&\&\ (\_WIN32\_WINNT\ >=\ \_WIN32\_WINNT\_WIN7)}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{comment}{//\ PathCch.h\ APIs\ are\ only\ in\ desktop\ API\ for\ now.}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{//\ Compute\ the\ substring\ in\ the\ input\ value\ that\ is\ the\ parent\ folder\ path.}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{comment}{//\ returns:}}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ true\ +\ parentPathLength\ -\/\ path\ has\ a\ parent\ starting\ at\ the\ beginning\ path\ and\ of\ parentPathLength\ length.}}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ false,\ no\ parent\ path,\ the\ input\ is\ a\ root\ path.}}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ try\_get\_parent\_path\_range(\_In\_\ PCWSTR\ path,\ \_Out\_\ \textcolor{keywordtype}{size\_t}*\ parentPathLength)}
+\DoxyCodeLine{00097\ \ \ \ \ \{}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ *parentPathLength\ =\ 0;}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ hasParent\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ PCWSTR\ rootEnd;}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (SUCCEEDED(PathCchSkipRoot(path,\ \&rootEnd))\ \&\&\ (*rootEnd\ !=\ L\textcolor{charliteral}{'\(\backslash\)0'}))}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ lastSegment\ =\ \doxymbox{\hyperlink{namespacewil_ae9160e8eca3d8777b448e72305e2f1b2}{find\_last\_path\_segment}}(path);}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ *parentPathLength\ =\ lastSegment\ -\/\ path;}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ hasParent\ =\ (*parentPathLength\ !=\ 0);}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ hasParent;}
+\DoxyCodeLine{00108\ \ \ \ \ \}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{comment}{//\ Creates\ directories\ for\ the\ specified\ path,\ creating\ parent\ paths}}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{comment}{//\ as\ needed.}}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ CreateDirectoryDeepNoThrow(PCWSTR\ path)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00113\ \ \ \ \ \{}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (::CreateDirectoryW(path,\ \textcolor{keyword}{nullptr})\ ==\ FALSE)}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ DWORD\ lastError\ =\ \doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}();}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (lastError\ ==\ ERROR\_PATH\_NOT\_FOUND)}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ parentLength;}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (try\_get\_parent\_path\_range(path,\ \&parentLength))}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wistd::unique\_ptr<wchar\_t[]>\ parent(\textcolor{keyword}{new}\ (std::nothrow)\ \textcolor{keywordtype}{wchar\_t}[parentLength\ +\ 1]);}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_NULL\_ALLOC(parent.get());}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(StringCchCopyNW(parent.get(),\ parentLength\ +\ 1,\ path,\ parentLength));}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(CreateDirectoryDeepNoThrow(parent.get()));\ \textcolor{comment}{//\ recurs}}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (::CreateDirectoryW(path,\ \textcolor{keyword}{nullptr})\ ==\ FALSE)}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ lastError\ =\ \doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}();}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (lastError\ !=\ ERROR\_ALREADY\_EXISTS)}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_WIN32(lastError);}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (lastError\ !=\ ERROR\_ALREADY\_EXISTS)}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_WIN32(lastError);}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00142\ \ \ \ \ \}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ CreateDirectoryDeep(PCWSTR\ path)}
+\DoxyCodeLine{00146\ \ \ \ \ \{}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(CreateDirectoryDeepNoThrow(path));}
+\DoxyCodeLine{00148\ \ \ \ \ \}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00155\ \ \ \ \ HRESULT\ GetFullPathNameW(PCWSTR\ file,\ string\_type\&\ path,\ \_Outptr\_opt\_\ PCWSTR*\ filePart\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00156\ \ \ \ \ \{}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ wil::assign\_null\_to\_opt\_param(filePart);}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ hr\ =\ \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{AdaptFixedSizeToAllocatedResult<string\_type,\ stackBufferLength>}}(path,}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ [\&](\_Out\_writes\_(valueLength)\ PWSTR\ value,\ \textcolor{keywordtype}{size\_t}\ valueLength,\ \_Out\_\ \textcolor{keywordtype}{size\_t}*\ valueLengthNeededWithNull)\ -\/>\ HRESULT}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Note\ that\ GetFullPathNameW()\ is\ not\ limited\ to\ MAX\_PATH}}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ but\ it\ does\ take\ a\ fixed\ size\ buffer.}}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ *valueLengthNeededWithNull\ =\ ::GetFullPathNameW(file,\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(valueLength),\ value,\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(*valueLengthNeededWithNull\ ==\ 0);}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT((*value\ !=\ L\textcolor{charliteral}{'\(\backslash\)0'})\ ==\ (*valueLengthNeededWithNull\ <\ valueLength));}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (*valueLengthNeededWithNull\ <\ valueLength)}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (*valueLengthNeededWithNull)++;\ \textcolor{comment}{//\ it\ fit,\ account\ for\ the\ null}}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (SUCCEEDED(hr)\ \&\&\ filePart)}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ *filePart\ =\ \doxymbox{\hyperlink{namespacewil_ae9160e8eca3d8777b448e72305e2f1b2}{wil::find\_last\_path\_segment}}(\doxymbox{\hyperlink{structwil_1_1details_1_1string__maker}{details::string\_maker<string\_type>::get}}(path));}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ hr;}
+\DoxyCodeLine{00177\ \ \ \ \ \}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type\ =\ wil::unique\_cotaskmem\_\textcolor{keywordtype}{string},\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00184\ \ \ \ \ string\_type\ GetFullPathNameW(PCWSTR\ file,\ \_Outptr\_opt\_\ PCWSTR*\ filePart\ =\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00185\ \ \ \ \ \{}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ string\_type\ result;}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((GetFullPathNameW<string\_type,\ stackBufferLength>(file,\ result,\ filePart)));}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00189\ \ \ \ \ \}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{keyword}{enum\ class}\ RemoveDirectoryOptions}
+\DoxyCodeLine{00193\ \ \ \ \ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274fa6adf97f83acf6453d4a6a4b1070f3754}{None}}\ =\ 0,}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ KeepRootDirectory\ =\ 0x1,}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ RemoveReadOnly\ =\ 0x2,}
+\DoxyCodeLine{00197\ \ \ \ \ \};}
+\DoxyCodeLine{00198\ \ \ \ \ DEFINE\_ENUM\_FLAG\_OPERATORS(RemoveDirectoryOptions);}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00200\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00201\ \ \ \ \ \{}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Reparse\ points\ should\ not\ be\ traversed\ in\ most\ recursive\ walks\ of\ the\ file\ system,}}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ unless\ allowed\ through\ the\ appropriate\ reparse\ tag.}}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ CanRecurseIntoDirectory(\textcolor{keyword}{const}\ FILE\_ATTRIBUTE\_TAG\_INFO\&\ info)}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (WI\_IsFlagSet(info.FileAttributes,\ FILE\_ATTRIBUTE\_DIRECTORY)\ \&\&}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (WI\_IsFlagClear(info.FileAttributes,\ FILE\_ATTRIBUTE\_REPARSE\_POINT)\ ||}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (IsReparseTagDirectory(info.ReparseTag)\ ||\ (info.ReparseTag\ ==\ IO\_REPARSE\_TAG\_WCI))));}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00210\ \ \ \ \ \}}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00212\ \ \ \ \ \textcolor{comment}{//\ Retrieve\ a\ handle\ to\ a\ directory\ only\ if\ it\ is\ safe\ to\ recurse\ into.}}
+\DoxyCodeLine{00213\ \ \ \ \ \textcolor{keyword}{inline}\ wil::unique\_hfile\ TryCreateFileCanRecurseIntoDirectory(PCWSTR\ path,\ PWIN32\_FIND\_DATAW\ fileFindData,\ DWORD\ access\ =\ GENERIC\_READ\ |\ \textcolor{comment}{/*DELETE*/}\ 0x00010000L,\ DWORD\ share\ =\ FILE\_SHARE\_READ)}
+\DoxyCodeLine{00214\ \ \ \ \ \{}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ wil::unique\_hfile\ result(CreateFileW(path,\ access,\ share,}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{nullptr},\ OPEN\_EXISTING,\ FILE\_FLAG\_BACKUP\_SEMANTICS\ |\ FILE\_FLAG\_OPEN\_REPARSE\_POINT,\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (result)}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ FILE\_ATTRIBUTE\_TAG\_INFO\ fati;}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (GetFileInformationByHandleEx(result.get(),\ FileAttributeTagInfo,\ \&fati,\ \textcolor{keyword}{sizeof}(fati))\ \&\&}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ details::CanRecurseIntoDirectory(fati))}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fileFindData)}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Refresh\ the\ found\ file's\ data\ now\ that\ we\ have\ secured\ the\ directory\ from\ external\ manipulation.}}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fileFindData-\/>dwFileAttributes\ =\ fati.FileAttributes;}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fileFindData-\/>dwReserved0\ =\ fati.ReparseTag;}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result.reset();}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00237\ \ \ \ \ \}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{comment}{//\ If\ inputPath\ is\ a\ non-\/normalized\ name\ be\ sure\ to\ pass\ an\ extended\ length\ form\ to\ ensure}}
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{comment}{//\ it\ can\ be\ addressed\ and\ deleted.}}
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ RemoveDirectoryRecursiveNoThrow(PCWSTR\ inputPath,\ RemoveDirectoryOptions\ options\ =\ RemoveDirectoryOptions::None,\ HANDLE\ deleteHandle\ =\ INVALID\_HANDLE\_VALUE)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00242\ \ \ \ \ \{}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ wil::unique\_hlocal\_string\ path;}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ PATHCCH\_OPTIONS\ combineOptions\ =\ PATHCCH\_NONE;}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacewil_adc87f9153c15fb81f621326e751fb356}{is\_extended\_length\_path}}(inputPath))}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ path\ =\ wil::make\_hlocal\_string\_nothrow(inputPath);}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_NULL\_ALLOC(path);}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ PathAllocCombine\ will\ convert\ extended\ length\ paths\ to\ regular\ paths\ if\ shorter\ than}}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ MAX\_PATH,\ avoid\ that\ behavior\ to\ provide\ access\ inputPath\ with\ non-\/normalized\ names.}}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \ \ \ \ combineOptions\ =\ PATHCCH\_ENSURE\_IS\_EXTENDED\_LENGTH\_PATH;}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ For\ regular\ paths\ normalize\ here\ to\ get\ consistent\ results\ when\ searching\ and\ deleting.}}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(wil::GetFullPathNameW(inputPath,\ path));}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \ \ combineOptions\ =\ PATHCCH\_ALLOW\_LONG\_PATHS;}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ wil::unique\_hlocal\_string\ searchPath;}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(::PathAllocCombine(path.get(),\ L\textcolor{stringliteral}{"{}*"{}},\ combineOptions,\ \&searchPath));}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ WIN32\_FIND\_DATAW\ fd;}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ wil::unique\_hfind\ findHandle(::FindFirstFileW(searchPath.get(),\ \&fd));}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(!findHandle);}
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (;;)}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ skip\ "{}."{}\ and\ "{}.."{}}}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!(WI\_IsFlagSet(fd.dwFileAttributes,\ FILE\_ATTRIBUTE\_DIRECTORY)\ \&\&\ \doxymbox{\hyperlink{namespacewil_a0285e9e6f9cc2fdc7d82720d50d8fa9c}{path\_is\_dot\_or\_dotdot}}(fd.cFileName)))}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Need\ to\ form\ an\ extended\ length\ path\ to\ provide\ the\ ability\ to\ delete\ paths\ >\ MAX\_PATH}}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ and\ files\ with\ non-\/normalized\ names\ (dots\ or\ spaces\ at\ the\ end).}}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_hlocal\_string\ pathToDelete;}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(::PathAllocCombine(path.get(),\ fd.cFileName,}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ PATHCCH\_ENSURE\_IS\_EXTENDED\_LENGTH\_PATH\ |\ PATHCCH\_DO\_NOT\_NORMALIZE\_SEGMENTS,\ \&pathToDelete));}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (WI\_IsFlagSet(fd.dwFileAttributes,\ FILE\_ATTRIBUTE\_DIRECTORY))}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Get\ a\ handle\ to\ the\ directory\ to\ delete,\ preventing\ it\ from\ being\ replaced\ to\ prevent\ writes\ which\ could\ be\ used}}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ bypass\ permission\ checks,\ and\ verify\ that\ it\ is\ not\ a\ name\ surrogate\ (e.g.\ symlink,\ mount\ point,\ etc).}}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wil::unique\_hfile\ recursivelyDeletableDirectoryHandle\ =\ TryCreateFileCanRecurseIntoDirectory(pathToDelete.get(),\ \&fd);}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (recursivelyDeletableDirectoryHandle)}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RemoveDirectoryOptions\ localOptions\ =\ options;}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(RemoveDirectoryRecursiveNoThrow(pathToDelete.get(),\ WI\_ClearFlag(localOptions,\ RemoveDirectoryOptions::KeepRootDirectory),\ recursivelyDeletableDirectoryHandle.get()));}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (WI\_IsFlagSet(fd.dwFileAttributes,\ FILE\_ATTRIBUTE\_REPARSE\_POINT))}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ is\ a\ directory\ reparse\ point\ that\ should\ not\ be\ recursed.\ Delete\ it\ without\ traversing\ into\ it.}}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(::RemoveDirectoryW(pathToDelete.get()));}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Failed\ to\ grab\ a\ handle\ to\ the\ file\ or\ to\ read\ its\ attributes.\ This\ is\ not\ safe\ to\ recurse.}}
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_WIN32(\doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}());}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Try\ a\ DeleteFile.\ \ Some\ errors\ may\ be\ recoverable.}}
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!::DeleteFileW(pathToDelete.get()))}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Fail\ for\ anything\ other\ than\ ERROR\_ACCESS\_DENIED\ with\ option\ to\ RemoveReadOnly\ available}}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ potentiallyFixableReadOnlyProblem\ =}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_IsFlagSet(options,\ RemoveDirectoryOptions::RemoveReadOnly)\ \&\&\ \doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}()\ ==\ ERROR\_ACCESS\_DENIED;}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(!potentiallyFixableReadOnlyProblem);}
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Fail\ if\ the\ file\ does\ not\ have\ read-\/only\ set,\ likely\ just\ an\ ACL\ problem}}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DWORD\ fileAttr\ =\ ::GetFileAttributesW(pathToDelete.get());}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(!WI\_IsFlagSet(fileAttr,\ FILE\_ATTRIBUTE\_READONLY));}
+\DoxyCodeLine{00312\ }
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Remove\ read-\/only\ flag,\ setting\ to\ NORMAL\ if\ completely\ empty}}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ClearFlag(fileAttr,\ FILE\_ATTRIBUTE\_READONLY);}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fileAttr\ ==\ 0)}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fileAttr\ =\ FILE\_ATTRIBUTE\_NORMAL;}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Set\ the\ new\ attributes\ and\ try\ to\ delete\ the\ file\ again,\ returning\ any\ failure}}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::SetFileAttributesW(pathToDelete.get(),\ fileAttr);}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(::DeleteFileW(pathToDelete.get()));}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!::FindNextFileW(findHandle.get(),\ \&fd))}
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ err\ =\ \doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}();}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (err\ ==\ ERROR\_NO\_MORE\_FILES)}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_WIN32(err);}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (WI\_IsFlagClear(options,\ RemoveDirectoryOptions::KeepRootDirectory))}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (deleteHandle\ !=\ INVALID\_HANDLE\_VALUE)}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00342\ \textcolor{preprocessor}{\#if\ (NTDDI\_VERSION\ >=\ NTDDI\_WIN10\_RS1)}}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ DeleteFile\ and\ RemoveDirectory\ use\ POSIX\ delete,\ falling\ back\ to\ non-\/POSIX\ on\ most\ errors.\ Do\ the\ same\ here.}}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FILE\_DISPOSITION\_INFO\_EX\ fileInfoEx\{\};}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fileInfoEx.Flags\ =\ FILE\_DISPOSITION\_FLAG\_DELETE\ |\ FILE\_DISPOSITION\_FLAG\_POSIX\_SEMANTICS;}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!SetFileInformationByHandle(deleteHandle,\ FileDispositionInfoEx,\ \&fileInfoEx,\ \textcolor{keyword}{sizeof}(fileInfoEx)))}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \textcolor{keyword}{const}\ err\ =\ \doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}();}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ real\ error\ we're\ looking\ for\ is\ STATUS\_CANNOT\_DELETE,\ but\ that's\ mapped\ to\ ERROR\_ACCESS\_DENIED.}}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (err\ !=\ ERROR\_ACCESS\_DENIED)}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00352\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FILE\_DISPOSITION\_INFO\ fileInfo\{\};}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fileInfo.DeleteFile\ =\ TRUE;}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(SetFileInformationByHandle(deleteHandle,\ FileDispositionInfo,\ \&fileInfo,\ \textcolor{keyword}{sizeof}(fileInfo)));}
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\#if\ (NTDDI\_VERSION\ >=\ NTDDI\_WIN10\_RS1)}}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_WIN32(err);}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00363\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(::RemoveDirectoryW(path.get()));}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00371\ \ \ \ \ \}}
+\DoxyCodeLine{00372\ }
+\DoxyCodeLine{00373\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00374\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ RemoveDirectoryRecursive(PCWSTR\ path,\ RemoveDirectoryOptions\ options\ =\ RemoveDirectoryOptions::None)}
+\DoxyCodeLine{00375\ \ \ \ \ \{}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(RemoveDirectoryRecursiveNoThrow(path,\ options));}
+\DoxyCodeLine{00377\ \ \ \ \ \}}
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00380\ \ \ \ \ \textcolor{comment}{//\ Range\ based\ for\ that\ supports\ Win32\ structures\ that\ use\ NextEntryOffset\ as\ the\ basis\ of\ traversing}}
+\DoxyCodeLine{00381\ \ \ \ \ \textcolor{comment}{//\ a\ result\ buffer\ that\ contains\ data.\ This\ is\ used\ in\ the\ following\ FileIO\ calls:}}
+\DoxyCodeLine{00382\ \ \ \ \ \textcolor{comment}{//\ FileStreamInfo,\ FILE\_STREAM\_INFO}}
+\DoxyCodeLine{00383\ \ \ \ \ \textcolor{comment}{//\ FileIdBothDirectoryInfo,\ FILE\_ID\_BOTH\_DIR\_INFO}}
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{comment}{//\ FileFullDirectoryInfo,\ FILE\_FULL\_DIR\_INFO}}
+\DoxyCodeLine{00385\ \ \ \ \ \textcolor{comment}{//\ FileIdExtdDirectoryInfo,\ FILE\_ID\_EXTD\_DIR\_INFO}}
+\DoxyCodeLine{00386\ \ \ \ \ \textcolor{comment}{//\ ReadDirectoryChangesW,\ FILE\_NOTIFY\_INFORMATION}}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00388\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00389\ \ \ \ \ \textcolor{keyword}{struct\ }next\_entry\_offset\_iterator}
+\DoxyCodeLine{00390\ \ \ \ \ \{}
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Fulfill\ std::iterator\_traits\ requirements}}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }difference\_type\ =\ ptrdiff\_t;}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }value\_type\ =\ T;}
+\DoxyCodeLine{00394\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }pointer\ =\ \textcolor{keyword}{const}\ T*;}
+\DoxyCodeLine{00395\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }reference\ =\ \textcolor{keyword}{const}\ T\&;}
+\DoxyCodeLine{00396\ \textcolor{preprocessor}{\#ifdef\ \_XUTILITY\_}}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }iterator\_category\ =\ ::std::forward\_iterator\_tag;}
+\DoxyCodeLine{00398\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00399\ }
+\DoxyCodeLine{00400\ \ \ \ \ \ \ \ \ next\_entry\_offset\_iterator(T\ *iterable\ =\ \_\_nullptr)\ :\ current\_(iterable)\ \{\}}
+\DoxyCodeLine{00401\ }
+\DoxyCodeLine{00402\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ range\ based\ for\ requires\ operator!=,\ operator++\ and\ operator*\ to\ do\ its\ work}}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ on\ the\ type\ returned\ from\ begin()\ and\ end(),\ provide\ those\ here.}}
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_a80fe6b8ab5e4f41fc1e9210e4c8f5c5c}{operator!=}}(\textcolor{keyword}{const}\ next\_entry\_offset\_iterator\&\ other)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ current\_\ !=\ other.current\_;\ \}}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ next\_entry\_offset\_iterator\&\ operator++()}
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \ \ \ \ current\_\ =\ (current\_-\/>NextEntryOffset\ !=\ 0)\ ?}
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{reinterpret\_cast<}T\ *\textcolor{keyword}{>}(\textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}*\textcolor{keyword}{>}(current\_)\ +\ current\_-\/>NextEntryOffset)\ :}
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_nullptr;}
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00413\ }
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ next\_entry\_offset\_iterator\ operator++(\textcolor{keywordtype}{int})}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ copy\ =\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \ \ \ \ ++(*this);}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ copy;}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00420\ }
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ reference\ operator*()\ const\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ \{\ \textcolor{keywordflow}{return}\ *current\_;\ \}}
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ pointer\ operator-\/>()\ const\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ \{\ \textcolor{keywordflow}{return}\ current\_;\ \}}
+\DoxyCodeLine{00423\ }
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ next\_entry\_offset\_iterator<T>\ begin()\ \{\ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};\ \}}
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ next\_entry\_offset\_iterator<T>\ end()\ \ \ \{\ \textcolor{keywordflow}{return}\ next\_entry\_offset\_iterator<T>();\ \}}
+\DoxyCodeLine{00426\ }
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ T*\ current\_;}
+\DoxyCodeLine{00428\ \ \ \ \ \};}
+\DoxyCodeLine{00429\ }
+\DoxyCodeLine{00430\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00431\ \ \ \ \ next\_entry\_offset\_iterator<T>\ create\_next\_entry\_offset\_iterator(T*\ p)}
+\DoxyCodeLine{00432\ \ \ \ \ \{}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ next\_entry\_offset\_iterator<T>(p);}
+\DoxyCodeLine{00434\ \ \ \ \ \}}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00436\ \textcolor{preprocessor}{\#pragma\ region\ Folder\ Watcher}}
+\DoxyCodeLine{00437\ \ \ \ \ \textcolor{comment}{//\ Example\ use\ in\ exception\ based\ code:}}
+\DoxyCodeLine{00438\ \ \ \ \ \textcolor{comment}{//\ auto\ watcher\ =\ wil::make\_folder\_watcher(folder.Path().c\_str(),\ true,\ wil::allChangeEvents,\ []()}}
+\DoxyCodeLine{00439\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{00440\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ //\ respond}}
+\DoxyCodeLine{00441\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \});}}
+\DoxyCodeLine{00442\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00443\ \ \ \ \ \textcolor{comment}{//\ Example\ use\ in\ result\ code\ based\ code:}}
+\DoxyCodeLine{00444\ \ \ \ \ \textcolor{comment}{//\ wil::unique\_folder\_watcher\ watcher;}}
+\DoxyCodeLine{00445\ \ \ \ \ \textcolor{comment}{//\ THROW\_IF\_FAILED(watcher.create(folder,\ true,\ wil::allChangeEvents,\ []()}}
+\DoxyCodeLine{00446\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{00447\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ //\ respond}}
+\DoxyCodeLine{00448\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \}));}}
+\DoxyCodeLine{00449\ }
+\DoxyCodeLine{00450\ \ \ \ \ \textcolor{keyword}{enum\ class}\ FolderChangeEvent\ :\ DWORD}
+\DoxyCodeLine{00451\ \ \ \ \ \{}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ ChangesLost\ =\ 0,\ \textcolor{comment}{//\ requies\ special\ handling,\ reset\ state\ as\ events\ were\ lost}}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ Added\ =\ FILE\_ACTION\_ADDED,}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ Removed\ =\ FILE\_ACTION\_REMOVED,}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ Modified\ =\ FILE\_ACTION\_MODIFIED,}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ RenameOldName\ =\ FILE\_ACTION\_RENAMED\_OLD\_NAME,}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ RenameNewName\ =\ FILE\_ACTION\_RENAMED\_NEW\_NAME,}
+\DoxyCodeLine{00458\ \ \ \ \ \};}
+\DoxyCodeLine{00459\ }
+\DoxyCodeLine{00460\ \ \ \ \ \textcolor{keyword}{enum\ class}\ FolderChangeEvents\ :\ DWORD}
+\DoxyCodeLine{00461\ \ \ \ \ \{}
+\DoxyCodeLine{00462\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274fa6adf97f83acf6453d4a6a4b1070f3754}{None}}\ =\ 0,}
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_value_objects_a0849660c627317408791ab667c68096b}{FileName}}\ =\ FILE\_NOTIFY\_CHANGE\_FILE\_NAME,}
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ DirectoryName\ =\ FILE\_NOTIFY\_CHANGE\_DIR\_NAME,}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ Attributes\ =\ FILE\_NOTIFY\_CHANGE\_ATTRIBUTES,}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ FileSize\ =\ FILE\_NOTIFY\_CHANGE\_SIZE,}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ LastWriteTime\ =\ FILE\_NOTIFY\_CHANGE\_LAST\_WRITE,}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ Security\ =\ FILE\_NOTIFY\_CHANGE\_SECURITY,}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ All\ =\ FILE\_NOTIFY\_CHANGE\_FILE\_NAME\ |}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FILE\_NOTIFY\_CHANGE\_DIR\_NAME\ |}
+\DoxyCodeLine{00471\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FILE\_NOTIFY\_CHANGE\_ATTRIBUTES\ |}
+\DoxyCodeLine{00472\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FILE\_NOTIFY\_CHANGE\_SIZE\ |}
+\DoxyCodeLine{00473\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FILE\_NOTIFY\_CHANGE\_LAST\_WRITE\ |}
+\DoxyCodeLine{00474\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FILE\_NOTIFY\_CHANGE\_SECURITY}
+\DoxyCodeLine{00475\ \ \ \ \ \};}
+\DoxyCodeLine{00476\ \ \ \ \ DEFINE\_ENUM\_FLAG\_OPERATORS(FolderChangeEvents);}
+\DoxyCodeLine{00477\ }
+\DoxyCodeLine{00479\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00480\ \ \ \ \ \{}
+\DoxyCodeLine{00481\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }folder\_watcher\_state}
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ \ \ \ \ folder\_watcher\_state(wistd::function<\textcolor{keywordtype}{void}()>\ \&\&callback)\ :\ m\_callback(wistd::move(callback))}
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00485\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::function<\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}()>\ m\_callback;}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Order\ is\ important,\ need\ to\ close\ the\ thread\ pool\ wait\ before\ the\ change\ handle.}}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \ \ \ \ unique\_hfind\_change\ m\_findChangeHandle;}
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ \ \ \ \ unique\_threadpool\_wait\ m\_threadPoolWait;}
+\DoxyCodeLine{00490\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00491\ }
+\DoxyCodeLine{00492\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ delete\_folder\_watcher\_state(\_In\_opt\_\ folder\_watcher\_state\ *storage)\ \{\ \textcolor{keyword}{delete}\ storage;\ \}}
+\DoxyCodeLine{00493\ }
+\DoxyCodeLine{00494\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ resource\_policy<folder\_watcher\_state\ *,\ \textcolor{keyword}{decltype}(\&details::delete\_folder\_watcher\_state),}
+\DoxyCodeLine{00495\ \ \ \ \ \ \ \ \ \ \ \ \ details::delete\_folder\_watcher\_state,\ details::pointer\_access\_none>\ folder\_watcher\_state\_resource\_policy;}
+\DoxyCodeLine{00496\ \ \ \ \ \}}
+\DoxyCodeLine{00498\ }
+\DoxyCodeLine{00499\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ storage\_t,\ \textcolor{keyword}{typename}\ err\_policy\ =\ err\_exception\_policy>}
+\DoxyCodeLine{00500\ \ \ \ \ \textcolor{keyword}{class\ }folder\_watcher\_t\ :\ \textcolor{keyword}{public}\ storage\_t}
+\DoxyCodeLine{00501\ \ \ \ \ \{}
+\DoxyCodeLine{00502\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00503\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ forward\ all\ base\ class\ constructors...}}
+\DoxyCodeLine{00504\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}...\ args\_t>}
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ folder\_watcher\_t(args\_t\&\&...\ args)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :\ storage\_t(wistd::forward<args\_t>(args)...)\ \{\}}
+\DoxyCodeLine{00506\ }
+\DoxyCodeLine{00507\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ HRESULT\ or\ void\ error\ handling...}}
+\DoxyCodeLine{00508\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ err\_policy::result\ result;}
+\DoxyCodeLine{00509\ }
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Exception-\/based\ constructors}}
+\DoxyCodeLine{00511\ \ \ \ \ \ \ \ \ folder\_watcher\_t(PCWSTR\ folderToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,\ wistd::function<\textcolor{keywordtype}{void}()>\ \&\&callback)}
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00513\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(wistd::is\_same<void,\ result>::value,\ \textcolor{stringliteral}{"{}this\ constructor\ requires\ exceptions;\ use\ the\ create\ method"{}});}
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \ \ \ \ create(folderToWatch,\ isRecursive,\ filter,\ wistd::move(callback));}
+\DoxyCodeLine{00515\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00516\ }
+\DoxyCodeLine{00517\ \ \ \ \ \ \ \ \ result\ create(PCWSTR\ folderToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,\ wistd::function<\textcolor{keywordtype}{void}()>\ \&\&callback)}
+\DoxyCodeLine{00518\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ err\_policy::HResult(create\_common(folderToWatch,\ isRecursive,\ filter,\ wistd::move(callback)));}
+\DoxyCodeLine{00520\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00521\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Factored\ into\ a\ standalone\ function\ to\ support\ Clang\ which\ does\ not\ support\ conversion\ of\ stateless\ lambdas}}
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ \_\_stdcall}}
+\DoxyCodeLine{00524\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \_\_stdcall\ callback(PTP\_CALLBACK\_INSTANCE\ \textcolor{comment}{/*Instance*/},\ \textcolor{keywordtype}{void}\ *context,\ TP\_WAIT\ *pThreadPoolWait,\ TP\_WAIT\_RESULT\ \textcolor{comment}{/*result*/})}
+\DoxyCodeLine{00525\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00526\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ watcherState\ =\ \textcolor{keyword}{static\_cast<}details::folder\_watcher\_state\ *\textcolor{keyword}{>}(context);}
+\DoxyCodeLine{00527\ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>m\_callback();}
+\DoxyCodeLine{00528\ }
+\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Rearm\ the\ wait.\ Should\ not\ fail\ with\ valid\ parameters.}}
+\DoxyCodeLine{00530\ \ \ \ \ \ \ \ \ \ \ \ \ FindNextChangeNotification(watcherState-\/>m\_findChangeHandle.get());}
+\DoxyCodeLine{00531\ \ \ \ \ \ \ \ \ \ \ \ \ SetThreadpoolWait(pThreadPoolWait,\ watcherState-\/>m\_findChangeHandle.get(),\ \_\_nullptr);}
+\DoxyCodeLine{00532\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00534\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ function\ exists\ to\ avoid\ template\ expansion\ of\ this\ code\ based\ on\ err\_policy.}}
+\DoxyCodeLine{00535\ \ \ \ \ \ \ \ \ HRESULT\ create\_common(PCWSTR\ folderToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,\ wistd::function<\textcolor{keywordtype}{void}()>\ \&\&callback)}
+\DoxyCodeLine{00536\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00537\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::unique\_ptr<details::folder\_watcher\_state>\ watcherState(\textcolor{keyword}{new}(std::nothrow)\ details::folder\_watcher\_state(wistd::move(callback)));}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_NULL\_ALLOC(watcherState);}
+\DoxyCodeLine{00539\ }
+\DoxyCodeLine{00540\ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>m\_findChangeHandle.reset(FindFirstChangeNotificationW(folderToWatch,\ isRecursive,\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(filter)));}
+\DoxyCodeLine{00541\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(!watcherState-\/>m\_findChangeHandle);}
+\DoxyCodeLine{00542\ }
+\DoxyCodeLine{00543\ \ \ \ \ \ \ \ \ \ \ \ \ watcherState-\/>m\_threadPoolWait.reset(CreateThreadpoolWait(\&folder\_watcher\_t::callback,\ watcherState.get(),\ \_\_nullptr));}
+\DoxyCodeLine{00544\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(!watcherState-\/>m\_threadPoolWait);}
+\DoxyCodeLine{00545\ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>reset(watcherState.release());\ \textcolor{comment}{//\ no\ more\ failures\ after\ this,\ pass\ ownership}}
+\DoxyCodeLine{00546\ \ \ \ \ \ \ \ \ \ \ \ \ SetThreadpoolWait(this-\/>get()-\/>m\_threadPoolWait.get(),\ this-\/>get()-\/>m\_findChangeHandle.get(),\ \_\_nullptr);}
+\DoxyCodeLine{00547\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00548\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00549\ \ \ \ \ \};}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00551\ \ \ \ \ \textcolor{keyword}{typedef}\ \doxymbox{\hyperlink{classwil_1_1unique__any__t}{unique\_any\_t<folder\_watcher\_t<details::unique\_storage<details::folder\_watcher\_state\_resource\_policy>}},\ err\_returncode\_policy>>\ unique\_folder\_watcher\_nothrow;}
+\DoxyCodeLine{00552\ }
+\DoxyCodeLine{00553\ \ \ \ \ \textcolor{keyword}{inline}\ unique\_folder\_watcher\_nothrow\ make\_folder\_watcher\_nothrow(PCWSTR\ folderToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,\ wistd::function<\textcolor{keywordtype}{void}()>\ \&\&callback)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00554\ \ \ \ \ \{}
+\DoxyCodeLine{00555\ \ \ \ \ \ \ \ \ unique\_folder\_watcher\_nothrow\ watcher;}
+\DoxyCodeLine{00556\ \ \ \ \ \ \ \ \ watcher.create(folderToWatch,\ isRecursive,\ filter,\ wistd::move(callback));}
+\DoxyCodeLine{00557\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ watcher;\ \textcolor{comment}{//\ caller\ must\ test\ for\ success\ using\ if\ (watcher)}}
+\DoxyCodeLine{00558\ \ \ \ \ \}}
+\DoxyCodeLine{00559\ }
+\DoxyCodeLine{00560\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00561\ \ \ \ \ \textcolor{keyword}{typedef}\ \doxymbox{\hyperlink{classwil_1_1unique__any__t}{unique\_any\_t<folder\_watcher\_t<details::unique\_storage<details::folder\_watcher\_state\_resource\_policy>}},\ err\_exception\_policy>>\ unique\_folder\_watcher;}
+\DoxyCodeLine{00562\ }
+\DoxyCodeLine{00563\ \ \ \ \ \textcolor{keyword}{inline}\ unique\_folder\_watcher\ make\_folder\_watcher(PCWSTR\ folderToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,\ wistd::function<\textcolor{keywordtype}{void}()>\ \&\&callback)}
+\DoxyCodeLine{00564\ \ \ \ \ \{}
+\DoxyCodeLine{00565\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ unique\_folder\_watcher(folderToWatch,\ isRecursive,\ filter,\ wistd::move(callback));}
+\DoxyCodeLine{00566\ \ \ \ \ \}}
+\DoxyCodeLine{00567\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00568\ }
+\DoxyCodeLine{00569\ \textcolor{preprocessor}{\#pragma\ endregion}}
+\DoxyCodeLine{00570\ }
+\DoxyCodeLine{00571\ \textcolor{preprocessor}{\#pragma\ region\ Folder\ Reader}}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00573\ \ \ \ \ \textcolor{comment}{//\ Example\ use\ for\ throwing:}}
+\DoxyCodeLine{00574\ \ \ \ \ \textcolor{comment}{//\ auto\ reader\ =\ wil::make\_folder\_change\_reader(folder.Path().c\_str(),\ true,\ wil::FolderChangeEvents::All,}}
+\DoxyCodeLine{00575\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ [](wil::FolderChangeEvent\ event,\ PCWSTR\ fileName)}}
+\DoxyCodeLine{00576\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{00577\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ switch\ (event)}}
+\DoxyCodeLine{00578\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \{}}
+\DoxyCodeLine{00579\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ case\ wil::FolderChangeEvent::ChangesLost:\ break;}}
+\DoxyCodeLine{00580\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ case\ wil::FolderChangeEvent::Added:\ \ \ \ break;}}
+\DoxyCodeLine{00581\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ case\ wil::FolderChangeEvent::Removed:\ \ break;}}
+\DoxyCodeLine{00582\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ case\ wil::FolderChangeEvent::Modified:\ break;}}
+\DoxyCodeLine{00583\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ case\ wil::FolderChangeEvent::RenamedOldName:\ break;}}
+\DoxyCodeLine{00584\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ case\ wil::FolderChangeEvent::RenamedNewName:\ break;}}
+\DoxyCodeLine{00585\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \});}}
+\DoxyCodeLine{00586\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00587\ \ \ \ \ \textcolor{comment}{//\ Example\ use\ for\ non\ throwing:}}
+\DoxyCodeLine{00588\ \ \ \ \ \textcolor{comment}{//\ wil::unique\_folder\_change\_reader\_nothrow\ reader;}}
+\DoxyCodeLine{00589\ \ \ \ \ \textcolor{comment}{//\ THROW\_IF\_FAILED(reader.create(folder,\ true,\ wil::FolderChangeEvents::All,}}
+\DoxyCodeLine{00590\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ [](wil::FolderChangeEvent\ event,\ PCWSTR\ fileName)}}
+\DoxyCodeLine{00591\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \{}}
+\DoxyCodeLine{00592\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ //\ handle\ changes}}
+\DoxyCodeLine{00593\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \}));}}
+\DoxyCodeLine{00594\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00595\ }
+\DoxyCodeLine{00596\ \ \ \ \ \textcolor{comment}{//\ @cond}}
+\DoxyCodeLine{00597\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00598\ \ \ \ \ \{}
+\DoxyCodeLine{00599\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }folder\_change\_reader\_state}
+\DoxyCodeLine{00600\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00601\ \ \ \ \ \ \ \ \ \ \ \ \ folder\_change\_reader\_state(\textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,\ wistd::function<\textcolor{keywordtype}{void}(FolderChangeEvent,\ PCWSTR)>\ \&\&callback)}
+\DoxyCodeLine{00602\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ m\_callback(wistd::move(callback)),\ m\_isRecursive(isRecursive),\ m\_filter(filter)}
+\DoxyCodeLine{00603\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00605\ }
+\DoxyCodeLine{00606\ \ \ \ \ \ \ \ \ \ \ \ \ \string~folder\_change\_reader\_state()}
+\DoxyCodeLine{00607\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00608\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m\_tpIo\ !=\ \_\_nullptr)}
+\DoxyCodeLine{00609\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00610\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ TP\_IO\ *tpIo\ =\ m\_tpIo;}
+\DoxyCodeLine{00611\ }
+\DoxyCodeLine{00612\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Indicate\ to\ the\ callback\ function\ that\ this\ object\ is\ being\ torn}}
+\DoxyCodeLine{00613\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ down.}}
+\DoxyCodeLine{00614\ }
+\DoxyCodeLine{00615\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00616\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ autoLock\ =\ m\_cancelLock.lock\_exclusive();}
+\DoxyCodeLine{00617\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_tpIo\ =\ \_\_nullptr;}
+\DoxyCodeLine{00618\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00619\ }
+\DoxyCodeLine{00620\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Cancel\ IO\ to\ terminate\ the\ file\ system\ monitoring\ operation.}}
+\DoxyCodeLine{00621\ }
+\DoxyCodeLine{00622\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m\_folderHandle)}
+\DoxyCodeLine{00623\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00624\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ CancelIoEx(m\_folderHandle.get(),\ \&m\_overlapped);}
+\DoxyCodeLine{00625\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00627\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Wait\ for\ callbacks\ to\ complete.}}
+\DoxyCodeLine{00628\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00629\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ N.B.\ This\ is\ a\ blocking\ call\ and\ must\ not\ be\ made\ within\ a}}
+\DoxyCodeLine{00630\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ callback\ or\ within\ a\ lock\ which\ is\ taken\ inside\ the}}
+\DoxyCodeLine{00631\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ callback.}}
+\DoxyCodeLine{00632\ }
+\DoxyCodeLine{00633\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WaitForThreadpoolIoCallbacks(tpIo,\ TRUE);}
+\DoxyCodeLine{00634\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ CloseThreadpoolIo(tpIo);}
+\DoxyCodeLine{00635\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00636\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00637\ }
+\DoxyCodeLine{00638\ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ StartIo()}
+\DoxyCodeLine{00639\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00640\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Unfortunately\ we\ have\ to\ handle\ ref-\/counting\ of\ IOs\ on\ behalf\ of\ the}}
+\DoxyCodeLine{00641\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ thread\ pool.}}
+\DoxyCodeLine{00642\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ StartThreadpoolIo(m\_tpIo);}
+\DoxyCodeLine{00643\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ hr\ =\ ReadDirectoryChangesW(m\_folderHandle.get(),\ m\_readBuffer,\ \textcolor{keyword}{sizeof}(m\_readBuffer),}
+\DoxyCodeLine{00644\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_isRecursive,\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(m\_filter),\ \_\_nullptr,\ \&m\_overlapped,\ \_\_nullptr)\ ?}
+\DoxyCodeLine{00645\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S\_OK\ :\ HRESULT\_FROM\_WIN32(::GetLastError());}
+\DoxyCodeLine{00646\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (FAILED(hr))}
+\DoxyCodeLine{00647\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00648\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ operation\ does\ not\ have\ the\ usual\ semantic\ of\ returning}}
+\DoxyCodeLine{00649\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ERROR\_IO\_PENDING.}}
+\DoxyCodeLine{00650\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ WI\_ASSERT(hr\ !=\ HRESULT\_FROM\_WIN32(ERROR\_IO\_PENDING));}}
+\DoxyCodeLine{00651\ }
+\DoxyCodeLine{00652\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ operation\ failed\ for\ whatever\ reason,\ ensure\ the\ TP}}
+\DoxyCodeLine{00653\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ref\ counts\ are\ accurate.}}
+\DoxyCodeLine{00654\ }
+\DoxyCodeLine{00655\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ CancelThreadpoolIo(m\_tpIo);}
+\DoxyCodeLine{00656\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00657\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ hr;}
+\DoxyCodeLine{00658\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00659\ }
+\DoxyCodeLine{00660\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ void\ (wil::FolderChangeEvent\ event,\ PCWSTR\ fileName)}}
+\DoxyCodeLine{00661\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::function<\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(FolderChangeEvent,\ PCWSTR)>\ m\_callback;}
+\DoxyCodeLine{00662\ \ \ \ \ \ \ \ \ \ \ \ \ unique\_handle\ m\_folderHandle;}
+\DoxyCodeLine{00663\ \ \ \ \ \ \ \ \ \ \ \ \ BOOL\ m\_isRecursive\ =\ FALSE;}
+\DoxyCodeLine{00664\ \ \ \ \ \ \ \ \ \ \ \ \ FolderChangeEvents\ m\_filter\ =\ FolderChangeEvents::None;}
+\DoxyCodeLine{00665\ \ \ \ \ \ \ \ \ \ \ \ \ OVERLAPPED\ m\_overlapped\{\};}
+\DoxyCodeLine{00666\ \ \ \ \ \ \ \ \ \ \ \ \ TP\_IO\ *m\_tpIo\ =\ \_\_nullptr;}
+\DoxyCodeLine{00667\ \ \ \ \ \ \ \ \ \ \ \ \ srwlock\ m\_cancelLock;}
+\DoxyCodeLine{00668\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ m\_readBuffer[4096];\ \textcolor{comment}{//\ Consider\ alternative\ buffer\ sizes.\ With\ 512\ byte\ buffer\ i\ was\ not\ able\ to\ observe\ overflow.}}
+\DoxyCodeLine{00669\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00670\ }
+\DoxyCodeLine{00671\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ delete\_folder\_change\_reader\_state(\_In\_opt\_\ folder\_change\_reader\_state\ *storage)\ \{\ \textcolor{keyword}{delete}\ storage;\ \}}
+\DoxyCodeLine{00672\ }
+\DoxyCodeLine{00673\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ resource\_policy<folder\_change\_reader\_state\ *,\ \textcolor{keyword}{decltype}(\&details::delete\_folder\_change\_reader\_state),}
+\DoxyCodeLine{00674\ \ \ \ \ \ \ \ \ \ \ \ \ details::delete\_folder\_change\_reader\_state,\ details::pointer\_access\_none>\ folder\_change\_reader\_state\_resource\_policy;}
+\DoxyCodeLine{00675\ \ \ \ \ \}}
+\DoxyCodeLine{00677\ }
+\DoxyCodeLine{00678\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ storage\_t,\ \textcolor{keyword}{typename}\ err\_policy\ =\ err\_exception\_policy>}
+\DoxyCodeLine{00679\ \ \ \ \ \textcolor{keyword}{class\ }folder\_change\_reader\_t\ :\ \textcolor{keyword}{public}\ storage\_t}
+\DoxyCodeLine{00680\ \ \ \ \ \{}
+\DoxyCodeLine{00681\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00682\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ forward\ all\ base\ class\ constructors...}}
+\DoxyCodeLine{00683\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}...\ args\_t>}
+\DoxyCodeLine{00684\ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ folder\_change\_reader\_t(args\_t\&\&...\ args)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :\ storage\_t(wistd::forward<args\_t>(args)...)\ \{\}}
+\DoxyCodeLine{00685\ }
+\DoxyCodeLine{00686\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ HRESULT\ or\ void\ error\ handling...}}
+\DoxyCodeLine{00687\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ err\_policy::result\ result;}
+\DoxyCodeLine{00688\ }
+\DoxyCodeLine{00689\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Exception-\/based\ constructors}}
+\DoxyCodeLine{00690\ \ \ \ \ \ \ \ \ folder\_change\_reader\_t(PCWSTR\ folderToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,\ wistd::function<\textcolor{keywordtype}{void}(FolderChangeEvent,\ PCWSTR)>\ \&\&callback)}
+\DoxyCodeLine{00691\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00692\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(wistd::is\_same<void,\ result>::value,\ \textcolor{stringliteral}{"{}this\ constructor\ requires\ exceptions;\ use\ the\ create\ method"{}});}
+\DoxyCodeLine{00693\ \ \ \ \ \ \ \ \ \ \ \ \ create(folderToWatch,\ isRecursive,\ filter,\ wistd::move(callback));}
+\DoxyCodeLine{00694\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00695\ }
+\DoxyCodeLine{00696\ \ \ \ \ \ \ \ \ result\ create(PCWSTR\ folderToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,\ wistd::function<\textcolor{keywordtype}{void}(FolderChangeEvent,\ PCWSTR)>\ \&\&callback)}
+\DoxyCodeLine{00697\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00698\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ err\_policy::HResult(create\_common(folderToWatch,\ isRecursive,\ filter,\ wistd::move(callback)));}
+\DoxyCodeLine{00699\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00700\ }
+\DoxyCodeLine{00701\ \ \ \ \ \ \ \ \ wil::unique\_hfile\&\ folder\_handle()\ \{\ \textcolor{keywordflow}{return}\ this-\/>get()-\/>m\_folderHandle;\ \}}
+\DoxyCodeLine{00702\ }
+\DoxyCodeLine{00703\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00704\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Factored\ into\ a\ standalone\ function\ to\ support\ Clang\ which\ does\ not\ support\ conversion\ of\ stateless\ lambdas}}
+\DoxyCodeLine{00705\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ \_\_stdcall}}
+\DoxyCodeLine{00706\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \_\_stdcall\ callback(PTP\_CALLBACK\_INSTANCE\ \textcolor{comment}{/*\ Instance\ */},\ \textcolor{keywordtype}{void}\ *context,\ \textcolor{keywordtype}{void}\ *\ \textcolor{comment}{/*overlapped*/},}
+\DoxyCodeLine{00707\ \ \ \ \ \ \ \ \ \ \ \ \ ULONG\ result,\ ULONG\_PTR\ \textcolor{comment}{/*\ BytesTransferred\ */},\ TP\_IO\ *\ \textcolor{comment}{/*\ Io\ */})}
+\DoxyCodeLine{00708\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00709\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ readerState\ =\ \textcolor{keyword}{static\_cast<}details::folder\_change\_reader\_state\ *\textcolor{keyword}{>}(context);}
+\DoxyCodeLine{00710\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ WI\_ASSERT(overlapped\ ==\ \&readerState-\/>m\_overlapped);}}
+\DoxyCodeLine{00711\ }
+\DoxyCodeLine{00712\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ requeue\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00713\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (result\ ==\ ERROR\_SUCCESS)}
+\DoxyCodeLine{00714\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00715\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \textcolor{keyword}{const}\&\ info\ :\ create\_next\_entry\_offset\_iterator(\textcolor{keyword}{reinterpret\_cast<}FILE\_NOTIFY\_INFORMATION\ *\textcolor{keyword}{>}(readerState-\/>m\_readBuffer)))}
+\DoxyCodeLine{00716\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00717\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}\ realtiveFileName[MAX\_PATH];}
+\DoxyCodeLine{00718\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ StringCchCopyNW(realtiveFileName,\ ARRAYSIZE(realtiveFileName),\ info.FileName,\ info.FileNameLength\ /\ \textcolor{keyword}{sizeof}(info.FileName[0]));}
+\DoxyCodeLine{00719\ }
+\DoxyCodeLine{00720\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ readerState-\/>m\_callback(\textcolor{keyword}{static\_cast<}FolderChangeEvent\textcolor{keyword}{>}(info.Action),\ realtiveFileName);}
+\DoxyCodeLine{00721\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00722\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00723\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (result\ ==\ ERROR\_NOTIFY\_ENUM\_DIR)}
+\DoxyCodeLine{00724\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00725\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ readerState-\/>m\_callback(FolderChangeEvent::ChangesLost,\ \_\_nullptr);}
+\DoxyCodeLine{00726\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00727\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00728\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00729\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ requeue\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00730\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00731\ }
+\DoxyCodeLine{00732\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (requeue)}
+\DoxyCodeLine{00733\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00734\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ lock\ is\ held\ non-\/shared\ or\ the\ TP\ IO\ is\ nullptr,\ this}}
+\DoxyCodeLine{00735\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ structure\ is\ being\ torn\ down.\ Otherwise,\ monitor\ for\ further}}
+\DoxyCodeLine{00736\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ changes.}}
+\DoxyCodeLine{00737\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ autoLock\ =\ readerState-\/>m\_cancelLock.try\_lock\_shared();}
+\DoxyCodeLine{00738\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (autoLock\ \&\&\ readerState-\/>m\_tpIo)}
+\DoxyCodeLine{00739\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00740\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ readerState-\/>StartIo();\ \textcolor{comment}{//\ ignoring\ failure\ here}}
+\DoxyCodeLine{00741\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00742\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00743\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00744\ }
+\DoxyCodeLine{00745\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ function\ exists\ to\ avoid\ template\ expansion\ of\ this\ code\ based\ on\ err\_policy.}}
+\DoxyCodeLine{00746\ \ \ \ \ \ \ \ \ HRESULT\ create\_common(PCWSTR\ folderToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,\ wistd::function<\textcolor{keywordtype}{void}(FolderChangeEvent,\ PCWSTR)>\ \&\&callback)}
+\DoxyCodeLine{00747\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00748\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::unique\_ptr<details::folder\_change\_reader\_state>\ readerState(\textcolor{keyword}{new}(std::nothrow)\ details::folder\_change\_reader\_state(}
+\DoxyCodeLine{00749\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ isRecursive,\ filter,\ wistd::move(callback)));}
+\DoxyCodeLine{00750\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_NULL\_ALLOC(readerState);}
+\DoxyCodeLine{00751\ }
+\DoxyCodeLine{00752\ \ \ \ \ \ \ \ \ \ \ \ \ readerState-\/>m\_folderHandle.reset(CreateFileW(folderToWatch,}
+\DoxyCodeLine{00753\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FILE\_LIST\_DIRECTORY,\ FILE\_SHARE\_READ\ |\ FILE\_SHARE\_DELETE\ |\ FILE\_SHARE\_WRITE,}
+\DoxyCodeLine{00754\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_nullptr,\ OPEN\_EXISTING,\ FILE\_FLAG\_BACKUP\_SEMANTICS\ |\ FILE\_FLAG\_OVERLAPPED,\ \_\_nullptr));}
+\DoxyCodeLine{00755\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(!readerState-\/>m\_folderHandle);}
+\DoxyCodeLine{00756\ }
+\DoxyCodeLine{00757\ \ \ \ \ \ \ \ \ \ \ \ \ readerState-\/>m\_tpIo\ =\ CreateThreadpoolIo(readerState-\/>m\_folderHandle.get(),\ \&folder\_change\_reader\_t::callback,\ readerState.get(),\ \_\_nullptr);}
+\DoxyCodeLine{00758\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF\_NULL(readerState-\/>m\_tpIo);}
+\DoxyCodeLine{00759\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(readerState-\/>StartIo());}
+\DoxyCodeLine{00760\ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>reset(readerState.release());}
+\DoxyCodeLine{00761\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00762\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00763\ \ \ \ \ \};}
+\DoxyCodeLine{00764\ }
+\DoxyCodeLine{00765\ \ \ \ \ \textcolor{keyword}{typedef}\ \doxymbox{\hyperlink{classwil_1_1unique__any__t}{unique\_any\_t<folder\_change\_reader\_t<details::unique\_storage<details::folder\_change\_reader\_state\_resource\_policy>}},\ err\_returncode\_policy>>\ unique\_folder\_change\_reader\_nothrow;}
+\DoxyCodeLine{00766\ }
+\DoxyCodeLine{00767\ \ \ \ \ \textcolor{keyword}{inline}\ unique\_folder\_change\_reader\_nothrow\ make\_folder\_change\_reader\_nothrow(PCWSTR\ folderToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,}
+\DoxyCodeLine{00768\ \ \ \ \ \ \ \ \ wistd::function<\textcolor{keywordtype}{void}(FolderChangeEvent,\ PCWSTR)>\ \&\&callback)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00769\ \ \ \ \ \{}
+\DoxyCodeLine{00770\ \ \ \ \ \ \ \ \ unique\_folder\_change\_reader\_nothrow\ watcher;}
+\DoxyCodeLine{00771\ \ \ \ \ \ \ \ \ watcher.create(folderToWatch,\ isRecursive,\ filter,\ wistd::move(callback));}
+\DoxyCodeLine{00772\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ watcher;\ \textcolor{comment}{//\ caller\ must\ test\ for\ success\ using\ if\ (watcher)}}
+\DoxyCodeLine{00773\ \ \ \ \ \}}
+\DoxyCodeLine{00774\ }
+\DoxyCodeLine{00775\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00776\ \ \ \ \ \textcolor{keyword}{typedef}\ \doxymbox{\hyperlink{classwil_1_1unique__any__t}{unique\_any\_t<folder\_change\_reader\_t<details::unique\_storage<details::folder\_change\_reader\_state\_resource\_policy>}},\ err\_exception\_policy>>\ unique\_folder\_change\_reader;}
+\DoxyCodeLine{00777\ }
+\DoxyCodeLine{00778\ \ \ \ \ \textcolor{keyword}{inline}\ unique\_folder\_change\_reader\ make\_folder\_change\_reader(PCWSTR\ folderToWatch,\ \textcolor{keywordtype}{bool}\ isRecursive,\ FolderChangeEvents\ filter,}
+\DoxyCodeLine{00779\ \ \ \ \ \ \ \ \ wistd::function<\textcolor{keywordtype}{void}(FolderChangeEvent,\ PCWSTR)>\ \&\&callback)}
+\DoxyCodeLine{00780\ \ \ \ \ \{}
+\DoxyCodeLine{00781\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ unique\_folder\_change\_reader(folderToWatch,\ isRecursive,\ filter,\ wistd::move(callback));}
+\DoxyCodeLine{00782\ \ \ \ \ \}}
+\DoxyCodeLine{00783\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00784\ \textcolor{preprocessor}{\#pragma\ endregion}}
+\DoxyCodeLine{00785\ }
+\DoxyCodeLine{00787\ \ \ \ \ \textcolor{keyword}{enum\ class}\ VolumePrefix}
+\DoxyCodeLine{00788\ \ \ \ \ \{}
+\DoxyCodeLine{00789\ \ \ \ \ \ \ \ \ Dos\ =\ VOLUME\_NAME\_DOS,\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Extended\ Dos\ Device\ path\ form,\ e.g.\ \(\backslash\)\(\backslash\)?\(\backslash\)C:\(\backslash\)Users\(\backslash\)Chris\(\backslash\)AppData\(\backslash\)Local\(\backslash\)Temp\(\backslash\)wil8C31.tmp}}
+\DoxyCodeLine{00790\ \ \ \ \ \ \ \ \ VolumeGuid\ =\ VOLUME\_NAME\_GUID,\ \ \textcolor{comment}{//\ \(\backslash\)\(\backslash\)?\(\backslash\)Volume\{588fb606-\/b95b-\/4eae-\/b3cb-\/1e49861aaf18\}\(\backslash\)Users\(\backslash\)Chris\(\backslash\)AppData\(\backslash\)Local\(\backslash\)Temp\(\backslash\)wil8C31.tmp}}
+\DoxyCodeLine{00791\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ following\ are\ special\ paths\ which\ can't\ be\ used\ with\ Win32\ APIs,\ but\ are\ useful\ in\ other\ scenarios.}}
+\DoxyCodeLine{00792\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_ab7b4d0dce32ca9e9822ca9aa7055274fa6adf97f83acf6453d4a6a4b1070f3754}{None}}\ =\ VOLUME\_NAME\_NONE,\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Path\ without\ the\ volume\ root,\ e.g.\ \(\backslash\)Users\(\backslash\)Chris\(\backslash\)AppData\(\backslash\)Local\(\backslash\)Temp\(\backslash\)wil8C31.tmp}}
+\DoxyCodeLine{00793\ \ \ \ \ \ \ \ \ NtObjectName\ =\ VOLUME\_NAME\_NT,\ \ \textcolor{comment}{//\ Unique\ name\ used\ by\ Object\ Manager,\ e.g.\ \(\backslash\)Device\(\backslash\)HarddiskVolume4\(\backslash\)Users\(\backslash\)Chris\(\backslash\)AppData\(\backslash\)Local\(\backslash\)Temp\(\backslash\)wil8C31.tmp}}
+\DoxyCodeLine{00794\ \ \ \ \ \};}
+\DoxyCodeLine{00795\ \ \ \ \ \textcolor{keyword}{enum\ class}\ PathOptions}
+\DoxyCodeLine{00796\ \ \ \ \ \{}
+\DoxyCodeLine{00797\ \ \ \ \ \ \ \ \ Normalized\ =\ FILE\_NAME\_NORMALIZED,}
+\DoxyCodeLine{00798\ \ \ \ \ \ \ \ \ Opened\ =\ FILE\_NAME\_OPENED,}
+\DoxyCodeLine{00799\ \ \ \ \ \};}
+\DoxyCodeLine{00800\ \ \ \ \ DEFINE\_ENUM\_FLAG\_OPERATORS(PathOptions);}
+\DoxyCodeLine{00801\ }
+\DoxyCodeLine{00806\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00807\ \ \ \ \ HRESULT\ GetFinalPathNameByHandleW(HANDLE\ fileHandle,\ string\_type\&\ path,}
+\DoxyCodeLine{00808\ \ \ \ \ \ \ \ \ wil::VolumePrefix\ volumePrefix\ =\ wil::VolumePrefix::Dos,\ wil::PathOptions\ options\ =\ wil::PathOptions::Normalized)}
+\DoxyCodeLine{00809\ \ \ \ \ \{}
+\DoxyCodeLine{00810\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{AdaptFixedSizeToAllocatedResult<string\_type,\ stackBufferLength>}}(path,}
+\DoxyCodeLine{00811\ \ \ \ \ \ \ \ \ \ \ \ \ [\&](\_Out\_writes\_(valueLength)\ PWSTR\ value,\ \textcolor{keywordtype}{size\_t}\ valueLength,\ \_Out\_\ \textcolor{keywordtype}{size\_t}*\ valueLengthNeededWithNull)\ -\/>\ HRESULT}
+\DoxyCodeLine{00812\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00813\ \ \ \ \ \ \ \ \ \ \ \ \ *valueLengthNeededWithNull\ =\ ::GetFinalPathNameByHandleW(fileHandle,\ value,\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(valueLength),}
+\DoxyCodeLine{00814\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(volumePrefix)\ |\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(options));}
+\DoxyCodeLine{00815\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(*valueLengthNeededWithNull\ ==\ 0);}
+\DoxyCodeLine{00816\ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT((*value\ !=\ L\textcolor{charliteral}{'\(\backslash\)0'})\ ==\ (*valueLengthNeededWithNull\ <\ valueLength));}
+\DoxyCodeLine{00817\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (*valueLengthNeededWithNull\ <\ valueLength)}
+\DoxyCodeLine{00818\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00819\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (*valueLengthNeededWithNull)++;\ \textcolor{comment}{//\ it\ fit,\ account\ for\ the\ null}}
+\DoxyCodeLine{00820\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00821\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00822\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00823\ \ \ \ \ \}}
+\DoxyCodeLine{00824\ }
+\DoxyCodeLine{00825\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00829\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type\ =\ wil::unique\_cotaskmem\_\textcolor{keywordtype}{string},\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00830\ \ \ \ \ string\_type\ GetFinalPathNameByHandleW(HANDLE\ fileHandle,}
+\DoxyCodeLine{00831\ \ \ \ \ \ \ \ \ wil::VolumePrefix\ volumePrefix\ =\ wil::VolumePrefix::Dos,\ wil::PathOptions\ options\ =\ wil::PathOptions::Normalized)}
+\DoxyCodeLine{00832\ \ \ \ \ \{}
+\DoxyCodeLine{00833\ \ \ \ \ \ \ \ \ string\_type\ result;}
+\DoxyCodeLine{00834\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((GetFinalPathNameByHandleW<string\_type,\ stackBufferLength>(fileHandle,\ result,\ volumePrefix,\ options)));}
+\DoxyCodeLine{00835\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00836\ \ \ \ \ \}}
+\DoxyCodeLine{00837\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00838\ }
+\DoxyCodeLine{00841\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type,\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00842\ \ \ \ \ HRESULT\ GetCurrentDirectoryW(string\_type\&\ path)}
+\DoxyCodeLine{00843\ \ \ \ \ \{}
+\DoxyCodeLine{00844\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{AdaptFixedSizeToAllocatedResult<string\_type,\ stackBufferLength>}}(path,}
+\DoxyCodeLine{00845\ \ \ \ \ \ \ \ \ \ \ \ \ [\&](\_Out\_writes\_(valueLength)\ PWSTR\ value,\ \textcolor{keywordtype}{size\_t}\ valueLength,\ \_Out\_\ \textcolor{keywordtype}{size\_t}*\ valueLengthNeededWithNull)\ -\/>\ HRESULT}
+\DoxyCodeLine{00846\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00847\ \ \ \ \ \ \ \ \ \ \ \ \ *valueLengthNeededWithNull\ =\ ::GetCurrentDirectoryW(\textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(valueLength),\ value);}
+\DoxyCodeLine{00848\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(*valueLengthNeededWithNull\ ==\ 0);}
+\DoxyCodeLine{00849\ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT((*value\ !=\ L\textcolor{charliteral}{'\(\backslash\)0'})\ ==\ (*valueLengthNeededWithNull\ <\ valueLength));}
+\DoxyCodeLine{00850\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (*valueLengthNeededWithNull\ <\ valueLength)}
+\DoxyCodeLine{00851\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00852\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (*valueLengthNeededWithNull)++;\ \textcolor{comment}{//\ it\ fit,\ account\ for\ the\ null}}
+\DoxyCodeLine{00853\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00854\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00855\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00856\ \ \ \ \ \}}
+\DoxyCodeLine{00857\ }
+\DoxyCodeLine{00858\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00861\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ \textcolor{keywordtype}{string}\_type\ =\ wil::unique\_cotaskmem\_\textcolor{keywordtype}{string},\ \textcolor{keywordtype}{size\_t}\ stackBufferLength\ =\ 256>}
+\DoxyCodeLine{00862\ \ \ \ \ string\_type\ GetCurrentDirectoryW()}
+\DoxyCodeLine{00863\ \ \ \ \ \{}
+\DoxyCodeLine{00864\ \ \ \ \ \ \ \ \ string\_type\ result;}
+\DoxyCodeLine{00865\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((GetCurrentDirectoryW<string\_type,\ stackBufferLength>(result)));}
+\DoxyCodeLine{00866\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00867\ \ \ \ \ \}}
+\DoxyCodeLine{00868\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00869\ }
+\DoxyCodeLine{00870\ \ \ \ \ \textcolor{comment}{//\ TODO:\ add\ support\ for\ these\ and\ other\ similar\ APIs.}}
+\DoxyCodeLine{00871\ \ \ \ \ \textcolor{comment}{//\ GetShortPathNameW()}}
+\DoxyCodeLine{00872\ \ \ \ \ \textcolor{comment}{//\ GetLongPathNameW()}}
+\DoxyCodeLine{00873\ \ \ \ \ \textcolor{comment}{//\ GetWindowsDirectory()}}
+\DoxyCodeLine{00874\ \ \ \ \ \textcolor{comment}{//\ GetTempDirectory()}}
+\DoxyCodeLine{00875\ }
+\DoxyCodeLine{00877\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00878\ \ \ \ \ \{}
+\DoxyCodeLine{00879\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <FILE\_INFO\_BY\_HANDLE\_CLASS\ infoClass>\ \textcolor{keyword}{struct\ }MapInfoClassToInfoStruct;\ \textcolor{comment}{//\ failure\ to\ map\ is\ a\ usage\ error\ caught\ by\ the\ compiler}}
+\DoxyCodeLine{00880\ \textcolor{preprocessor}{\#define\ MAP\_INFOCLASS\_TO\_STRUCT(InfoClass,\ InfoStruct,\ IsFixed,\ Extra)\ \(\backslash\)}}
+\DoxyCodeLine{00881\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ template\ <>\ struct\ MapInfoClassToInfoStruct<InfoClass>\ \(\backslash\)}}
+\DoxyCodeLine{00882\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \{\ \(\backslash\)}}
+\DoxyCodeLine{00883\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ typedef\ InfoStruct\ type;\ \(\backslash\)}}
+\DoxyCodeLine{00884\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ static\ bool\ const\ isFixed\ =\ IsFixed;\ \(\backslash\)}}
+\DoxyCodeLine{00885\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ static\ size\_t\ const\ extraSize\ =\ Extra;\ \(\backslash\)}}
+\DoxyCodeLine{00886\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \};}}
+\DoxyCodeLine{00887\ }
+\DoxyCodeLine{00888\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileBasicInfo,\ FILE\_BASIC\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00889\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileStandardInfo,\ FILE\_STANDARD\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00890\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileNameInfo,\ FILE\_NAME\_INFO,\ \textcolor{keyword}{false},\ 32);}
+\DoxyCodeLine{00891\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileRenameInfo,\ FILE\_RENAME\_INFO,\ \textcolor{keyword}{false},\ 32);}
+\DoxyCodeLine{00892\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileDispositionInfo,\ FILE\_DISPOSITION\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00893\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileAllocationInfo,\ FILE\_ALLOCATION\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00894\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileEndOfFileInfo,\ FILE\_END\_OF\_FILE\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00895\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileStreamInfo,\ FILE\_STREAM\_INFO,\ \textcolor{keyword}{false},\ 32);}
+\DoxyCodeLine{00896\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileCompressionInfo,\ FILE\_COMPRESSION\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00897\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileAttributeTagInfo,\ FILE\_ATTRIBUTE\_TAG\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00898\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileIdBothDirectoryInfo,\ FILE\_ID\_BOTH\_DIR\_INFO,\ \textcolor{keyword}{false},\ 4096);}
+\DoxyCodeLine{00899\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileIdBothDirectoryRestartInfo,\ FILE\_ID\_BOTH\_DIR\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00900\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileIoPriorityHintInfo,\ FILE\_IO\_PRIORITY\_HINT\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00901\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileRemoteProtocolInfo,\ FILE\_REMOTE\_PROTOCOL\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00902\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileFullDirectoryInfo,\ FILE\_FULL\_DIR\_INFO,\ \textcolor{keyword}{false},\ 4096);}
+\DoxyCodeLine{00903\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileFullDirectoryRestartInfo,\ FILE\_FULL\_DIR\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00904\ \textcolor{preprocessor}{\#if\ (\_WIN32\_WINNT\ >=\ \_WIN32\_WINNT\_WIN8)}}
+\DoxyCodeLine{00905\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileStorageInfo,\ FILE\_STORAGE\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00906\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileAlignmentInfo,\ FILE\_ALIGNMENT\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00907\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileIdInfo,\ FILE\_ID\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00908\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileIdExtdDirectoryInfo,\ FILE\_ID\_EXTD\_DIR\_INFO,\ \textcolor{keyword}{false},\ 4096);}
+\DoxyCodeLine{00909\ \ \ \ \ \ \ \ \ MAP\_INFOCLASS\_TO\_STRUCT(FileIdExtdDirectoryRestartInfo,\ FILE\_ID\_EXTD\_DIR\_INFO,\ \textcolor{keyword}{true},\ 0);}
+\DoxyCodeLine{00910\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00911\ }
+\DoxyCodeLine{00912\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Type\ unsafe\ version\ used\ in\ the\ implementation\ to\ avoid\ template\ bloat.}}
+\DoxyCodeLine{00913\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ GetFileInfo(HANDLE\ fileHandle,\ FILE\_INFO\_BY\_HANDLE\_CLASS\ infoClass,\ \textcolor{keywordtype}{size\_t}\ allocationSize,}
+\DoxyCodeLine{00914\ \ \ \ \ \ \ \ \ \ \ \ \ \_Outptr\_result\_maybenull\_\ \textcolor{keywordtype}{void}\ **result)}
+\DoxyCodeLine{00915\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00916\ \ \ \ \ \ \ \ \ \ \ \ \ *result\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00917\ }
+\DoxyCodeLine{00918\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::unique\_ptr<char[]>\ resultHolder(\textcolor{keyword}{new}(std::nothrow)\ \textcolor{keywordtype}{char}[allocationSize]);}
+\DoxyCodeLine{00919\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_NULL\_ALLOC(resultHolder);}
+\DoxyCodeLine{00920\ }
+\DoxyCodeLine{00921\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (;;)}
+\DoxyCodeLine{00922\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00923\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (GetFileInformationByHandleEx(fileHandle,\ infoClass,\ resultHolder.get(),\ \textcolor{keyword}{static\_cast<}DWORD\textcolor{keyword}{>}(allocationSize)))}
+\DoxyCodeLine{00924\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00925\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *result\ =\ resultHolder.release();}
+\DoxyCodeLine{00926\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00927\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00928\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00929\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00930\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DWORD\ \textcolor{keyword}{const}\ lastError\ =\ \doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}();}
+\DoxyCodeLine{00931\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (lastError\ ==\ ERROR\_MORE\_DATA)}
+\DoxyCodeLine{00932\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00933\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ allocationSize\ *=\ 2;}
+\DoxyCodeLine{00934\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ resultHolder.reset(\textcolor{keyword}{new}(std::nothrow)\ \textcolor{keywordtype}{char}[allocationSize]);}
+\DoxyCodeLine{00935\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_NULL\_ALLOC(resultHolder);}
+\DoxyCodeLine{00936\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00937\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (lastError\ ==\ ERROR\_NO\_MORE\_FILES)\ \textcolor{comment}{//\ for\ folder\ enumeration\ cases}}
+\DoxyCodeLine{00938\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00939\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00940\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00941\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (lastError\ ==\ ERROR\_INVALID\_PARAMETER)\ \textcolor{comment}{//\ operation\ not\ supported\ by\ file\ system}}
+\DoxyCodeLine{00942\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00943\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ HRESULT\_FROM\_WIN32(lastError);}
+\DoxyCodeLine{00944\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00945\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00946\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00947\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_WIN32(lastError);}
+\DoxyCodeLine{00948\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00949\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00950\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00951\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00952\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00953\ \ \ \ \ \}}
+\DoxyCodeLine{00955\ }
+\DoxyCodeLine{00962\ \ \ \ \ template\ <FILE\_INFO\_BY\_HANDLE\_CLASS\ infoClass,\ typename\ wistd::enable\_if<!details::MapInfoClassToInfoStruct<infoClass>::isFixed,\ \textcolor{keywordtype}{int}>::type\ =\ 0>}
+\DoxyCodeLine{00963\ \ \ \ \ HRESULT\ GetFileInfoNoThrow(HANDLE\ fileHandle,\ wistd::unique\_ptr<\textcolor{keyword}{typename}\ details::MapInfoClassToInfoStruct<infoClass>::type>\ \&result)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00964\ \ \ \ \ \{}
+\DoxyCodeLine{00965\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ *rawResult;}
+\DoxyCodeLine{00966\ \ \ \ \ \ \ \ \ HRESULT\ hr\ =\ details::GetFileInfo(fileHandle,\ infoClass,}
+\DoxyCodeLine{00967\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{sizeof}(\textcolor{keyword}{typename}\ details::MapInfoClassToInfoStruct<infoClass>::type)\ +\ details::MapInfoClassToInfoStruct<infoClass>::extraSize,}
+\DoxyCodeLine{00968\ \ \ \ \ \ \ \ \ \ \ \ \ \&rawResult);}
+\DoxyCodeLine{00969\ \ \ \ \ \ \ \ \ result.reset(\textcolor{keyword}{static\_cast<}typename\ details::MapInfoClassToInfoStruct<infoClass>::type*\textcolor{keyword}{>}(rawResult));}
+\DoxyCodeLine{00970\ \ \ \ \ \ \ \ \ RETURN\_HR\_IF\_EXPECTED(hr,\ hr\ ==\ E\_INVALIDARG);\ \textcolor{comment}{//\ operation\ not\ supported\ by\ file\ system}}
+\DoxyCodeLine{00971\ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(hr);}
+\DoxyCodeLine{00972\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00973\ \ \ \ \ \}}
+\DoxyCodeLine{00974\ }
+\DoxyCodeLine{00981\ \ \ \ \ template\ <FILE\_INFO\_BY\_HANDLE\_CLASS\ infoClass,\ typename\ wistd::enable\_if<details::MapInfoClassToInfoStruct<infoClass>::isFixed,\ \textcolor{keywordtype}{int}>::type\ =\ 0>}
+\DoxyCodeLine{00982\ \ \ \ \ HRESULT\ GetFileInfoNoThrow(HANDLE\ fileHandle,\ \_Out\_\ \textcolor{keyword}{typename}\ details::MapInfoClassToInfoStruct<infoClass>::type\ *result)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00983\ \ \ \ \ \{}
+\DoxyCodeLine{00984\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ HRESULT\ hr\ =\ GetFileInformationByHandleEx(fileHandle,\ infoClass,\ result,\ \textcolor{keyword}{sizeof}(*result))\ ?}
+\DoxyCodeLine{00985\ \ \ \ \ \ \ \ \ \ \ \ \ S\_OK\ :\ HRESULT\_FROM\_WIN32(\doxymbox{\hyperlink{namespacewil_abe9f628d2a6525b0926c7e3f34689046}{::GetLastError}}());}
+\DoxyCodeLine{00986\ \ \ \ \ \ \ \ \ RETURN\_HR\_IF\_EXPECTED(hr,\ hr\ ==\ E\_INVALIDARG);\ \textcolor{comment}{//\ operation\ not\ supported\ by\ file\ system}}
+\DoxyCodeLine{00987\ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(hr);}
+\DoxyCodeLine{00988\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00989\ \ \ \ \ \}}
+\DoxyCodeLine{00990\ }
+\DoxyCodeLine{00991\ \ \ \ \ \textcolor{comment}{//\ Verifies\ that\ the\ given\ file\ path\ is\ not\ a\ hard\ or\ a\ soft\ link.\ If\ the\ file\ is\ present\ at\ the\ path,\ returns}}
+\DoxyCodeLine{00992\ \ \ \ \ \textcolor{comment}{//\ a\ handle\ to\ it\ without\ delete\ permissions\ to\ block\ an\ attacker\ from\ swapping\ the\ file.}}
+\DoxyCodeLine{00993\ \ \ \ \ \textcolor{keyword}{inline}\ HRESULT\ CreateFileAndEnsureNotLinked(PCWSTR\ path,\ wil::unique\_hfile\&\ fileHandle)}
+\DoxyCodeLine{00994\ \ \ \ \ \{}
+\DoxyCodeLine{00995\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Open\ handles\ to\ the\ original\ path\ and\ to\ the\ final\ path\ and\ compare\ each\ file's\ information}}
+\DoxyCodeLine{00996\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ verify\ they\ are\ the\ same\ file.\ If\ they\ are\ different,\ the\ file\ is\ a\ soft\ link.}}
+\DoxyCodeLine{00997\ \ \ \ \ \ \ \ \ fileHandle.reset(CreateFileW(path,\ GENERIC\_READ,\ FILE\_SHARE\_READ\ |\ FILE\_SHARE\_WRITE,\ \textcolor{keyword}{nullptr},\ OPEN\_EXISTING,\ FILE\_FLAG\_BACKUP\_SEMANTICS\ |\ FILE\_FLAG\_OPEN\_REPARSE\_POINT,\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00998\ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(!fileHandle);}
+\DoxyCodeLine{00999\ \ \ \ \ \ \ \ \ BY\_HANDLE\_FILE\_INFORMATION\ fileInfo;}
+\DoxyCodeLine{01000\ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(GetFileInformationByHandle(fileHandle.get(),\ \&fileInfo));}
+\DoxyCodeLine{01001\ }
+\DoxyCodeLine{01002\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Open\ a\ handle\ without\ the\ reparse\ point\ flag\ to\ get\ the\ final\ path\ in\ case\ it\ is\ a\ soft\ link.}}
+\DoxyCodeLine{01003\ \ \ \ \ \ \ \ \ wil::unique\_hfile\ finalPathHandle(CreateFileW(path,\ 0,\ 0,\ \textcolor{keyword}{nullptr},\ OPEN\_EXISTING,\ FILE\_FLAG\_BACKUP\_SEMANTICS,\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{01004\ \ \ \ \ \ \ \ \ RETURN\_LAST\_ERROR\_IF(!finalPathHandle);}
+\DoxyCodeLine{01005\ \ \ \ \ \ \ \ \ BY\_HANDLE\_FILE\_INFORMATION\ finalFileInfo;}
+\DoxyCodeLine{01006\ \ \ \ \ \ \ \ \ RETURN\_IF\_WIN32\_BOOL\_FALSE(GetFileInformationByHandle(finalPathHandle.get(),\ \&finalFileInfo));}
+\DoxyCodeLine{01007\ \ \ \ \ \ \ \ \ finalPathHandle.reset();}
+\DoxyCodeLine{01008\ }
+\DoxyCodeLine{01009\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ low\ and\ high\ indices\ and\ volume\ serial\ number\ uniquely\ identify\ a\ file.\ These\ must\ match\ if\ they\ are\ the\ same\ file.}}
+\DoxyCodeLine{01010\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ isSoftLink\ =}
+\DoxyCodeLine{01011\ \ \ \ \ \ \ \ \ \ \ \ \ ((fileInfo.nFileIndexLow\ !=\ finalFileInfo.nFileIndexLow)\ ||}
+\DoxyCodeLine{01012\ \ \ \ \ \ \ \ \ \ \ \ \ \ (fileInfo.nFileIndexHigh\ !=\ finalFileInfo.nFileIndexHigh)\ ||}
+\DoxyCodeLine{01013\ \ \ \ \ \ \ \ \ \ \ \ \ \ (fileInfo.dwVolumeSerialNumber\ !=\ finalFileInfo.dwVolumeSerialNumber));}
+\DoxyCodeLine{01014\ }
+\DoxyCodeLine{01015\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Return\ failure\ if\ it\ is\ a\ soft\ link\ or\ a\ hard\ link\ (number\ of\ links\ greater\ than\ 1).}}
+\DoxyCodeLine{01016\ \ \ \ \ \ \ \ \ RETURN\_HR\_IF(HRESULT\_FROM\_WIN32(ERROR\_BAD\_PATHNAME),\ (isSoftLink\ ||\ fileInfo.nNumberOfLinks\ >\ 1));}
+\DoxyCodeLine{01017\ }
+\DoxyCodeLine{01018\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{01019\ \ \ \ \ \}}
+\DoxyCodeLine{01020\ }
+\DoxyCodeLine{01021\ \textcolor{preprocessor}{\#ifdef\ \_CPPUNWIND}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01027\ \ \ \ \ template\ <FILE\_INFO\_BY\_HANDLE\_CLASS\ infoClass,\ typename\ wistd::enable\_if<details::MapInfoClassToInfoStruct<infoClass>::isFixed,\ \textcolor{keywordtype}{int}>::type\ =\ 0>}
+\DoxyCodeLine{01028\ \ \ \ \ \textcolor{keyword}{typename}\ details::MapInfoClassToInfoStruct<infoClass>::type\ GetFileInfo(HANDLE\ fileHandle)}
+\DoxyCodeLine{01029\ \ \ \ \ \{}
+\DoxyCodeLine{01030\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ details::MapInfoClassToInfoStruct<infoClass>::type\ result;}
+\DoxyCodeLine{01031\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(GetFileInfoNoThrow<infoClass>(fileHandle,\ \&result));}
+\DoxyCodeLine{01032\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{01033\ \ \ \ \ \}}
+\DoxyCodeLine{01034\ }
+\DoxyCodeLine{01040\ \ \ \ \ template\ <FILE\_INFO\_BY\_HANDLE\_CLASS\ infoClass,\ typename\ wistd::enable\_if<!details::MapInfoClassToInfoStruct<infoClass>::isFixed,\ \textcolor{keywordtype}{int}>::type\ =\ 0>}
+\DoxyCodeLine{01041\ \ \ \ \ wistd::unique\_ptr<typename\ details::MapInfoClassToInfoStruct<infoClass>::type>\ GetFileInfo(HANDLE\ fileHandle)}
+\DoxyCodeLine{01042\ \ \ \ \ \{}
+\DoxyCodeLine{01043\ \ \ \ \ \ \ \ \ wistd::unique\_ptr<typename\ details::MapInfoClassToInfoStruct<infoClass>::type>\ result;}
+\DoxyCodeLine{01044\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(GetFileInfoNoThrow<infoClass>(fileHandle,\ result));}
+\DoxyCodeLine{01045\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{01046\ \ \ \ \ \}}
+\DoxyCodeLine{01047\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_CPPUNWIND}}
+\DoxyCodeLine{01048\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WINAPI\_FAMILY\_PARTITION(WINAPI\_PARTITION\_DESKTOP)\ \&\&\ (\_WIN32\_WINNT\ >=\ \_WIN32\_WINNT\_WIN7)}}
+\DoxyCodeLine{01049\ \}}
+\DoxyCodeLine{01050\ }
+\DoxyCodeLine{01051\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_FILESYSTEM\_INCLUDED}}
+
+\end{DoxyCode}

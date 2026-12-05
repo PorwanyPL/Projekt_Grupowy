@@ -1,0 +1,214 @@
+\doxysection{Dokumentacja szablonu klasy flutter::Basic\+Message\+Channel\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{classflutter_1_1_basic_message_channel}{}\label{classflutter_1_1_basic_message_channel}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+
+
+{\ttfamily \+\#include $<$basic\+\_\+message\+\_\+channel.\+h$>$}
+
+
+
+Diagram współpracy dla flutter::Basic\+Message\+Channel\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=342pt]{classflutter_1_1_basic_message_channel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_ae7334fcb9315970b34465236cd343a76}{Basic\+Message\+Channel}} (\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*}messenger, const std::\+string \&name, const \doxymbox{\hyperlink{classflutter_1_1_message_codec}{Message\+Codec}}$<$ T $>$ \texorpdfstring{$\ast$}{*}codec)
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_a522cb4d00beff1302bf0d99a38c77bda}{\texorpdfstring{$\sim$}{\string~}\+Basic\+Message\+Channel}} ()=default
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_a4f413138c140da66023449ba515e0c15}{Basic\+Message\+Channel}} (Basic\+Message\+Channel const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_ae7334fcb9315970b34465236cd343a76}{Basic\+Message\+Channel}} \& \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_a8cf24f82d879e5eb4b401bbc18c2eab5}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_ae7334fcb9315970b34465236cd343a76}{Basic\+Message\+Channel}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_a429f71e957436f27d2726e005192aa01}{Send}} (const T \&message)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_a5bd9d257ced41313d8643f5ad7ab43cd}{Send}} (const T \&message, \doxymbox{\hyperlink{namespaceflutter_a6a5e50ed6280614eb3711a0acf379973}{Binary\+Reply}} reply)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_a97ecd12197aea39026ae19455a4e12a1}{Set\+Message\+Handler}} (const \doxymbox{\hyperlink{namespaceflutter_a344aa98106fffe7dde418ee424cdd2d5}{Message\+Handler}}$<$ T $>$ \&handler) const
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_a669b13804486e90ab67d4c8e53f7a56d}{Resize}} (int new\+\_\+size)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_ac568cd8e04f59f37e7603edb9dc4b14b}{Set\+Warns\+On\+Overflow}} (bool warns)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_a52b7d6c6b2b36cb6049a199233a25491}{messenger\_}}
+\item 
+std::\+string \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_a47266b0391f835a96657ce26c9a64aef}{name\_}}
+\item 
+const \doxymbox{\hyperlink{classflutter_1_1_message_codec}{Message\+Codec}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_ad5a4370c9319bcefb67565b48fb6a1c1}{codec\_}}
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_basic_message_channel_doc-constructors}
+\Hypertarget{classflutter_1_1_basic_message_channel_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_basic_message_channel_ae7334fcb9315970b34465236cd343a76}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!BasicMessageChannel@{BasicMessageChannel}}
+\index{BasicMessageChannel@{BasicMessageChannel}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{BasicMessageChannel()}{BasicMessageChannel()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_ae7334fcb9315970b34465236cd343a76} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+\+Basic\+Message\+Channel (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*}}]{messenger}{, }\item[{const std::\+string \&}]{name}{, }\item[{const \doxymbox{\hyperlink{classflutter_1_1_message_codec}{Message\+Codec}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{codec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_basic_message_channel_ae7334fcb9315970b34465236cd343a76_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_basic_message_channel_a522cb4d00beff1302bf0d99a38c77bda}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!````~BasicMessageChannel@{\texorpdfstring{$\sim$}{\string~}BasicMessageChannel}}
+\index{````~BasicMessageChannel@{\texorpdfstring{$\sim$}{\string~}BasicMessageChannel}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}BasicMessageChannel()}{\string~BasicMessageChannel()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_a522cb4d00beff1302bf0d99a38c77bda} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_ae7334fcb9315970b34465236cd343a76}{Basic\+Message\+Channel}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{classflutter_1_1_basic_message_channel_a4f413138c140da66023449ba515e0c15}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!BasicMessageChannel@{BasicMessageChannel}}
+\index{BasicMessageChannel@{BasicMessageChannel}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{BasicMessageChannel()}{BasicMessageChannel()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_a4f413138c140da66023449ba515e0c15} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+\+Basic\+Message\+Channel (\begin{DoxyParamCaption}\item[{Basic\+Message\+Channel$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_basic_message_channel_a4f413138c140da66023449ba515e0c15_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_basic_message_channel_doc-func-members}
+\Hypertarget{classflutter_1_1_basic_message_channel_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_basic_message_channel_a8cf24f82d879e5eb4b401bbc18c2eab5}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_a8cf24f82d879e5eb4b401bbc18c2eab5} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_ae7334fcb9315970b34465236cd343a76}{Basic\+Message\+Channel}} \& \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_basic_message_channel_ae7334fcb9315970b34465236cd343a76}{Basic\+Message\+Channel}}$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_basic_message_channel_a8cf24f82d879e5eb4b401bbc18c2eab5_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_basic_message_channel_a669b13804486e90ab67d4c8e53f7a56d}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!Resize@{Resize}}
+\index{Resize@{Resize}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Resize()}{Resize()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_a669b13804486e90ab67d4c8e53f7a56d} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+\+Resize (\begin{DoxyParamCaption}\item[{int}]{new\+\_\+size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_basic_message_channel_a669b13804486e90ab67d4c8e53f7a56d_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_basic_message_channel_a429f71e957436f27d2726e005192aa01}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!Send@{Send}}
+\index{Send@{Send}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Send()}{Send()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_a429f71e957436f27d2726e005192aa01} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+\+Send (\begin{DoxyParamCaption}\item[{const T \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_basic_message_channel_a429f71e957436f27d2726e005192aa01_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_basic_message_channel_a5bd9d257ced41313d8643f5ad7ab43cd}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!Send@{Send}}
+\index{Send@{Send}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Send()}{Send()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_a5bd9d257ced41313d8643f5ad7ab43cd} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+\+Send (\begin{DoxyParamCaption}\item[{const T \&}]{message}{, }\item[{\doxymbox{\hyperlink{namespaceflutter_a6a5e50ed6280614eb3711a0acf379973}{Binary\+Reply}}}]{reply}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_basic_message_channel_a5bd9d257ced41313d8643f5ad7ab43cd_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_basic_message_channel_a97ecd12197aea39026ae19455a4e12a1}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!SetMessageHandler@{SetMessageHandler}}
+\index{SetMessageHandler@{SetMessageHandler}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{SetMessageHandler()}{SetMessageHandler()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_a97ecd12197aea39026ae19455a4e12a1} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+\+Set\+Message\+Handler (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{namespaceflutter_a344aa98106fffe7dde418ee424cdd2d5}{Message\+Handler}}$<$ T $>$ \&}]{handler}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_basic_message_channel_a97ecd12197aea39026ae19455a4e12a1_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_basic_message_channel_ac568cd8e04f59f37e7603edb9dc4b14b}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!SetWarnsOnOverflow@{SetWarnsOnOverflow}}
+\index{SetWarnsOnOverflow@{SetWarnsOnOverflow}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{SetWarnsOnOverflow()}{SetWarnsOnOverflow()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_ac568cd8e04f59f37e7603edb9dc4b14b} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+\+Set\+Warns\+On\+Overflow (\begin{DoxyParamCaption}\item[{bool}]{warns}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_basic_message_channel_ac568cd8e04f59f37e7603edb9dc4b14b_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_basic_message_channel_doc-variable-members}
+\Hypertarget{classflutter_1_1_basic_message_channel_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classflutter_1_1_basic_message_channel_ad5a4370c9319bcefb67565b48fb6a1c1}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!codec\_@{codec\_}}
+\index{codec\_@{codec\_}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{codec\_}{codec\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_ad5a4370c9319bcefb67565b48fb6a1c1} 
+template$<$typename T = Encodable\+Value$>$ \\
+const \doxymbox{\hyperlink{classflutter_1_1_message_codec}{Message\+Codec}}$<$T$>$\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+codec\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_basic_message_channel_a52b7d6c6b2b36cb6049a199233a25491}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!messenger\_@{messenger\_}}
+\index{messenger\_@{messenger\_}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{messenger\_}{messenger\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_a52b7d6c6b2b36cb6049a199233a25491} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}}\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+messenger\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_basic_message_channel_a47266b0391f835a96657ce26c9a64aef}\index{flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}!name\_@{name\_}}
+\index{name\_@{name\_}!flutter::BasicMessageChannel$<$ T $>$@{flutter::BasicMessageChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{name\_}{name\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_basic_message_channel_a47266b0391f835a96657ce26c9a64aef} 
+template$<$typename T = Encodable\+Value$>$ \\
+std::\+string \doxymbox{\hyperlink{classflutter_1_1_basic_message_channel}{flutter::\+\+Basic\+Message\+Channel}}$<$ T $>$::\+name\_\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{basic__message__channel_8h}{basic\+\_\+message\+\_\+channel.\+h}}\end{DoxyCompactItemize}

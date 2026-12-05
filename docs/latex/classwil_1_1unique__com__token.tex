@@ -1,0 +1,427 @@
+\doxysection{Dokumentacja szablonu klasy wil::unique\+\_\+com\+\_\+token\texorpdfstring{$<$}{<} interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1unique__com__token}{}\label{classwil_1_1unique__com__token}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+
+
+{\ttfamily \+\#include $<$resource.\+h$>$}
+
+
+
+Diagram współpracy dla wil::unique\+\_\+com\+\_\+token\texorpdfstring{$<$}{<} interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=192pt]{classwil_1_1unique__com__token__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}} ()=default
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__com__token_aad2ff74ff7e3a2155f3310310334fe1e}{unique\+\_\+com\+\_\+token}} (\+\_\+\+In\+\_\+opt\_ interface\+\_\+t \texorpdfstring{$\ast$}{*}source, token\+\_\+t token=invalid\+\_\+token) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__com__token_a19f5d0b428fdefad1345a43909da87b5}{unique\+\_\+com\+\_\+token}} (unique\+\_\+com\+\_\+token \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}} \& \doxymbox{\hyperlink{classwil_1_1unique__com__token_a46db89f7c3419ce5acb7244f6507e95c}{operator=}} (\doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}} \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__com__token_a08fe564566ae668f26f7c6c41b0c2080}{\texorpdfstring{$\sim$}{\string~}unique\+\_\+com\+\_\+token}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__com__token_a83d8f2175ba447261c8badf2ecb4e6f3}{operator bool}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Determine if the underlying source and token are valid. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__com__token_ad39ecc61603f1f069f0442473a7d72a5}{associate}} (\+\_\+\+In\+\_\+opt\_ interface\+\_\+t \texorpdfstring{$\ast$}{*}source) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Associates a new source and releases the existing token if valid. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__com__token_af7ba9d76383d73703f304ce5b2261f4c}{reset}} (\+\_\+\+In\+\_\+opt\_ interface\+\_\+t \texorpdfstring{$\ast$}{*}source, token\+\_\+t token) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Assigns a new source and token. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__com__token_a490854a4c2472c0b73576504a5d443aa}{reset}} (token\+\_\+t token) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Assigns a new token without modifying the source; associate must be called first. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__com__token_aef01da2ba8494261145df67889556c2f}{reset}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Closes the token and the releases the reference to the source. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__com__token_aecaec686716411574ffc43235ea73e74}{swap}} (\doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}} \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Exchanges values with another managed token. \end{DoxyCompactList}\item 
+token\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__com__token_ac718badf8feed2ee4b8411b601bd3b95}{release}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+token\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__com__token_ac50188cbc07b6fdf94b6f84db420a29a}{addressof}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Returns address of the managed token; associate must be called first. \end{DoxyCompactList}\item 
+token\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__com__token_a75e382638260ce1bde308cb9e55142bd}{put}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Releases the held token and allows attaching a new token; associate must be called first. \end{DoxyCompactList}\item 
+token\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__com__token_af26217c1771d42d8a8d5be0078688366}{operator\&}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Releases the held token and allows attaching a new token; associate must be called first. \end{DoxyCompactList}\item 
+token\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__com__token_a580ce07dd8ecedd343e5002b78045ee0}{get}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Retrieves the token. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1unique__com__token_abb17d5ec335e445c7299d3dcb5635f2a}{unique\+\_\+com\+\_\+token}} (const unique\+\_\+com\+\_\+token \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}} \& \doxymbox{\hyperlink{classwil_1_1unique__com__token_ac112c35b33498e10b2be6dab54c72a58}{operator=}} (const \doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}} \&)=delete
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+interface\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__com__token_a64522c308729d75e79eb0daee71011cf}{m\+\_\+source}} = nullptr
+\item 
+token\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__com__token_a5c61247e6b893ee41a08db2c47d94973}{m\+\_\+token}} = invalid\+\_\+token
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+\subsubsection*{template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$\newline
+class wil::\+unique\+\_\+com\+\_\+token$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$}
+Use \doxylink{classwil_1_1unique__com__token}{unique\+\_\+com\+\_\+token} to define an RAII type for a token-\/based resource that is managed by a COM interface. By comparison, \doxylink{classwil_1_1unique__any__t}{unique\+\_\+any\+\_\+t} has the requirement that the close function must be static. This works for functions such as Close\+Handle(), but for any resource cleanup function that relies on a more complex interface, \doxylink{classwil_1_1unique__com__token}{unique\+\_\+com\+\_\+token} can be used.
+
+
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em interface\+\_\+t} & A COM interface pointer that will manage this resource type. \\
+\hline
+{\em token\+\_\+t} & The token type that relates to the COM interface management functions. \\
+\hline
+{\em close\+\_\+fn\+\_\+t} & The type of the function that is called when the resource is destroyed. \\
+\hline
+{\em close\+\_\+fn} & The function used to destroy the associated resource. This function should have the signature void(interface\+\_\+t\texorpdfstring{$\ast$}{*} source, token\+\_\+t token). \\
+\hline
+{\em invalid\+\_\+token} & Optional:An invalid token value. Defaults to default-\/constructed token\+\_\+t().\\
+\hline
+\end{DoxyTemplParams}
+Example 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ \_\_stdcall\ MyInterfaceCloseFunction(IMyInterface*\ source,\ DWORD\ token)}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{source-\/>MyCloseFunction(token);}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{\textcolor{keyword}{using\ }unique\_my\_interface\_token\ =\ wil::unique\_com\_token<IMyInterface,\ DWORD,\ \textcolor{keyword}{decltype}(MyInterfaceCloseFunction),\ MyInterfaceCloseFunction,\ 0xFFFFFFFF>;}
+
+\end{DoxyCode}
+ 
+
+\label{classwil_1_1unique__com__token_doc-constructors}
+\Hypertarget{classwil_1_1unique__com__token_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!unique\_com\_token@{unique\_com\_token}}
+\index{unique\_com\_token@{unique\_com\_token}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_com\_token()}{unique\_com\_token()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+unique\+\_\+com\+\_\+token (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_aad2ff74ff7e3a2155f3310310334fe1e}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!unique\_com\_token@{unique\_com\_token}}
+\index{unique\_com\_token@{unique\_com\_token}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_com\_token()}{unique\_com\_token()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_aad2ff74ff7e3a2155f3310310334fe1e} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+unique\+\_\+com\+\_\+token (\begin{DoxyParamCaption}\item[{\+\_\+\+In\+\_\+opt\_ interface\+\_\+t \texorpdfstring{$\ast$}{*}}]{source}{, }\item[{token\+\_\+t}]{token}{ = {\ttfamily invalid\_token}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_aad2ff74ff7e3a2155f3310310334fe1e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_a19f5d0b428fdefad1345a43909da87b5}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!unique\_com\_token@{unique\_com\_token}}
+\index{unique\_com\_token@{unique\_com\_token}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_com\_token()}{unique\_com\_token()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_a19f5d0b428fdefad1345a43909da87b5} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+unique\+\_\+com\+\_\+token (\begin{DoxyParamCaption}\item[{unique\+\_\+com\+\_\+token$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_a19f5d0b428fdefad1345a43909da87b5_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_a08fe564566ae668f26f7c6c41b0c2080}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!````~unique\_com\_token@{\texorpdfstring{$\sim$}{\string~}unique\_com\_token}}
+\index{````~unique\_com\_token@{\texorpdfstring{$\sim$}{\string~}unique\_com\_token}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}unique\_com\_token()}{\string~unique\_com\_token()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_a08fe564566ae668f26f7c6c41b0c2080} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_a08fe564566ae668f26f7c6c41b0c2080_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_abb17d5ec335e445c7299d3dcb5635f2a}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!unique\_com\_token@{unique\_com\_token}}
+\index{unique\_com\_token@{unique\_com\_token}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_com\_token()}{unique\_com\_token()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_abb17d5ec335e445c7299d3dcb5635f2a} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+unique\+\_\+com\+\_\+token (\begin{DoxyParamCaption}\item[{const unique\+\_\+com\+\_\+token$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_abb17d5ec335e445c7299d3dcb5635f2a_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1unique__com__token_doc-func-members}
+\Hypertarget{classwil_1_1unique__com__token_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1unique__com__token_ac50188cbc07b6fdf94b6f84db420a29a}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!addressof@{addressof}}
+\index{addressof@{addressof}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{addressof()}{addressof()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_ac50188cbc07b6fdf94b6f84db420a29a} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+token\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+addressof (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns address of the managed token; associate must be called first. 
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__com__token_ac50188cbc07b6fdf94b6f84db420a29a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_ad39ecc61603f1f069f0442473a7d72a5}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!associate@{associate}}
+\index{associate@{associate}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{associate()}{associate()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_ad39ecc61603f1f069f0442473a7d72a5} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+associate (\begin{DoxyParamCaption}\item[{\+\_\+\+In\+\_\+opt\_ interface\+\_\+t \texorpdfstring{$\ast$}{*}}]{source}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Associates a new source and releases the existing token if valid. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_ad39ecc61603f1f069f0442473a7d72a5_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_a580ce07dd8ecedd343e5002b78045ee0}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!get@{get}}
+\index{get@{get}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_a580ce07dd8ecedd343e5002b78045ee0} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+token\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+get (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Retrieves the token. 
+
+\Hypertarget{classwil_1_1unique__com__token_a83d8f2175ba447261c8badf2ecb4e6f3}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_a83d8f2175ba447261c8badf2ecb4e6f3} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Determine if the underlying source and token are valid. 
+
+\Hypertarget{classwil_1_1unique__com__token_af26217c1771d42d8a8d5be0078688366}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!operator\&@{operator\&}}
+\index{operator\&@{operator\&}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{operator\&()}{operator\&()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_af26217c1771d42d8a8d5be0078688366} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+token\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+operator\& (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Releases the held token and allows attaching a new token; associate must be called first. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__com__token_af26217c1771d42d8a8d5be0078688366_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_ac112c35b33498e10b2be6dab54c72a58}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_ac112c35b33498e10b2be6dab54c72a58} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}} \& \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_ac112c35b33498e10b2be6dab54c72a58_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_a46db89f7c3419ce5acb7244f6507e95c}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_a46db89f7c3419ce5acb7244f6507e95c} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}} \& \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_a46db89f7c3419ce5acb7244f6507e95c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_a75e382638260ce1bde308cb9e55142bd}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!put@{put}}
+\index{put@{put}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{put()}{put()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_a75e382638260ce1bde308cb9e55142bd} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+token\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+put (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Releases the held token and allows attaching a new token; associate must be called first. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__com__token_a75e382638260ce1bde308cb9e55142bd_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__com__token_a75e382638260ce1bde308cb9e55142bd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_ac718badf8feed2ee4b8411b601bd3b95}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!release@{release}}
+\index{release@{release}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{release()}{release()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_ac718badf8feed2ee4b8411b601bd3b95} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+token\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+release (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Releases the held token to the caller without closing it and releases the reference to the source. Requires that the associated COM interface be kept alive externally or the released token may be invalidated Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_ac718badf8feed2ee4b8411b601bd3b95_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_aef01da2ba8494261145df67889556c2f}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!reset@{reset}}
+\index{reset@{reset}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_aef01da2ba8494261145df67889556c2f} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Closes the token and the releases the reference to the source. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_aef01da2ba8494261145df67889556c2f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_af7ba9d76383d73703f304ce5b2261f4c}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!reset@{reset}}
+\index{reset@{reset}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_af7ba9d76383d73703f304ce5b2261f4c} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+reset (\begin{DoxyParamCaption}\item[{\+\_\+\+In\+\_\+opt\_ interface\+\_\+t \texorpdfstring{$\ast$}{*}}]{source}{, }\item[{token\+\_\+t}]{token}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assigns a new source and token. 
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__com__token_af7ba9d76383d73703f304ce5b2261f4c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_a490854a4c2472c0b73576504a5d443aa}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!reset@{reset}}
+\index{reset@{reset}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_a490854a4c2472c0b73576504a5d443aa} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+reset (\begin{DoxyParamCaption}\item[{token\+\_\+t}]{token}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assigns a new token without modifying the source; associate must be called first. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_a490854a4c2472c0b73576504a5d443aa_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__com__token_aecaec686716411574ffc43235ea73e74}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!swap@{swap}}
+\index{swap@{swap}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_aecaec686716411574ffc43235ea73e74} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+swap (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__com__token_a3eee28b05e0a749610d614dd0ffe9955}{unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Exchanges values with another managed token. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=348pt]{classwil_1_1unique__com__token_aecaec686716411574ffc43235ea73e74_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1unique__com__token_doc-variable-members}
+\Hypertarget{classwil_1_1unique__com__token_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1unique__com__token_a64522c308729d75e79eb0daee71011cf}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!m\_source@{m\_source}}
+\index{m\_source@{m\_source}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{m\_source}{m\_source}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_a64522c308729d75e79eb0daee71011cf} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+interface\+\_\+t\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+m\+\_\+source = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1unique__com__token_a5c61247e6b893ee41a08db2c47d94973}\index{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}!m\_token@{m\_token}}
+\index{m\_token@{m\_token}!wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$@{wil::unique\_com\_token$<$ interface\_t, token\_t, close\_fn\_t, close\_fn, invalid\_token $>$}}
+\doxysubsubsection{\texorpdfstring{m\_token}{m\_token}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__com__token_a5c61247e6b893ee41a08db2c47d94973} 
+template$<$typename interface\+\_\+t, typename token\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, token\+\_\+t invalid\+\_\+token = token\+\_\+t()$>$ \\
+token\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__com__token}{wil::\+unique\+\_\+com\+\_\+token}}$<$ interface\+\_\+t, token\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, invalid\+\_\+token $>$::\+m\+\_\+token = invalid\+\_\+token\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,125 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+cppwinrt.h}
+\hypertarget{cppwinrt_8h}{}\label{cppwinrt_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/cppwinrt.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/cppwinrt.h}}
+{\ttfamily \+\#include "{}common.\+h"{}}\newline
+{\ttfamily \+\#include $<$windows.\+h$>$}\newline
+{\ttfamily \+\#include $<$unknwn.\+h$>$}\newline
+{\ttfamily \+\#include $<$inspectable.\+h$>$}\newline
+{\ttfamily \+\#include $<$hstring.\+h$>$}\newline
+{\ttfamily \+\#include "{}result\+\_\+macros.\+h"{}}\newline
+{\ttfamily \+\#include $<$winrt/\+base.\+h$>$}\newline
+Wykres zależności załączania dla cppwinrt.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{cppwinrt_8h__incl}
+\end{center}
+\end{figure}
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{cppwinrt_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1winrt__module__reference}{wil::\+winrt\+\_\+module\+\_\+reference}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{cppwinrt_8h_ad0799ee1a3b6c13e4be50a18c4eb22e7}{WINRT\+\_\+\+EXTERNAL\+\_\+\+CATCH\+\_\+\+CLAUSE}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} (\+\_\+\+\_\+stdcall \texorpdfstring{$\ast$}{*}winrt\+\_\+throw\+\_\+hresult\+\_\+handler)(uint32\+\_\+t
+\item 
+std::\+int32\+\_\+t \+\_\+\+\_\+stdcall \doxymbox{\hyperlink{namespacewil_ad9d7e83a347dfc1d7b2eb28a75677718}{wil::\+winrt\+\_\+to\+\_\+hresult}} (\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}return\+Address) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \+\_\+\+\_\+stdcall \doxymbox{\hyperlink{namespacewil_abf699a215a7c8360a89c1e112fd67467}{wil::\+winrt\+\_\+throw\+\_\+hresult}} (uint32\+\_\+t line\+Number, char const \texorpdfstring{$\ast$}{*}file\+Name, char const \texorpdfstring{$\ast$}{*}function\+Name, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}return\+Address, winrt::\+hresult const result) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{namespacewil_a080a810bcd0a9bf9796b2b1f282690fc}{wil::\+\+Wil\+Initialize\+\_\+\+Cpp\+Win\+RT}} ()
+\item 
+long \doxymbox{\hyperlink{namespacewil_ad9ed791d82e291c9394433ad1964d0fb}{wil::\+verify\+\_\+hresult}} (winrt::\+hresult hr) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\item 
+{\footnotesize template$<$typename T$>$ }\\auto \doxymbox{\hyperlink{namespacewil_a1025d8fed1cfccce6bc25a2bd2e66ad0}{wil::\+get\+\_\+abi}} (T const \&object) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\item 
+auto \doxymbox{\hyperlink{namespacewil_a64ac78968827617933ad8aea7fb684af}{wil::\+get\+\_\+abi}} (winrt::\+hstring const \&object) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\item 
+{\footnotesize template$<$typename T$>$ }\\auto \doxymbox{\hyperlink{namespacewil_adadb5a6675616c3e966588802580a00a}{wil::\+put\+\_\+abi}} (T \&object) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\item 
+auto \doxymbox{\hyperlink{namespacewil_af01e925a5e6df574d427a298f112c028}{wil::\+put\+\_\+abi}} (winrt::\+hstring \&object) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\item 
+inline ::\+\+IUnknown \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{namespacewil_a5d35dab12c268b7f68da421e9af62d5f}{wil::\+com\+\_\+raw\+\_\+ptr}} (const winrt::\+\+Windows::\+\+Foundation::\+\+IUnknown \&ptr) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\item 
+inline ::\+\+IInspectable \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{namespacewil_a2add19fa743f3e0145bd1ed2875d72de}{wil::\+com\+\_\+raw\+\_\+ptr}} (const winrt::\+\+Windows::\+\+Foundation::\+\+IInspectable \&ptr) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\item 
+{\footnotesize template$<$typename T$>$ }\\T \doxymbox{\hyperlink{namespacewil_a464f9668b78e3782612d88125b1cba52}{wil::\+convert\+\_\+from\+\_\+abi}} (::\+\+IUnknown \texorpdfstring{$\ast$}{*}from)
+\item 
+{\footnotesize template$<$typename Win\+RTResult, typename Win\+RTFactory = Win\+RTResult, typename Interface, typename... Interface\+Args, typename... Args$>$ }\\auto \doxymbox{\hyperlink{namespacewil_ad10de29b221feb523801e7c916119356}{wil::\+capture\+\_\+interop}} (HRESULT(\+\_\+\+\_\+stdcall Interface::\texorpdfstring{$\ast$}{*}method)(Interface\+Args...), Args \&\&... args)
+\item 
+{\footnotesize template$<$typename Win\+RTResult, typename Interface, typename... Interface\+Args, typename... Args$>$ }\\auto \doxymbox{\hyperlink{namespacewil_add139c7799743a63b38e509c15b68ab6}{wil::\+capture\+\_\+interop}} (winrt::\+\+Windows::\+\+Foundation::\+\+IUnknown const \&o, HRESULT(\+\_\+\+\_\+stdcall Interface::\texorpdfstring{$\ast$}{*}method)(Interface\+Args...), Args \&\&... args)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Zmienne}
+\begin{DoxyCompactItemize}
+\item 
+char const char const \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} winrt::\+hresult const \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\end{DoxyCompactItemize}
+
+
+\label{cppwinrt_8h_doc-define-members}
+\Hypertarget{cppwinrt_8h_doc-define-members}
+\doxysubsection{Dokumentacja definicji}
+\Hypertarget{cppwinrt_8h_ad0799ee1a3b6c13e4be50a18c4eb22e7}\index{cppwinrt.h@{cppwinrt.h}!WINRT\_EXTERNAL\_CATCH\_CLAUSE@{WINRT\_EXTERNAL\_CATCH\_CLAUSE}}
+\index{WINRT\_EXTERNAL\_CATCH\_CLAUSE@{WINRT\_EXTERNAL\_CATCH\_CLAUSE}!cppwinrt.h@{cppwinrt.h}}
+\doxysubsubsection{\texorpdfstring{WINRT\_EXTERNAL\_CATCH\_CLAUSE}{WINRT\_EXTERNAL\_CATCH\_CLAUSE}}
+{\footnotesize\ttfamily \label{cppwinrt_8h_ad0799ee1a3b6c13e4be50a18c4eb22e7} 
+\+\#define WINRT\+\_\+\+EXTERNAL\+\_\+\+CATCH\+\_\+\+CLAUSE}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ wil::ResultException\&\ e)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ winrt::hresult\_error(e.GetErrorCode(),\ winrt::to\_hstring(e.what())).to\_abi();\ \ \(\backslash\)}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+\label{cppwinrt_8h_doc-func-members}
+\Hypertarget{cppwinrt_8h_doc-func-members}
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}\index{cppwinrt.h@{cppwinrt.h}!void@{void}}
+\index{void@{void}!cppwinrt.h@{cppwinrt.h}}
+\doxysubsubsection{\texorpdfstring{void()}{void()}}
+{\footnotesize\ttfamily \label{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355} 
+void (\begin{DoxyParamCaption}\item[{\+\_\+\+\_\+stdcall \texorpdfstring{$\ast$}{*}}]{winrt\+\_\+throw\+\_\+hresult\+\_\+handler}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{cppwinrt_8h_doc-var-members}
+\Hypertarget{cppwinrt_8h_doc-var-members}
+\doxysubsection{Dokumentacja zmiennych}
+\Hypertarget{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}\index{cppwinrt.h@{cppwinrt.h}!noexcept@{noexcept}}
+\index{noexcept@{noexcept}!cppwinrt.h@{cppwinrt.h}}
+\doxysubsubsection{\texorpdfstring{noexcept}{noexcept}}
+{\footnotesize\ttfamily \label{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3} 
+char const char const \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} winrt::\+hresult const noexcept}
+

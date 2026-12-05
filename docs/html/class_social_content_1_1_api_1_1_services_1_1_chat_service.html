@@ -1,0 +1,1867 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja klasy SocialContent.Api.Services.ChatService(AppDbContext db, IRealtimeNotifier realtime, INotificationService notifications)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_content_1_1_api_1_1_services_1_1_chat_service.html','','class_social_content_1_1_api_1_1_services_1_1_chat_service-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy SocialContent.Api.Services.ChatService(AppDbContext db, IRealtimeNotifier realtime, INotificationService notifications)</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Diagram dziedziczenia dla SocialContent.Api.Services.ChatService</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_chat_service_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="a_social_content_8_api_8_services_8_chat_service_inherit__map" id="a_social_content_8_api_8_services_8_chat_service_inherit__map">
+<area shape="rect" title=" " alt="" coords="5,352,193,923"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html" title="Czat (v8). Wszystkie reguły uprawnień są tutaj, po stronie serwera (REST i hub używają tego samego se..." alt="" coords="12,5,187,304"/>
+<area shape="poly" title=" " alt="" coords="100,316,102,352,97,352,99,322"/>
+</map>
+</div>
+<div class="dynheader">
+Diagram współpracy dla SocialContent.Api.Services.ChatService:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_chat_service_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="a_social_content_8_api_8_services_8_chat_service_coll__map" id="a_social_content_8_api_8_services_8_chat_service_coll__map">
+<area shape="rect" title=" " alt="" coords="5,352,193,923"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html" title="Czat (v8). Wszystkie reguły uprawnień są tutaj, po stronie serwera (REST i hub używają tego samego se..." alt="" coords="12,5,187,304"/>
+<area shape="poly" title=" " alt="" coords="100,316,102,352,97,352,99,322"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:a8c6f9f968a2c051b46c01d91a7293fbd" id="r_a8c6f9f968a2c051b46c01d91a7293fbd"><td class="memItemLeft">async Task&lt; bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8c6f9f968a2c051b46c01d91a7293fbd">CanChatAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid otherId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> otherRole, CancellationToken ct)</td></tr>
+<tr class="memdesc:a8c6f9f968a2c051b46c01d91a7293fbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Czy para może czatować (reguły 1-4); używane też w testach.  <br /></td></tr>
+<tr class="memitem:a9abce927dce81b5723176aee622a77fe" id="r_a9abce927dce81b5723176aee622a77fe"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9abce927dce81b5723176aee622a77fe">GetChatManagerAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
+<tr class="memitem:ad0e5c088c8b513e09548308625a3ce15" id="r_ad0e5c088c8b513e09548308625a3ce15"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad0e5c088c8b513e09548308625a3ce15">SetChatManagerAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid? managerId, CancellationToken ct)</td></tr>
+<tr class="memitem:a020bc056c50d03c175974a3f088c6107" id="r_a020bc056c50d03c175974a3f088c6107"><td class="memItemLeft">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a020bc056c50d03c175974a3f088c6107">GetContactsAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
+<tr class="memitem:a0ae901942177dbae42d8f9f8d9cb8420" id="r_a0ae901942177dbae42d8f9f8d9cb8420"><td class="memItemLeft">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0ae901942177dbae42d8f9f8d9cb8420">SearchContactsAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, string? search, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#aa1231e1a3c1f37b8cd4b8971049b87fb">ChatContactSearchMode</a> mode, CancellationToken ct)</td></tr>
+<tr class="memdesc:a0ae901942177dbae42d8f9f8d9cb8420"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo, z kim nie wolno pisać). Pusta fraza = wszystkie dozwolone kontakty.  <br /></td></tr>
+<tr class="memitem:af6f6ba48e8498ef9db9a3518f13d3469" id="r_af6f6ba48e8498ef9db9a3518f13d3469"><td class="memItemLeft">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af6f6ba48e8498ef9db9a3518f13d3469">GetConversationsAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
+<tr class="memitem:aa130fa76a53947f6dd73b82cfae525df" id="r_aa130fa76a53947f6dd73b82cfae525df"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa130fa76a53947f6dd73b82cfae525df">OpenDirectAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid otherId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> otherRole, CancellationToken ct)</td></tr>
+<tr class="memitem:a4bfd1d3c57d3ac4a035d9d61e0bf3c0c" id="r_a4bfd1d3c57d3ac4a035d9d61e0bf3c0c"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c">CreateGroupAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto.html">CreateGroupDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:a432a727d0ed2599610c180e0543c6700" id="r_a432a727d0ed2599610c180e0543c6700"><td class="memItemLeft">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a432a727d0ed2599610c180e0543c6700">GetMessagesAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid conversationId, DateTime? before, int limit, CancellationToken ct)</td></tr>
+<tr class="memitem:a64bd36cb2f105ead5a36f1a5448087bc" id="r_a64bd36cb2f105ead5a36f1a5448087bc"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a64bd36cb2f105ead5a36f1a5448087bc">SendAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid conversationId, string? text, CancellationToken ct)</td></tr>
+<tr class="memitem:a93bdf2814e835f9edeb45b98b0ff7e33" id="r_a93bdf2814e835f9edeb45b98b0ff7e33"><td class="memItemLeft">async Task&#160;</td><td class="memItemRight"><a class="el" href="#a93bdf2814e835f9edeb45b98b0ff7e33">MarkReadAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid conversationId, CancellationToken ct)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Metody prywatne</h2></td></tr>
+<tr class="memitem:a48db1f8ec8167194fceff12ef8f19ffc" id="r_a48db1f8ec8167194fceff12ef8f19ffc"><td class="memItemLeft">record&#160;</td><td class="memItemRight"><a class="el" href="#a48db1f8ec8167194fceff12ef8f19ffc">Party</a> (Guid Id, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> Role, Guid? CompanyId, string Name)</td></tr>
+<tr class="memitem:a178a7080c9b92539be5c98612e32f933" id="r_a178a7080c9b92539be5c98612e32f933"><td class="memItemLeft">async Task&lt; <a class="el" href="#a48db1f8ec8167194fceff12ef8f19ffc">Party</a>?&gt;&#160;</td><td class="memItemRight"><a class="el" href="#a178a7080c9b92539be5c98612e32f933">FindPartyAsync</a> (Guid id, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> role, CancellationToken ct)</td></tr>
+<tr class="memitem:ac79accc094c6217ff1af3af5510b6957" id="r_ac79accc094c6217ff1af3af5510b6957"><td class="memItemLeft">async Task&lt; string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac79accc094c6217ff1af3af5510b6957">NameAsync</a> (Guid id, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> role, CancellationToken ct)</td></tr>
+<tr class="memitem:a5adf78654d22f338aa664054eb3468e6" id="r_a5adf78654d22f338aa664054eb3468e6"><td class="memItemLeft">async Task&lt; bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5adf78654d22f338aa664054eb3468e6">ManagerMayChatWithClientAsync</a> (<a class="el" href="#a48db1f8ec8167194fceff12ef8f19ffc">Party</a> manager, Guid clientId, CancellationToken ct)</td></tr>
+<tr class="memdesc:a5adf78654d22f338aa664054eb3468e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracuje z firmą.  <br /></td></tr>
+<tr class="memitem:acbeeb01bdc439f88bd4263e97b2da286" id="r_acbeeb01bdc439f88bd4263e97b2da286"><td class="memItemLeft">async Task&lt; bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acbeeb01bdc439f88bd4263e97b2da286">AllowedAsync</a> (<a class="el" href="#a48db1f8ec8167194fceff12ef8f19ffc">Party</a> a, <a class="el" href="#a48db1f8ec8167194fceff12ef8f19ffc">Party</a> b, CancellationToken ct)</td></tr>
+<tr class="memitem:a63078ee12ed4bdb407a0df09a01ab7c3" id="r_a63078ee12ed4bdb407a0df09a01ab7c3"><td class="memItemLeft">async Task&lt; bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a63078ee12ed4bdb407a0df09a01ab7c3">IsCompanyMemberAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid companyId, CancellationToken ct)</td></tr>
+<tr class="memdesc:a63078ee12ed4bdb407a0df09a01ab7c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Czy użytkownik należy do firmy (jej właściciel albo manager) - warunek uczestnictwa w grupie.  <br /></td></tr>
+<tr class="memitem:a938b328b1913527485361ca31c1137c4" id="r_a938b328b1913527485361ca31c1137c4"><td class="memItemLeft">async Task&lt;(<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html">Conversation</a> <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html">Conversation</a>, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html">ConversationParticipant</a> Me)&gt;&#160;</td><td class="memItemRight"><a class="el" href="#a938b328b1913527485361ca31c1137c4">LoadAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, Guid conversationId, CancellationToken ct)</td></tr>
+<tr class="memitem:ad97912b4333d72506276452c62868ab0" id="r_ad97912b4333d72506276452c62868ab0"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad97912b4333d72506276452c62868ab0">ToConversationDtoAsync</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html">Conversation</a> c, <a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html">ConversationParticipant</a> me, Dictionary&lt;(Guid, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a>), string &gt; names, CancellationToken ct)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Statyczne metody prywatne</h2></td></tr>
+<tr class="memitem:a013f867971cc14dd4e4c7e1d7a617111" id="r_a013f867971cc14dd4e4c7e1d7a617111"><td class="memItemLeft">static string&#160;</td><td class="memItemRight"><a class="el" href="#a013f867971cc14dd4e4c7e1d7a617111">ManagerName</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a> m)</td></tr>
+<tr class="memitem:ad7cff3e6a692ca452d49bc0ca6adfb75" id="r_ad7cff3e6a692ca452d49bc0ca6adfb75"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ad7cff3e6a692ca452d49bc0ca6adfb75">MatchesContact</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> contact, string phrase, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#aa1231e1a3c1f37b8cd4b8971049b87fb">ChatContactSearchMode</a> mode)</td></tr>
+<tr class="memitem:a51c46678e584bbb90b8392ffd36a5c9b" id="r_a51c46678e584bbb90b8392ffd36a5c9b"><td class="memItemLeft">static <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a>&#160;</td><td class="memItemRight"><a class="el" href="#a51c46678e584bbb90b8392ffd36a5c9b">ToDto</a> (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message.html">ChatMessage</a> m)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Statyczne atrybuty prywatne</h2></td></tr>
+<tr class="memitem:a838709cc9db4d5bf6b92213fda2902c9" id="r_a838709cc9db4d5bf6b92213fda2902c9"><td class="memItemLeft">const int&#160;</td><td class="memItemRight"><a class="el" href="#a838709cc9db4d5bf6b92213fda2902c9">MaxPageSize</a> = 200</td></tr>
+<tr class="memitem:a6bea11f95a9420831a821c87e6426e23" id="r_a6bea11f95a9420831a821c87e6426e23"><td class="memItemLeft">const int&#160;</td><td class="memItemRight"><a class="el" href="#a6bea11f95a9420831a821c87e6426e23">MaxSearchLength</a> = 100</td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="acbeeb01bdc439f88bd4263e97b2da286" name="acbeeb01bdc439f88bd4263e97b2da286"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbeeb01bdc439f88bd4263e97b2da286">&#9670;&#160;</a></span>AllowedAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; bool &gt; SocialContent.Api.Services.ChatService.AllowedAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a48db1f8ec8167194fceff12ef8f19ffc">Party</a></td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a48db1f8ec8167194fceff12ef8f19ffc">Party</a></td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_acbeeb01bdc439f88bd4263e97b2da286_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_acbeeb01bdc439f88bd4263e97b2da286_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_acbeeb01bdc439f88bd4263e97b2da286_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_acbeeb01bdc439f88bd4263e97b2da286_cgraph">
+<area shape="rect" title=" " alt="" coords="5,35,191,77"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a5adf78654d22f338aa664054eb3468e6" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="239,5,537,48"/>
+<area shape="poly" title=" " alt="" coords="191,44,226,43,220,44,191,49"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="585,35,770,77"/>
+<area shape="poly" title=" " alt="" coords="191,56,239,57,537,57,572,59,567,59,537,63,239,63,191,62"/>
+<area shape="poly" title=" " alt="" coords="537,39,572,45,567,45,537,44"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_acbeeb01bdc439f88bd4263e97b2da286_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_acbeeb01bdc439f88bd4263e97b2da286_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_acbeeb01bdc439f88bd4263e97b2da286_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_acbeeb01bdc439f88bd4263e97b2da286_icgraph">
+<area shape="rect" title=" " alt="" coords="790,72,976,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="556,72,742,115"/>
+<area shape="poly" title=" " alt="" coords="772,93,743,96,743,91,778,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469" title=" " alt="" coords="269,5,508,48"/>
+<area shape="poly" title=" " alt="" coords="546,68,474,51,475,46,551,68"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a938b328b1913527485361ca31c1137c4" title=" " alt="" coords="296,72,481,115"/>
+<area shape="poly" title=" " alt="" coords="538,94,482,96,481,91,543,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="288,139,488,181"/>
+<area shape="poly" title=" " alt="" coords="551,119,475,141,474,135,546,119"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a432a727d0ed2599610c180e0543c6700" title=" " alt="" coords="5,5,221,48"/>
+<area shape="poly" title=" " alt="" coords="280,69,204,51,204,46,285,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a93bdf2814e835f9edeb45b98b0ff7e33" title=" " alt="" coords="16,72,210,115"/>
+<area shape="poly" title=" " alt="" coords="278,94,211,96,210,91,283,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a64bd36cb2f105ead5a36f1a5448087bc" title=" " alt="" coords="20,139,206,181"/>
+<area shape="poly" title=" " alt="" coords="285,118,205,141,203,135,280,119"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a8c6f9f968a2c051b46c01d91a7293fbd" name="a8c6f9f968a2c051b46c01d91a7293fbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c6f9f968a2c051b46c01d91a7293fbd">&#9670;&#160;</a></span>CanChatAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; bool &gt; SocialContent.Api.Services.ChatService.CanChatAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>otherId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>otherRole</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Czy para może czatować (reguły 1-4); używane też w testach. </p>
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#a615ad83e8559504e8b96bd0dcce5bc8f">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a8c6f9f968a2c051b46c01d91a7293fbd_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a8c6f9f968a2c051b46c01d91a7293fbd_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a8c6f9f968a2c051b46c01d91a7293fbd_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a8c6f9f968a2c051b46c01d91a7293fbd_cgraph">
+<area shape="rect" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="5,101,192,144"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#acbeeb01bdc439f88bd4263e97b2da286" title=" " alt="" coords="242,11,428,53"/>
+<area shape="poly" title=" " alt="" coords="150,98,239,63,259,58,254,60,241,68,153,103"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="242,101,428,144"/>
+<area shape="poly" title=" " alt="" coords="192,120,229,122,224,123,193,125"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="240,168,430,211"/>
+<area shape="poly" title=" " alt="" coords="177,142,244,163,239,164,176,147"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a5adf78654d22f338aa664054eb3468e6" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="478,5,776,48"/>
+<area shape="poly" title=" " alt="" coords="427,28,465,29,460,30,428,33"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="824,64,1010,107"/>
+<area shape="poly" title=" " alt="" coords="428,49,478,57,653,73,812,83,806,84,652,79,478,63,428,55"/>
+<area shape="poly" title=" " alt="" coords="736,46,812,64,807,64,736,51"/>
+<area shape="poly" title=" " alt="" coords="290,100,288,91,296,82,311,77,335,75,360,77,377,86,372,86,359,82,335,80,313,82,299,87,293,93,295,102"/>
+<area shape="poly" title=" " alt="" coords="430,168,478,159,806,103,811,103,478,164,431,173"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="534,173,720,216"/>
+<area shape="poly" title=" " alt="" coords="431,188,521,193,516,193,431,194"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a8c6f9f968a2c051b46c01d91a7293fbd_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a8c6f9f968a2c051b46c01d91a7293fbd_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a8c6f9f968a2c051b46c01d91a7293fbd_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a8c6f9f968a2c051b46c01d91a7293fbd_icgraph">
+<area shape="rect" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="556,72,742,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469" title=" " alt="" coords="269,5,508,48"/>
+<area shape="poly" title=" " alt="" coords="546,68,474,51,475,46,551,68"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a938b328b1913527485361ca31c1137c4" title=" " alt="" coords="296,72,481,115"/>
+<area shape="poly" title=" " alt="" coords="538,94,482,96,481,91,543,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="288,139,488,181"/>
+<area shape="poly" title=" " alt="" coords="551,119,475,141,474,135,546,119"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a432a727d0ed2599610c180e0543c6700" title=" " alt="" coords="5,5,221,48"/>
+<area shape="poly" title=" " alt="" coords="280,69,204,51,204,46,285,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a93bdf2814e835f9edeb45b98b0ff7e33" title=" " alt="" coords="16,72,210,115"/>
+<area shape="poly" title=" " alt="" coords="278,94,211,96,210,91,283,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a64bd36cb2f105ead5a36f1a5448087bc" title=" " alt="" coords="20,139,206,181"/>
+<area shape="poly" title=" " alt="" coords="285,118,205,141,203,135,280,119"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a4bfd1d3c57d3ac4a035d9d61e0bf3c0c" name="a4bfd1d3c57d3ac4a035d9d61e0bf3c0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c">&#9670;&#160;</a></span>CreateGroupAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; SocialContent.Api.Services.ChatService.CreateGroupAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto.html">CreateGroupDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#ae2587a5798fa2555d7eca9222fe1df28">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a4bfd1d3c57d3ac4a035d9d61e0bf3c0c_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a4bfd1d3c57d3ac4a035d9d61e0bf3c0c_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a4bfd1d3c57d3ac4a035d9d61e0bf3c0c_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a4bfd1d3c57d3ac4a035d9d61e0bf3c0c_cgraph">
+<area shape="rect" title=" " alt="" coords="5,243,214,285"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#aea895219b9cdc837ffb7586ec1367a6e" title=" " alt="" coords="273,88,497,131"/>
+<area shape="poly" title=" " alt="" coords="148,240,333,136,330,141,151,244"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="594,296,779,339"/>
+<area shape="poly" title=" " alt="" coords="214,271,580,305,577,310,214,276"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="290,213,480,256"/>
+<area shape="poly" title=" " alt="" coords="213,251,276,245,272,248,216,255"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad97912b4333d72506276452c62868ab0" title=" " alt="" coords="262,408,508,451"/>
+<area shape="poly" title=" " alt="" coords="147,283,337,398,332,401,147,289"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#a49f98632d81cd77f1df3f69cbf4639c9" title=" " alt="" coords="572,88,800,131"/>
+<area shape="poly" title=" " alt="" coords="496,107,559,108,555,110,498,112"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html#ad5e4984ad9d1844d53abc964dbcb55e4" title=" " alt="" coords="580,5,792,64"/>
+<area shape="poly" title=" " alt="" coords="473,85,567,63,563,66,475,90"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html#a968e3dd490583a55c486228986134937" title=" " alt="" coords="864,5,1077,64"/>
+<area shape="poly" title=" " alt="" coords="792,32,852,34,847,36,794,37"/>
+<area shape="poly" title=" " alt="" coords="633,294,631,286,640,277,658,271,686,269,717,272,737,280,731,281,716,277,686,275,659,277,642,281,636,287,638,296"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="878,288,1063,331"/>
+<area shape="poly" title=" " alt="" coords="480,231,639,236,728,244,817,257,902,282,896,283,816,263,728,250,638,241,481,236"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="594,155,779,197"/>
+<area shape="poly" title=" " alt="" coords="480,214,580,196,576,198,482,219"/>
+<area shape="poly" title=" " alt="" coords="427,405,487,376,555,348,581,342,576,344,557,353,489,381,429,410"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#ab390e1cd8413b3691012fc3c8d472883" title="Uczestnik rozmowy." alt="" coords="591,453,781,496"/>
+<area shape="poly" title=" " alt="" coords="508,445,578,458,573,458,509,451"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a" title="Rozmowa na liście: tytuł (dla rozmowy 1 na 1 &#45; nazwa rozmówcy), ostatnia wiadomość i liczba nieprzecz..." alt="" coords="556,611,816,637"/>
+<area shape="poly" title=" " alt="" coords="408,449,472,509,513,543,557,572,626,606,620,605,555,577,510,547,469,513,406,454"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ac79accc094c6217ff1af3af5510b6957" title=" " alt="" coords="594,363,779,405"/>
+<area shape="poly" title=" " alt="" coords="508,408,581,399,576,401,509,413"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a51c46678e584bbb90b8392ffd36a5c9b" title=" " alt="" coords="594,520,779,563"/>
+<area shape="poly" title=" " alt="" coords="428,449,489,478,557,505,581,515,576,515,555,511,487,482,428,454"/>
+<area shape="poly" title=" " alt="" coords="633,451,631,443,640,434,658,429,686,427,717,429,737,438,731,438,716,434,686,432,659,434,642,439,636,445,638,454"/>
+<area shape="poly" title=" " alt="" coords="639,609,630,602,636,592,655,586,686,584,721,587,740,597,735,596,720,592,686,589,656,591,639,596,636,601,643,611"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905" title="Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie ReceiveMess..." alt="" coords="875,561,1066,604"/>
+<area shape="poly" title=" " alt="" coords="783,607,857,599,862,599,783,613"/>
+<area shape="poly" title=" " alt="" coords="918,559,915,551,924,542,942,537,971,535,1001,537,1021,546,1016,546,1000,542,970,540,943,542,927,547,920,553,922,562"/>
+<area shape="poly" title=" " alt="" coords="772,360,816,348,877,334,872,336,817,353,774,365"/>
+<area shape="poly" title=" " alt="" coords="779,552,863,567,857,567,779,557"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a178a7080c9b92539be5c98612e32f933" name="a178a7080c9b92539be5c98612e32f933"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a178a7080c9b92539be5c98612e32f933">&#9670;&#160;</a></span>FindPartyAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="#a48db1f8ec8167194fceff12ef8f19ffc">Party</a>?&gt; SocialContent.Api.Services.ChatService.FindPartyAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>role</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a178a7080c9b92539be5c98612e32f933_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a178a7080c9b92539be5c98612e32f933_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a178a7080c9b92539be5c98612e32f933_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a178a7080c9b92539be5c98612e32f933_cgraph">
+<area shape="rect" title=" " alt="" coords="5,39,196,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="244,5,429,48"/>
+<area shape="poly" title=" " alt="" coords="195,44,231,41,226,43,197,49"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="244,72,429,115"/>
+<area shape="poly" title=" " alt="" coords="196,71,231,78,225,78,196,76"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a178a7080c9b92539be5c98612e32f933_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a178a7080c9b92539be5c98612e32f933_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a178a7080c9b92539be5c98612e32f933_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a178a7080c9b92539be5c98612e32f933_icgraph">
+<area shape="rect" title=" " alt="" coords="852,256,1043,299"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="587,139,773,181"/>
+<area shape="poly" title=" " alt="" coords="895,248,803,202,756,185,756,179,805,198,900,248"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a64bd36cb2f105ead5a36f1a5448087bc" title=" " alt="" coords="20,168,206,211"/>
+<area shape="poly" title=" " alt="" coords="845,252,804,247,639,225,475,210,206,195,205,190,475,205,640,220,805,241,850,252"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c" title=" " alt="" coords="576,256,784,299"/>
+<area shape="poly" title=" " alt="" coords="834,278,785,280,785,275,839,277"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a9abce927dce81b5723176aee622a77fe" title=" " alt="" coords="564,323,797,365"/>
+<area shape="poly" title=" " alt="" coords="847,302,769,325,768,319,842,304"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad0e5c088c8b513e09548308625a3ce15" title=" " alt="" coords="272,348,504,391"/>
+<area shape="poly" title=" " alt="" coords="916,308,866,350,837,367,805,380,729,397,650,403,574,401,505,394,505,388,574,395,650,397,728,391,804,375,834,362,863,345,911,310"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a63078ee12ed4bdb407a0df09a01ab7c3" title="Czy użytkownik należy do firmy (jej właściciel albo manager) &#45; warunek uczestnictwa w grupie." alt="" coords="556,72,804,115"/>
+<area shape="poly" title=" " alt="" coords="921,243,871,185,839,155,803,129,781,118,781,113,806,124,842,151,875,182,926,244"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a0ae901942177dbae42d8f9f8d9cb8420" title="Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo,..." alt="" coords="566,440,794,483"/>
+<area shape="poly" title=" " alt="" coords="923,310,873,369,841,398,806,424,768,442,766,437,803,419,837,394,869,366,919,312"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469" title=" " alt="" coords="269,5,508,48"/>
+<area shape="poly" title=" " alt="" coords="570,136,554,129,538,112,530,95,522,78,506,62,488,51,487,46,510,58,526,75,534,92,542,109,558,125,575,136"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a938b328b1913527485361ca31c1137c4" title=" " alt="" coords="296,72,481,115"/>
+<area shape="poly" title=" " alt="" coords="569,136,482,117,481,112,574,135"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="288,139,488,181"/>
+<area shape="poly" title=" " alt="" coords="569,161,490,163,488,157,574,159"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a432a727d0ed2599610c180e0543c6700" title=" " alt="" coords="5,87,221,129"/>
+<area shape="poly" title=" " alt="" coords="278,101,222,105,220,100,282,98"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a93bdf2814e835f9edeb45b98b0ff7e33" title=" " alt="" coords="16,20,210,63"/>
+<area shape="poly" title=" " alt="" coords="278,74,211,62,210,57,282,72"/>
+<area shape="poly" title=" " alt="" coords="288,121,270,129,166,170,163,165,268,124,292,118"/>
+<area shape="poly" title=" " alt="" coords="545,356,505,362,504,357,551,355"/>
+<area shape="poly" title=" " alt="" coords="566,69,485,51,484,46,572,67"/>
+<area shape="poly" title=" " alt="" coords="538,94,482,96,480,91,543,92"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a020bc056c50d03c175974a3f088c6107" title=" " alt="" coords="284,440,492,483"/>
+<area shape="poly" title=" " alt="" coords="547,461,493,464,493,459,553,461"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a9abce927dce81b5723176aee622a77fe" name="a9abce927dce81b5723176aee622a77fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9abce927dce81b5723176aee622a77fe">&#9670;&#160;</a></span>GetChatManagerAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt; SocialContent.Api.Services.ChatService.GetChatManagerAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#a45a6b8351f0843fbddd2e89be3181ce0">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a9abce927dce81b5723176aee622a77fe_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a9abce927dce81b5723176aee622a77fe_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a9abce927dce81b5723176aee622a77fe_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a9abce927dce81b5723176aee622a77fe_cgraph">
+<area shape="rect" title=" " alt="" coords="5,120,239,163"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61" title="Manager upoważniony do czatowania ze wszystkimi klientami (null = nikt)." alt="" coords="287,29,477,72"/>
+<area shape="poly" title=" " alt="" coords="185,117,306,76,302,79,187,122"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="289,120,474,163"/>
+<area shape="poly" title=" " alt="" coords="239,139,276,141,271,142,240,144"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="287,187,477,229"/>
+<area shape="poly" title=" " alt="" coords="208,161,284,182,278,183,208,166"/>
+<area shape="poly" title=" " alt="" coords="337,28,335,19,343,10,358,5,382,3,407,5,424,13,418,14,406,10,382,8,360,10,346,15,341,21,342,30"/>
+<area shape="poly" title=" " alt="" coords="337,118,335,110,343,101,358,95,382,93,407,96,424,104,418,104,406,101,382,99,360,101,346,105,341,111,342,121"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="525,153,710,196"/>
+<area shape="poly" title=" " alt="" coords="477,192,512,190,507,190,478,197"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="525,220,710,263"/>
+<area shape="poly" title=" " alt="" coords="477,219,512,226,507,226,477,224"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a9abce927dce81b5723176aee622a77fe_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a9abce927dce81b5723176aee622a77fe_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a9abce927dce81b5723176aee622a77fe_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a9abce927dce81b5723176aee622a77fe_icgraph">
+<area shape="rect" title=" " alt="" coords="286,5,519,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad0e5c088c8b513e09548308625a3ce15" title=" " alt="" coords="5,5,238,48"/>
+<area shape="poly" title=" " alt="" coords="267,27,238,29,238,24,273,27"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a020bc056c50d03c175974a3f088c6107" name="a020bc056c50d03c175974a3f088c6107"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a020bc056c50d03c175974a3f088c6107">&#9670;&#160;</a></span>GetContactsAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> &gt; &gt; SocialContent.Api.Services.ChatService.GetContactsAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#a7822683d1cc09865d47eb277d087bece">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a020bc056c50d03c175974a3f088c6107_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a020bc056c50d03c175974a3f088c6107_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a020bc056c50d03c175974a3f088c6107_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a020bc056c50d03c175974a3f088c6107_cgraph">
+<area shape="rect" title=" " alt="" coords="5,88,214,131"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="542,29,727,72"/>
+<area shape="poly" title=" " alt="" coords="213,95,528,60,526,65,215,100"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a0ae901942177dbae42d8f9f8d9cb8420" title="Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo,..." alt="" coords="262,117,490,160"/>
+<area shape="poly" title=" " alt="" coords="214,118,249,123,244,125,215,123"/>
+<area shape="poly" title=" " alt="" coords="589,28,587,19,595,10,611,5,635,3,660,5,677,14,672,14,659,10,635,8,612,10,598,15,593,21,594,30"/>
+<area shape="poly" title=" " alt="" coords="440,114,558,76,553,78,442,119"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca" title="Osoba, z którą zalogowany użytkownik może rozpocząć rozmowę 1 na 1." alt="" coords="779,113,970,156"/>
+<area shape="poly" title=" " alt="" coords="490,133,538,132,767,133,761,135,538,137,491,138"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="540,213,730,256"/>
+<area shape="poly" title=" " alt="" coords="432,158,539,199,558,208,553,208,537,204,432,163"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="782,272,967,315"/>
+<area shape="poly" title=" " alt="" coords="397,158,457,215,496,243,539,266,595,283,654,293,712,298,769,301,764,301,712,303,654,298,594,288,537,270,493,248,453,219,395,163"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad7cff3e6a692ca452d49bc0ca6adfb75" title=" " alt="" coords="538,147,731,189"/>
+<area shape="poly" title=" " alt="" coords="490,149,525,155,520,156,491,154"/>
+<area shape="poly" title=" " alt="" coords="829,111,827,103,835,94,851,89,875,87,900,89,917,98,912,98,899,94,874,92,852,94,838,99,832,105,834,114"/>
+<area shape="poly" title=" " alt="" coords="725,254,772,268,767,267,724,259"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="782,205,967,248"/>
+<area shape="poly" title=" " alt="" coords="730,229,769,230,764,230,731,234"/>
+<area shape="poly" title=" " alt="" coords="731,152,767,150,761,151,732,157"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af6f6ba48e8498ef9db9a3518f13d3469" name="af6f6ba48e8498ef9db9a3518f13d3469"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6f6ba48e8498ef9db9a3518f13d3469">&#9670;&#160;</a></span>GetConversationsAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; &gt; SocialContent.Api.Services.ChatService.GetConversationsAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#a1b8457f3adee97f3794e9c599f76980e">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_af6f6ba48e8498ef9db9a3518f13d3469_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_af6f6ba48e8498ef9db9a3518f13d3469_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_af6f6ba48e8498ef9db9a3518f13d3469_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_af6f6ba48e8498ef9db9a3518f13d3469_cgraph">
+<area shape="rect" title=" " alt="" coords="5,182,245,224"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="324,86,510,128"/>
+<area shape="poly" title=" " alt="" coords="179,179,292,138,318,132,314,135,294,143,182,183"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="626,176,812,219"/>
+<area shape="poly" title=" " alt="" coords="244,204,293,204,417,206,541,204,614,203,609,205,541,210,417,211,293,210,246,209"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a63078ee12ed4bdb407a0df09a01ab7c3" title="Czy użytkownik należy do firmy (jej właściciel albo manager) &#45; warunek uczestnictwa w grupie." alt="" coords="293,152,541,195"/>
+<area shape="poly" title=" " alt="" coords="244,189,280,186,275,189,246,193"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad97912b4333d72506276452c62868ab0" title=" " alt="" coords="294,290,540,332"/>
+<area shape="poly" title=" " alt="" coords="185,222,345,282,341,285,185,228"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#acbeeb01bdc439f88bd4263e97b2da286" title=" " alt="" coords="626,19,812,62"/>
+<area shape="poly" title=" " alt="" coords="509,84,614,63,609,65,512,89"/>
+<area shape="poly" title=" " alt="" coords="501,126,542,138,641,170,635,172,540,143,501,132"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="624,86,814,128"/>
+<area shape="poly" title=" " alt="" coords="510,105,611,106,606,108,511,110"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a5adf78654d22f338aa664054eb3468e6" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="897,27,1196,70"/>
+<area shape="poly" title=" " alt="" coords="812,40,884,44,879,45,813,45"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="1244,27,1429,70"/>
+<area shape="poly" title=" " alt="" coords="812,22,897,12,1047,3,1112,5,1196,12,1245,23,1240,23,1195,18,1112,10,1047,8,898,18,813,27"/>
+<area shape="poly" title=" " alt="" coords="1196,46,1231,48,1225,49,1197,51"/>
+<area shape="poly" title=" " alt="" coords="663,175,660,166,670,157,689,152,719,150,752,152,773,161,767,161,750,157,719,155,690,157,672,162,665,168,668,177"/>
+<area shape="poly" title=" " alt="" coords="814,104,992,98,1094,91,1195,79,1242,73,1237,74,1196,84,1095,96,992,104,815,110"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="954,194,1139,236"/>
+<area shape="poly" title=" " alt="" coords="810,126,850,138,981,187,976,188,848,143,811,132"/>
+<area shape="poly" title=" " alt="" coords="541,181,614,189,609,190,542,186"/>
+<area shape="poly" title=" " alt="" coords="516,149,612,130,607,132,518,154"/>
+<area shape="poly" title=" " alt="" coords="461,287,588,229,614,223,609,225,590,234,464,292"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#ab390e1cd8413b3691012fc3c8d472883" title="Uczestnik rozmowy." alt="" coords="624,400,814,443"/>
+<area shape="poly" title=" " alt="" coords="478,330,647,394,642,395,477,336"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a" title="Rozmowa na liście: tytuł (dla rozmowy 1 na 1 &#45; nazwa rozmówcy), ostatnia wiadomość i liczba nieprzecz..." alt="" coords="589,491,849,518"/>
+<area shape="poly" title=" " alt="" coords="440,330,505,390,546,423,590,453,659,486,654,485,588,457,543,428,501,394,438,335"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ac79accc094c6217ff1af3af5510b6957" title=" " alt="" coords="626,243,812,286"/>
+<area shape="poly" title=" " alt="" coords="540,289,614,280,609,282,541,295"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a51c46678e584bbb90b8392ffd36a5c9b" title=" " alt="" coords="626,310,812,352"/>
+<area shape="poly" title=" " alt="" coords="540,317,614,324,609,324,541,322"/>
+<area shape="poly" title=" " alt="" coords="663,398,660,390,670,381,689,376,719,374,752,376,773,385,767,385,750,381,719,379,690,381,672,386,665,392,667,401"/>
+<area shape="poly" title=" " alt="" coords="668,489,660,482,666,472,686,466,719,464,755,467,776,477,770,476,754,472,719,470,687,472,669,477,665,482,673,491"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905" title="Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie ReceiveMess..." alt="" coords="951,396,1142,439"/>
+<area shape="poly" title=" " alt="" coords="772,488,946,444,951,443,773,493"/>
+<area shape="poly" title=" " alt="" coords="993,394,990,386,999,377,1018,372,1047,370,1078,372,1098,381,1092,381,1076,377,1046,375,1019,377,1002,382,995,388,997,397"/>
+<area shape="poly" title=" " alt="" coords="812,248,941,231,936,232,813,253"/>
+<area shape="poly" title=" " alt="" coords="806,350,850,362,954,392,948,392,849,367,806,356"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a432a727d0ed2599610c180e0543c6700" name="a432a727d0ed2599610c180e0543c6700"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a432a727d0ed2599610c180e0543c6700">&#9670;&#160;</a></span>GetMessagesAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt; &gt; SocialContent.Api.Services.ChatService.GetMessagesAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>conversationId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DateTime?</td>          <td class="paramname"><span class="paramname"><em>before</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>limit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#ae6ab81c44def6f9bd3ad0c00076ee5db">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a432a727d0ed2599610c180e0543c6700_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a432a727d0ed2599610c180e0543c6700_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a432a727d0ed2599610c180e0543c6700_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a432a727d0ed2599610c180e0543c6700_cgraph">
+<area shape="rect" title=" " alt="" coords="5,232,221,275"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="801,182,986,224"/>
+<area shape="poly" title=" " alt="" coords="221,244,785,207,785,213,222,249"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a938b328b1913527485361ca31c1137c4" title=" " alt="" coords="269,148,454,191"/>
+<area shape="poly" title=" " alt="" coords="177,229,284,195,279,198,179,234"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a51c46678e584bbb90b8392ffd36a5c9b" title=" " alt="" coords="269,303,454,346"/>
+<area shape="poly" title=" " alt="" coords="191,273,272,298,267,299,190,278"/>
+<area shape="poly" title=" " alt="" coords="844,180,841,172,850,163,867,157,894,155,922,157,941,166,935,166,921,163,893,160,868,162,852,167,846,173,848,183"/>
+<area shape="poly" title=" " alt="" coords="454,173,787,195,783,198,454,178"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="533,56,719,99"/>
+<area shape="poly" title=" " alt="" coords="409,145,501,109,526,103,522,105,503,114,411,150"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a63078ee12ed4bdb407a0df09a01ab7c3" title="Czy użytkownik należy do firmy (jej właściciel albo manager) &#45; warunek uczestnictwa w grupie." alt="" coords="502,123,750,166"/>
+<area shape="poly" title=" " alt="" coords="454,158,489,157,484,158,455,163"/>
+<area shape="poly" title=" " alt="" coords="720,96,752,109,777,125,800,144,844,173,839,173,797,148,773,129,749,113,719,101"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#acbeeb01bdc439f88bd4263e97b2da286" title=" " alt="" coords="801,24,986,67"/>
+<area shape="poly" title=" " alt="" coords="719,64,788,58,783,59,720,69"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="798,91,989,134"/>
+<area shape="poly" title=" " alt="" coords="719,87,786,98,780,98,720,92"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a5adf78654d22f338aa664054eb3468e6" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="1037,28,1335,71"/>
+<area shape="poly" title=" " alt="" coords="986,44,1024,47,1019,48,987,50"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="1383,28,1568,71"/>
+<area shape="poly" title=" " alt="" coords="986,21,1036,14,1120,6,1186,3,1252,5,1335,14,1385,24,1379,25,1335,19,1251,11,1186,8,1121,11,1037,19,987,26"/>
+<area shape="poly" title=" " alt="" coords="1335,47,1370,49,1365,50,1336,52"/>
+<area shape="poly" title=" " alt="" coords="989,108,1151,100,1243,92,1335,80,1381,74,1375,75,1335,86,1244,97,1151,105,989,113"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="1093,146,1278,188"/>
+<area shape="poly" title=" " alt="" coords="989,128,1080,147,1075,147,989,133"/>
+<area shape="poly" title=" " alt="" coords="726,164,788,179,783,179,726,169"/>
+<area shape="poly" title=" " alt="" coords="750,127,785,125,780,126,751,132"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905" title="Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie ReceiveMess..." alt="" coords="531,315,721,358"/>
+<area shape="poly" title=" " alt="" coords="454,326,518,331,513,331,454,331"/>
+<area shape="poly" title=" " alt="" coords="577,313,574,305,583,296,600,290,626,288,654,291,673,300,668,299,653,296,626,294,601,296,585,300,579,306,581,316"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a63078ee12ed4bdb407a0df09a01ab7c3" name="a63078ee12ed4bdb407a0df09a01ab7c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63078ee12ed4bdb407a0df09a01ab7c3">&#9670;&#160;</a></span>IsCompanyMemberAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; bool &gt; SocialContent.Api.Services.ChatService.IsCompanyMemberAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>companyId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Czy użytkownik należy do firmy (jej właściciel albo manager) - warunek uczestnictwa w grupie. </p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a63078ee12ed4bdb407a0df09a01ab7c3_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a63078ee12ed4bdb407a0df09a01ab7c3_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a63078ee12ed4bdb407a0df09a01ab7c3_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a63078ee12ed4bdb407a0df09a01ab7c3_cgraph">
+<area shape="rect" title="Czy użytkownik należy do firmy (jej właściciel albo manager) &#45; warunek uczestnictwa w grupie." alt="" coords="5,63,254,105"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="304,29,490,72"/>
+<area shape="poly" title=" " alt="" coords="254,66,292,63,286,65,255,71"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="302,96,492,139"/>
+<area shape="poly" title=" " alt="" coords="254,97,289,103,283,104,254,102"/>
+<area shape="poly" title=" " alt="" coords="352,28,350,19,358,10,373,5,397,3,422,5,439,14,433,14,421,10,397,8,375,10,361,15,356,21,357,30"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="540,63,725,105"/>
+<area shape="poly" title=" " alt="" coords="492,101,522,100,527,99,493,107"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="540,129,725,172"/>
+<area shape="poly" title=" " alt="" coords="492,128,527,135,522,135,492,133"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a63078ee12ed4bdb407a0df09a01ab7c3_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a63078ee12ed4bdb407a0df09a01ab7c3_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a63078ee12ed4bdb407a0df09a01ab7c3_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a63078ee12ed4bdb407a0df09a01ab7c3_icgraph">
+<area shape="rect" title="Czy użytkownik należy do firmy (jej właściciel albo manager) &#45; warunek uczestnictwa w grupie." alt="" coords="556,39,804,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469" title=" " alt="" coords="269,5,508,48"/>
+<area shape="poly" title=" " alt="" coords="538,44,509,43,508,38,543,44"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a938b328b1913527485361ca31c1137c4" title=" " alt="" coords="296,72,481,115"/>
+<area shape="poly" title=" " alt="" coords="537,76,482,85,481,80,543,76"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a432a727d0ed2599610c180e0543c6700" title=" " alt="" coords="5,5,221,48"/>
+<area shape="poly" title=" " alt="" coords="280,69,204,51,204,46,285,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a93bdf2814e835f9edeb45b98b0ff7e33" title=" " alt="" coords="16,72,210,115"/>
+<area shape="poly" title=" " alt="" coords="278,94,211,96,210,91,283,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a64bd36cb2f105ead5a36f1a5448087bc" title=" " alt="" coords="20,139,206,181"/>
+<area shape="poly" title=" " alt="" coords="285,118,205,141,203,135,280,119"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a938b328b1913527485361ca31c1137c4" name="a938b328b1913527485361ca31c1137c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a938b328b1913527485361ca31c1137c4">&#9670;&#160;</a></span>LoadAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt;(<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html">Conversation</a> <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html">Conversation</a>, <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html">ConversationParticipant</a> Me)&gt; SocialContent.Api.Services.ChatService.LoadAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>conversationId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a938b328b1913527485361ca31c1137c4_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a938b328b1913527485361ca31c1137c4_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a938b328b1913527485361ca31c1137c4_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a938b328b1913527485361ca31c1137c4_cgraph">
+<area shape="rect" title=" " alt="" coords="5,176,191,219"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="270,109,456,152"/>
+<area shape="poly" title=" " alt="" coords="185,173,263,155,258,157,186,178"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="538,217,723,260"/>
+<area shape="poly" title=" " alt="" coords="178,217,239,228,386,239,524,243,519,243,386,244,238,233,178,222"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a63078ee12ed4bdb407a0df09a01ab7c3" title="Czy użytkownik należy do firmy (jej właściciel albo manager) &#45; warunek uczestnictwa w grupie." alt="" coords="239,176,487,219"/>
+<area shape="poly" title=" " alt="" coords="191,195,225,197,220,198,191,200"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#acbeeb01bdc439f88bd4263e97b2da286" title=" " alt="" coords="538,60,723,103"/>
+<area shape="poly" title=" " alt="" coords="456,111,525,101,520,102,457,116"/>
+<area shape="poly" title=" " alt="" coords="454,150,488,162,536,183,582,210,577,209,534,188,486,166,454,155"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="535,127,725,169"/>
+<area shape="poly" title=" " alt="" coords="456,134,522,141,517,141,457,139"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a5adf78654d22f338aa664054eb3468e6" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="773,5,1072,48"/>
+<area shape="poly" title=" " alt="" coords="723,61,792,51,787,52,724,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="1120,64,1305,107"/>
+<area shape="poly" title=" " alt="" coords="723,79,1107,84,1102,85,723,85"/>
+<area shape="poly" title=" " alt="" coords="1031,46,1107,64,1102,64,1031,51"/>
+<area shape="poly" title=" " alt="" coords="580,215,578,207,586,198,604,193,630,191,659,193,677,202,672,201,657,198,630,196,605,198,589,203,583,209,585,218"/>
+<area shape="poly" title=" " alt="" coords="712,167,789,182,880,192,977,192,1024,186,1071,175,1100,164,1127,149,1173,118,1178,116,1130,153,1102,168,1072,180,1025,191,977,197,880,198,788,188,712,173"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="830,123,1015,165"/>
+<area shape="poly" title=" " alt="" coords="726,144,817,145,811,146,726,149"/>
+<area shape="poly" title=" " alt="" coords="488,214,525,222,520,222,487,219"/>
+<area shape="poly" title=" " alt="" coords="482,173,517,169,522,168,483,178"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a938b328b1913527485361ca31c1137c4_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a938b328b1913527485361ca31c1137c4_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a938b328b1913527485361ca31c1137c4_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a938b328b1913527485361ca31c1137c4_icgraph">
+<area shape="rect" title=" " alt="" coords="269,72,454,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a432a727d0ed2599610c180e0543c6700" title=" " alt="" coords="5,5,221,48"/>
+<area shape="poly" title=" " alt="" coords="262,68,195,51,195,46,267,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a93bdf2814e835f9edeb45b98b0ff7e33" title=" " alt="" coords="16,72,210,115"/>
+<area shape="poly" title=" " alt="" coords="250,94,211,96,210,91,256,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a64bd36cb2f105ead5a36f1a5448087bc" title=" " alt="" coords="20,139,206,181"/>
+<area shape="poly" title=" " alt="" coords="267,119,196,141,194,135,262,120"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a5adf78654d22f338aa664054eb3468e6" name="a5adf78654d22f338aa664054eb3468e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5adf78654d22f338aa664054eb3468e6">&#9670;&#160;</a></span>ManagerMayChatWithClientAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; bool &gt; SocialContent.Api.Services.ChatService.ManagerMayChatWithClientAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a48db1f8ec8167194fceff12ef8f19ffc">Party</a></td>          <td class="paramname"><span class="paramname"><em>manager</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>clientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracuje z firmą. </p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a5adf78654d22f338aa664054eb3468e6_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a5adf78654d22f338aa664054eb3468e6_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a5adf78654d22f338aa664054eb3468e6_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a5adf78654d22f338aa664054eb3468e6_cgraph">
+<area shape="rect" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="5,5,304,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="352,5,537,48"/>
+<area shape="poly" title=" " alt="" coords="304,24,339,27,333,27,304,29"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a5adf78654d22f338aa664054eb3468e6_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a5adf78654d22f338aa664054eb3468e6_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a5adf78654d22f338aa664054eb3468e6_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a5adf78654d22f338aa664054eb3468e6_icgraph">
+<area shape="rect" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="1024,72,1322,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#acbeeb01bdc439f88bd4263e97b2da286" title=" " alt="" coords="790,72,976,115"/>
+<area shape="poly" title=" " alt="" coords="1006,93,976,96,976,91,1011,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="556,72,742,115"/>
+<area shape="poly" title=" " alt="" coords="772,93,743,96,743,91,778,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469" title=" " alt="" coords="269,5,508,48"/>
+<area shape="poly" title=" " alt="" coords="546,68,474,51,475,46,551,68"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a938b328b1913527485361ca31c1137c4" title=" " alt="" coords="296,72,481,115"/>
+<area shape="poly" title=" " alt="" coords="538,94,482,96,481,91,543,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="288,139,488,181"/>
+<area shape="poly" title=" " alt="" coords="551,119,475,141,474,135,546,119"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a432a727d0ed2599610c180e0543c6700" title=" " alt="" coords="5,5,221,48"/>
+<area shape="poly" title=" " alt="" coords="280,69,204,51,204,46,285,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a93bdf2814e835f9edeb45b98b0ff7e33" title=" " alt="" coords="16,72,210,115"/>
+<area shape="poly" title=" " alt="" coords="278,94,211,96,210,91,283,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a64bd36cb2f105ead5a36f1a5448087bc" title=" " alt="" coords="20,139,206,181"/>
+<area shape="poly" title=" " alt="" coords="285,118,205,141,203,135,280,119"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a013f867971cc14dd4e4c7e1d7a617111" name="a013f867971cc14dd4e4c7e1d7a617111"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a013f867971cc14dd4e4c7e1d7a617111">&#9670;&#160;</a></span>ManagerName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string SocialContent.Api.Services.ChatService.ManagerName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user.html">ManagerUser</a></td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a013f867971cc14dd4e4c7e1d7a617111_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a013f867971cc14dd4e4c7e1d7a617111_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a013f867971cc14dd4e4c7e1d7a617111_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a013f867971cc14dd4e4c7e1d7a617111_icgraph">
+<area shape="rect" title=" " alt="" coords="1091,270,1276,312"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="852,270,1043,312"/>
+<area shape="poly" title=" " alt="" coords="1072,291,1043,294,1043,288,1078,291"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a0ae901942177dbae42d8f9f8d9cb8420" title="Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo,..." alt="" coords="566,446,794,488"/>
+<area shape="poly" title=" " alt="" coords="1118,318,974,377,805,436,767,448,766,443,804,431,972,372,1112,319"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ac79accc094c6217ff1af3af5510b6957" title=" " alt="" coords="855,140,1040,183"/>
+<area shape="poly" title=" " alt="" coords="1127,262,988,186,989,181,1132,262"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="587,144,773,187"/>
+<area shape="poly" title=" " alt="" coords="904,260,857,231,803,202,774,190,774,185,805,197,860,226,909,261"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a64bd36cb2f105ead5a36f1a5448087bc" title=" " alt="" coords="20,274,206,316"/>
+<area shape="poly" title=" " alt="" coords="836,294,206,297,206,292,837,289"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c" title=" " alt="" coords="284,11,492,54"/>
+<area shape="poly" title=" " alt="" coords="906,259,877,231,850,197,840,177,835,159,832,125,825,95,817,82,803,68,768,46,730,30,690,19,649,12,568,9,494,15,492,10,568,3,650,7,691,14,732,25,771,41,806,64,821,78,830,93,837,125,840,158,845,175,855,194,881,228,911,260"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a9abce927dce81b5723176aee622a77fe" title=" " alt="" coords="564,379,797,422"/>
+<area shape="poly" title=" " alt="" coords="894,319,805,363,755,381,754,376,803,358,889,321"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad0e5c088c8b513e09548308625a3ce15" title=" " alt="" coords="272,354,504,396"/>
+<area shape="poly" title=" " alt="" coords="834,308,505,360,504,355,839,307"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a63078ee12ed4bdb407a0df09a01ab7c3" title="Czy użytkownik należy do firmy (jej właściciel albo manager) &#45; warunek uczestnictwa w grupie." alt="" coords="556,211,804,254"/>
+<area shape="poly" title=" " alt="" coords="834,267,780,257,780,252,840,267"/>
+<area shape="poly" title=" " alt="" coords="918,323,852,393,806,436,781,448,780,443,803,432,849,389,913,325"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469" title=" " alt="" coords="269,144,508,187"/>
+<area shape="poly" title=" " alt="" coords="569,167,509,168,508,163,574,165"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a938b328b1913527485361ca31c1137c4" title=" " alt="" coords="296,211,481,254"/>
+<area shape="poly" title=" " alt="" coords="569,192,482,214,481,209,574,189"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="288,78,488,120"/>
+<area shape="poly" title=" " alt="" coords="569,142,485,124,485,118,574,140"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a432a727d0ed2599610c180e0543c6700" title=" " alt="" coords="5,207,221,250"/>
+<area shape="poly" title=" " alt="" coords="277,232,222,233,220,228,282,230"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a93bdf2814e835f9edeb45b98b0ff7e33" title=" " alt="" coords="16,140,210,183"/>
+<area shape="poly" title=" " alt="" coords="285,208,200,186,199,181,290,205"/>
+<area shape="poly" title=" " alt="" coords="278,259,207,276,205,272,283,255"/>
+<area shape="poly" title=" " alt="" coords="545,389,505,388,505,383,551,389"/>
+<area shape="poly" title=" " alt="" coords="566,208,485,190,485,185,572,207"/>
+<area shape="poly" title=" " alt="" coords="538,233,482,235,481,230,543,232"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a020bc056c50d03c175974a3f088c6107" title=" " alt="" coords="284,446,492,488"/>
+<area shape="poly" title=" " alt="" coords="547,467,493,470,493,464,553,467"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad97912b4333d72506276452c62868ab0" title=" " alt="" coords="557,78,803,120"/>
+<area shape="poly" title=" " alt="" coords="837,137,774,124,774,118,842,136"/>
+<area shape="poly" title=" " alt="" coords="567,126,486,146,484,141,571,123"/>
+<area shape="poly" title=" " alt="" coords="539,100,490,102,488,97,544,98"/>
+<area shape="poly" title=" " alt="" coords="566,75,485,57,484,52,572,73"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a93bdf2814e835f9edeb45b98b0ff7e33" name="a93bdf2814e835f9edeb45b98b0ff7e33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93bdf2814e835f9edeb45b98b0ff7e33">&#9670;&#160;</a></span>MarkReadAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task SocialContent.Api.Services.ChatService.MarkReadAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>conversationId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#a4d44269a8858df426e07c0a251ae6b12">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a93bdf2814e835f9edeb45b98b0ff7e33_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a93bdf2814e835f9edeb45b98b0ff7e33_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a93bdf2814e835f9edeb45b98b0ff7e33_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a93bdf2814e835f9edeb45b98b0ff7e33_cgraph">
+<area shape="rect" title=" " alt="" coords="5,63,200,105"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="807,29,992,72"/>
+<area shape="poly" title=" " alt="" coords="184,60,247,48,394,36,542,33,678,35,794,43,788,43,678,40,542,38,395,41,248,53,186,65"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a938b328b1913527485361ca31c1137c4" title=" " alt="" coords="261,63,446,105"/>
+<area shape="poly" title=" " alt="" coords="200,81,248,83,243,85,201,87"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html#a6133c8060e336271a97f99e9fc3a465f" title=" " alt="" coords="248,129,460,188"/>
+<area shape="poly" title=" " alt="" coords="177,103,241,124,236,125,177,109"/>
+<area shape="poly" title=" " alt="" coords="849,27,847,19,856,10,873,5,900,3,928,5,947,14,941,14,927,10,899,8,874,10,858,15,852,21,854,30"/>
+<area shape="poly" title=" " alt="" coords="446,76,794,56,789,58,447,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="539,155,725,197"/>
+<area shape="poly" title=" " alt="" coords="430,103,461,115,509,140,529,150,524,149,507,145,459,120,429,109"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a63078ee12ed4bdb407a0df09a01ab7c3" title="Czy użytkownik należy do firmy (jej właściciel albo manager) &#45; warunek uczestnictwa w grupie." alt="" coords="508,88,756,131"/>
+<area shape="poly" title=" " alt="" coords="447,90,495,96,490,97,447,95"/>
+<area shape="poly" title=" " alt="" coords="725,155,755,140,770,127,778,112,787,97,803,82,808,81,813,79,806,86,791,100,783,115,774,130,758,145,726,160"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#acbeeb01bdc439f88bd4263e97b2da286" title=" " alt="" coords="807,163,992,205"/>
+<area shape="poly" title=" " alt="" coords="726,176,794,181,789,181,726,181"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="804,96,995,139"/>
+<area shape="poly" title=" " alt="" coords="725,153,787,142,792,141,726,158"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a5adf78654d22f338aa664054eb3468e6" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="1043,163,1341,205"/>
+<area shape="poly" title=" " alt="" coords="992,181,1030,184,1025,184,993,187"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="1389,163,1574,205"/>
+<area shape="poly" title=" " alt="" coords="980,203,1043,215,1127,223,1192,226,1257,223,1341,215,1385,210,1391,209,1341,220,1258,229,1192,232,1126,229,1042,220,980,209"/>
+<area shape="poly" title=" " alt="" coords="1341,181,1376,184,1371,184,1341,187"/>
+<area shape="poly" title=" " alt="" coords="973,93,1050,76,1144,63,1193,61,1244,63,1294,69,1342,81,1373,94,1402,112,1451,152,1445,151,1399,116,1370,99,1340,87,1293,75,1243,68,1193,67,1144,69,1051,81,974,98"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="1099,96,1284,139"/>
+<area shape="poly" title=" " alt="" coords="995,115,1086,117,1081,117,995,120"/>
+<area shape="poly" title=" " alt="" coords="732,85,789,75,794,74,733,90"/>
+<area shape="poly" title=" " alt="" coords="757,110,791,114,786,114,757,116"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad7cff3e6a692ca452d49bc0ca6adfb75" name="ad7cff3e6a692ca452d49bc0ca6adfb75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7cff3e6a692ca452d49bc0ca6adfb75">&#9670;&#160;</a></span>MatchesContact()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SocialContent.Api.Services.ChatService.MatchesContact </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a></td>          <td class="paramname"><span class="paramname"><em>contact</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>phrase</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#aa1231e1a3c1f37b8cd4b8971049b87fb">ChatContactSearchMode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_ad7cff3e6a692ca452d49bc0ca6adfb75_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad7cff3e6a692ca452d49bc0ca6adfb75_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad7cff3e6a692ca452d49bc0ca6adfb75_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad7cff3e6a692ca452d49bc0ca6adfb75_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,199,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca" title="Osoba, z którą zalogowany użytkownik może rozpocząć rozmowę 1 na 1." alt="" coords="247,29,437,72"/>
+<area shape="poly" title=" " alt="" coords="199,48,234,50,229,51,199,53"/>
+<area shape="poly" title=" " alt="" coords="297,27,295,19,302,10,318,5,342,3,367,5,384,14,379,13,366,10,342,8,319,10,305,15,300,21,301,30"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_ad7cff3e6a692ca452d49bc0ca6adfb75_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad7cff3e6a692ca452d49bc0ca6adfb75_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad7cff3e6a692ca452d49bc0ca6adfb75_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad7cff3e6a692ca452d49bc0ca6adfb75_icgraph">
+<area shape="rect" title=" " alt="" coords="538,5,731,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a0ae901942177dbae42d8f9f8d9cb8420" title="Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo,..." alt="" coords="262,5,490,48"/>
+<area shape="poly" title=" " alt="" coords="520,27,491,29,490,24,525,27"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a020bc056c50d03c175974a3f088c6107" title=" " alt="" coords="5,5,214,48"/>
+<area shape="poly" title=" " alt="" coords="243,27,214,29,214,24,249,27"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ac79accc094c6217ff1af3af5510b6957" name="ac79accc094c6217ff1af3af5510b6957"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac79accc094c6217ff1af3af5510b6957">&#9670;&#160;</a></span>NameAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; string &gt; SocialContent.Api.Services.ChatService.NameAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>role</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_ac79accc094c6217ff1af3af5510b6957_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ac79accc094c6217ff1af3af5510b6957_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ac79accc094c6217ff1af3af5510b6957_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ac79accc094c6217ff1af3af5510b6957_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,191,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="239,5,424,48"/>
+<area shape="poly" title=" " alt="" coords="191,24,226,26,220,27,191,29"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_ac79accc094c6217ff1af3af5510b6957_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ac79accc094c6217ff1af3af5510b6957_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ac79accc094c6217ff1af3af5510b6957_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ac79accc094c6217ff1af3af5510b6957_icgraph">
+<area shape="rect" title=" " alt="" coords="587,72,772,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad97912b4333d72506276452c62868ab0" title=" " alt="" coords="293,72,539,115"/>
+<area shape="poly" title=" " alt="" coords="569,94,540,96,539,91,574,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c" title=" " alt="" coords="21,5,229,48"/>
+<area shape="poly" title=" " alt="" coords="303,69,221,51,221,46,308,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469" title=" " alt="" coords="5,72,245,115"/>
+<area shape="poly" title=" " alt="" coords="275,94,245,96,245,91,280,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="25,139,225,181"/>
+<area shape="poly" title=" " alt="" coords="308,118,222,141,221,135,302,119"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aa130fa76a53947f6dd73b82cfae525df" name="aa130fa76a53947f6dd73b82cfae525df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa130fa76a53947f6dd73b82cfae525df">&#9670;&#160;</a></span>OpenDirectAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; SocialContent.Api.Services.ChatService.OpenDirectAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>otherId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>otherRole</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#a2f5d5a29fec9082fd724388ce03fe1d4">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_aa130fa76a53947f6dd73b82cfae525df_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_aa130fa76a53947f6dd73b82cfae525df_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_aa130fa76a53947f6dd73b82cfae525df_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_aa130fa76a53947f6dd73b82cfae525df_cgraph">
+<area shape="rect" title=" " alt="" coords="5,334,206,376"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="284,138,470,180"/>
+<area shape="poly" title=" " alt="" coords="124,332,180,276,252,217,311,186,307,190,255,221,183,280,129,335"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="586,176,771,219"/>
+<area shape="poly" title=" " alt="" coords="182,331,547,229,578,222,574,225,549,234,184,336"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#ad19e7655eedc650947239def604134ad" title=" " alt="" coords="265,564,489,607"/>
+<area shape="poly" title=" " alt="" coords="133,374,341,553,336,555,131,379"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#a045d5a9073318ba7e005dd1caf1b092c" title="Klucz pary uczestników niezależny od kolejności." alt="" coords="582,691,774,734"/>
+<area shape="poly" title=" " alt="" coords="113,374,131,426,159,492,200,560,226,591,255,617,291,640,329,659,410,686,492,702,569,712,564,712,491,708,409,692,327,664,288,645,252,621,222,594,196,563,154,495,126,428,112,380"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad97912b4333d72506276452c62868ab0" title=" " alt="" coords="254,334,500,376"/>
+<area shape="poly" title=" " alt="" coords="205,353,240,354,236,357,207,357"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#acbeeb01bdc439f88bd4263e97b2da286" title=" " alt="" coords="586,19,771,62"/>
+<area shape="poly" title=" " alt="" coords="414,135,476,103,547,71,572,65,568,68,549,76,478,108,417,139"/>
+<area shape="poly" title=" " alt="" coords="470,168,573,183,568,185,471,174"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="583,86,773,128"/>
+<area shape="poly" title=" " alt="" coords="469,141,570,125,566,128,472,145"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a5adf78654d22f338aa664054eb3468e6" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="856,27,1155,70"/>
+<area shape="poly" title=" " alt="" coords="770,40,843,43,838,45,772,45"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="1203,27,1388,70"/>
+<area shape="poly" title=" " alt="" coords="770,22,856,12,1006,3,1071,5,1155,12,1204,23,1199,24,1154,18,1071,10,1006,8,857,18,772,27"/>
+<area shape="poly" title=" " alt="" coords="1154,46,1190,48,1184,49,1156,51"/>
+<area shape="poly" title=" " alt="" coords="622,175,620,166,629,157,649,152,678,150,710,152,731,161,726,162,709,157,678,155,649,157,632,162,625,168,627,177"/>
+<area shape="poly" title=" " alt="" coords="773,105,951,98,1053,91,1154,79,1201,73,1196,75,1155,84,1054,96,951,104,774,110"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="913,194,1098,236"/>
+<area shape="poly" title=" " alt="" coords="769,126,809,138,940,187,935,188,807,143,770,132"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html#a49f98632d81cd77f1df3f69cbf4639c9" title=" " alt="" coords="564,542,792,584"/>
+<area shape="poly" title=" " alt="" coords="489,575,552,572,546,573,490,580"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html#ad5e4984ad9d1844d53abc964dbcb55e4" title=" " alt="" coords="572,608,784,667"/>
+<area shape="poly" title=" " alt="" coords="489,602,560,617,554,617,489,608"/>
+<area shape="poly" title=" " alt="" coords="413,605,475,641,549,677,570,686,564,686,547,682,473,646,411,610"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html#a968e3dd490583a55c486228986134937" title=" " alt="" coords="899,608,1112,667"/>
+<area shape="poly" title=" " alt="" coords="785,635,886,638,881,638,785,640"/>
+<area shape="poly" title=" " alt="" coords="400,331,463,280,504,252,547,229,573,220,568,223,549,233,507,257,467,284,403,335"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#ab390e1cd8413b3691012fc3c8d472883" title="Uczestnik rozmowy." alt="" coords="583,334,773,376"/>
+<area shape="poly" title=" " alt="" coords="500,353,570,354,565,356,501,358"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a" title="Rozmowa na liście: tytuł (dla rozmowy 1 na 1 &#45; nazwa rozmówcy), ostatnia wiadomość i liczba nieprzecz..." alt="" coords="548,424,808,451"/>
+<area shape="poly" title=" " alt="" coords="457,374,614,419,609,421,458,380"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ac79accc094c6217ff1af3af5510b6957" title=" " alt="" coords="586,243,771,286"/>
+<area shape="poly" title=" " alt="" coords="438,331,547,295,576,289,571,292,549,300,441,336"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a51c46678e584bbb90b8392ffd36a5c9b" title=" " alt="" coords="586,475,771,518"/>
+<area shape="poly" title=" " alt="" coords="406,374,471,418,549,461,573,472,568,472,547,465,468,423,406,379"/>
+<area shape="poly" title=" " alt="" coords="622,332,620,324,629,315,649,309,678,307,710,309,731,318,726,319,709,315,678,312,649,314,632,319,625,325,627,334"/>
+<area shape="poly" title=" " alt="" coords="627,423,619,415,626,406,645,400,678,398,714,400,735,409,729,410,713,406,678,403,646,405,629,410,624,415,633,424"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905" title="Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie ReceiveMess..." alt="" coords="910,446,1101,488"/>
+<area shape="poly" title=" " alt="" coords="809,447,897,457,892,458,809,452"/>
+<area shape="poly" title=" " alt="" coords="951,444,949,436,958,427,977,421,1006,419,1037,422,1057,430,1051,430,1035,427,1005,424,978,426,961,431,954,437,956,446"/>
+<area shape="poly" title=" " alt="" coords="770,248,900,230,895,232,772,253"/>
+<area shape="poly" title=" " alt="" coords="771,485,897,476,892,478,772,491"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a48db1f8ec8167194fceff12ef8f19ffc" name="a48db1f8ec8167194fceff12ef8f19ffc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48db1f8ec8167194fceff12ef8f19ffc">&#9670;&#160;</a></span>Party()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">record SocialContent.Api.Services.ChatService.Party </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>Id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>Role</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid?</td>          <td class="paramname"><span class="paramname"><em>CompanyId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>Name</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel sealed">sealed</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a48db1f8ec8167194fceff12ef8f19ffc_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a48db1f8ec8167194fceff12ef8f19ffc_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a48db1f8ec8167194fceff12ef8f19ffc_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a48db1f8ec8167194fceff12ef8f19ffc_icgraph">
+<area shape="rect" title=" " alt="" coords="1437,143,1622,185"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#acbeeb01bdc439f88bd4263e97b2da286" title=" " alt="" coords="855,84,1040,127"/>
+<area shape="poly" title=" " alt="" coords="1419,163,1265,159,1090,141,1032,130,1031,125,1091,136,1265,153,1424,163"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="852,227,1043,269"/>
+<area shape="poly" title=" " alt="" coords="1419,180,1044,237,1043,232,1424,179"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a5adf78654d22f338aa664054eb3468e6" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="1091,84,1389,127"/>
+<area shape="poly" title=" " alt="" coords="1419,142,1348,130,1348,125,1425,142"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="587,72,773,115"/>
+<area shape="poly" title=" " alt="" coords="837,101,774,100,773,95,842,100"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469" title=" " alt="" coords="269,139,508,181"/>
+<area shape="poly" title=" " alt="" coords="569,119,486,140,484,136,574,117"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a938b328b1913527485361ca31c1137c4" title=" " alt="" coords="296,72,481,115"/>
+<area shape="poly" title=" " alt="" coords="569,94,482,96,481,91,574,92"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="288,5,488,48"/>
+<area shape="poly" title=" " alt="" coords="569,70,485,51,485,46,574,68"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a432a727d0ed2599610c180e0543c6700" title=" " alt="" coords="5,87,221,129"/>
+<area shape="poly" title=" " alt="" coords="278,101,222,105,220,100,282,98"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a93bdf2814e835f9edeb45b98b0ff7e33" title=" " alt="" coords="16,20,210,63"/>
+<area shape="poly" title=" " alt="" coords="278,74,211,62,210,57,282,72"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a64bd36cb2f105ead5a36f1a5448087bc" title=" " alt="" coords="20,168,206,211"/>
+<area shape="poly" title=" " alt="" coords="288,121,270,129,166,170,163,165,268,124,292,118"/>
+<area shape="poly" title=" " alt="" coords="914,215,865,171,835,149,803,129,774,116,774,111,806,124,838,144,868,167,919,216"/>
+<area shape="poly" title=" " alt="" coords="836,243,206,198,206,193,838,238"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c" title=" " alt="" coords="576,440,784,483"/>
+<area shape="poly" title=" " alt="" coords="930,281,909,319,881,358,846,397,806,430,784,442,782,437,803,426,842,393,877,355,905,316,926,284"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a9abce927dce81b5723176aee622a77fe" title=" " alt="" coords="564,373,797,416"/>
+<area shape="poly" title=" " alt="" coords="913,279,864,320,806,357,762,375,761,370,803,352,861,316,908,281"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad0e5c088c8b513e09548308625a3ce15" title=" " alt="" coords="272,348,504,391"/>
+<area shape="poly" title=" " alt="" coords="894,276,850,297,805,313,728,332,650,346,505,364,505,359,649,341,727,327,804,308,848,292,889,277"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a63078ee12ed4bdb407a0df09a01ab7c3" title="Czy użytkownik należy do firmy (jej właściciel albo manager) &#45; warunek uczestnictwa w grupie." alt="" coords="556,139,804,181"/>
+<area shape="poly" title=" " alt="" coords="865,221,803,203,749,185,749,179,805,197,871,221"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a0ae901942177dbae42d8f9f8d9cb8420" title="Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo,..." alt="" coords="566,256,794,299"/>
+<area shape="poly" title=" " alt="" coords="834,261,795,267,794,262,839,260"/>
+<area shape="poly" title=" " alt="" coords="545,383,505,382,505,377,551,383"/>
+<area shape="poly" title=" " alt="" coords="537,161,509,163,508,157,543,159"/>
+<area shape="poly" title=" " alt="" coords="566,135,482,117,481,112,571,134"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a020bc056c50d03c175974a3f088c6107" title=" " alt="" coords="284,256,492,299"/>
+<area shape="poly" title=" " alt="" coords="548,278,493,280,492,275,553,277"/>
+<area shape="poly" title=" " alt="" coords="1073,106,1041,108,1040,103,1078,105"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a0ae901942177dbae42d8f9f8d9cb8420" name="a0ae901942177dbae42d8f9f8d9cb8420"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ae901942177dbae42d8f9f8d9cb8420">&#9670;&#160;</a></span>SearchContactsAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> &gt; &gt; SocialContent.Api.Services.ChatService.SearchContactsAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>search</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#aa1231e1a3c1f37b8cd4b8971049b87fb">ChatContactSearchMode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo, z kim nie wolno pisać). Pusta fraza = wszystkie dozwolone kontakty. </p>
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#ae72734ceed26dc4187dfe97d68401136">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a0ae901942177dbae42d8f9f8d9cb8420_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a0ae901942177dbae42d8f9f8d9cb8420_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a0ae901942177dbae42d8f9f8d9cb8420_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a0ae901942177dbae42d8f9f8d9cb8420_cgraph">
+<area shape="rect" title="Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo,..." alt="" coords="5,123,234,165"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca" title="Osoba, z którą zalogowany użytkownik może rozpocząć rozmowę 1 na 1." alt="" coords="523,44,713,87"/>
+<area shape="poly" title=" " alt="" coords="138,120,197,65,237,38,281,18,315,9,351,4,423,7,491,19,552,38,546,39,490,24,423,12,352,10,316,14,283,23,240,43,201,70,142,124"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="286,56,471,99"/>
+<area shape="poly" title=" " alt="" coords="204,120,280,102,276,105,206,125"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="283,189,474,232"/>
+<area shape="poly" title=" " alt="" coords="205,163,281,184,275,186,205,169"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="526,248,711,291"/>
+<area shape="poly" title=" " alt="" coords="147,163,207,205,244,226,283,242,339,256,398,265,512,274,507,274,398,271,338,262,281,247,242,230,205,210,146,168"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad7cff3e6a692ca452d49bc0ca6adfb75" title=" " alt="" coords="282,123,475,165"/>
+<area shape="poly" title=" " alt="" coords="234,141,269,143,263,145,235,147"/>
+<area shape="poly" title=" " alt="" coords="573,42,571,34,579,25,594,19,618,17,644,20,661,28,655,28,643,25,618,23,595,25,582,29,576,35,578,45"/>
+<area shape="poly" title=" " alt="" coords="333,55,331,46,339,37,355,31,378,29,404,32,421,40,416,41,403,37,378,35,356,37,342,41,336,47,338,56"/>
+<area shape="poly" title=" " alt="" coords="469,230,516,244,510,244,468,235"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="526,181,711,224"/>
+<area shape="poly" title=" " alt="" coords="474,205,513,206,507,207,474,210"/>
+<area shape="poly" title=" " alt="" coords="445,120,539,91,534,93,447,125"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a0ae901942177dbae42d8f9f8d9cb8420_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a0ae901942177dbae42d8f9f8d9cb8420_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a0ae901942177dbae42d8f9f8d9cb8420_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a0ae901942177dbae42d8f9f8d9cb8420_icgraph">
+<area shape="rect" title="Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo,..." alt="" coords="262,5,490,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a020bc056c50d03c175974a3f088c6107" title=" " alt="" coords="5,5,214,48"/>
+<area shape="poly" title=" " alt="" coords="243,27,214,29,214,24,249,27"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a64bd36cb2f105ead5a36f1a5448087bc" name="a64bd36cb2f105ead5a36f1a5448087bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64bd36cb2f105ead5a36f1a5448087bc">&#9670;&#160;</a></span>SendAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt; SocialContent.Api.Services.ChatService.SendAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>conversationId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#aa7ae31f1a90af1ae8336f5bcee978c97">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a64bd36cb2f105ead5a36f1a5448087bc_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a64bd36cb2f105ead5a36f1a5448087bc_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a64bd36cb2f105ead5a36f1a5448087bc_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a64bd36cb2f105ead5a36f1a5448087bc_cgraph">
+<area shape="rect" title=" " alt="" coords="5,236,191,279"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message.html#a9607ed75657fba50d1457d328f316267" title=" " alt="" coords="248,5,442,48"/>
+<area shape="poly" title=" " alt="" coords="107,235,127,198,156,153,193,106,237,65,258,54,254,57,240,69,197,109,160,156,132,201,112,237"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="798,144,983,187"/>
+<area shape="poly" title=" " alt="" coords="138,233,185,210,238,189,377,147,434,134,489,125,544,122,603,122,748,133,785,140,780,141,747,139,603,127,544,127,489,131,435,139,378,152,240,195,188,215,141,237"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="795,211,986,253"/>
+<area shape="poly" title=" " alt="" coords="183,277,297,299,439,316,516,319,594,317,671,308,747,292,761,286,770,279,794,263,806,260,811,259,797,268,773,284,763,291,748,297,672,314,594,322,516,324,438,321,296,304,183,282"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a938b328b1913527485361ca31c1137c4" title=" " alt="" coords="252,204,438,247"/>
+<area shape="poly" title=" " alt="" coords="190,243,239,238,234,241,192,248"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html#a6133c8060e336271a97f99e9fc3a465f" title=" " alt="" coords="239,357,451,416"/>
+<area shape="poly" title=" " alt="" coords="135,276,240,336,265,350,260,351,237,341,134,282"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a51c46678e584bbb90b8392ffd36a5c9b" title=" " alt="" coords="252,440,438,483"/>
+<area shape="poly" title=" " alt="" coords="112,277,163,350,199,391,240,426,249,433,243,432,237,430,195,395,159,354,110,282"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message.html#a92e099630e2bd59c8ef51be76e469431" title=" " alt="" coords="506,5,741,48"/>
+<area shape="poly" title=" " alt="" coords="441,24,493,26,488,28,443,29"/>
+<area shape="poly" title=" " alt="" coords="840,142,838,134,847,125,864,119,891,117,919,120,938,128,932,128,918,125,890,123,865,125,849,129,843,135,845,145"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="1090,160,1276,203"/>
+<area shape="poly" title=" " alt="" coords="986,213,1077,199,1072,201,987,218"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="1380,269,1565,312"/>
+<area shape="poly" title=" " alt="" coords="986,239,1332,273,1367,279,1362,279,1332,279,986,244"/>
+<area shape="poly" title=" " alt="" coords="385,201,438,177,498,159,572,148,647,145,785,152,780,153,647,150,572,154,500,164,440,182,388,206"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a8c6f9f968a2c051b46c01d91a7293fbd" title="Czy para może czatować (reguły 1&#45;4); używane też w testach." alt="" coords="530,240,716,283"/>
+<area shape="poly" title=" " alt="" coords="438,235,517,247,512,248,438,240"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a63078ee12ed4bdb407a0df09a01ab7c3" title="Czy użytkownik należy do firmy (jej właściciel albo manager) &#45; warunek uczestnictwa w grupie." alt="" coords="499,173,747,216"/>
+<area shape="poly" title=" " alt="" coords="437,213,486,209,481,211,439,218"/>
+<area shape="poly" title=" " alt="" coords="716,237,746,226,770,211,794,196,806,194,811,192,797,201,773,216,748,230,718,242"/>
+<area shape="poly" title=" " alt="" coords="716,249,783,244,777,245,717,254"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#acbeeb01bdc439f88bd4263e97b2da286" title=" " alt="" coords="798,277,983,320"/>
+<area shape="poly" title=" " alt="" coords="717,272,785,283,780,284,717,277"/>
+<area shape="poly" title=" " alt="" coords="983,295,1367,292,1362,293,984,300"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a5adf78654d22f338aa664054eb3468e6" title="Czy manager (firmy X) może czatować z klientem: jest managerem ds. czatu firmy albo klient współpracu..." alt="" coords="1034,328,1332,371"/>
+<area shape="poly" title=" " alt="" coords="984,312,1044,325,1038,325,983,317"/>
+<area shape="poly" title=" " alt="" coords="1291,325,1362,313,1368,312,1292,330"/>
+<area shape="poly" title=" " alt="" coords="747,178,785,177,780,178,749,184"/>
+<area shape="poly" title=" " alt="" coords="748,209,782,216,777,217,748,215"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905" title="Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie ReceiveMess..." alt="" coords="528,440,718,483"/>
+<area shape="poly" title=" " alt="" coords="438,459,515,461,510,461,438,464"/>
+<area shape="poly" title=" " alt="" coords="573,438,571,430,579,421,597,415,623,413,652,416,670,425,665,424,650,421,623,419,598,421,582,425,576,431,578,441"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad0e5c088c8b513e09548308625a3ce15" name="ad0e5c088c8b513e09548308625a3ce15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0e5c088c8b513e09548308625a3ce15">&#9670;&#160;</a></span>SetChatManagerAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt; SocialContent.Api.Services.ChatService.SetChatManagerAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid?</td>          <td class="paramname"><span class="paramname"><em>managerId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html#afb49c147466aa09943f28b6f51740450">SocialContent.Api.Services.IChatService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_ad0e5c088c8b513e09548308625a3ce15_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad0e5c088c8b513e09548308625a3ce15_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad0e5c088c8b513e09548308625a3ce15_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad0e5c088c8b513e09548308625a3ce15_cgraph">
+<area shape="rect" title=" " alt="" coords="5,120,238,163"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="570,29,755,72"/>
+<area shape="poly" title=" " alt="" coords="225,117,285,105,556,64,552,68,286,111,227,122"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a178a7080c9b92539be5c98612e32f933" title=" " alt="" coords="567,187,757,229"/>
+<area shape="poly" title=" " alt="" coords="221,161,286,172,424,188,554,201,549,202,423,194,285,177,221,166"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a9abce927dce81b5723176aee622a77fe" title=" " alt="" coords="286,120,519,163"/>
+<area shape="poly" title=" " alt="" coords="237,139,273,141,267,142,238,144"/>
+<area shape="poly" title=" " alt="" coords="618,27,616,19,623,10,639,5,662,3,687,5,704,14,699,14,686,10,662,8,640,10,626,15,621,21,622,30"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="805,153,991,196"/>
+<area shape="poly" title=" " alt="" coords="757,192,787,190,792,190,758,197"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a48db1f8ec8167194fceff12ef8f19ffc" title=" " alt="" coords="805,220,991,263"/>
+<area shape="poly" title=" " alt="" coords="758,219,792,226,787,226,758,224"/>
+<area shape="poly" title=" " alt="" coords="465,117,582,78,587,77,467,122"/>
+<area shape="poly" title=" " alt="" coords="488,161,564,182,559,182,488,166"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61" title="Manager upoważniony do czatowania ze wszystkimi klientami (null = nikt)." alt="" coords="567,120,757,163"/>
+<area shape="poly" title=" " alt="" coords="519,139,554,141,549,142,520,144"/>
+<area shape="poly" title=" " alt="" coords="618,118,616,110,623,101,639,95,662,93,687,96,704,105,699,104,686,101,662,99,640,101,626,105,621,111,622,121"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad97912b4333d72506276452c62868ab0" name="ad97912b4333d72506276452c62868ab0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad97912b4333d72506276452c62868ab0">&#9670;&#160;</a></span>ToConversationDtoAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; SocialContent.Api.Services.ChatService.ToConversationDtoAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html">Conversation</a></td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html">ConversationParticipant</a></td>          <td class="paramname"><span class="paramname"><em>me</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Dictionary&lt;(Guid, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a>), string &gt;</td>          <td class="paramname"><span class="paramname"><em>names</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_ad97912b4333d72506276452c62868ab0_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad97912b4333d72506276452c62868ab0_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad97912b4333d72506276452c62868ab0_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad97912b4333d72506276452c62868ab0_cgraph">
+<area shape="rect" title=" " alt="" coords="5,195,252,237"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#ab390e1cd8413b3691012fc3c8d472883" title="Uczestnik rozmowy." alt="" coords="335,29,525,72"/>
+<area shape="poly" title=" " alt="" coords="150,192,213,137,254,107,298,82,322,74,318,77,301,86,257,112,216,141,153,196"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a" title="Rozmowa na liście: tytuł (dla rozmowy 1 na 1 &#45; nazwa rozmówcy), ostatnia wiadomość i liczba nieprzecz..." alt="" coords="300,120,560,147"/>
+<area shape="poly" title=" " alt="" coords="187,192,299,156,336,149,332,152,300,161,190,196"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="337,195,522,237"/>
+<area shape="poly" title=" " alt="" coords="252,213,324,215,319,217,253,219"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ac79accc094c6217ff1af3af5510b6957" title=" " alt="" coords="337,328,522,371"/>
+<area shape="poly" title=" " alt="" coords="161,235,225,275,301,314,325,325,320,324,299,318,222,280,161,241"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a51c46678e584bbb90b8392ffd36a5c9b" title=" " alt="" coords="337,261,522,304"/>
+<area shape="poly" title=" " alt="" coords="228,235,325,258,319,260,228,241"/>
+<area shape="poly" title=" " alt="" coords="378,28,376,19,385,10,403,5,430,3,459,5,478,13,473,14,458,10,430,8,404,10,388,15,382,21,384,29"/>
+<area shape="poly" title=" " alt="" coords="384,119,376,111,382,101,400,95,430,93,463,96,481,105,476,105,461,101,430,99,401,101,385,106,381,111,389,120"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905" title="Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie ReceiveMess..." alt="" coords="608,187,798,229"/>
+<area shape="poly" title=" " alt="" coords="511,145,561,156,633,181,628,181,559,161,511,150"/>
+<area shape="poly" title=" " alt="" coords="652,185,650,177,658,168,676,162,703,160,733,162,752,171,746,171,731,168,703,165,677,167,661,172,655,178,657,187"/>
+<area shape="poly" title=" " alt="" coords="379,193,376,185,385,176,403,170,430,168,459,170,478,179,473,179,458,176,430,173,404,175,388,180,382,186,383,195"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a013f867971cc14dd4e4c7e1d7a617111" title=" " alt="" coords="610,328,796,371"/>
+<area shape="poly" title=" " alt="" coords="523,347,598,349,593,349,523,352"/>
+<area shape="poly" title=" " alt="" coords="517,258,559,247,611,235,616,234,561,252,518,263"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_ad97912b4333d72506276452c62868ab0_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad97912b4333d72506276452c62868ab0_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad97912b4333d72506276452c62868ab0_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_ad97912b4333d72506276452c62868ab0_icgraph">
+<area shape="rect" title=" " alt="" coords="293,72,539,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c" title=" " alt="" coords="21,5,229,48"/>
+<area shape="poly" title=" " alt="" coords="303,69,221,51,221,46,308,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469" title=" " alt="" coords="5,72,245,115"/>
+<area shape="poly" title=" " alt="" coords="275,94,245,96,245,91,280,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="25,139,225,181"/>
+<area shape="poly" title=" " alt="" coords="308,118,222,141,221,135,302,119"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a51c46678e584bbb90b8392ffd36a5c9b" name="a51c46678e584bbb90b8392ffd36a5c9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51c46678e584bbb90b8392ffd36a5c9b">&#9670;&#160;</a></span>ToDto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> SocialContent.Api.Services.ChatService.ToDto </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message.html">ChatMessage</a></td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a51c46678e584bbb90b8392ffd36a5c9b_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a51c46678e584bbb90b8392ffd36a5c9b_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a51c46678e584bbb90b8392ffd36a5c9b_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a51c46678e584bbb90b8392ffd36a5c9b_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,191,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905" title="Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie ReceiveMess..." alt="" coords="239,29,429,72"/>
+<area shape="poly" title=" " alt="" coords="191,48,226,50,220,51,191,53"/>
+<area shape="poly" title=" " alt="" coords="289,27,287,19,295,10,310,5,334,3,359,5,376,14,370,13,358,10,334,8,312,10,298,15,293,21,294,30"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_chat_service_a51c46678e584bbb90b8392ffd36a5c9b_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a51c46678e584bbb90b8392ffd36a5c9b_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a51c46678e584bbb90b8392ffd36a5c9b_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_chat_service_a51c46678e584bbb90b8392ffd36a5c9b_icgraph">
+<area shape="rect" title=" " alt="" coords="587,72,772,115"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a432a727d0ed2599610c180e0543c6700" title=" " alt="" coords="308,5,524,48"/>
+<area shape="poly" title=" " alt="" coords="575,68,503,51,503,46,580,67"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a64bd36cb2f105ead5a36f1a5448087bc" title=" " alt="" coords="323,72,508,115"/>
+<area shape="poly" title=" " alt="" coords="569,94,509,96,509,91,574,93"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#ad97912b4333d72506276452c62868ab0" title=" " alt="" coords="293,139,539,181"/>
+<area shape="poly" title=" " alt="" coords="580,118,504,141,502,135,575,120"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#a4bfd1d3c57d3ac4a035d9d61e0bf3c0c" title=" " alt="" coords="21,72,229,115"/>
+<area shape="poly" title=" " alt="" coords="303,136,221,118,221,113,308,134"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#af6f6ba48e8498ef9db9a3518f13d3469" title=" " alt="" coords="5,139,245,181"/>
+<area shape="poly" title=" " alt="" coords="275,161,245,163,245,157,280,159"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html#aa130fa76a53947f6dd73b82cfae525df" title=" " alt="" coords="25,205,225,248"/>
+<area shape="poly" title=" " alt="" coords="308,185,222,207,221,202,302,186"/>
+</map>
+</div>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Dokumentacja atrybutów składowych</h2>
+<a id="a838709cc9db4d5bf6b92213fda2902c9" name="a838709cc9db4d5bf6b92213fda2902c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a838709cc9db4d5bf6b92213fda2902c9">&#9670;&#160;</a></span>MaxPageSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int SocialContent.Api.Services.ChatService.MaxPageSize = 200</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6bea11f95a9420831a821c87e6426e23" name="a6bea11f95a9420831a821c87e6426e23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bea11f95a9420831a821c87e6426e23">&#9670;&#160;</a></span>MaxSearchLength</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int SocialContent.Api.Services.ChatService.MaxSearchLength = 100</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>backend/SocialContent.Api/Services/<a class="el" href="_chat_service_8cs.html">ChatService.cs</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_social_content.html">SocialContent</a></li><li class="navelem"><a href="namespace_social_content_1_1_api.html">Api</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_services.html">Services</a></li><li class="navelem"><a href="class_social_content_1_1_api_1_1_services_1_1_chat_service.html">ChatService</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

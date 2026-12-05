@@ -1,0 +1,16 @@
+\doxysection{Dokumentacja pliku backend/\+\+Social\+Content.Api/\+\+Hubs/\+\+Chat\+Hub.cs}
+\hypertarget{_chat_hub_8cs}{}\label{_chat_hub_8cs}\index{backend/SocialContent.Api/Hubs/ChatHub.cs@{backend/SocialContent.Api/Hubs/ChatHub.cs}}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub}{Social\+Content.\+Api.\+Hubs.\+Chat\+Hub}}
+\begin{DoxyCompactList}\small\item\em Hub czatu i powiadomień (/\+hubs/\+chat). Wymaga JWT (przeglądarka i klienci bez nagłówków przekazują token w ?access\+\_\+token=). Serwer -\/\texorpdfstring{$>$}{>} klient: {\ttfamily Receive\+Message} (Chat\+Message\+Dto) i {\ttfamily Receive\+Notification} (Notification\+Dto). Klient -\/\texorpdfstring{$>$}{>} serwer: {\ttfamily Send\+Message(conversation\+Id, text)}. Uprawnienia do rozmowy sprawdza serwis czatu; naruszenie kończy się Hub\+Exception z komunikatem po polsku (połączenie zostaje). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content}{Social\+Content}}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content_1_1_api}{Social\+Content.\+Api}}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_hubs}{Social\+Content.\+Api.\+Hubs}}
+\end{DoxyCompactItemize}

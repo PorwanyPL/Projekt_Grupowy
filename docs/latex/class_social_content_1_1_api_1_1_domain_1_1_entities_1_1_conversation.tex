@@ -1,0 +1,213 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation}
+\hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation}{}\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+
+
+Rozmowa czatu (v8). Rozmowa 1 na 1 ma Direct\+Key (para uczestników w stałej kolejności), więc dwóch użytkowników ma najwyżej jedną rozmowę. Grupa jest zawsze w obrębie jednej firmy (Company\+Id) i ma nazwę. Uczestnicy to osoby z trzech tabel użytkowników, dlatego identyfikuje je para (User\+Id, \doxylink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}), jak w powiadomieniach.  
+
+
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=207pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Statyczne metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a045d5a9073318ba7e005dd1caf1b092c}{Key\+For}} ((Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role) a,(Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role) b)
+\begin{DoxyCompactList}\small\item\em Klucz pary uczestników niezależny od kolejności. \end{DoxyCompactList}\item 
+static \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9}{Conversation}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad}{Create\+Direct}} ((Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role) a,(Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role) b)
+\item 
+static \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9}{Conversation}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e}{Create\+Group}} (Guid company\+Id, string name, IEnumerable$<$(Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role)$>$ members)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne atrybuty publiczne}
+\begin{DoxyCompactItemize}
+\item 
+const int \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_abe71b2aa419dcd9f7fd04ab373a6147e}{Max\+Name\+Length}} = 100
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Właściwości}
+\begin{DoxyCompactItemize}
+\item 
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a071cf1d3ef8cdfb9c174800648027695}{Conversation\+Kind}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_abe0eebed76538c0026d7211d9474b900}{Kind}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+string? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a4675d82066aa511d1aa61a43f704d123}{Name}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Guid? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a17ebc77cca3c90556c0ccc3fcf852f38}{Company\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+string? \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ac6006a32fdf81f0c0583624f49e4428c}{Direct\+Key}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Date\+Time \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ac37b21d6f7a6be0120651b2f7cc19fbb}{Created\+At}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant}{Conversation\+Participant}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ac5e36b57a36550f22f8265e33161e123}{Participants}} = new()\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message}{Chat\+Message}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a62496725a9ac18fddbfe1e04ab715697}{Messages}} = new()\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9}{Conversation}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Rozmowa czatu (v8). Rozmowa 1 na 1 ma Direct\+Key (para uczestników w stałej kolejności), więc dwóch użytkowników ma najwyżej jedną rozmowę. Grupa jest zawsze w obrębie jednej firmy (Company\+Id) i ma nazwę. Uczestnicy to osoby z trzech tabel użytkowników, dlatego identyfikuje je para (User\+Id, \doxylink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}), jak w powiadomieniach. 
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_doc-constructors}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!Conversation@{Conversation}}
+\index{Conversation@{Conversation}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{Conversation()}{Conversation()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9} 
+Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Conversation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_doc-func-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!CreateDirect@{CreateDirect}}
+\index{CreateDirect@{CreateDirect}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{CreateDirect()}{CreateDirect()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad} 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9}{Conversation}} Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Create\+Direct (\begin{DoxyParamCaption}\item[{(Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role)}]{a}{, }\item[{(Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role)}]{b}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ad19e7655eedc650947239def604134ad_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!CreateGroup@{CreateGroup}}
+\index{CreateGroup@{CreateGroup}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{CreateGroup()}{CreateGroup()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e} 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a49f98632d81cd77f1df3f69cbf4639c9}{Conversation}} Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Create\+Group (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{string}]{name}{, }\item[{IEnumerable$<$(Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role)$>$}]{members}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aea895219b9cdc837ffb7586ec1367a6e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a045d5a9073318ba7e005dd1caf1b092c}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!KeyFor@{KeyFor}}
+\index{KeyFor@{KeyFor}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{KeyFor()}{KeyFor()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a045d5a9073318ba7e005dd1caf1b092c} 
+string Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Key\+For (\begin{DoxyParamCaption}\item[{(Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role)}]{a}{, }\item[{(Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}{Id}}, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Role)}]{b}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Klucz pary uczestników niezależny od kolejności. 
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a045d5a9073318ba7e005dd1caf1b092c_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_doc-variable-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_abe71b2aa419dcd9f7fd04ab373a6147e}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!MaxNameLength@{MaxNameLength}}
+\index{MaxNameLength@{MaxNameLength}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{MaxNameLength}{MaxNameLength}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_abe71b2aa419dcd9f7fd04ab373a6147e} 
+const int Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Max\+Name\+Length = 100\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_doc-property-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_doc-property-members}
+\doxysubsection{Dokumentacja właściwości}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a17ebc77cca3c90556c0ccc3fcf852f38}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!CompanyId@{CompanyId}}
+\index{CompanyId@{CompanyId}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{CompanyId}{CompanyId}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a17ebc77cca3c90556c0ccc3fcf852f38} 
+Guid? Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Company\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ac37b21d6f7a6be0120651b2f7cc19fbb}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!CreatedAt@{CreatedAt}}
+\index{CreatedAt@{CreatedAt}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{CreatedAt}{CreatedAt}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ac37b21d6f7a6be0120651b2f7cc19fbb} 
+Date\+Time Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Created\+At\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ac6006a32fdf81f0c0583624f49e4428c}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!DirectKey@{DirectKey}}
+\index{DirectKey@{DirectKey}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{DirectKey}{DirectKey}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ac6006a32fdf81f0c0583624f49e4428c} 
+string? Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Direct\+Key\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!Id@{Id}}
+\index{Id@{Id}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{Id}{Id}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_aaab250d6e9058562b88a134bc1eb1fd3} 
+Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_abe0eebed76538c0026d7211d9474b900}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!Kind@{Kind}}
+\index{Kind@{Kind}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{Kind}{Kind}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_abe0eebed76538c0026d7211d9474b900} 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a071cf1d3ef8cdfb9c174800648027695}{Conversation\+Kind}} Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Kind\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a62496725a9ac18fddbfe1e04ab715697}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!Messages@{Messages}}
+\index{Messages@{Messages}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{Messages}{Messages}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a62496725a9ac18fddbfe1e04ab715697} 
+List$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message}{Chat\+Message}}$>$ Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Messages = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a4675d82066aa511d1aa61a43f704d123}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!Name@{Name}}
+\index{Name@{Name}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{Name}{Name}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_a4675d82066aa511d1aa61a43f704d123} 
+string? Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Name\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ac5e36b57a36550f22f8265e33161e123}\index{SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}!Participants@{Participants}}
+\index{Participants@{Participants}!SocialContent.Api.Domain.Entities.Conversation@{SocialContent.Api.Domain.Entities.Conversation}}
+\doxysubsubsection{\texorpdfstring{Participants}{Participants}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_ac5e36b57a36550f22f8265e33161e123} 
+List$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant}{Conversation\+Participant}}$>$ Social\+Content.\+Api.\+Domain.\+Entities.\+Conversation.\+Participants = new()\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Domain/\+\+Entities/\doxymbox{\hyperlink{_conversation_8cs}{Conversation.\+cs}}\end{DoxyCompactItemize}

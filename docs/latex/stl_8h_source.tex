@@ -1,0 +1,178 @@
+\doxysection{stl.\+h}
+\hypertarget{stl_8h_source}{}\label{stl_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/stl.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/stl.h}}
+\doxymbox{\hyperlink{stl_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_STL\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_STL\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{common_8h}{common.h}}"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.h}}"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#if\ \_HAS\_CXX17}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <string\_view>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#ifndef\ WI\_STL\_FAIL\_FAST\_IF}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ WI\_STL\_FAIL\_FAST\_IF\ FAIL\_FAST\_IF}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#if\ defined(WIL\_ENABLE\_EXCEPTIONS)}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00031\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{struct\ }secure\_allocator}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ :\ \textcolor{keyword}{public}\ std::allocator<T>}
+\DoxyCodeLine{00039\ \ \ \ \ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ Other>}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }rebind}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ secure\_allocator<Other>\ other;}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ secure\_allocator()}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ :\ std::allocator<T>()}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \string~secure\_allocator()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ secure\_allocator(\textcolor{keyword}{const}\ secure\_allocator\&\ a)}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ :\ std::allocator<T>(a)}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ U>}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ secure\_allocator(\textcolor{keyword}{const}\ secure\_allocator<U>\&\ a)}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ :\ std::allocator<T>(a)}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ T*\ allocate(\textcolor{keywordtype}{size\_t}\ n)}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::allocator<T>::allocate(n);}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ deallocate(T*\ p,\ \textcolor{keywordtype}{size\_t}\ n)}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ SecureZeroMemory(p,\ \textcolor{keyword}{sizeof}(T)\ *\ n);}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ std::allocator<T>::deallocate(p,\ n);}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00074\ \ \ \ \ \};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Type>}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keyword}{using\ }secure\_vector\ =\ std::vector<Type,\ secure\_allocator<Type>>;}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keyword}{using\ }secure\_wstring\ =\ std::basic\_string<wchar\_t,\ std::char\_traits<wchar\_t>,\ wil::secure\_allocator<wchar\_t>>;}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keyword}{using\ }secure\_string\ =\ std::basic\_string<char,\ std::char\_traits<char>,\ wil::secure\_allocator<char>>;}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00086\ \ \ \ \ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }string\_maker<std::wstring>}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ make(\_In\_reads\_opt\_(length)\ PCWSTR\ source,\ \textcolor{keywordtype}{size\_t}\ length)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ \textcolor{keywordflow}{try}}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_value\ =\ source\ ?\ std::wstring(source,\ length)\ :\ std::wstring(length,\ L\textcolor{charliteral}{'\(\backslash\)0'});}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (...)}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ E\_OUTOFMEMORY;}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{wchar\_t}*\ buffer()\ \{\ \textcolor{keywordflow}{return}\ \&m\_value[0];\ \}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ HRESULT\ trim\_at\_existing\_null(\textcolor{keywordtype}{size\_t}\ length)\ \{\ m\_value.erase(length);\ \textcolor{keywordflow}{return}\ S\_OK;\ \}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ std::wstring\ release()\ \{\ \textcolor{keywordflow}{return}\ std::wstring(std::move(m\_value));\ \}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ PCWSTR\ get(\textcolor{keyword}{const}\ std::wstring\&\ value)\ \{\ \textcolor{keywordflow}{return}\ value.c\_str();\ \}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ std::wstring\ m\_value;}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00110\ \ \ \ \ \}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{comment}{//\ str\_raw\_ptr\ is\ an\ overloaded\ function\ that\ retrieves\ a\ const\ pointer\ to\ the\ first\ character\ in\ a\ string's\ buffer.}}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{comment}{//\ This\ is\ the\ overload\ for\ std::wstring.\ \ Other\ overloads\ available\ in\ resource.h.}}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keyword}{inline}\ PCWSTR\ \doxymbox{\hyperlink{namespacewil_a3b26c19eaa8857ccedb901fdb8bf2908}{str\_raw\_ptr}}(\textcolor{keyword}{const}\ std::wstring\&\ str)}
+\DoxyCodeLine{00116\ \ \ \ \ \{}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ str.c\_str();}
+\DoxyCodeLine{00118\ \ \ \ \ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#if\ \_HAS\_CXX17}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ TChar>}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keyword}{class\ }basic\_zstring\_view\ :\ \textcolor{keyword}{public}\ std::basic\_string\_view<TChar>}
+\DoxyCodeLine{00130\ \ \ \ \ \{}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }size\_type\ =\ \textcolor{keyword}{typename}\ std::basic\_string\_view<TChar>::size\_type;}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ basic\_zstring\_view()\ \textcolor{keyword}{noexcept}\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ basic\_zstring\_view(\textcolor{keyword}{const}\ basic\_zstring\_view\&)\ \textcolor{keyword}{noexcept}\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ basic\_zstring\_view\&\ operator=(\textcolor{keyword}{const}\ basic\_zstring\_view\&)\ \textcolor{keyword}{noexcept}\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ basic\_zstring\_view(\textcolor{keyword}{const}\ TChar*\ pStringData,\ size\_type\ stringLength)\ \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ :\ std::basic\_string\_view<TChar>(pStringData,\ stringLength)}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pStringData[stringLength]\ !=\ 0)\ \{\ \doxymbox{\hyperlink{stl_8h_ad04d7644f6e9454ab3289a67eb8f1007}{WI\_STL\_FAIL\_FAST\_IF}}(\textcolor{keyword}{true});\ \}}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keywordtype}{size\_t}\ \textcolor{keywordtype}{string}ArrayLength>}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ basic\_zstring\_view(\textcolor{keyword}{const}\ TChar(\&stringArray)[stringArrayLength])\ \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ :\ std::basic\_string\_view<TChar>(\&stringArray[0])}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (stringArrayLength\ <\ this-\/>size())\ \{\ \doxymbox{\hyperlink{stl_8h_ad04d7644f6e9454ab3289a67eb8f1007}{WI\_STL\_FAIL\_FAST\_IF}}(\textcolor{keyword}{true});\ \}}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Construct\ from\ nul-\/terminated\ char\ ptr.\ To\ prevent\ this\ from\ overshadowing\ array\ construction,}}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ we\ disable\ this\ constructor\ if\ the\ value\ is\ an\ array\ (including\ string\ literal).}}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ TPtr,\ std::enable\_if\_t<}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ std::is\_convertible<TPtr,\ const\ TChar*>::value\ \&\&\ !std::is\_array<TPtr>::value>*\ =\ \textcolor{keyword}{nullptr}>}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ basic\_zstring\_view(TPtr\&\&\ pStr)\ \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ :\ std::basic\_string\_view<TChar>(std::forward<TPtr>(pStr))\ \{\}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ basic\_zstring\_view(\textcolor{keyword}{const}\ std::basic\_string<TChar>\&\ str)\ \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ :\ std::basic\_string\_view<TChar>(\&str[0],\ str.size())\ \{\}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ basic\_string\_view\ []\ precondition\ won't\ let\ us\ read\ view[view.size()];\ so\ we\ define\ our\ own.}}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{const}\ TChar\&\ operator[](size\_type\ idx)\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT(idx\ <=\ this-\/>size()\ \&\&\ this-\/>data()\ !=\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>data()[idx];}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{const}\ TChar*\ c\_str()\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ WI\_ASSERT(this-\/>data()\ ==\ \textcolor{keyword}{nullptr}\ ||\ this-\/>data()[this-\/>size()]\ ==\ 0);}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>data();}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ following\ basic\_string\_view\ methods\ must\ not\ be\ allowed\ because\ they\ break\ the\ nul-\/termination.}}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }std::basic\_string\_view<TChar>::swap;}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }std::basic\_string\_view<TChar>::remove\_suffix;}
+\DoxyCodeLine{00178\ \ \ \ \ \};}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keyword}{using\ }zstring\_view\ =\ basic\_zstring\_view<char>;}
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{keyword}{using\ }zwstring\_view\ =\ basic\_zstring\_view<wchar\_t>;}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_HAS\_CXX17}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \}\ \textcolor{comment}{//\ namespace\ wil}}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_STL\_INCLUDED}}
+
+\end{DoxyCode}

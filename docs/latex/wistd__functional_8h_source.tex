@@ -1,0 +1,547 @@
+\doxysection{wistd\+\_\+functional.\+h}
+\hypertarget{wistd__functional_8h_source}{}\label{wistd__functional_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/wistd\_functional.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/wistd\_functional.h}}
+\doxymbox{\hyperlink{wistd__functional_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ -\/*-\/\ C++\ -\/*-\/}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//===-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ functional\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/===//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ The\ LLVM\ Compiler\ Infrastructure}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ This\ file\ is\ dual\ licensed\ under\ the\ MIT\ and\ the\ University\ of\ Illinois\ Open}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Source\ Licenses.\ See\ LICENSE.TXT\ for\ details.}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//===-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/===//}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ STL\ common\ functionality}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ Some\ aspects\ of\ STL\ are\ core\ language\ concepts\ that\ should\ be\ used\ from\ all\ C++\ code,\ regardless}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ of\ whether\ exceptions\ are\ enabled\ in\ the\ component.\ \ Common\ library\ code\ that\ expects\ to\ be\ used}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ from\ exception-\/free\ components\ want\ these\ concepts,\ but\ including\ STL\ headers\ directly\ introduces}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ friction\ as\ it\ requires\ components\ not\ using\ STL\ to\ declare\ their\ STL\ version.\ \ Doing\ so\ creates}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ ambiguity\ around\ whether\ STL\ use\ is\ safe\ in\ a\ particular\ component\ and\ implicitly\ brings\ in}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ a\ long\ list\ of\ headers\ (including\ <new>)\ which\ can\ create\ further\ ambiguity\ around\ throwing\ new}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ support\ (some\ routines\ pulled\ in\ may\ expect\ it).\ \ Secondarily,\ pulling\ in\ these\ headers\ also\ has}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ the\ potential\ to\ create\ naming\ conflicts\ or\ other\ implied\ dependencies.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ To\ promote\ the\ use\ of\ these\ core\ language\ concepts\ outside\ of\ STL-\/based\ binaries,\ this\ file\ is}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ selectively\ pulling\ those\ concepts\ *directly*\ from\ corresponding\ STL\ headers.\ \ The\ corresponding}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ "{}std::"{}\ namespace\ STL\ functions\ and\ types\ should\ be\ preferred\ over\ these\ in\ code\ that\ is\ bound\ to}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ STL.\ \ The\ implementation\ and\ naming\ of\ all\ functions\ are\ taken\ directly\ from\ STL,\ instead\ using}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ "{}wistd"{}\ (Windows\ Implementation\ std)\ as\ the\ namespace.}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ Routines\ in\ this\ namespace\ should\ always\ be\ considered\ a\ reflection\ of\ the\ *current*\ STL\ implementation}}
+\DoxyCodeLine{00029\ \textcolor{comment}{//\ of\ those\ routines.\ \ Updates\ from\ STL\ should\ be\ taken,\ but\ no\ "{}bugs"{}\ should\ be\ fixed\ here.}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ New,\ exception-\/based\ code\ should\ not\ use\ this\ namespace,\ but\ instead\ should\ prefer\ the\ std::\ implementation.}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ Only\ code\ that\ is\ not\ exception-\/based\ and\ libraries\ that\ expect\ to\ be\ utilized\ across\ both\ exception}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ and\ non-\/exception\ based\ code\ should\ utilize\ this\ functionality.}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#ifndef\ \_WISTD\_FUNCTIONAL\_H\_}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ \_WISTD\_FUNCTIONAL\_H\_}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ DO\ NOT\ add\ *any*\ additional\ includes\ to\ this\ file\ -\/-\/\ there\ should\ be\ no\ dependencies\ from\ its\ usage}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{wistd__memory_8h}{wistd\_memory.h}}"{}}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#include\ <intrin.h>}\ \textcolor{comment}{//\ For\ \_\_fastfail}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#include\ <new.h>}\ \textcolor{comment}{//\ For\ placement\ new}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#if\ !defined(\_\_WI\_LIBCPP\_HAS\_NO\_PRAGMA\_SYSTEM\_HEADER)}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#pragma\ GCC\ system\_header}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#pragma\ warning(push)}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#pragma\ warning(disable:\ 4324)}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#pragma\ warning(disable:\ 4800)}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewistd}{wistd}}\ \ \ \ \ \textcolor{comment}{//\ ("{}Windows\ Implementation"{}\ std)}}
+\DoxyCodeLine{00053\ \{}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ wistd::function}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ All\ of\ the\ code\ below\ is\ in\ direct\ support\ of\ wistd::function.\ \ This\ class\ is\ identical\ to\ std::function}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ with\ the\ following\ exceptions:}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{//\ 1)\ It\ never\ allocates\ and\ is\ safe\ to\ use\ from\ exception-\/free\ code\ (custom\ allocators\ are\ not\ supported)}}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ 2)\ It's\ slightly\ bigger\ on\ the\ stack\ (64\ bytes,\ rather\ than\ 24\ for\ 32bit)}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ 3)\ There\ is\ an\ explicit\ static-\/assert\ if\ a\ lambda\ becomes\ too\ large\ to\ hold\ in\ the\ internal\ buffer\ (rather\ than\ an\ allocation)}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Ret>}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keyword}{struct\ }\_\_invoke\_void\_return\_wrapper}
+\DoxyCodeLine{00065\ \ \ \ \ \{}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#ifndef\ \_\_WI\_LIBCPP\_CXX03\_LANG}}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class\ }...\_Args>}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \_Ret\ \_\_call(\_Args\&\&...\ \_\_args)\ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_invoke(wistd::forward<\_Args>(\_\_args)...);}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fn>}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \_Ret\ \_\_call(\_Fn\ \_\_f)\ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_invoke(\_\_f);}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fn,\ \textcolor{keyword}{class}\ \_A0>}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \_Ret\ \_\_call(\_Fn\ \_\_f,\ \_A0\&\ \_\_a0)\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_invoke(\_\_f,\ \_\_a0);}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fn,\ \textcolor{keyword}{class}\ \_A0,\ \textcolor{keyword}{class}\ \_A1>}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \_Ret\ \_\_call(\_Fn\ \_\_f,\ \_A0\&\ \_\_a0,\ \_A1\&\ \_\_a1)\ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_invoke(\_\_f,\ \_\_a0,\ \_\_a1);}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fn,\ \textcolor{keyword}{class}\ \_A0,\ \textcolor{keyword}{class}\ \_A1,\ \textcolor{keyword}{class}\ \_A2>}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \_Ret\ \_\_call(\_Fn\ \_\_f,\ \_A0\&\ \_\_a0,\ \_A1\&\ \_\_a1,\ \_A2\&\ \_\_a2)\{}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_\_invoke(\_\_f,\ \_\_a0,\ \_\_a1,\ \_\_a2);}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00092\ \ \ \ \ \};}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keyword}{struct\ }\_\_invoke\_void\_return\_wrapper<\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}>}
+\DoxyCodeLine{00096\ \ \ \ \ \{}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#ifndef\ \_\_WI\_LIBCPP\_CXX03\_LANG}}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class\ }...\_Args>}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \_\_call(\_Args\&\&...\ \_\_args)\ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ (\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}})\_\_invoke(wistd::forward<\_Args>(\_\_args)...);}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fn>}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \_\_call(\_Fn\ \_\_f)\ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_invoke(\_\_f);}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fn,\ \textcolor{keyword}{class}\ \_A0>}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \_\_call(\_Fn\ \_\_f,\ \_A0\&\ \_\_a0)\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_invoke(\_\_f,\ \_\_a0);}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fn,\ \textcolor{keyword}{class}\ \_A0,\ \textcolor{keyword}{class}\ \_A1>}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \_\_call(\_Fn\ \_\_f,\ \_A0\&\ \_\_a0,\ \_A1\&\ \_\_a1)\ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_invoke(\_\_f,\ \_\_a0,\ \_\_a1);}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fn,\ \textcolor{keyword}{class}\ \_A0,\ \textcolor{keyword}{class}\ \_A1,\ \textcolor{keyword}{class}\ \_A2>}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \_\_call(\_Fn\ \_\_f,\ \_A0\&\ \_\_a0,\ \_A1\&\ \_\_a1,\ \_A2\&\ \_\_a2)\ \{}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_invoke(\_\_f,\ \_\_a0,\ \_\_a1,\ \_\_a2);}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00123\ \ \ \ \ \};}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FUNCTION}}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{comment}{//==============================================================================}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{comment}{//\ bad\_function\_call}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ \_\_WI\_LIBCPP\_NORETURN\ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{void}\ \_\_throw\_bad\_function\_call()}
+\DoxyCodeLine{00133\ \ \ \ \ \{}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \_\_fastfail(7);\ \textcolor{comment}{//\ FAST\_FAIL\_FATAL\_APP\_EXIT}}
+\DoxyCodeLine{00135\ \ \ \ \ \}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ \_Fp>\ \textcolor{keyword}{class\ }\_\_WI\_LIBCPP\_TEMPLATE\_VIS\ function;\ \textcolor{comment}{//\ undefined}}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keyword}{namespace\ }\_\_function}
+\DoxyCodeLine{00140\ \ \ \ \ \{}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ \_Rp>}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_maybe\_derive\_from\_unary\_function}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ \_Rp,\ \textcolor{keyword}{class}\ \_A1>}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_maybe\_derive\_from\_unary\_function<\_Rp(\_A1)>}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{keyword}{public}\ unary\_function<\_A1,\ \_Rp>}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ \_Rp>}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_maybe\_derive\_from\_binary\_function}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ \_Rp,\ \textcolor{keyword}{class}\ \_A1,\ \textcolor{keyword}{class}\ \_A2>}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_maybe\_derive\_from\_binary\_function<\_Rp(\_A1,\ \_A2)>}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ :\ \textcolor{keyword}{public}\ binary\_function<\_A1,\ \_A2,\ \_Rp>}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fp>}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \_\_not\_null(\_Fp\ \textcolor{keyword}{const}\&)\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \}}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fp>}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \_\_not\_null(\_Fp*\ \_\_ptr)\ \{\ \textcolor{keywordflow}{return}\ \_\_ptr;\ \}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Ret,\ \textcolor{keyword}{class}\ \_Class>}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \_\_not\_null(\_Ret\ \_Class::*\_\_ptr)\ \{\ \textcolor{keywordflow}{return}\ \_\_ptr;\ \}}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fp>}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \_\_not\_null(function<\_Fp>\ \textcolor{keyword}{const}\&\ \_\_f)\ \{\ \textcolor{keywordflow}{return}\ !!\_\_f;\ \}}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \ \ \ \ \}\ \textcolor{comment}{//\ namespace\ \_\_function}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#ifndef\ \_\_WI\_LIBCPP\_CXX03\_LANG}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{keyword}{namespace\ }\_\_function\ \{}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ \_Fp>\ \textcolor{keyword}{class\ }\_\_base;}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }\_\_base<\_Rp(\_ArgTypes...)>}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_base(\textcolor{keyword}{const}\ \_\_base\&);}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_base\&\ operator=(\textcolor{keyword}{const}\ \_\_base\&);}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_base()\ \{\}}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \textcolor{keyword}{virtual}\ \string~\_\_base()\ \{\}}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \_\_clone(\_\_base*)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \_\_move(\_\_base*)\ =\ 0;}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ destroy()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ =\ 0;}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ virtual\ \_Rp\ operator()(\_ArgTypes\&\&\ ...)\ =\ 0;}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ template<class\ \_FD,\ class\ \_FB>\ class\ \_\_func;}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ template<class\ \_Fp,\ class\ \_Rp,\ class\ ...\_ArgTypes>}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ class\ \_\_func<\_Fp,\ \_Rp(\_ArgTypes...)>}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ :\ public\ \ \_\_base<\_Rp(\_ArgTypes...)>}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \_Fp\ \_\_f\_;}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ \_\_func(\_Fp\&\&\ \_\_f)}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \_\_f\_(wistd::move(\_\_f))\ \{\}}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ \_\_func(\textcolor{keyword}{const}\ \_Fp\&\ \_\_f)}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \_\_f\_(\_\_f)\ \{\}}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \_\_clone(\_\_base<\_Rp(\_ArgTypes...)>*)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \_\_move(\_\_base<\_Rp(\_ArgTypes...)>*);}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ destroy()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}};}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ virtual\ \_Rp\ operator()(\_ArgTypes\&\&\ ...\ \_\_arg);}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ template<class\ \_Fp,\ class\ \_Rp,\ class\ ...\_ArgTypes>}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \_\_func<\_Fp,\ \_Rp(\_ArgTypes...)>::\_\_clone(\_\_base<\_Rp(\_ArgTypes...)>*\ \_\_p)\textcolor{keyword}{\ const}}
+\DoxyCodeLine{00227\ \textcolor{keyword}{\ \ \ \ \ \ \ \ }\{}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ ::new\ (\_\_p)\ \_\_func(\_\_f\_);}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Fp,\ \textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \_\_func<\_Fp,\ \_Rp(\_ArgTypes...)>::\_\_move(\_\_base<\_Rp(\_ArgTypes...)>*\ \_\_p)}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ ::new\ (\_\_p)\ \_\_func(wistd::move(\_\_f\_));}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Fp,\ \textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \_\_func<\_Fp,\ \_Rp(\_ArgTypes...)>::destroy()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_.\string~\_Fp();}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Fp,\ \textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \_Rp}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \_\_func<\_Fp,\ \_Rp(\_ArgTypes...)>::operator()(\_ArgTypes\&\&\ ...\ \_\_arg)}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \_\_invoke\_void\_return\_wrapper<\_Rp>\ \_Invoker;}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_Invoker::\_\_call(\_\_f\_,\ wistd::forward<\_ArgTypes>(\_\_arg)...);}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \ \ \ \ \}\ \ \textcolor{comment}{//\ \_\_function}}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00256\ \ \ \ \ \textcolor{keyword}{class\ }\_\_WI\_LIBCPP\_TEMPLATE\_VIS\ function<\_Rp(\_ArgTypes...)>}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ :\ \textcolor{keyword}{public}\ \_\_function::\_\_maybe\_derive\_from\_unary\_function<\_Rp(\_ArgTypes...)>,}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}\ \_\_function::\_\_maybe\_derive\_from\_binary\_function<\_Rp(\_ArgTypes...)>}
+\DoxyCodeLine{00259\ \ \ \ \ \{}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 'wistd::function'\ is\ most\ similar\ to\ 'inplace\_function'\ in\ that\ it\ \_only\_\ permits\ holding\ function\ objects}}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ that\ can\ fit\ within\ its\ internal\ buffer.\ Therefore,\ we\ expand\ this\ size\ to\ accommodate\ space\ for\ at\ least\ 12}}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ pointers\ (\_\_base\ vtable\ takes\ an\ additional\ one).}}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{size\_t}\ \_\_buffer\_size\ =\ 13\ *\ \textcolor{keyword}{sizeof}(\textcolor{keywordtype}{void}*);}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \_\_function::\_\_base<\_Rp(\_ArgTypes...)>\ \_\_base;}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_SUPPRESS\_NONINIT\_ANALYSIS}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ aligned\_storage<\_\_buffer\_size>::type\ \_\_buf\_;}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \_\_base*\ \_\_f\_;}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_NO\_CFI\ \textcolor{keyword}{static}\ \_\_base\ *\_\_as\_base(\textcolor{keywordtype}{void}\ *p)\ \{}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{reinterpret\_cast<}\_\_base*\textcolor{keyword}{>}(p);}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fp,\ \textcolor{keywordtype}{bool}>}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_callable\_imp}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ value\ =\ is\_same<void,\ \_Rp>::value\ ||}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ is\_convertible<\textcolor{keyword}{typename}\ \_\_invoke\_of<\_Fp\&,\ \_ArgTypes...>::type,}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_Rp>::value;}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fp>}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_callable\_imp<\_Fp,\ false>}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ value\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fp>}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\_\_callable}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ value\ =\ \_\_callable\_imp<\_Fp,\ \_\_lazy\_and<}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ integral\_constant<bool,\ !is\_same<\_\_uncvref\_t<\_Fp>,\ function>::value>,}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \_\_invokable<\_Fp\&,\ \_ArgTypes...>}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \ \ \ \ >::value>::value;}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fp>}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \textcolor{keyword}{using\ }\_EnableIfCallable\ =\ \textcolor{keyword}{typename}\ enable\_if<\_\_callable<\_Fp>::value>::type;}
+\DoxyCodeLine{00299\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \_Rp\ result\_type;}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ construct/copy/destroy:}}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY\ \_\_WI\_LIBCPP\_SUPPRESS\_NONINIT\_ANALYSIS}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ function()\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :\ \_\_f\_(0)\ \{\}}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ function(nullptr\_t)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ :\ \_\_f\_(0)\ \{\}}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ function(\textcolor{keyword}{const}\ function\&);}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ function(function\&\&);}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ \_Fp,\ \textcolor{keyword}{class}\ =\ \_EnableIfCallable<\_Fp>>}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ function(\_Fp);}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ function\&\ operator=(\textcolor{keyword}{const}\ function\&);}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ function\&\ operator=(function\&\&);}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ function\&\ operator=(nullptr\_t)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}};}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ \_Fp,\ \textcolor{keyword}{class}\ =\ \_EnableIfCallable<\_Fp>>}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ function\&\ operator=(\_Fp\&\&);}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \string~function();}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ function\ modifiers:}}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{namespacewil_a0eaddd4cdc0fff801ec8077a0fd5094b}{swap}}(function\&);}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ function\ capacity:}}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_WI\_LIBCPP\_EXPLICIT\ \textcolor{keyword}{operator}\ bool()\ const\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ \{\textcolor{keywordflow}{return}\ \_\_f\_;\}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ deleted\ overloads\ close\ possible\ hole\ in\ the\ type\ system}}
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_R2,\ \textcolor{keyword}{class}...\ \_ArgTypes2>}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_a2839fe400cd2ef73e31ac02a0a42e2c8}{operator==}}(\textcolor{keyword}{const}\ function<\_R2(\_ArgTypes2...)>\&)\ \textcolor{keyword}{const}\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_R2,\ \textcolor{keyword}{class}...\ \_ArgTypes2>}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_a80fe6b8ab5e4f41fc1e9210e4c8f5c5c}{operator!=}}(\textcolor{keyword}{const}\ function<\_R2(\_ArgTypes2...)>\&)\ \textcolor{keyword}{const}\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00332\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ function\ invocation:}}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \_Rp\ operator()(\_ArgTypes...)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOTE:\ type\_info\ is\ very\ compiler\ specific,\ and\ on\ top\ of\ that,\ we're\ operating\ in\ a\ namespace\ other\ than}}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 'std'\ so\ all\ functions\ requiring\ RTTI\ have\ been\ removed}}
+\DoxyCodeLine{00338\ \ \ \ \ \};}
+\DoxyCodeLine{00339\ }
+\DoxyCodeLine{00340\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00341\ \ \ \ \ \_\_WI\_LIBCPP\_SUPPRESS\_NONINIT\_ANALYSIS}
+\DoxyCodeLine{00342\ \ \ \ \ function<\_Rp(\_ArgTypes...)>::function(\textcolor{keyword}{const}\ function\&\ \_\_f)}
+\DoxyCodeLine{00343\ \ \ \ \ \{}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_f.\_\_f\_\ ==\ 0)}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ 0;}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ \_\_as\_base(\&\_\_buf\_);}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_-\/>\_\_clone(\_\_f\_);}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00351\ \ \ \ \ \}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00354\ \ \ \ \ \_\_WI\_LIBCPP\_SUPPRESS\_NONINIT\_ANALYSIS\ \_\_WI\_LIBCPP\_SUPPRESS\_NOEXCEPT\_ANALYSIS}
+\DoxyCodeLine{00355\ \ \ \ \ function<\_Rp(\_ArgTypes...)>::function(function\&\&\ \_\_f)}
+\DoxyCodeLine{00356\ \ \ \ \ \{}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_f.\_\_f\_\ ==\ 0)}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ 0;}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ \_\_as\_base(\&\_\_buf\_);}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_-\/>\_\_move(\_\_f\_);}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_-\/>destroy();}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_\ =\ 0;}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00366\ \ \ \ \ \}}
+\DoxyCodeLine{00367\ }
+\DoxyCodeLine{00368\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00369\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fp,\ \textcolor{keyword}{class}>}
+\DoxyCodeLine{00370\ \ \ \ \ \_\_WI\_LIBCPP\_SUPPRESS\_NONINIT\_ANALYSIS}
+\DoxyCodeLine{00371\ \ \ \ \ function<\_Rp(\_ArgTypes...)>::function(\_Fp\ \_\_f)}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ :\ \_\_f\_(0)}
+\DoxyCodeLine{00373\ \ \ \ \ \{}
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_function::\_\_not\_null(\_\_f))}
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \_\_function::\_\_func<\_Fp,\ \_Rp(\_ArgTypes...)>\ \_FF;}
+\DoxyCodeLine{00377\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}(\_FF)\ <=\ \textcolor{keyword}{sizeof}(\_\_buf\_),}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}The\ sizeof(wistd::function)\ has\ grown\ too\ large\ for\ the\ reserved\ buffer\ (12\ pointers).\ \ Refactor\ to\ reduce\ size\ of\ the\ capture."{}});}
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ ::new((\textcolor{keywordtype}{void}*)\&\_\_buf\_)\ \_FF(wistd::move(\_\_f));}
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00381\ \ \ \ \ \}}
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00383\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00384\ \ \ \ \ function<\_Rp(\_ArgTypes...)>\&}
+\DoxyCodeLine{00385\ \ \ \ \ function<\_Rp(\_ArgTypes...)>::operator=(\textcolor{keyword}{const}\ function\&\ \_\_f)}
+\DoxyCodeLine{00386\ \ \ \ \ \{}
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ *\textcolor{keyword}{this}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_f.\_\_f\_)}
+\DoxyCodeLine{00389\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00390\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ \_\_as\_base(\&\_\_buf\_);}
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_-\/>\_\_clone(\_\_f\_);}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00394\ \ \ \ \ \}}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00396\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00397\ \ \ \ \ function<\_Rp(\_ArgTypes...)>\&}
+\DoxyCodeLine{00398\ \ \ \ \ function<\_Rp(\_ArgTypes...)>::operator=(function\&\&\ \_\_f)}
+\DoxyCodeLine{00399\ \ \ \ \ \{}
+\DoxyCodeLine{00400\ \ \ \ \ \ \ \ \ *\textcolor{keyword}{this}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_f.\_\_f\_)}
+\DoxyCodeLine{00402\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ \_\_as\_base(\&\_\_buf\_);}
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_-\/>\_\_move(\_\_f\_);}
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_-\/>destroy();}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_\ =\ 0;}
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00409\ \ \ \ \ \}}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00411\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00412\ \ \ \ \ function<\_Rp(\_ArgTypes...)>\&}
+\DoxyCodeLine{00413\ \ \ \ \ function<\_Rp(\_ArgTypes...)>::operator=(nullptr\_t)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00414\ \ \ \ \ \{}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \_\_base*\ \_\_t\ =\ \_\_f\_;}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \_\_f\_\ =\ 0;}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_t)}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_t-\/>destroy();}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00420\ \ \ \ \ \}}
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00422\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00423\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \_Fp,\ \textcolor{keyword}{class}>}
+\DoxyCodeLine{00424\ \ \ \ \ function<\_Rp(\_ArgTypes...)>\&}
+\DoxyCodeLine{00425\ \ \ \ \ function<\_Rp(\_ArgTypes...)>::operator=(\_Fp\&\&\ \_\_f)}
+\DoxyCodeLine{00426\ \ \ \ \ \{}
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ *\textcolor{keyword}{this}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_function::\_\_not\_null(\_\_f))}
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typedef}\ \_\_function::\_\_func<typename\ decay<\_Fp>::type,\ \_Rp(\_ArgTypes...)>\ \_FF;}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}(\_FF)\ <=\ \textcolor{keyword}{sizeof}(\_\_buf\_),}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}The\ sizeof(wistd::function)\ has\ grown\ too\ large\ for\ the\ reserved\ buffer\ (12\ pointers).\ \ Refactor\ to\ reduce\ size\ of\ the\ capture."{}});}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ ::new((\textcolor{keywordtype}{void}*)\&\_\_buf\_)\ \_FF(wistd::move(\_\_f));}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00437\ \ \ \ \ \}}
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00439\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00440\ \ \ \ \ function<\_Rp(\_ArgTypes...)>::\string~function()}
+\DoxyCodeLine{00441\ \ \ \ \ \{}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_f\_)}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_-\/>destroy();}
+\DoxyCodeLine{00444\ \ \ \ \ \}}
+\DoxyCodeLine{00445\ }
+\DoxyCodeLine{00446\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00447\ \ \ \ \ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{00448\ \ \ \ \ function<\_Rp(\_ArgTypes...)>::swap(function\&\ \_\_f)}
+\DoxyCodeLine{00449\ \ \ \ \ \{}
+\DoxyCodeLine{00450\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (wistd::addressof(\_\_f)\ ==\ \textcolor{keyword}{this})}
+\DoxyCodeLine{00451\ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_f\_\ \&\&\ \_\_f.\_\_f\_)}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ aligned\_storage<\textcolor{keyword}{sizeof}(\_\_buf\_)>::type\ \_\_tempbuf;}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_base*\ \_\_t\ =\ \_\_as\_base(\&\_\_tempbuf);}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_-\/>\_\_move(\_\_t);}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_-\/>destroy();}
+\DoxyCodeLine{00458\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ 0;}
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_-\/>\_\_move(\_\_as\_base(\&\_\_buf\_));}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_-\/>destroy();}
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_\ =\ 0;}
+\DoxyCodeLine{00462\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ \_\_as\_base(\&\_\_buf\_);}
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_t-\/>\_\_move(\_\_as\_base(\&\_\_f.\_\_buf\_));}
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_t-\/>destroy();}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_\ =\ \_\_as\_base(\&\_\_f.\_\_buf\_);}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\_\_f\_)}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_-\/>\_\_move(\_\_as\_base(\&\_\_f.\_\_buf\_));}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_-\/>destroy();}
+\DoxyCodeLine{00471\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ 0;}
+\DoxyCodeLine{00472\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_\ =\ \_\_as\_base(\&\_\_f.\_\_buf\_);}
+\DoxyCodeLine{00473\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00474\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\_\_f.\_\_f\_)}
+\DoxyCodeLine{00475\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00476\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_-\/>\_\_move(\_\_as\_base(\&\_\_buf\_));}
+\DoxyCodeLine{00477\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_-\/>destroy();}
+\DoxyCodeLine{00478\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f.\_\_f\_\ =\ 0;}
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_f\_\ =\ \_\_as\_base(\&\_\_buf\_);}
+\DoxyCodeLine{00480\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00481\ \ \ \ \ \}}
+\DoxyCodeLine{00482\ }
+\DoxyCodeLine{00483\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class\ }...\_ArgTypes>}
+\DoxyCodeLine{00484\ \ \ \ \ \_Rp}
+\DoxyCodeLine{00485\ \ \ \ \ function<\_Rp(\_ArgTypes...)>::operator()(\_ArgTypes...\ \_\_arg)\ \textcolor{keyword}{const}}
+\DoxyCodeLine{00486\ \ \ \ \ \{}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\_\_f\_\ ==\ 0)}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \ \ \ \ \_\_throw\_bad\_function\_call();}
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (*\_\_f\_)(wistd::forward<\_ArgTypes>(\_\_arg)...);}
+\DoxyCodeLine{00490\ \ \ \ \ \}}
+\DoxyCodeLine{00491\ }
+\DoxyCodeLine{00492\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class}...\ \_ArgTypes>}
+\DoxyCodeLine{00493\ \ \ \ \ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00494\ \ \ \ \ \textcolor{keywordtype}{bool}}
+\DoxyCodeLine{00495\ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a2839fe400cd2ef73e31ac02a0a42e2c8}{operator==}}(\textcolor{keyword}{const}\ function<\_Rp(\_ArgTypes...)>\&\ \_\_f,\ nullptr\_t)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ \{\textcolor{keywordflow}{return}\ !\_\_f;\}}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00497\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class}...\ \_ArgTypes>}
+\DoxyCodeLine{00498\ \ \ \ \ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00499\ \ \ \ \ \textcolor{keywordtype}{bool}}
+\DoxyCodeLine{00500\ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a2839fe400cd2ef73e31ac02a0a42e2c8}{operator==}}(nullptr\_t,\ \textcolor{keyword}{const}\ function<\_Rp(\_ArgTypes...)>\&\ \_\_f)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ \{\textcolor{keywordflow}{return}\ !\_\_f;\}}
+\DoxyCodeLine{00501\ }
+\DoxyCodeLine{00502\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class}...\ \_ArgTypes>}
+\DoxyCodeLine{00503\ \ \ \ \ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00504\ \ \ \ \ \textcolor{keywordtype}{bool}}
+\DoxyCodeLine{00505\ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a80fe6b8ab5e4f41fc1e9210e4c8f5c5c}{operator!=}}(\textcolor{keyword}{const}\ function<\_Rp(\_ArgTypes...)>\&\ \_\_f,\ nullptr\_t)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ \{\textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{bool})\_\_f;\}}
+\DoxyCodeLine{00506\ }
+\DoxyCodeLine{00507\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class}...\ \_ArgTypes>}
+\DoxyCodeLine{00508\ \ \ \ \ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00509\ \ \ \ \ \textcolor{keywordtype}{bool}}
+\DoxyCodeLine{00510\ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a80fe6b8ab5e4f41fc1e9210e4c8f5c5c}{operator!=}}(nullptr\_t,\ \textcolor{keyword}{const}\ function<\_Rp(\_ArgTypes...)>\&\ \_\_f)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}\ \{\textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{bool})\_\_f;\}}
+\DoxyCodeLine{00511\ }
+\DoxyCodeLine{00512\ \ \ \ \ \textcolor{comment}{//\ Provide\ both\ 'swap\_wil'\ and\ 'swap'\ since\ we\ now\ have\ two\ ADL\ scenarios\ that\ we\ need\ to\ work}}
+\DoxyCodeLine{00513\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class}...\ \_ArgTypes>}
+\DoxyCodeLine{00514\ \ \ \ \ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00515\ \ \ \ \ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{00516\ \ \ \ \ \doxymbox{\hyperlink{namespacewil_a0eaddd4cdc0fff801ec8077a0fd5094b}{swap}}(function<\_Rp(\_ArgTypes...)>\&\ \_\_x,\ function<\_Rp(\_ArgTypes...)>\&\ \_\_y)}
+\DoxyCodeLine{00517\ \ \ \ \ \{\textcolor{keywordflow}{return}\ \_\_x.swap(\_\_y);\}}
+\DoxyCodeLine{00518\ }
+\DoxyCodeLine{00519\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class\ }\_Rp,\ \textcolor{keyword}{class}...\ \_ArgTypes>}
+\DoxyCodeLine{00520\ \ \ \ \ \textcolor{keyword}{inline}\ \_\_WI\_LIBCPP\_INLINE\_VISIBILITY}
+\DoxyCodeLine{00521\ \ \ \ \ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{00522\ \ \ \ \ swap\_wil(function<\_Rp(\_ArgTypes...)>\&\ \_\_x,\ function<\_Rp(\_ArgTypes...)>\&\ \_\_y)}
+\DoxyCodeLine{00523\ \ \ \ \ \{\textcolor{keywordflow}{return}\ \_\_x.swap(\_\_y);\}}
+\DoxyCodeLine{00524\ }
+\DoxyCodeLine{00525\ \ \ \ \ \textcolor{comment}{//\ std::invoke}}
+\DoxyCodeLine{00526\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class\ }\_Fn,\ \textcolor{keyword}{class\ }...\_Args>}
+\DoxyCodeLine{00527\ \ \ \ \ \textcolor{keyword}{typename}\ \_\_invoke\_of<\_Fn,\ \_Args...>::type}
+\DoxyCodeLine{00528\ \ \ \ \ invoke(\_Fn\&\&\ \_\_f,\ \_Args\&\&...\ \_\_args)}
+\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ \_\_WI\_NOEXCEPT\_((\_\_nothrow\_invokable<\_Fn,\ \_Args...>::value))}
+\DoxyCodeLine{00530\ \ \ \ \ \{}
+\DoxyCodeLine{00531\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wistd::\_\_invoke(wistd::forward<\_Fn>(\_\_f),\ wistd::forward<\_Args>(\_\_args)...);}
+\DoxyCodeLine{00532\ \ \ \ \ \}}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00534\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ \_\_WI\_LIBCPP\_CXX03\_LANG}}
+\DoxyCodeLine{00535\ }
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#error\ wistd::function\ and\ wistd::invoke\ not\ implemented\ for\ pre-\/C++11}}
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00538\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00539\ \}}
+\DoxyCodeLine{00541\ }
+\DoxyCodeLine{00542\ \textcolor{preprocessor}{\#pragma\ warning(pop)}}
+\DoxyCodeLine{00543\ }
+\DoxyCodeLine{00544\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \_WISTD\_FUNCTIONAL\_H\_}}
+
+\end{DoxyCode}

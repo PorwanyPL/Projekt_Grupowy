@@ -1,0 +1,263 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/byte_buffer_streams.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('byte__buffer__streams_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">byte_buffer_streams.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="byte__buffer__streams_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2013 The Flutter Authors. All rights reserved.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Use of this source code is governed by a BSD-style license that can be</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// found in the LICENSE file.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_BYTE_BUFFER_STREAMS_H_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_BYTE_BUFFER_STREAMS_H_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;cassert&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;cstring&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="byte__streams_8h.html">include/flutter/byte_streams.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceflutter.html">flutter</a> {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">// Implementation of ByteStreamReader base on a byte array.</span></div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_reader.html">   19</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_reader.html#a2765c2e1d7e3cb18b3536fb600aece40">ByteBufferStreamReader</a> : <span class="keyword">public</span> <a class="code hl_function" href="classflutter_1_1_byte_stream_reader.html#ad177252e9ff127c8cdc5911d6f9dccba">ByteStreamReader</a> {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <span class="comment">// Createa a reader reading from |bytes|, which must have a length of |size|.</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="comment">// |bytes| must remain valid for the lifetime of this object.</span></div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="}">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_reader.html#a2765c2e1d7e3cb18b3536fb600aece40">   23</a></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_reader.html#a2765c2e1d7e3cb18b3536fb600aece40">ByteBufferStreamReader</a>(<span class="keyword">const</span> uint8_t* bytes, <span class="keywordtype">size_t</span> size)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>      : <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#adc206245d63161396cb1f938e06237c6">bytes_</a>(bytes), <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aa124c7d697a156c5cc80e9aa5beeea3d">size_</a>(size) {}</div>
+</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_reader.html#af76d246eb9250d50e707528f42be34f3">   26</a></span>  <span class="keyword">virtual</span> <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_reader.html#af76d246eb9250d50e707528f42be34f3">~ByteBufferStreamReader</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="comment">// |ByteStreamReader|</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="}">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_reader.html#afe0526588c16788d633d36a6737e5e67">   29</a></span>  uint8_t <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_reader.html#afe0526588c16788d633d36a6737e5e67">ReadByte</a>()<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b">location_</a> &gt;= <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aa124c7d697a156c5cc80e9aa5beeea3d">size_</a>) {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>      std::cerr &lt;&lt; <span class="stringliteral">&quot;Invalid read in StandardCodecByteStreamReader&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>      <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    }</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#adc206245d63161396cb1f938e06237c6">bytes_</a>[<a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b">location_</a>++];</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  }</div>
+</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  <span class="comment">// |ByteStreamReader|</span></div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="}">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_reader.html#a3b5dc46f55530747255fd59c06039f1a">   38</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_reader.html#a3b5dc46f55530747255fd59c06039f1a">ReadBytes</a>(uint8_t* buffer, <span class="keywordtype">size_t</span> length)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b">location_</a> + length &gt; <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aa124c7d697a156c5cc80e9aa5beeea3d">size_</a>) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>      std::cerr &lt;&lt; <span class="stringliteral">&quot;Invalid read in StandardCodecByteStreamReader&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>      <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    std::memcpy(buffer, &amp;<a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#adc206245d63161396cb1f938e06237c6">bytes_</a>[<a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b">location_</a>], length);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b">location_</a> += length;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  }</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="comment">// |ByteStreamReader|</span></div>
+<div class="foldopen" id="foldopen00048" data-start="{" data-end="}">
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_reader.html#a6c25054ac3b8b2bf907c9df7ebd4b98a">   48</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_reader.html#a6c25054ac3b8b2bf907c9df7ebd4b98a">ReadAlignment</a>(uint8_t alignment)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    uint8_t mod = <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b">location_</a> % alignment;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">if</span> (mod) {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>      <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b">location_</a> += alignment - mod;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  }</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="comment">// The buffer to read from.</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_reader.html#adc206245d63161396cb1f938e06237c6">   57</a></span>  <span class="keyword">const</span> uint8_t* <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#adc206245d63161396cb1f938e06237c6">bytes_</a>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="comment">// The total size of the buffer.</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_reader.html#aa124c7d697a156c5cc80e9aa5beeea3d">   59</a></span>  <span class="keywordtype">size_t</span> <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aa124c7d697a156c5cc80e9aa5beeea3d">size_</a>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="comment">// The current read location.</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b">   61</a></span>  <span class="keywordtype">size_t</span> <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b">location_</a> = 0;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>};</div>
+</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">// Implementation of ByteStreamWriter based on a byte array.</span></div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="};">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_writer.html">   65</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_writer.html#ad1c7b55180b5a0a97e0e4ed7c24f4e67">ByteBufferStreamWriter</a> : <span class="keyword">public</span> <a class="code hl_function" href="classflutter_1_1_byte_stream_writer.html#a5f78adba7022546ae6cdd66b9bcfbf69">ByteStreamWriter</a> {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="comment">// Creates a writer that writes into |buffer|.</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="comment">// |buffer| must remain valid for the lifetime of this object.</span></div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_writer.html#ad1c7b55180b5a0a97e0e4ed7c24f4e67">   69</a></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_writer.html#ad1c7b55180b5a0a97e0e4ed7c24f4e67">ByteBufferStreamWriter</a>(std::vector&lt;uint8_t&gt;* buffer)</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>      : <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_writer.html#a7dca8167032384baf5776002b19bb87e">bytes_</a>(buffer) {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    assert(buffer);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  }</div>
+</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_writer.html#adda22acd5cb555f594e187c244c172f2">   74</a></span>  <span class="keyword">virtual</span> <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_writer.html#adda22acd5cb555f594e187c244c172f2">~ByteBufferStreamWriter</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <span class="comment">// |ByteStreamWriter|</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_writer.html#ab00d1ec92737adad922f682cb88537e1">   77</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_writer.html#ab00d1ec92737adad922f682cb88537e1">WriteByte</a>(uint8_t <span class="keywordtype">byte</span>) { <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_writer.html#a7dca8167032384baf5776002b19bb87e">bytes_</a>-&gt;push_back(<span class="keywordtype">byte</span>); }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="comment">// |ByteStreamWriter|</span></div>
+<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_writer.html#a23cc9ecd5fbb4fd7a18ac8b03f8900ef">   80</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_writer.html#a23cc9ecd5fbb4fd7a18ac8b03f8900ef">WriteBytes</a>(<span class="keyword">const</span> uint8_t* bytes, <span class="keywordtype">size_t</span> length) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    assert(length &gt; 0);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_writer.html#a7dca8167032384baf5776002b19bb87e">bytes_</a>-&gt;insert(<a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_writer.html#a7dca8167032384baf5776002b19bb87e">bytes_</a>-&gt;end(), bytes, bytes + length);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  }</div>
+</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="comment">// |ByteStreamWriter|</span></div>
+<div class="foldopen" id="foldopen00086" data-start="{" data-end="}">
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_writer.html#a49dd45726589b8fa942785ab8b4f88f8">   86</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_writer.html#a49dd45726589b8fa942785ab8b4f88f8">WriteAlignment</a>(uint8_t alignment) {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    uint8_t mod = <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_writer.html#a7dca8167032384baf5776002b19bb87e">bytes_</a>-&gt;size() % alignment;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">if</span> (mod) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>      <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; alignment - mod; ++i) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <a class="code hl_function" href="classflutter_1_1_byte_buffer_stream_writer.html#ab00d1ec92737adad922f682cb88537e1">WriteByte</a>(0);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>      }</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    }</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  }</div>
+</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <span class="comment">// The buffer to write to.</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classflutter_1_1_byte_buffer_stream_writer.html#a7dca8167032384baf5776002b19bb87e">   97</a></span>  std::vector&lt;uint8_t&gt;* <a class="code hl_variable" href="classflutter_1_1_byte_buffer_stream_writer.html#a7dca8167032384baf5776002b19bb87e">bytes_</a>;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>};</div>
+</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>}  <span class="comment">// namespace flutter</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="preprocessor">#endif  </span><span class="comment">// FLUTTER_SHELL_PLATFORM_COMMON_CLIENT_WRAPPER_BYTE_BUFFER_STREAMS_H_</span></div>
+<div class="ttc" id="abyte__streams_8h_html"><div class="ttname"><a href="byte__streams_8h.html">byte_streams.h</a></div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_reader_html_a2765c2e1d7e3cb18b3536fb600aece40"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_reader.html#a2765c2e1d7e3cb18b3536fb600aece40">flutter::ByteBufferStreamReader::ByteBufferStreamReader</a></div><div class="ttdeci">ByteBufferStreamReader(const uint8_t *bytes, size_t size)</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:23</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_reader_html_a3b5dc46f55530747255fd59c06039f1a"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_reader.html#a3b5dc46f55530747255fd59c06039f1a">flutter::ByteBufferStreamReader::ReadBytes</a></div><div class="ttdeci">void ReadBytes(uint8_t *buffer, size_t length) override</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:38</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_reader_html_a6c25054ac3b8b2bf907c9df7ebd4b98a"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_reader.html#a6c25054ac3b8b2bf907c9df7ebd4b98a">flutter::ByteBufferStreamReader::ReadAlignment</a></div><div class="ttdeci">void ReadAlignment(uint8_t alignment) override</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:48</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_reader_html_aa124c7d697a156c5cc80e9aa5beeea3d"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_reader.html#aa124c7d697a156c5cc80e9aa5beeea3d">flutter::ByteBufferStreamReader::size_</a></div><div class="ttdeci">size_t size_</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:59</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_reader_html_adc206245d63161396cb1f938e06237c6"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_reader.html#adc206245d63161396cb1f938e06237c6">flutter::ByteBufferStreamReader::bytes_</a></div><div class="ttdeci">const uint8_t * bytes_</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:57</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_reader_html_aedbd3c0de0b94050e8edb60ee640ea3b"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_reader.html#aedbd3c0de0b94050e8edb60ee640ea3b">flutter::ByteBufferStreamReader::location_</a></div><div class="ttdeci">size_t location_</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:61</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_reader_html_af76d246eb9250d50e707528f42be34f3"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_reader.html#af76d246eb9250d50e707528f42be34f3">flutter::ByteBufferStreamReader::~ByteBufferStreamReader</a></div><div class="ttdeci">virtual ~ByteBufferStreamReader()=default</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_reader_html_afe0526588c16788d633d36a6737e5e67"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_reader.html#afe0526588c16788d633d36a6737e5e67">flutter::ByteBufferStreamReader::ReadByte</a></div><div class="ttdeci">uint8_t ReadByte() override</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:29</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_writer_html_a23cc9ecd5fbb4fd7a18ac8b03f8900ef"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_writer.html#a23cc9ecd5fbb4fd7a18ac8b03f8900ef">flutter::ByteBufferStreamWriter::WriteBytes</a></div><div class="ttdeci">void WriteBytes(const uint8_t *bytes, size_t length)</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:80</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_writer_html_a49dd45726589b8fa942785ab8b4f88f8"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_writer.html#a49dd45726589b8fa942785ab8b4f88f8">flutter::ByteBufferStreamWriter::WriteAlignment</a></div><div class="ttdeci">void WriteAlignment(uint8_t alignment)</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:86</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_writer_html_a7dca8167032384baf5776002b19bb87e"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_writer.html#a7dca8167032384baf5776002b19bb87e">flutter::ByteBufferStreamWriter::bytes_</a></div><div class="ttdeci">std::vector&lt; uint8_t &gt; * bytes_</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:97</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_writer_html_ab00d1ec92737adad922f682cb88537e1"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_writer.html#ab00d1ec92737adad922f682cb88537e1">flutter::ByteBufferStreamWriter::WriteByte</a></div><div class="ttdeci">void WriteByte(uint8_t byte)</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:77</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_writer_html_ad1c7b55180b5a0a97e0e4ed7c24f4e67"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_writer.html#ad1c7b55180b5a0a97e0e4ed7c24f4e67">flutter::ByteBufferStreamWriter::ByteBufferStreamWriter</a></div><div class="ttdeci">ByteBufferStreamWriter(std::vector&lt; uint8_t &gt; *buffer)</div><div class="ttdef"><b>Definicja</b> byte_buffer_streams.h:69</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_buffer_stream_writer_html_adda22acd5cb555f594e187c244c172f2"><div class="ttname"><a href="classflutter_1_1_byte_buffer_stream_writer.html#adda22acd5cb555f594e187c244c172f2">flutter::ByteBufferStreamWriter::~ByteBufferStreamWriter</a></div><div class="ttdeci">virtual ~ByteBufferStreamWriter()=default</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_stream_reader_html_ad177252e9ff127c8cdc5911d6f9dccba"><div class="ttname"><a href="classflutter_1_1_byte_stream_reader.html#ad177252e9ff127c8cdc5911d6f9dccba">flutter::ByteStreamReader::ByteStreamReader</a></div><div class="ttdeci">ByteStreamReader()=default</div></div>
+<div class="ttc" id="aclassflutter_1_1_byte_stream_writer_html_a5f78adba7022546ae6cdd66b9bcfbf69"><div class="ttname"><a href="classflutter_1_1_byte_stream_writer.html#a5f78adba7022546ae6cdd66b9bcfbf69">flutter::ByteStreamWriter::ByteStreamWriter</a></div><div class="ttdeci">ByteStreamWriter()=default</div></div>
+<div class="ttc" id="anamespaceflutter_html"><div class="ttname"><a href="namespaceflutter.html">flutter</a></div><div class="ttdef"><b>Definicja</b> binary_messenger_impl.h:15</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="byte__buffer__streams_8h.html">byte_buffer_streams.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

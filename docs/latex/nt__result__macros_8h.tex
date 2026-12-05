@@ -1,0 +1,192 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+nt\+\_\+result\+\_\+macros.h}
+\hypertarget{nt__result__macros_8h}{}\label{nt__result__macros_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/nt\_result\_macros.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/nt\_result\_macros.h}}
+{\ttfamily \+\#include "{}result\+\_\+macros.\+h"{}}\newline
+Wykres zależności załączania dla nt\+\_\+result\+\_\+macros.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=298pt]{nt__result__macros_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1details}{wil::\+details}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1details_1_1_____r___n_s___n_a_m_e}{wil::\+details::\+\+\_\+\+\_\+\+R\+\_\+\+NS\+\_\+\+NAME}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{nt__result__macros_8h_a6f1138e75e4fdbb6f1b8dc98b933c6d2}{\+\_\+\+\_\+\+NT\+\_\+\+RETURN\+\_\+\+NTSTATUS}}(status,  str)
+\item 
+\+\#define \doxymbox{\hyperlink{nt__result__macros_8h_aafc7547d02bb4d8e6bc1be49b4357c84}{\+\_\+\+\_\+\+NT\+\_\+\+RETURN\+\_\+\+NTSTATUS\+\_\+\+MSG}}(status,  str,  fmt, ...)
+\item 
+\+\#define \doxymbox{\hyperlink{nt__result__macros_8h_a11d027c9520e4f1329e82aa1a76512f8}{NT\+\_\+\+RETURN\+\_\+\+NTSTATUS}}(status)
+\item 
+\+\#define \doxymbox{\hyperlink{nt__result__macros_8h_aa1917970ffcae1dfa31e31df3a1d0eda}{NT\+\_\+\+RETURN\+\_\+\+NTSTATUS\+\_\+\+MSG}}(status,  fmt, ...)
+\item 
+\+\#define \doxymbox{\hyperlink{nt__result__macros_8h_a831c168ede22cb22bcb00a5da08b8330}{NT\+\_\+\+RETURN\+\_\+\+IF\+\_\+\+NTSTATUS\+\_\+\+FAILED}}(status)
+\item 
+\+\#define \doxymbox{\hyperlink{nt__result__macros_8h_aefa9eaa9c6c90dd24ceb0fc44f1a02c5}{NT\+\_\+\+RETURN\+\_\+\+IF\+\_\+\+NTSTATUS\+\_\+\+FAILED\+\_\+\+MSG}}(status,  fmt, ...)
+\item 
+\+\#define \doxymbox{\hyperlink{nt__result__macros_8h_a8ab8fcb69bdb11c814244003b59c3d56}{NT\+\_\+\+RETURN\+\_\+\+CAUGHT\+\_\+\+EXCEPTION}}()
+\item 
+\+\#define \doxymbox{\hyperlink{nt__result__macros_8h_a0b8634c7594db90bab165289bbd95dcf}{NT\+\_\+\+RETURN\+\_\+\+CAUGHT\+\_\+\+EXCEPTION\+\_\+\+MSG}}(fmt, ...)
+\item 
+\+\#define \doxymbox{\hyperlink{nt__result__macros_8h_af6b7cc38da5f63fbc681f8abffc1d507}{NT\+\_\+\+CATCH\+\_\+\+RETURN}}()
+\item 
+\+\#define \doxymbox{\hyperlink{nt__result__macros_8h_a55aacbc7230a56e066283b68a7a510c8}{NT\+\_\+\+CATCH\+\_\+\+RETURN\+\_\+\+MSG}}(fmt, ...)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacewil_ad6f4cf428df5e45eda3a42bf32ca40cd}{wil::\+\+\_\+\+Always\_}} (\+\_\+\+Post\+\_\+satisfies\_(return$<$ 0)) \doxymbox{\hyperlink{namespacewil_a3fefb4f4cb65b82749009b7f4d54196b}{\+\_\+\+\_\+declspec}}(noinline) inline NTSTATUS Status\+From\+Caught\+Exception() \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$Failure\+Type$>$ }\\\doxymbox{\hyperlink{namespacewil_1_1details_a2a8857414041705f6a1c101efbdf4d28}{wil::\+details::\+\+\_\+\+\_\+declspec}} (noinline) inline NTSTATUS Report\+Status\+\_\+\+Caught\+Exception(\+\_\+\+\_\+\+R\+\_\+\+FN\+\_\+\+PARAMS\+\_\+\+FULL
+\item 
+return \doxymbox{\hyperlink{namespacewil_1_1details_a65441bd0c8c46ad01de42a9d5c811df3}{wil::\+details::\+\+Report\+Failure\+\_\+\+Caught\+Exception\+Common$<$ T $>$}} (\+\_\+\+\_\+\+R\+\_\+\+FN\+\_\+\+CALL\+\_\+\+FULL, \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}, ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}), \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{supported}}).status
+\item 
+template$<$$>$ \doxymbox{\hyperlink{namespacewil_1_1details_af56bc5f38f0f8e7998c122e21db5b58e}{wil::\+details::\+\+\_\+\+\_\+declspec}} (noinline) inline NTSTATUS Report\+Status\+\_\+\+Caught\+Exception$<$ Failure\+Type
+\item 
+template$<$$>$ \doxymbox{\hyperlink{namespacewil_1_1details_af56bc5f38f0f8e7998c122e21db5b58e}{wil::\+details::\+\+\_\+\+\_\+declspec}} (noinline) inline NTSTATUS Report\+Status\+\_\+\+Caught\+Exception$<$ Failure\+Type
+\item 
+\doxymbox{\hyperlink{namespacewil_1_1details_a3523d061a39327311703b3bcdd8a365e}{wil::\+details::\+\+Print\+Logging\+Message}} (\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}, ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}), \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{format\+String}}, \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{arg\+List}})
+\item 
+\doxymbox{\hyperlink{namespacewil_1_1details_a20828e563047d08b621ddfe906c94233}{wil::\+details::\+\+String\+Cch\+CatW}} (\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}, ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}), L"{} -\/-\/ "{})
+\item 
+return \doxymbox{\hyperlink{namespacewil_1_1details_a5c4628646b6aaf355bc2b5cd54c3ff1f}{wil::\+details::\+\+Report\+Failure\+\_\+\+Caught\+Exception\+Common$<$ T $>$}} (\+\_\+\+\_\+\+R\+\_\+\+FN\+\_\+\+CALL\+\_\+\+FULL, \doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}, ARRAYSIZE(\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{message}}), Supported\+Exceptions::\+\+Default).status
+\item 
+template$<$$>$ \doxymbox{\hyperlink{namespacewil_1_1details_a7daad9ac9e95b1bfb4832b6231bed017}{wil::\+details::\+\+\_\+\+\_\+declspec}} (noinline) inline NTSTATUS Report\+Status\+\_\+\+Caught\+Exception\+Msg$<$ Failure\+Type
+\item 
+template$<$$>$ \doxymbox{\hyperlink{namespacewil_1_1details_a7daad9ac9e95b1bfb4832b6231bed017}{wil::\+details::\+\+\_\+\+\_\+declspec}} (noinline) inline NTSTATUS Report\+Status\+\_\+\+Caught\+Exception\+Msg$<$ Failure\+Type
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Zmienne}
+\begin{DoxyCompactItemize}
+\item 
+Supported\+Exceptions \doxymbox{\hyperlink{namespacewil_1_1details_a931f2bd2ef7bf56e54ebfb9f63df05d8}{wil::\+details::\+supported}} = Supported\+Exceptions::\+\+Default)
+\item 
+\+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR \doxymbox{\hyperlink{namespacewil_1_1details_a6ee31cd9eea14ac6292d3d77433d61a5}{wil::\+details::\+format\+String}}
+\item 
+\+\_\+\+Printf\+\_\+format\+\_\+string\_ PCSTR va\+\_\+list \doxymbox{\hyperlink{namespacewil_1_1details_a77aae3e63fe0a7bf848334ab37e01d44}{wil::\+details::\+arg\+List}}
+\item 
+\doxymbox{\hyperlink{namespacewil_1_1details_a51bbb8116c7e3b39609cfa8a5679f49a}{wil::\+details::\+message}} \+[0] = L\textquotesingle{}\textbackslash{}0\textquotesingle{}
+\end{DoxyCompactItemize}
+
+
+\label{nt__result__macros_8h_doc-define-members}
+\Hypertarget{nt__result__macros_8h_doc-define-members}
+\doxysubsection{Dokumentacja definicji}
+\Hypertarget{nt__result__macros_8h_a6f1138e75e4fdbb6f1b8dc98b933c6d2}\index{nt\_result\_macros.h@{nt\_result\_macros.h}!\_\_NT\_RETURN\_NTSTATUS@{\_\_NT\_RETURN\_NTSTATUS}}
+\index{\_\_NT\_RETURN\_NTSTATUS@{\_\_NT\_RETURN\_NTSTATUS}!nt\_result\_macros.h@{nt\_result\_macros.h}}
+\doxysubsubsection{\texorpdfstring{\_\_NT\_RETURN\_NTSTATUS}{\_\_NT\_RETURN\_NTSTATUS}}
+{\footnotesize\ttfamily \label{nt__result__macros_8h_a6f1138e75e4fdbb6f1b8dc98b933c6d2} 
+\+\#define \+\_\+\+\_\+\+NT\+\_\+\+RETURN\+\_\+\+NTSTATUS(\begin{DoxyParamCaption}\item[{}]{status}{, }\item[{}]{str}{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{common_8h_ac52e44bb10ab318541b60bd203268390}{\_\_WI\_SUPPRESS\_4127\_S}}\ \textcolor{keywordflow}{do}\ \{\ NTSTATUS\ \_\_status\ =\ (status);\ \textcolor{keywordflow}{if}\ (FAILED\_NTSTATUS(\_\_status))\ \{\ \_\_R\_FN(Return\_NtStatus)(\_\_R\_INFO(str)\ \_\_status);\ \}\ \textcolor{keywordflow}{return}\ \_\_status;\ \}\ \textcolor{keywordflow}{while}\ ((\textcolor{keywordtype}{void})0,\ 0)}
+
+\end{DoxyCode}
+\Hypertarget{nt__result__macros_8h_aafc7547d02bb4d8e6bc1be49b4357c84}\index{nt\_result\_macros.h@{nt\_result\_macros.h}!\_\_NT\_RETURN\_NTSTATUS\_MSG@{\_\_NT\_RETURN\_NTSTATUS\_MSG}}
+\index{\_\_NT\_RETURN\_NTSTATUS\_MSG@{\_\_NT\_RETURN\_NTSTATUS\_MSG}!nt\_result\_macros.h@{nt\_result\_macros.h}}
+\doxysubsubsection{\texorpdfstring{\_\_NT\_RETURN\_NTSTATUS\_MSG}{\_\_NT\_RETURN\_NTSTATUS\_MSG}}
+{\footnotesize\ttfamily \label{nt__result__macros_8h_aafc7547d02bb4d8e6bc1be49b4357c84} 
+\+\#define \+\_\+\+\_\+\+NT\+\_\+\+RETURN\+\_\+\+NTSTATUS\+\_\+\+MSG(\begin{DoxyParamCaption}\item[{}]{status}{, }\item[{}]{str}{, }\item[{}]{fmt}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{common_8h_ac52e44bb10ab318541b60bd203268390}{\_\_WI\_SUPPRESS\_4127\_S}}\ \textcolor{keywordflow}{do}\ \{\ NTSTATUS\ \_\_status\ =\ (status);\ \textcolor{keywordflow}{if}\ (FAILED\_NTSTATUS(\_\_status))\ \{\ \_\_R\_FN(Return\_NtStatusMsg)(\_\_R\_INFO(str)\ \_\_status,\ fmt,\ \#\#\_\_VA\_ARGS\_\_);\ \}\ \textcolor{keywordflow}{return}\ \_\_status;\ \}\ \textcolor{keywordflow}{while}\ ((\textcolor{keywordtype}{void})0,\ 0)}
+
+\end{DoxyCode}
+\Hypertarget{nt__result__macros_8h_af6b7cc38da5f63fbc681f8abffc1d507}\index{nt\_result\_macros.h@{nt\_result\_macros.h}!NT\_CATCH\_RETURN@{NT\_CATCH\_RETURN}}
+\index{NT\_CATCH\_RETURN@{NT\_CATCH\_RETURN}!nt\_result\_macros.h@{nt\_result\_macros.h}}
+\doxysubsubsection{\texorpdfstring{NT\_CATCH\_RETURN}{NT\_CATCH\_RETURN}}
+{\footnotesize\ttfamily \label{nt__result__macros_8h_af6b7cc38da5f63fbc681f8abffc1d507} 
+\+\#define NT\+\_\+\+CATCH\+\_\+\+RETURN(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{catch}\ (...)\ \{\ \doxymbox{\hyperlink{nt__result__macros_8h_a8ab8fcb69bdb11c814244003b59c3d56}{NT\_RETURN\_CAUGHT\_EXCEPTION}}();\ \}}
+
+\end{DoxyCode}
+\Hypertarget{nt__result__macros_8h_a55aacbc7230a56e066283b68a7a510c8}\index{nt\_result\_macros.h@{nt\_result\_macros.h}!NT\_CATCH\_RETURN\_MSG@{NT\_CATCH\_RETURN\_MSG}}
+\index{NT\_CATCH\_RETURN\_MSG@{NT\_CATCH\_RETURN\_MSG}!nt\_result\_macros.h@{nt\_result\_macros.h}}
+\doxysubsubsection{\texorpdfstring{NT\_CATCH\_RETURN\_MSG}{NT\_CATCH\_RETURN\_MSG}}
+{\footnotesize\ttfamily \label{nt__result__macros_8h_a55aacbc7230a56e066283b68a7a510c8} 
+\+\#define NT\+\_\+\+CATCH\+\_\+\+RETURN\+\_\+\+MSG(\begin{DoxyParamCaption}\item[{}]{fmt}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{catch}\ (...)\ \{\ \doxymbox{\hyperlink{nt__result__macros_8h_a0b8634c7594db90bab165289bbd95dcf}{NT\_RETURN\_CAUGHT\_EXCEPTION\_MSG}}(fmt,\ \#\#\_\_VA\_ARGS\_\_);\ \}}
+
+\end{DoxyCode}
+\Hypertarget{nt__result__macros_8h_a8ab8fcb69bdb11c814244003b59c3d56}\index{nt\_result\_macros.h@{nt\_result\_macros.h}!NT\_RETURN\_CAUGHT\_EXCEPTION@{NT\_RETURN\_CAUGHT\_EXCEPTION}}
+\index{NT\_RETURN\_CAUGHT\_EXCEPTION@{NT\_RETURN\_CAUGHT\_EXCEPTION}!nt\_result\_macros.h@{nt\_result\_macros.h}}
+\doxysubsubsection{\texorpdfstring{NT\_RETURN\_CAUGHT\_EXCEPTION}{NT\_RETURN\_CAUGHT\_EXCEPTION}}
+{\footnotesize\ttfamily \label{nt__result__macros_8h_a8ab8fcb69bdb11c814244003b59c3d56} 
+\+\#define NT\+\_\+\+RETURN\+\_\+\+CAUGHT\+\_\+\+EXCEPTION(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{return}\ \_\_R\_FN(Nt\_Return\_CaughtException)(\_\_R\_INFO\_ONLY(\textcolor{keyword}{nullptr}))}
+
+\end{DoxyCode}
+\Hypertarget{nt__result__macros_8h_a0b8634c7594db90bab165289bbd95dcf}\index{nt\_result\_macros.h@{nt\_result\_macros.h}!NT\_RETURN\_CAUGHT\_EXCEPTION\_MSG@{NT\_RETURN\_CAUGHT\_EXCEPTION\_MSG}}
+\index{NT\_RETURN\_CAUGHT\_EXCEPTION\_MSG@{NT\_RETURN\_CAUGHT\_EXCEPTION\_MSG}!nt\_result\_macros.h@{nt\_result\_macros.h}}
+\doxysubsubsection{\texorpdfstring{NT\_RETURN\_CAUGHT\_EXCEPTION\_MSG}{NT\_RETURN\_CAUGHT\_EXCEPTION\_MSG}}
+{\footnotesize\ttfamily \label{nt__result__macros_8h_a0b8634c7594db90bab165289bbd95dcf} 
+\+\#define NT\+\_\+\+RETURN\+\_\+\+CAUGHT\+\_\+\+EXCEPTION\+\_\+\+MSG(\begin{DoxyParamCaption}\item[{}]{fmt}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{return}\ \_\_R\_FN(Nt\_Return\_CaughtExceptionMsg)(\_\_R\_INFO(\textcolor{keyword}{nullptr})\ fmt,\ \textcolor{preprocessor}{\#\#\_\_VA\_ARGS\_\_)}}
+
+\end{DoxyCode}
+\Hypertarget{nt__result__macros_8h_a831c168ede22cb22bcb00a5da08b8330}\index{nt\_result\_macros.h@{nt\_result\_macros.h}!NT\_RETURN\_IF\_NTSTATUS\_FAILED@{NT\_RETURN\_IF\_NTSTATUS\_FAILED}}
+\index{NT\_RETURN\_IF\_NTSTATUS\_FAILED@{NT\_RETURN\_IF\_NTSTATUS\_FAILED}!nt\_result\_macros.h@{nt\_result\_macros.h}}
+\doxysubsubsection{\texorpdfstring{NT\_RETURN\_IF\_NTSTATUS\_FAILED}{NT\_RETURN\_IF\_NTSTATUS\_FAILED}}
+{\footnotesize\ttfamily \label{nt__result__macros_8h_a831c168ede22cb22bcb00a5da08b8330} 
+\+\#define NT\+\_\+\+RETURN\+\_\+\+IF\+\_\+\+NTSTATUS\+\_\+\+FAILED(\begin{DoxyParamCaption}\item[{}]{status}{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{common_8h_ac52e44bb10ab318541b60bd203268390}{\_\_WI\_SUPPRESS\_4127\_S}}\ \textcolor{keywordflow}{do}\ \{\ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \_\_statusRet\ =\ wil::verify\_ntstatus(status);\ \textcolor{keywordflow}{if}\ (FAILED\_NTSTATUS(\_\_statusRet))\ \{\ \doxymbox{\hyperlink{nt__result__macros_8h_a6f1138e75e4fdbb6f1b8dc98b933c6d2}{\_\_NT\_RETURN\_NTSTATUS}}(\_\_statusRet,\ \#status);\ \}\}\ \doxymbox{\hyperlink{common_8h_a22597258225874a276d1a3007eb415a8}{\_\_WI\_SUPPRESS\_4127\_E}}\ \textcolor{keywordflow}{while}\ ((\textcolor{keywordtype}{void})0,\ 0)}
+
+\end{DoxyCode}
+\Hypertarget{nt__result__macros_8h_aefa9eaa9c6c90dd24ceb0fc44f1a02c5}\index{nt\_result\_macros.h@{nt\_result\_macros.h}!NT\_RETURN\_IF\_NTSTATUS\_FAILED\_MSG@{NT\_RETURN\_IF\_NTSTATUS\_FAILED\_MSG}}
+\index{NT\_RETURN\_IF\_NTSTATUS\_FAILED\_MSG@{NT\_RETURN\_IF\_NTSTATUS\_FAILED\_MSG}!nt\_result\_macros.h@{nt\_result\_macros.h}}
+\doxysubsubsection{\texorpdfstring{NT\_RETURN\_IF\_NTSTATUS\_FAILED\_MSG}{NT\_RETURN\_IF\_NTSTATUS\_FAILED\_MSG}}
+{\footnotesize\ttfamily \label{nt__result__macros_8h_aefa9eaa9c6c90dd24ceb0fc44f1a02c5} 
+\+\#define NT\+\_\+\+RETURN\+\_\+\+IF\+\_\+\+NTSTATUS\+\_\+\+FAILED\+\_\+\+MSG(\begin{DoxyParamCaption}\item[{}]{status}{, }\item[{}]{fmt}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{common_8h_ac52e44bb10ab318541b60bd203268390}{\_\_WI\_SUPPRESS\_4127\_S}}\ \textcolor{keywordflow}{do}\ \{\ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \_\_statusRet\ =\ wil::verify\_ntstatus(status);\ \textcolor{keywordflow}{if}\ (FAILED\_NTSTATUS(\_\_statusRet))\ \{\ \doxymbox{\hyperlink{nt__result__macros_8h_aafc7547d02bb4d8e6bc1be49b4357c84}{\_\_NT\_RETURN\_NTSTATUS\_MSG}}(\_\_statusRet,\ \#status,\ fmt,\ \#\#\_\_VA\_ARGS\_\_);\ \}\}\ \doxymbox{\hyperlink{common_8h_a22597258225874a276d1a3007eb415a8}{\_\_WI\_SUPPRESS\_4127\_E}}\ \textcolor{keywordflow}{while}((\textcolor{keywordtype}{void})0,\ 0)}
+
+\end{DoxyCode}
+\Hypertarget{nt__result__macros_8h_a11d027c9520e4f1329e82aa1a76512f8}\index{nt\_result\_macros.h@{nt\_result\_macros.h}!NT\_RETURN\_NTSTATUS@{NT\_RETURN\_NTSTATUS}}
+\index{NT\_RETURN\_NTSTATUS@{NT\_RETURN\_NTSTATUS}!nt\_result\_macros.h@{nt\_result\_macros.h}}
+\doxysubsubsection{\texorpdfstring{NT\_RETURN\_NTSTATUS}{NT\_RETURN\_NTSTATUS}}
+{\footnotesize\ttfamily \label{nt__result__macros_8h_a11d027c9520e4f1329e82aa1a76512f8} 
+\+\#define NT\+\_\+\+RETURN\+\_\+\+NTSTATUS(\begin{DoxyParamCaption}\item[{}]{status}{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{nt__result__macros_8h_a6f1138e75e4fdbb6f1b8dc98b933c6d2}{\_\_NT\_RETURN\_NTSTATUS}}(wil::verify\_ntstatus(status),\ \#status)}
+
+\end{DoxyCode}
+\Hypertarget{nt__result__macros_8h_aa1917970ffcae1dfa31e31df3a1d0eda}\index{nt\_result\_macros.h@{nt\_result\_macros.h}!NT\_RETURN\_NTSTATUS\_MSG@{NT\_RETURN\_NTSTATUS\_MSG}}
+\index{NT\_RETURN\_NTSTATUS\_MSG@{NT\_RETURN\_NTSTATUS\_MSG}!nt\_result\_macros.h@{nt\_result\_macros.h}}
+\doxysubsubsection{\texorpdfstring{NT\_RETURN\_NTSTATUS\_MSG}{NT\_RETURN\_NTSTATUS\_MSG}}
+{\footnotesize\ttfamily \label{nt__result__macros_8h_aa1917970ffcae1dfa31e31df3a1d0eda} 
+\+\#define NT\+\_\+\+RETURN\+\_\+\+NTSTATUS\+\_\+\+MSG(\begin{DoxyParamCaption}\item[{}]{status}{, }\item[{}]{fmt}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{nt__result__macros_8h_aafc7547d02bb4d8e6bc1be49b4357c84}{\_\_NT\_RETURN\_NTSTATUS\_MSG}}(wil::verify\_ntstatus(status),\ \#status,\ fmt,\ \#\#\_\_VA\_ARGS\_\_)}
+
+\end{DoxyCode}

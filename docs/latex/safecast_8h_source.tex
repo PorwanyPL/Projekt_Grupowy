@@ -1,0 +1,375 @@
+\doxysection{safecast.\+h}
+\hypertarget{safecast_8h_source}{}\label{safecast_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/safecast.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/safecast.h}}
+\doxymbox{\hyperlink{safecast_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_SAFECAST\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_SAFECAST\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result__macros_8h}{result\_macros.h}}"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <intsafe.h>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{wistd__config_8h}{wistd\_config.h}}"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{wistd__type__traits_8h}{wistd\_type\_traits.h}}"{}}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00020\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00022\ \ \ \ \ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Default\ error\ case\ for\ undefined\ conversions\ in\ intsafe.h}}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ OldT,\ \textcolor{keyword}{typename}\ NewT>\ \textcolor{keyword}{constexpr}\ wistd::nullptr\_t\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ is\_known\_safe\_static\_cast\_v\ determines\ if\ a\ conversion\ is\ known\ to\ be\ safe\ or\ not.\ Known}}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ safe\ conversions\ can\ be\ handled\ by\ static\_cast,\ this\ includes\ conversions\ between\ the\ same}}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ type,\ when\ the\ new\ type\ is\ larger\ than\ the\ old\ type\ but\ is\ not\ a\ signed\ to\ unsigned}}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ conversion,\ and\ when\ the\ two\ types\ are\ the\ same\ size\ and\ signed/unsigned.\ All\ other}}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ conversions\ will\ be\ assumed\ to\ be\ potentially\ unsafe,\ and\ the\ conversion\ must\ be\ handled}}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ by\ intsafe\ and\ checked.}}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\_known\_safe\_static\_cast\_v}}\ =}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ (\textcolor{keyword}{sizeof}(NewT)\ >\ \textcolor{keyword}{sizeof}(OldT)\ \&\&\ !(wistd::is\_signed\_v<OldT>\ \&\&\ wistd::is\_unsigned\_v<NewT>))\ ||}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ (\textcolor{keyword}{sizeof}(NewT)\ ==\ \textcolor{keyword}{sizeof}(OldT)\ \&\&\ ((wistd::is\_signed\_v<NewT>\ \&\&\ wistd::is\_signed\_v<OldT>)\ ||\ (wistd::is\_unsigned\_v<NewT>\ \&\&\ wistd::is\_unsigned\_v<OldT>)));}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Helper\ template\ to\ determine\ that\ NewT\ and\ OldT\ are\ both\ integral\ types.\ The\ safe\_cast}}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ operation\ only\ supports\ conversions\ between\ integral\ types.}}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\_integral\_v}}\ =\ wistd::is\_integral<NewT>::value\ \&\&\ wistd::is\_integral<OldT>::value;}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Note\ on\ native\ wchar\_t\ (\_\_wchar\_t):}}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ Intsafe.h\ does\ not\ currently\ handle\ native\ wchar\_t.\ When\ compiling\ with\ /Zc:wchar\_t-\/,\ this\ is\ fine\ as\ wchar\_t\ is}}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ typedef'd\ to\ unsigned\ short.\ However,\ when\ compiling\ with\ /Zc:wchar\_t\ or\ wchar\_t\ as\ a\ native\ type,\ the\ lack\ of}}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ support\ for\ native\ wchar\_t\ in\ intsafe.h\ becomes\ an\ issue.\ To\ work\ around\ this,\ we\ treat\ native\ wchar\_t\ as\ an}}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ unsigned\ short\ when\ passing\ it\ to\ intsafe.h,\ because\ the\ two\ on\ the\ Windows\ platform\ are\ the\ same\ size\ and}}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ share\ the\ same\ range\ according\ to\ MSDN.\ If\ the\ cast\ is\ to\ a\ native\ wchar\_t,\ the\ result\ from\ intsafe.h\ is\ cast}}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ \ to\ a\ native\ wchar\_t.}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Intsafe\ does\ not\ have\ a\ defined\ conversion\ for\ native\ wchar\_t}}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_aaba53dac85e2860e772242260d2f7135}{neither\_native\_wchar\_v}}\ =\ !wistd::is\_same<NewT,\ \_\_wchar\_t>::value\ \&\&\ !wistd::is\_same<OldT,\ \_\_wchar\_t>::value;}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Check\ to\ see\ if\ the\ cast\ is\ a\ conversion\ to\ native\ wchar\_t}}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_a05d5c0db415864be73ff12af42648458}{is\_cast\_to\_wchar\_v}}\ =\ wistd::is\_same<NewT,\ \_\_wchar\_t>::value\ \&\&\ !wistd::is\_same<OldT,\ \_\_wchar\_t>::value;}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Check\ to\ see\ if\ the\ cast\ is\ a\ conversion\ from\ native\ wchar\_t}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_a5fcc1b5c404bdc1cef6084e91c36fe10}{is\_cast\_from\_wchar\_v}}\ =\ !wistd::is\_same<NewT,\ \_\_wchar\_t>::value\ \&\&\ wistd::is\_same<OldT,\ \_\_wchar\_t>::value;}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Validate\ the\ conversion\ to\ be\ performed\ has\ a\ defined\ mapping\ to\ an\ intsafe\ conversion}}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_a08cdf8223b2a00c0018e8a87b07179d6}{is\_supported\_intsafe\_cast\_v}}\ =\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<OldT,\ NewT>}}\ !=\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ when\ the\ conversion\ is\ between\ integral\ types\ and\ can\ be\ handled\ by\ static\_cast}}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_a2da6ed9f6c4218e8ed18976651c16bba}{is\_supported\_safe\_static\_cast\_v}}\ =\ \doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\_integral\_v<NewT,\ OldT>}}\ \&\&\ \doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\_known\_safe\_static\_cast\_v<NewT,\ OldT>}};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ when\ the\ conversion\ is\ between\ integral\ types,\ does\ not\ involve\ native\ wchar,\ has}}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ mapped\ intsafe\ conversion,\ and\ is\ unsafe.}}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_ae21c3e3317a1624f3604b09c449a8894}{is\_supported\_unsafe\_cast\_no\_wchar\_v}}\ =}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\_integral\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ !\doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\_known\_safe\_static\_cast\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_aaba53dac85e2860e772242260d2f7135}{neither\_native\_wchar\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a08cdf8223b2a00c0018e8a87b07179d6}{is\_supported\_intsafe\_cast\_v<NewT,\ OldT>}};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ when\ the\ conversion\ is\ between\ integral\ types,\ is\ a\ cast\ to\ native\ wchar\_t,\ has}}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ mapped\ intsafe\ conversion,\ and\ is\ unsafe.}}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_a612e8b2c56ae6a91d54c182b497599fb}{is\_supported\_unsafe\_cast\_to\_wchar\_v}}\ =}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\_integral\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ !\doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\_known\_safe\_static\_cast\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a05d5c0db415864be73ff12af42648458}{is\_cast\_to\_wchar\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a08cdf8223b2a00c0018e8a87b07179d6}{is\_supported\_intsafe\_cast\_v<unsigned\ short,\ OldT>}};}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ when\ the\ conversion\ is\ between\ integral\ types,\ is\ a\ cast\ from\ native\ wchar\_t,\ has}}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ mapped\ intsafe\ conversion,\ and\ is\ unsafe.}}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_a37ab286c6e9a692eb2c2348e215e1c92}{is\_supported\_unsafe\_cast\_from\_wchar\_v}}\ =}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a7b463a8cbac5d461dfdc23c58eed4f17}{both\_integral\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ !\doxymbox{\hyperlink{namespacewil_1_1details_aeae5cbc0347f500f986e4167ddad98ad}{is\_known\_safe\_static\_cast\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a5fcc1b5c404bdc1cef6084e91c36fe10}{is\_cast\_from\_wchar\_v<NewT,\ OldT>}}\ \&\&}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a08cdf8223b2a00c0018e8a87b07179d6}{is\_supported\_intsafe\_cast\_v<NewT,\ unsigned\ short>}};}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ when\ the\ conversion\ is\ supported\ and\ unsafe,\ and\ may\ or\ may\ not\ involve}}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ native\ wchar\_t.}}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ NewT,\ \textcolor{keyword}{typename}\ OldT>}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_abd9d0791e8f5fb7b12e2523bd38d7b9c}{is\_supported\_unsafe\_cast\_v}}\ =}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_ae21c3e3317a1624f3604b09c449a8894}{is\_supported\_unsafe\_cast\_no\_wchar\_v<NewT,\ OldT>}}\ ||}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a612e8b2c56ae6a91d54c182b497599fb}{is\_supported\_unsafe\_cast\_to\_wchar\_v<NewT,\ OldT>}}\ ||}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a37ab286c6e9a692eb2c2348e215e1c92}{is\_supported\_unsafe\_cast\_from\_wchar\_v<NewT,\ OldT>}};}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ when\ T\ is\ any\ one\ of\ the\ primitive\ types\ that\ the\ variably\ sized\ types\ are\ defined\ as.}}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_a52e1a61883f674518963fd34f15b4f40}{is\_potentially\_variably\_sized\_type\_v}}\ =}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::is\_same<T,\ int>::value\ ||}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::is\_same<T,\ unsigned\ int>::value\ ||}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::is\_same<T,\ long>::value\ ||}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::is\_same<T,\ unsigned\ long>::value\ ||}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::is\_same<T,\ \_\_int64>::value\ ||}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ wistd::is\_same<T,\ unsigned\ \_\_int64>::value;}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ when\ either\ type\ is\ potentialy\ variably\ sized\ (e.g.\ size\_t,\ ptrdiff\_t)}}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ OldT,\ \textcolor{keyword}{typename}\ NewT>}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacewil_1_1details_a945361bf9d65f280c9c528631126649b}{is\_potentially\_variably\_sized\_cast\_v}}\ =}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a52e1a61883f674518963fd34f15b4f40}{is\_potentially\_variably\_sized\_type\_v<OldT>}}\ ||}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacewil_1_1details_a52e1a61883f674518963fd34f15b4f40}{is\_potentially\_variably\_sized\_type\_v<NewT>}};}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Mappings\ of\ all\ conversions\ defined\ in\ intsafe.h\ to\ intsafe\_conversion}}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Note:\ Uppercase\ types\ (UINT,\ DWORD,\ SIZE\_T,\ etc)\ and\ architecture\ dependent\ types\ resolve}}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ the\ base\ types.\ The\ base\ types\ are\ used\ since\ they\ do\ not\ vary\ based\ on\ architecture.}}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<\_\_int64,\ char>}}\ =\ LongLongToChar;}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<\_\_int64,\ int>}}\ =\ LongLongToInt;}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<\_\_int64,\ long>}}\ =\ LongLongToLong;}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<\_\_int64,\ short>}}\ =\ LongLongToShort;}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<\_\_int64,\ signed\ char>}}\ =\ LongLongToInt8;}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<\_\_int64,\ unsigned\ \_\_int64>}}\ =\ LongLongToULongLong;}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<\_\_int64,\ unsigned\ char>}}\ =\ LongLongToUChar;}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<\_\_int64,\ unsigned\ int>}}\ =\ LongLongToUInt;}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<\_\_int64,\ unsigned\ long>}}\ =\ LongLongToULong;}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<\_\_int64,\ unsigned\ short>}}\ =\ LongLongToUShort;}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<int,\ char>}}\ =\ IntToChar;}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<int,\ short>}}\ =\ IntToShort;}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<int,\ signed\ char>}}\ =\ IntToInt8;}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<int,\ unsigned\ \_\_int64>}}\ =\ IntToULongLong;}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<int,\ unsigned\ char>}}\ =\ IntToUChar;}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<int,\ unsigned\ int>}}\ =\ IntToUInt;}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<int,\ unsigned\ long>}}\ =\ IntToULong;}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<int,\ unsigned\ short>}}\ =\ IntToUShort;}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<long,\ char>}}\ =\ LongToChar;}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<long,\ int>}}\ =\ LongToInt;}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<long,\ short>}}\ =\ LongToShort;}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<long,\ signed\ char>}}\ =\ LongToInt8;}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<long,\ unsigned\ \_\_int64>}}\ =\ LongToULongLong;}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<long,\ unsigned\ char>}}\ =\ LongToUChar;}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<long,\ unsigned\ int>}}\ =\ LongToUInt;}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<long,\ unsigned\ long>}}\ =\ LongToULong;}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<long,\ unsigned\ short>}}\ =\ LongToUShort;}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<short,\ char>}}\ =\ ShortToChar;}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<short,\ signed\ char>}}\ =\ ShortToInt8;}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<short,\ unsigned\ \_\_int64>}}\ =\ ShortToULongLong;}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<short,\ unsigned\ char>}}\ =\ ShortToUChar;}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<short,\ unsigned\ int>}}\ =\ ShortToUInt;}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<short,\ unsigned\ long>}}\ =\ ShortToULong;}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<short,\ unsigned\ short>}}\ =\ ShortToUShort;}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<signed\ char,\ unsigned\ \_\_int64>}}\ =\ Int8ToULongLong;}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<signed\ char,\ unsigned\ char>}}\ =\ Int8ToUChar;}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<signed\ char,\ unsigned\ int>}}\ =\ Int8ToUInt;}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<signed\ char,\ unsigned\ long>}}\ =\ Int8ToULong;}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<signed\ char,\ unsigned\ short>}}\ =\ Int8ToUShort;}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ \_\_int64,\ \_\_int64>}}\ =\ ULongLongToLongLong;}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ \_\_int64,\ char>}}\ =\ ULongLongToChar;}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ \_\_int64,\ int>}}\ =\ ULongLongToInt;}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ \_\_int64,\ long>}}\ =\ ULongLongToLong;}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ \_\_int64,\ short>}}\ =\ ULongLongToShort;}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ \_\_int64,\ signed\ char>}}\ =\ ULongLongToInt8;}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ \_\_int64,\ unsigned\ char>}}\ =\ ULongLongToUChar;}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ \_\_int64,\ unsigned\ int>}}\ =\ ULongLongToUInt;}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ \_\_int64,\ unsigned\ long>}}\ =\ ULongLongToULong;}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ \_\_int64,\ unsigned\ short>}}\ =\ ULongLongToUShort;}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ char,\ char>}}\ =\ UInt8ToChar;}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ char,\ signed\ char>}}\ =\ UIntToInt8;}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ int,\ char>}}\ =\ UIntToChar;}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ int,\ int>}}\ =\ UIntToInt;}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ int,\ long>}}\ =\ UIntToLong;}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ int,\ short>}}\ =\ UIntToShort;}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ int,\ signed\ char>}}\ =\ UIntToInt8;}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ int,\ unsigned\ char>}}\ =\ UIntToUChar;}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ int,\ unsigned\ short>}}\ =\ UIntToUShort;}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ long,\ char>}}\ =\ ULongToChar;}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ long,\ int>}}\ =\ ULongToInt;}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ long,\ long>}}\ =\ ULongToLong;}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ long,\ short>}}\ =\ ULongToShort;}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ long,\ signed\ char>}}\ =\ ULongToInt8;}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ long,\ unsigned\ char>}}\ =\ ULongToUChar;}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ long,\ unsigned\ int>}}\ =\ ULongToUInt;}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ long,\ unsigned\ short>}}\ =\ ULongToUShort;}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ short,\ char>}}\ =\ UShortToChar;}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ short,\ short>}}\ =\ UShortToShort;}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ short,\ signed\ char>}}\ =\ UShortToInt8;}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \_\_WI\_LIBCPP\_INLINE\_VAR\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{intsafe\_conversion<unsigned\ short,\ unsigned\ char>}}\ =\ UShortToUChar;}
+\DoxyCodeLine{00194\ \ \ \ \ \}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{comment}{//\ Unsafe\ conversion\ where\ failure\ results\ in\ fail\ fast.}}
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_unsafe\_cast\_no\_wchar\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00201\ \ \ \ \ >}
+\DoxyCodeLine{00202\ \ \ \ \ NewT\ \doxymbox{\hyperlink{namespacewil_a71a1d16dbab01cea635bb5ebbcc9297f}{safe\_cast\_failfast}}(\textcolor{keyword}{const}\ OldT\ var)}
+\DoxyCodeLine{00203\ \ \ \ \ \{}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ NewT\ newVar;}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{details::intsafe\_conversion<OldT,\ NewT>}}(var,\ \&newVar)));}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ newVar;}
+\DoxyCodeLine{00207\ \ \ \ \ \}}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{comment}{//\ Unsafe\ conversion\ where\ failure\ results\ in\ fail\ fast.}}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_unsafe\_cast\_from\_wchar\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00214\ \ \ \ \ >}
+\DoxyCodeLine{00215\ \ \ \ \ NewT\ \doxymbox{\hyperlink{namespacewil_a71a1d16dbab01cea635bb5ebbcc9297f}{safe\_cast\_failfast}}(\textcolor{keyword}{const}\ OldT\ var)}
+\DoxyCodeLine{00216\ \ \ \ \ \{}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ NewT\ newVar;}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{details::intsafe\_conversion<unsigned\ short,\ NewT>}}(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\textcolor{keyword}{>}(var),\ \&newVar)));}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ newVar;}
+\DoxyCodeLine{00220\ \ \ \ \ \}}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{comment}{//\ Unsafe\ conversion\ where\ failure\ results\ in\ fail\ fast.}}
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_unsafe\_cast\_to\_wchar\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00227\ \ \ \ \ >}
+\DoxyCodeLine{00228\ \ \ \ \ NewT\ \doxymbox{\hyperlink{namespacewil_a71a1d16dbab01cea635bb5ebbcc9297f}{safe\_cast\_failfast}}(\textcolor{keyword}{const}\ OldT\ var)}
+\DoxyCodeLine{00229\ \ \ \ \ \{}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ newVar;}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ FAIL\_FAST\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{details::intsafe\_conversion<OldT,\ unsigned\ short>}}(var,\ \&newVar)));}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\_\_wchar\_t\textcolor{keyword}{>}(newVar);}
+\DoxyCodeLine{00233\ \ \ \ \ \}}
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{comment}{//\ This\ conversion\ is\ always\ safe,\ therefore\ a\ static\_cast\ is\ fine.}}
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_safe\_static\_cast\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00240\ \ \ \ \ >}
+\DoxyCodeLine{00241\ \ \ \ \ NewT\ \doxymbox{\hyperlink{namespacewil_a71a1d16dbab01cea635bb5ebbcc9297f}{safe\_cast\_failfast}}(\textcolor{keyword}{const}\ OldT\ var)}
+\DoxyCodeLine{00242\ \ \ \ \ \{}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}NewT\textcolor{keyword}{>}(var);}
+\DoxyCodeLine{00244\ \ \ \ \ \}}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}}
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{comment}{//\ Unsafe\ conversion\ where\ failure\ results\ in\ a\ thrown\ exception.}}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_unsafe\_cast\_no\_wchar\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00252\ \ \ \ \ >}
+\DoxyCodeLine{00253\ \ \ \ \ NewT\ safe\_cast(\textcolor{keyword}{const}\ OldT\ var)}
+\DoxyCodeLine{00254\ \ \ \ \ \{}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ NewT\ newVar;}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{details::intsafe\_conversion<OldT,\ NewT>}}(var,\ \&newVar)));}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ newVar;}
+\DoxyCodeLine{00258\ \ \ \ \ \}}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{comment}{//\ Unsafe\ conversion\ where\ failure\ results\ in\ a\ thrown\ exception.}}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_unsafe\_cast\_from\_wchar\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00265\ \ \ \ \ >}
+\DoxyCodeLine{00266\ \ \ \ \ NewT\ safe\_cast(\textcolor{keyword}{const}\ OldT\ var)}
+\DoxyCodeLine{00267\ \ \ \ \ \{}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ NewT\ newVar;}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{details::intsafe\_conversion<unsigned\ short,\ NewT>}}(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\textcolor{keyword}{>}(var),\ \&newVar)));}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ newVar;}
+\DoxyCodeLine{00271\ \ \ \ \ \}}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{comment}{//\ Unsafe\ conversion\ where\ failure\ results\ in\ a\ thrown\ exception.}}
+\DoxyCodeLine{00274\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_unsafe\_cast\_to\_wchar\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00278\ \ \ \ \ >}
+\DoxyCodeLine{00279\ \ \ \ \ NewT\ safe\_cast(\textcolor{keyword}{const}\ OldT\ var)}
+\DoxyCodeLine{00280\ \ \ \ \ \{}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ newVar;}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED((\doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{details::intsafe\_conversion<OldT,\ unsigned\ short>}}(var,\ \&newVar)));}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\_\_wchar\_t\textcolor{keyword}{>}(newVar);}
+\DoxyCodeLine{00284\ \ \ \ \ \}}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{comment}{//\ This\ conversion\ is\ always\ safe,\ therefore\ a\ static\_cast\ is\ fine.}}
+\DoxyCodeLine{00287\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_safe\_static\_cast\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00291\ \ \ \ \ >}
+\DoxyCodeLine{00292\ \ \ \ \ NewT\ safe\_cast(\textcolor{keyword}{const}\ OldT\ var)}
+\DoxyCodeLine{00293\ \ \ \ \ \{}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}NewT\textcolor{keyword}{>}(var);}
+\DoxyCodeLine{00295\ \ \ \ \ \}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ \ \ \ \ \textcolor{comment}{//\ This\ conversion\ is\ unsafe,\ therefore\ the\ two\ parameter\ version\ of\ safe\_cast\_nothrow\ must\ be\ used}}
+\DoxyCodeLine{00299\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_unsafe\_cast\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00303\ \ \ \ \ >}
+\DoxyCodeLine{00304\ \ \ \ \ NewT\ \doxymbox{\hyperlink{namespacewil_a9e00fcfc779d400c8f1641861576208c}{safe\_cast\_nothrow}}(\textcolor{keyword}{const}\ OldT\ \textcolor{comment}{/*var*/})}
+\DoxyCodeLine{00305\ \ \ \ \ \{}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(!wistd::is\_same\_v<NewT,\ NewT>,\ \textcolor{stringliteral}{"{}This\ cast\ has\ the\ potential\ to\ fail,\ use\ the\ two\ parameter\ safe\_cast\_nothrow\ instead"{}});}
+\DoxyCodeLine{00307\ \ \ \ \ \}}
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00309\ \ \ \ \ \textcolor{comment}{//\ This\ conversion\ is\ always\ safe,\ therefore\ a\ static\_cast\ is\ fine.}}
+\DoxyCodeLine{00310\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_safe\_static\_cast\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00314\ \ \ \ \ >}
+\DoxyCodeLine{00315\ \ \ \ \ NewT\ \doxymbox{\hyperlink{namespacewil_a9e00fcfc779d400c8f1641861576208c}{safe\_cast\_nothrow}}(\textcolor{keyword}{const}\ OldT\ var)}
+\DoxyCodeLine{00316\ \ \ \ \ \{}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}NewT\textcolor{keyword}{>}(var);}
+\DoxyCodeLine{00318\ \ \ \ \ \}}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00320\ \ \ \ \ \textcolor{comment}{//\ Unsafe\ conversion\ where\ an\ HRESULT\ is\ returned.\ It\ is\ up\ to\ the\ callee\ to\ check\ and\ handle\ the\ HRESULT}}
+\DoxyCodeLine{00321\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_unsafe\_cast\_no\_wchar\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00325\ \ \ \ \ >}
+\DoxyCodeLine{00326\ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{namespacewil_a9e00fcfc779d400c8f1641861576208c}{safe\_cast\_nothrow}}(\textcolor{keyword}{const}\ OldT\ var,\ NewT*\ newTResult)}
+\DoxyCodeLine{00327\ \ \ \ \ \{}
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{details::intsafe\_conversion<OldT,\ NewT>}}(var,\ newTResult);}
+\DoxyCodeLine{00329\ \ \ \ \ \}}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{comment}{//\ Unsafe\ conversion\ where\ an\ HRESULT\ is\ returned.\ It\ is\ up\ to\ the\ callee\ to\ check\ and\ handle\ the\ HRESULT}}
+\DoxyCodeLine{00332\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_unsafe\_cast\_from\_wchar\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00336\ \ \ \ \ >}
+\DoxyCodeLine{00337\ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{namespacewil_a9e00fcfc779d400c8f1641861576208c}{safe\_cast\_nothrow}}(\textcolor{keyword}{const}\ OldT\ var,\ NewT*\ newTResult)}
+\DoxyCodeLine{00338\ \ \ \ \ \{}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{details::intsafe\_conversion<unsigned\ short,\ NewT>}}(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\textcolor{keyword}{>}(var),\ newTResult);}
+\DoxyCodeLine{00340\ \ \ \ \ \}}
+\DoxyCodeLine{00341\ }
+\DoxyCodeLine{00342\ \ \ \ \ \textcolor{comment}{//\ Unsafe\ conversion\ where\ an\ HRESULT\ is\ returned.\ It\ is\ up\ to\ the\ callee\ to\ check\ and\ handle\ the\ HRESULT}}
+\DoxyCodeLine{00343\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_unsafe\_cast\_to\_wchar\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00347\ \ \ \ \ >}
+\DoxyCodeLine{00348\ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{namespacewil_a9e00fcfc779d400c8f1641861576208c}{safe\_cast\_nothrow}}(\textcolor{keyword}{const}\ OldT\ var,\ NewT*\ newTResult)}
+\DoxyCodeLine{00349\ \ \ \ \ \{}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacewil_1_1details_a1604060725e82d4655dbdd06156dd2ca}{details::intsafe\_conversion<OldT,\ unsigned\ short>}}(var,\ \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ *\textcolor{keyword}{>}(newTResult));}
+\DoxyCodeLine{00351\ \ \ \ \ \}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \ \ \ \ \textcolor{comment}{//\ This\ conversion\ is\ always\ safe,\ therefore\ a\ static\_cast\ is\ fine.\ If\ it\ can\ be\ determined\ the\ conversion}}
+\DoxyCodeLine{00354\ \ \ \ \ \textcolor{comment}{//\ does\ not\ involve\ a\ variably\ sized\ type,\ then\ the\ compilation\ will\ fail\ and\ say\ the\ single\ parameter\ version}}
+\DoxyCodeLine{00355\ \ \ \ \ \textcolor{comment}{//\ of\ safe\_cast\_nothrow\ should\ be\ used\ instead.}}
+\DoxyCodeLine{00356\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ NewT,}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ OldT,}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ wistd::enable\_if\_t<details::is\_supported\_safe\_static\_cast\_v<NewT,\ OldT>,\ \textcolor{keywordtype}{int}>\ =\ 0}
+\DoxyCodeLine{00360\ \ \ \ \ >}
+\DoxyCodeLine{00361\ \ \ \ \ HRESULT\ \doxymbox{\hyperlink{namespacewil_a9e00fcfc779d400c8f1641861576208c}{safe\_cast\_nothrow}}(\textcolor{keyword}{const}\ OldT\ var,\ NewT*\ newTResult)}
+\DoxyCodeLine{00362\ \ \ \ \ \{}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\doxymbox{\hyperlink{namespacewil_1_1details_a945361bf9d65f280c9c528631126649b}{details::is\_potentially\_variably\_sized\_cast\_v<OldT,\ NewT>}},\ \textcolor{stringliteral}{"{}This\ cast\ is\ always\ safe;\ use\ safe\_cast\_nothrow<T>(value)\ to\ avoid\ unnecessary\ error\ handling."{}});}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ *newTResult\ =\ \textcolor{keyword}{static\_cast<}NewT\textcolor{keyword}{>}(var);}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00366\ \ \ \ \ \}}
+\DoxyCodeLine{00367\ \}}
+\DoxyCodeLine{00368\ }
+\DoxyCodeLine{00369\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_SAFECAST\_INCLUDED}}
+
+\end{DoxyCode}

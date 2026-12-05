@@ -1,0 +1,279 @@
+\doxysection{Dokumentacja interfejsu Social\+Content.\+Api.\+Services.\+IChat\+Service}
+\hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service}{}\label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+
+
+Czat (v8). Wszystkie reguły uprawnień są tutaj, po stronie serwera (REST i hub używają tego samego serwisu):  
+
+
+
+
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Services.\+IChat\+Service
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Services.\+IChat\+Service:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}{Chat\+Manager\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a45a6b8351f0843fbddd2e89be3181ce0}{Get\+Chat\+Manager\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Cancellation\+Token ct)
+\item 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}{Chat\+Manager\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_afb49c147466aa09943f28b6f51740450}{Set\+Chat\+Manager\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid? manager\+Id, Cancellation\+Token ct)
+\item 
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca}{Chat\+Contact\+Dto}} $>$ $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a7822683d1cc09865d47eb277d087bece}{Get\+Contacts\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Cancellation\+Token ct)
+\item 
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca}{Chat\+Contact\+Dto}} $>$ $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae72734ceed26dc4187dfe97d68401136}{Search\+Contacts\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, string? search, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_aa1231e1a3c1f37b8cd4b8971049b87fb}{Chat\+Contact\+Search\+Mode}} mode, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo, z kim nie wolno pisać). Pusta fraza = wszystkie dozwolone kontakty. \end{DoxyCompactList}\item 
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a1b8457f3adee97f3794e9c599f76980e}{Get\+Conversations\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Cancellation\+Token ct)
+\item 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a2f5d5a29fec9082fd724388ce03fe1d4}{Open\+Direct\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid other\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} other\+Role, Cancellation\+Token ct)
+\item 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae2587a5798fa2555d7eca9222fe1df28}{Create\+Group\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto}{Create\+Group\+Dto}} dto, Cancellation\+Token ct)
+\item 
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} $>$ $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae6ab81c44def6f9bd3ad0c00076ee5db}{Get\+Messages\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid conversation\+Id, Date\+Time? before, int limit, Cancellation\+Token ct)
+\item 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_aa7ae31f1a90af1ae8336f5bcee978c97}{Send\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid conversation\+Id, string? text, Cancellation\+Token ct)
+\item 
+Task \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a4d44269a8858df426e07c0a251ae6b12}{Mark\+Read\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid conversation\+Id, Cancellation\+Token ct)
+\item 
+Task$<$ bool $>$ \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a615ad83e8559504e8b96bd0dcce5bc8f}{Can\+Chat\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid other\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} other\+Role, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Czy para może czatować (reguły 1-\/4); używane też w testach. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Czat (v8). Wszystkie reguły uprawnień są tutaj, po stronie serwera (REST i hub używają tego samego serwisu): 
+
+
+\begin{DoxyEnumerate}
+\item Właściciel firmy wyznacza jednego managera, który może czatować ze WSZYSTKIMI klientami (także niewspółpracującymi).
+\item Pozostali managerowie czatują tylko z klientami współpracującymi z ich firmą (\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client}{Company\+Client}) oraz z użytkownikami własnej firmy.
+\item Właściciel firmy czatuje ze wszystkimi użytkownikami poza managerami innych firm.
+\item Klient czatuje z firmami oraz z managerami, którzy mogą z nim czatować (reguły 1-\/2 działają symetrycznie); klient z klientem nie. Grupa to rozmowa w obrębie jednej firmy: jej właściciel i managerowie. Zablokowane konta (firma, manager) są pomijane. Uprawnienie jest sprawdzane przy każdym odczycie historii i wysłaniu wiadomości (nie tylko przy tworzeniu rozmowy), więc cofnięcie współpracy albo uprawnienia managera od razu zamyka rozmowę. 
+\end{DoxyEnumerate}
+
+\label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_doc-func-members}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a615ad83e8559504e8b96bd0dcce5bc8f}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!CanChatAsync@{CanChatAsync}}
+\index{CanChatAsync@{CanChatAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{CanChatAsync()}{CanChatAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a615ad83e8559504e8b96bd0dcce5bc8f} 
+Task$<$ bool $>$ Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Can\+Chat\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{other\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{other\+Role}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Czy para może czatować (reguły 1-\/4); używane też w testach. 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_a8c6f9f968a2c051b46c01d91a7293fbd}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a615ad83e8559504e8b96bd0dcce5bc8f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae2587a5798fa2555d7eca9222fe1df28}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!CreateGroupAsync@{CreateGroupAsync}}
+\index{CreateGroupAsync@{CreateGroupAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{CreateGroupAsync()}{CreateGroupAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae2587a5798fa2555d7eca9222fe1df28} 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Create\+Group\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto}{Create\+Group\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_a4bfd1d3c57d3ac4a035d9d61e0bf3c0c}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae2587a5798fa2555d7eca9222fe1df28_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a45a6b8351f0843fbddd2e89be3181ce0}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!GetChatManagerAsync@{GetChatManagerAsync}}
+\index{GetChatManagerAsync@{GetChatManagerAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{GetChatManagerAsync()}{GetChatManagerAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a45a6b8351f0843fbddd2e89be3181ce0} 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}{Chat\+Manager\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Get\+Chat\+Manager\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_a9abce927dce81b5723176aee622a77fe}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a45a6b8351f0843fbddd2e89be3181ce0_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a7822683d1cc09865d47eb277d087bece}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!GetContactsAsync@{GetContactsAsync}}
+\index{GetContactsAsync@{GetContactsAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{GetContactsAsync()}{GetContactsAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a7822683d1cc09865d47eb277d087bece} 
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca}{Chat\+Contact\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Get\+Contacts\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_a020bc056c50d03c175974a3f088c6107}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a7822683d1cc09865d47eb277d087bece_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a1b8457f3adee97f3794e9c599f76980e}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!GetConversationsAsync@{GetConversationsAsync}}
+\index{GetConversationsAsync@{GetConversationsAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{GetConversationsAsync()}{GetConversationsAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a1b8457f3adee97f3794e9c599f76980e} 
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Get\+Conversations\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_af6f6ba48e8498ef9db9a3518f13d3469}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a1b8457f3adee97f3794e9c599f76980e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae6ab81c44def6f9bd3ad0c00076ee5db}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!GetMessagesAsync@{GetMessagesAsync}}
+\index{GetMessagesAsync@{GetMessagesAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{GetMessagesAsync()}{GetMessagesAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae6ab81c44def6f9bd3ad0c00076ee5db} 
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Get\+Messages\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{conversation\+Id}{, }\item[{Date\+Time?}]{before}{, }\item[{int}]{limit}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_a432a727d0ed2599610c180e0543c6700}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae6ab81c44def6f9bd3ad0c00076ee5db_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a4d44269a8858df426e07c0a251ae6b12}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!MarkReadAsync@{MarkReadAsync}}
+\index{MarkReadAsync@{MarkReadAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{MarkReadAsync()}{MarkReadAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a4d44269a8858df426e07c0a251ae6b12} 
+Task Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Mark\+Read\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{conversation\+Id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_a93bdf2814e835f9edeb45b98b0ff7e33}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a4d44269a8858df426e07c0a251ae6b12_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a2f5d5a29fec9082fd724388ce03fe1d4}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!OpenDirectAsync@{OpenDirectAsync}}
+\index{OpenDirectAsync@{OpenDirectAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{OpenDirectAsync()}{OpenDirectAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a2f5d5a29fec9082fd724388ce03fe1d4} 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adbf6475dc854a4e97d5b96cc6ce4a18a}{Conversation\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Open\+Direct\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{other\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{other\+Role}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_aa130fa76a53947f6dd73b82cfae525df}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_a2f5d5a29fec9082fd724388ce03fe1d4_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae72734ceed26dc4187dfe97d68401136}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!SearchContactsAsync@{SearchContactsAsync}}
+\index{SearchContactsAsync@{SearchContactsAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{SearchContactsAsync()}{SearchContactsAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae72734ceed26dc4187dfe97d68401136} 
+Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aea18ee4c59ae4c97532bad1c94128aca}{Chat\+Contact\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Search\+Contacts\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{string?}]{search}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_aa1231e1a3c1f37b8cd4b8971049b87fb}{Chat\+Contact\+Search\+Mode}}}]{mode}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Kontakty z filtrem frazy (po stronie serwera, po regułach widoczności czatu: nie znajdzie się nikogo, z kim nie wolno pisać). Pusta fraza = wszystkie dozwolone kontakty. 
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_a0ae901942177dbae42d8f9f8d9cb8420}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_ae72734ceed26dc4187dfe97d68401136_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_aa7ae31f1a90af1ae8336f5bcee978c97}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!SendAsync@{SendAsync}}
+\index{SendAsync@{SendAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{SendAsync()}{SendAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_aa7ae31f1a90af1ae8336f5bcee978c97} 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Send\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{conversation\+Id}{, }\item[{string?}]{text}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_a64bd36cb2f105ead5a36f1a5448087bc}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_aa7ae31f1a90af1ae8336f5bcee978c97_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_afb49c147466aa09943f28b6f51740450}\index{SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}!SetChatManagerAsync@{SetChatManagerAsync}}
+\index{SetChatManagerAsync@{SetChatManagerAsync}!SocialContent.Api.Services.IChatService@{SocialContent.Api.Services.IChatService}}
+\doxysubsubsection{\texorpdfstring{SetChatManagerAsync()}{SetChatManagerAsync()}}
+{\footnotesize\ttfamily \label{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_afb49c147466aa09943f28b6f51740450} 
+Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a000efb95f584b7699fc9a43d37b6ce61}{Chat\+Manager\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+IChat\+Service.\+Set\+Chat\+Manager\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid?}]{manager\+Id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})}
+
+
+
+Implementowany w \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_chat_service_ad0e5c088c8b513e09548308625a3ce15}{Social\+Content.\+Api.\+Services.\+Chat\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{interface_social_content_1_1_api_1_1_services_1_1_i_chat_service_afb49c147466aa09943f28b6f51740450_cgraph}
+\end{center}
+\end{figure}
+
+
+Dokumentacja dla tego interfejsu została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Services/\doxymbox{\hyperlink{_chat_service_8cs}{Chat\+Service.\+cs}}\end{DoxyCompactItemize}

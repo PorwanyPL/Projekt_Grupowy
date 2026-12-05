@@ -1,0 +1,197 @@
+\doxysection{Dokumentacja szablonu klasy flutter::Method\+Channel\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{classflutter_1_1_method_channel}{}\label{classflutter_1_1_method_channel}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+
+
+{\ttfamily \+\#include $<$method\+\_\+channel.\+h$>$}
+
+
+
+Diagram współpracy dla flutter::Method\+Channel\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_channel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_method_channel_a5341b4a82e8385b67a2cfd447d506d55}{Method\+Channel}} (\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*}messenger, const std::\+string \&name, const \doxymbox{\hyperlink{classflutter_1_1_method_codec}{Method\+Codec}}$<$ T $>$ \texorpdfstring{$\ast$}{*}codec)
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_method_channel_a3a8836dc20f8c29b926b890bd214e9e4}{\texorpdfstring{$\sim$}{\string~}\+Method\+Channel}} ()=default
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_method_channel_ae6078ef757c817c81895f40d2ffa0429}{Method\+Channel}} (Method\+Channel const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_method_channel_a5341b4a82e8385b67a2cfd447d506d55}{Method\+Channel}} \& \doxymbox{\hyperlink{classflutter_1_1_method_channel_a3579c380ef7cbecf15a1618ad0c1af4b}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_method_channel_a5341b4a82e8385b67a2cfd447d506d55}{Method\+Channel}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_channel_a56653356a5553e5ae7b050abe3c50c00}{Invoke\+Method}} (const std::\+string \&method, std::\+unique\+\_\+ptr$<$ T $>$ arguments, std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_method_result}{Method\+Result}}$<$ T $>$ $>$ result=nullptr)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_channel_a8c171d02e5ac7336d147c184abfb7d16}{Set\+Method\+Call\+Handler}} (const \doxymbox{\hyperlink{namespaceflutter_a7061647133357a17c2c4a35bf962312d}{Method\+Call\+Handler}}$<$ T $>$ \&handler) const
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_channel_a4ecf552a20bebd8aae78b329184e5dbf}{Resize}} (int new\+\_\+size)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_channel_ad2ed053b2f19b148b4563eb376b56383}{Set\+Warns\+On\+Overflow}} (bool warns)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_method_channel_a39e56b09f92db0d9db23475655f52258}{messenger\_}}
+\item 
+std::\+string \doxymbox{\hyperlink{classflutter_1_1_method_channel_add7b44265faf0113e0656e2c6746f19f}{name\_}}
+\item 
+const \doxymbox{\hyperlink{classflutter_1_1_method_codec}{Method\+Codec}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_method_channel_a0ec7d0b85a9c552c9e61a190cf47cba7}{codec\_}}
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_method_channel_doc-constructors}
+\Hypertarget{classflutter_1_1_method_channel_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_method_channel_a5341b4a82e8385b67a2cfd447d506d55}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!MethodChannel@{MethodChannel}}
+\index{MethodChannel@{MethodChannel}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{MethodChannel()}{MethodChannel()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_a5341b4a82e8385b67a2cfd447d506d55} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+\+Method\+Channel (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*}}]{messenger}{, }\item[{const std::\+string \&}]{name}{, }\item[{const \doxymbox{\hyperlink{classflutter_1_1_method_codec}{Method\+Codec}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{codec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=346pt]{classflutter_1_1_method_channel_a5341b4a82e8385b67a2cfd447d506d55_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_channel_a3a8836dc20f8c29b926b890bd214e9e4}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!````~MethodChannel@{\texorpdfstring{$\sim$}{\string~}MethodChannel}}
+\index{````~MethodChannel@{\texorpdfstring{$\sim$}{\string~}MethodChannel}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}MethodChannel()}{\string~MethodChannel()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_a3a8836dc20f8c29b926b890bd214e9e4} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classflutter_1_1_method_channel_a5341b4a82e8385b67a2cfd447d506d55}{Method\+Channel}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{classflutter_1_1_method_channel_ae6078ef757c817c81895f40d2ffa0429}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!MethodChannel@{MethodChannel}}
+\index{MethodChannel@{MethodChannel}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{MethodChannel()}{MethodChannel()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_ae6078ef757c817c81895f40d2ffa0429} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+\+Method\+Channel (\begin{DoxyParamCaption}\item[{Method\+Channel$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=346pt]{classflutter_1_1_method_channel_ae6078ef757c817c81895f40d2ffa0429_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_method_channel_doc-func-members}
+\Hypertarget{classflutter_1_1_method_channel_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_method_channel_a56653356a5553e5ae7b050abe3c50c00}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!InvokeMethod@{InvokeMethod}}
+\index{InvokeMethod@{InvokeMethod}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{InvokeMethod()}{InvokeMethod()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_a56653356a5553e5ae7b050abe3c50c00} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+\+Invoke\+Method (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{method}{, }\item[{std::\+unique\+\_\+ptr$<$ T $>$}]{arguments}{, }\item[{std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_method_result}{Method\+Result}}$<$ T $>$ $>$}]{result}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_channel_a56653356a5553e5ae7b050abe3c50c00_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_channel_a3579c380ef7cbecf15a1618ad0c1af4b}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_a3579c380ef7cbecf15a1618ad0c1af4b} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_method_channel_a5341b4a82e8385b67a2cfd447d506d55}{Method\+Channel}} \& \doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_method_channel_a5341b4a82e8385b67a2cfd447d506d55}{Method\+Channel}}$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=346pt]{classflutter_1_1_method_channel_a3579c380ef7cbecf15a1618ad0c1af4b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_channel_a4ecf552a20bebd8aae78b329184e5dbf}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!Resize@{Resize}}
+\index{Resize@{Resize}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Resize()}{Resize()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_a4ecf552a20bebd8aae78b329184e5dbf} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+\+Resize (\begin{DoxyParamCaption}\item[{int}]{new\+\_\+size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_channel_a4ecf552a20bebd8aae78b329184e5dbf_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_channel_a8c171d02e5ac7336d147c184abfb7d16}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!SetMethodCallHandler@{SetMethodCallHandler}}
+\index{SetMethodCallHandler@{SetMethodCallHandler}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{SetMethodCallHandler()}{SetMethodCallHandler()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_a8c171d02e5ac7336d147c184abfb7d16} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+\+Set\+Method\+Call\+Handler (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{namespaceflutter_a7061647133357a17c2c4a35bf962312d}{Method\+Call\+Handler}}$<$ T $>$ \&}]{handler}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_channel_a8c171d02e5ac7336d147c184abfb7d16_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_channel_ad2ed053b2f19b148b4563eb376b56383}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!SetWarnsOnOverflow@{SetWarnsOnOverflow}}
+\index{SetWarnsOnOverflow@{SetWarnsOnOverflow}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{SetWarnsOnOverflow()}{SetWarnsOnOverflow()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_ad2ed053b2f19b148b4563eb376b56383} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+\+Set\+Warns\+On\+Overflow (\begin{DoxyParamCaption}\item[{bool}]{warns}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_channel_ad2ed053b2f19b148b4563eb376b56383_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_method_channel_doc-variable-members}
+\Hypertarget{classflutter_1_1_method_channel_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classflutter_1_1_method_channel_a0ec7d0b85a9c552c9e61a190cf47cba7}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!codec\_@{codec\_}}
+\index{codec\_@{codec\_}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{codec\_}{codec\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_a0ec7d0b85a9c552c9e61a190cf47cba7} 
+template$<$typename T = Encodable\+Value$>$ \\
+const \doxymbox{\hyperlink{classflutter_1_1_method_codec}{Method\+Codec}}$<$T$>$\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+codec\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_method_channel_a39e56b09f92db0d9db23475655f52258}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!messenger\_@{messenger\_}}
+\index{messenger\_@{messenger\_}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{messenger\_}{messenger\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_a39e56b09f92db0d9db23475655f52258} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}}\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+messenger\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_method_channel_add7b44265faf0113e0656e2c6746f19f}\index{flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}!name\_@{name\_}}
+\index{name\_@{name\_}!flutter::MethodChannel$<$ T $>$@{flutter::MethodChannel$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{name\_}{name\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_channel_add7b44265faf0113e0656e2c6746f19f} 
+template$<$typename T = Encodable\+Value$>$ \\
+std::\+string \doxymbox{\hyperlink{classflutter_1_1_method_channel}{flutter::\+\+Method\+Channel}}$<$ T $>$::\+name\_\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{method__channel_8h}{method\+\_\+channel.\+h}}\end{DoxyCompactItemize}

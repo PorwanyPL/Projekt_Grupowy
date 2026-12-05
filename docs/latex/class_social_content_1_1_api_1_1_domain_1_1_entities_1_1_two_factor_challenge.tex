@@ -1,0 +1,172 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge}
+\hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge}{}\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+
+
+Jednorazowe wyzwanie weryfikacji dwuetapowej: po poprawnym haśle powstaje wyzwanie z haszem 6-\/cyfrowego kodu. Kod w postaci jawnej nie jest nigdzie zapisywany (trafia tylko do wiadomości e-\/mail).  
+
+
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=213pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a736ccd121a4d6784daf5eecf7dad03ca}{Is\+Expired}} (Date\+Time now\+Utc)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a31dc764fb83f4c449be3f9cd2b1a45b5}{Register\+Failed\+Attempt}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ac58730f2fa138ed95eba47960a903784}{Two\+Factor\+Challenge}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_aa55a85b82c420e0419c5b0f1b3c53570}{Create}} (Guid user\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} role, string code\+Hash, Date\+Time now\+Utc, Time\+Span lifetime)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Właściwości}
+\begin{DoxyCompactItemize}
+\item 
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ad7ff025a9dda2a1c15b51311e9886a89}{Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Guid \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_aaa2b4b4be614f67096525c9e0b1d536b}{User\+Id}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a344e936b23b74a40f64e388cc6399b09}{User\+Role}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+string \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a1bdbb553fd6b1cc61498addeca5fd6bf}{Code\+Hash}} = null!\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Hasz kodu w formacie IPassword\+Hasher. \end{DoxyCompactList}\item 
+Date\+Time \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a77f45cc9f7c66cdadc2c4e2b16345b03}{Created\+At}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+Date\+Time \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a5686a9c2f0c2ddcf302837efbaa1ae2d}{Expires\+At}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\item 
+int \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ae2526560e75c79d03243ac1fe8366a39}{Failed\+Attempts}}\hspace{0.3cm}{\ttfamily  \+[get, private set]}
+\begin{DoxyCompactList}\small\item\em Liczba dotychczasowych błędnych prób. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ac58730f2fa138ed95eba47960a903784}{Two\+Factor\+Challenge}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Jednorazowe wyzwanie weryfikacji dwuetapowej: po poprawnym haśle powstaje wyzwanie z haszem 6-\/cyfrowego kodu. Kod w postaci jawnej nie jest nigdzie zapisywany (trafia tylko do wiadomości e-\/mail). 
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_doc-constructors}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ac58730f2fa138ed95eba47960a903784}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!TwoFactorChallenge@{TwoFactorChallenge}}
+\index{TwoFactorChallenge@{TwoFactorChallenge}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{TwoFactorChallenge()}{TwoFactorChallenge()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ac58730f2fa138ed95eba47960a903784} 
+Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+Two\+Factor\+Challenge (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ac58730f2fa138ed95eba47960a903784_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_doc-func-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_aa55a85b82c420e0419c5b0f1b3c53570}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!Create@{Create}}
+\index{Create@{Create}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{Create()}{Create()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_aa55a85b82c420e0419c5b0f1b3c53570} 
+\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ac58730f2fa138ed95eba47960a903784}{Two\+Factor\+Challenge}} Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+Create (\begin{DoxyParamCaption}\item[{Guid}]{user\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{role}{, }\item[{string}]{code\+Hash}{, }\item[{Date\+Time}]{now\+Utc}{, }\item[{Time\+Span}]{lifetime}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_aa55a85b82c420e0419c5b0f1b3c53570_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_aa55a85b82c420e0419c5b0f1b3c53570_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a736ccd121a4d6784daf5eecf7dad03ca}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!IsExpired@{IsExpired}}
+\index{IsExpired@{IsExpired}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{IsExpired()}{IsExpired()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a736ccd121a4d6784daf5eecf7dad03ca} 
+bool Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+Is\+Expired (\begin{DoxyParamCaption}\item[{Date\+Time}]{now\+Utc}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a31dc764fb83f4c449be3f9cd2b1a45b5}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!RegisterFailedAttempt@{RegisterFailedAttempt}}
+\index{RegisterFailedAttempt@{RegisterFailedAttempt}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{RegisterFailedAttempt()}{RegisterFailedAttempt()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a31dc764fb83f4c449be3f9cd2b1a45b5} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+Register\+Failed\+Attempt (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_doc-property-members}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_doc-property-members}
+\doxysubsection{Dokumentacja właściwości}
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a1bdbb553fd6b1cc61498addeca5fd6bf}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!CodeHash@{CodeHash}}
+\index{CodeHash@{CodeHash}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{CodeHash}{CodeHash}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a1bdbb553fd6b1cc61498addeca5fd6bf} 
+string Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+Code\+Hash = null!\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Hasz kodu w formacie IPassword\+Hasher. 
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a77f45cc9f7c66cdadc2c4e2b16345b03}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!CreatedAt@{CreatedAt}}
+\index{CreatedAt@{CreatedAt}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{CreatedAt}{CreatedAt}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a77f45cc9f7c66cdadc2c4e2b16345b03} 
+Date\+Time Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+Created\+At\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a5686a9c2f0c2ddcf302837efbaa1ae2d}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!ExpiresAt@{ExpiresAt}}
+\index{ExpiresAt@{ExpiresAt}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{ExpiresAt}{ExpiresAt}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a5686a9c2f0c2ddcf302837efbaa1ae2d} 
+Date\+Time Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+Expires\+At\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ae2526560e75c79d03243ac1fe8366a39}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!FailedAttempts@{FailedAttempts}}
+\index{FailedAttempts@{FailedAttempts}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{FailedAttempts}{FailedAttempts}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ae2526560e75c79d03243ac1fe8366a39} 
+int Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+Failed\+Attempts\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Liczba dotychczasowych błędnych prób. 
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ad7ff025a9dda2a1c15b51311e9886a89}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!Id@{Id}}
+\index{Id@{Id}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{Id}{Id}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_ad7ff025a9dda2a1c15b51311e9886a89} 
+Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_aaa2b4b4be614f67096525c9e0b1d536b}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!UserId@{UserId}}
+\index{UserId@{UserId}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{UserId}{UserId}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_aaa2b4b4be614f67096525c9e0b1d536b} 
+Guid Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+User\+Id\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+\Hypertarget{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a344e936b23b74a40f64e388cc6399b09}\index{SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}!UserRole@{UserRole}}
+\index{UserRole@{UserRole}!SocialContent.Api.Domain.Entities.TwoFactorChallenge@{SocialContent.Api.Domain.Entities.TwoFactorChallenge}}
+\doxysubsubsection{\texorpdfstring{UserRole}{UserRole}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge_a344e936b23b74a40f64e388cc6399b09} 
+\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} Social\+Content.\+Api.\+Domain.\+Entities.\+Two\+Factor\+Challenge.\+User\+Role\hspace{0.3cm}{\ttfamily [get]}, {\ttfamily [private set]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Domain/\+\+Entities/\doxymbox{\hyperlink{_two_factor_challenge_8cs}{Two\+Factor\+Challenge.\+cs}}\end{DoxyCompactItemize}

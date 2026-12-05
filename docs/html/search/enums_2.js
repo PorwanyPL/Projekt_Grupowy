@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['mediakind_0',['MediaKind',['../namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a69fa4d0e7790a5208a0e053b4f1f8990',1,'SocialContent::Api::Domain::Enums']]]
+  ['empty_5fstring_5foptions_0',['empty_string_options',['../namespacewil.html#a51c8f0c889a7152cb8db6ddefa4b6444',1,'wil']]],
+  ['errorreportingtype_1',['ErrorReportingType',['../namespacewil.html#aabb43d1abf254628341581d2298e5a77',1,'wil']]]
 ];

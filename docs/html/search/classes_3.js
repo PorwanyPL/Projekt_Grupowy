@@ -1,8 +1,12 @@
 var searchData=
 [
-  ['facebookpost_0',['FacebookPost',['../class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_facebook_post.html',1,'SocialContent::Api::Domain::Entities']]],
-  ['facebookpostdetailsdto_1',['FacebookPostDetailsDto',['../class_social_content_1_1_api_1_1_dtos_1_1_facebook_post_details_dto.html',1,'SocialContent::Api::Dtos']]],
-  ['facebookpostprofile_2',['FacebookPostProfile',['../class_social_content_1_1_api_1_1_mapping_1_1_facebook_post_profile.html',1,'SocialContent::Api::Mapping']]],
-  ['filetype_3',['FileType',['../class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_file_type.html',1,'SocialContent::Api::Domain::Entities']]],
-  ['flutterwindow_4',['FlutterWindow',['../class_flutter_window.html',1,'']]]
+  ['basicactivity_0',['BasicActivity',['../classwil_1_1_basic_activity.html',1,'wil']]],
+  ['basicmessagechannel_1',['BasicMessageChannel',['../classflutter_1_1_basic_message_channel.html',1,'flutter']]],
+  ['basicthreadactivity_2',['BasicThreadActivity',['../classwil_1_1_basic_thread_activity.html',1,'wil']]],
+  ['binarymessenger_3',['BinaryMessenger',['../classflutter_1_1_binary_messenger.html',1,'flutter']]],
+  ['binarymessengerimpl_4',['BinaryMessengerImpl',['../classflutter_1_1_binary_messenger_impl.html',1,'flutter']]],
+  ['bytebufferstreamreader_5',['ByteBufferStreamReader',['../classflutter_1_1_byte_buffer_stream_reader.html',1,'flutter']]],
+  ['bytebufferstreamwriter_6',['ByteBufferStreamWriter',['../classflutter_1_1_byte_buffer_stream_writer.html',1,'flutter']]],
+  ['bytestreamreader_7',['ByteStreamReader',['../classflutter_1_1_byte_stream_reader.html',1,'flutter']]],
+  ['bytestreamwriter_8',['ByteStreamWriter',['../classflutter_1_1_byte_stream_writer.html',1,'flutter']]]
 ];

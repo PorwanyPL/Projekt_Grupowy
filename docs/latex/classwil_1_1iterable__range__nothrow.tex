@@ -1,0 +1,237 @@
+\doxysection{Dokumentacja szablonu klasy wil::iterable\+\_\+range\+\_\+nothrow\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1iterable__range__nothrow}{}\label{classwil_1_1iterable__range__nothrow}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+
+
+{\ttfamily \+\#include $<$winrt.\+h$>$}
+
+
+
+Diagram współpracy dla wil::iterable\+\_\+range\+\_\+nothrow\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=205pt]{classwil_1_1iterable__range__nothrow__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_1_1iterable__iterator__nothrow}{iterable\+\_\+iterator\+\_\+nothrow}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+typedef details::\+\+Map\+Iterator\+Result\+Type$<$ T $>$::\+type \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_ae0bff02c185798df65f9bd83dedd3a0a}{TResult}}
+\item 
+typedef details::\+\+Map\+To\+Smart\+Type$<$ \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_ae0bff02c185798df65f9bd83dedd3a0a}{TResult}} $>$::\+type \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a8ca2428ccd5aa885c5e95443d735abf4}{TSmart}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148}{iterable\+\_\+range\+\_\+nothrow}} ()=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a54bab83ee8d8d43669eebcbfc9c726f8}{iterable\+\_\+range\+\_\+nothrow}} (const iterable\+\_\+range\+\_\+nothrow \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148}{iterable\+\_\+range\+\_\+nothrow}} \& \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0448fb344da7d4e439332172481888b2}{operator=}} (const \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148}{iterable\+\_\+range\+\_\+nothrow}} \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148}{iterable\+\_\+range\+\_\+nothrow}} \& \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a474df0c83f0de69e45bf20baef3a09f3}{operator=}} (\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148}{iterable\+\_\+range\+\_\+nothrow}} \&\&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_ab91d474fdc099f16ae7c978ef7b21fa1}{iterable\+\_\+range\+\_\+nothrow}} (iterable\+\_\+range\+\_\+nothrow \&\&other)
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_af2e8aac22263adab5ca2c771b1864e17}{iterable\+\_\+range\+\_\+nothrow}} (\+\_\+\+In\_ ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IIterable$<$ T $>$ \texorpdfstring{$\ast$}{*}iterable, HRESULT \texorpdfstring{$\ast$}{*}result=nullptr)
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_1_1iterable__iterator__nothrow}{iterable\+\_\+iterator\+\_\+nothrow}} \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0c2a2f71d7e9d561b490602ed863c30e}{begin}} ()
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_1_1iterable__iterator__nothrow}{iterable\+\_\+iterator\+\_\+nothrow}} \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a088cf9c60f0e4b704493dc60eacd9b81}{end}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IIterator$<$ T $>$ $>$ \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a4706d2c74b784c0b2b38c55b8d3b8b94}{m\+\_\+iterator}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a8ca2428ccd5aa885c5e95443d735abf4}{TSmart}} \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a212cde7f7e82b2237de15c3f61f63ad2}{m\+\_\+element}}
+\item 
+HRESULT \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_aa42635a19273045ece38ceb2fd8ada57}{m\+\_\+result}}
+\item 
+HRESULT \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_abb7c4dc0fd49b8ab7735e671fff10f86}{m\+\_\+result\+Storage}} = S\+\_\+\+OK
+\end{DoxyCompactItemize}
+
+
+\label{classwil_1_1iterable__range__nothrow_doc-typedef-members}
+\Hypertarget{classwil_1_1iterable__range__nothrow_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{classwil_1_1iterable__range__nothrow_ae0bff02c185798df65f9bd83dedd3a0a}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!TResult@{TResult}}
+\index{TResult@{TResult}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{TResult}{TResult}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_ae0bff02c185798df65f9bd83dedd3a0a} 
+template$<$typename T$>$ \\
+typedef details::\+\+Map\+Iterator\+Result\+Type$<$T$>$::\+type \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+\+TResult}
+
+\Hypertarget{classwil_1_1iterable__range__nothrow_a8ca2428ccd5aa885c5e95443d735abf4}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!TSmart@{TSmart}}
+\index{TSmart@{TSmart}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{TSmart}{TSmart}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_a8ca2428ccd5aa885c5e95443d735abf4} 
+template$<$typename T$>$ \\
+typedef details::\+\+Map\+To\+Smart\+Type$<$\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_ae0bff02c185798df65f9bd83dedd3a0a}{TResult}}$>$::\+type \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+\+TSmart}
+
+
+
+\label{classwil_1_1iterable__range__nothrow_doc-constructors}
+\Hypertarget{classwil_1_1iterable__range__nothrow_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!iterable\_range\_nothrow@{iterable\_range\_nothrow}}
+\index{iterable\_range\_nothrow@{iterable\_range\_nothrow}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{iterable\_range\_nothrow()}{iterable\_range\_nothrow()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+iterable\+\_\+range\+\_\+nothrow (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1iterable__range__nothrow_a54bab83ee8d8d43669eebcbfc9c726f8}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!iterable\_range\_nothrow@{iterable\_range\_nothrow}}
+\index{iterable\_range\_nothrow@{iterable\_range\_nothrow}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{iterable\_range\_nothrow()}{iterable\_range\_nothrow()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_a54bab83ee8d8d43669eebcbfc9c726f8} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+iterable\+\_\+range\+\_\+nothrow (\begin{DoxyParamCaption}\item[{const iterable\+\_\+range\+\_\+nothrow$<$ T $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1iterable__range__nothrow_a54bab83ee8d8d43669eebcbfc9c726f8_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1iterable__range__nothrow_ab91d474fdc099f16ae7c978ef7b21fa1}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!iterable\_range\_nothrow@{iterable\_range\_nothrow}}
+\index{iterable\_range\_nothrow@{iterable\_range\_nothrow}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{iterable\_range\_nothrow()}{iterable\_range\_nothrow()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_ab91d474fdc099f16ae7c978ef7b21fa1} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+iterable\+\_\+range\+\_\+nothrow (\begin{DoxyParamCaption}\item[{iterable\+\_\+range\+\_\+nothrow$<$ T $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1iterable__range__nothrow_ab91d474fdc099f16ae7c978ef7b21fa1_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1iterable__range__nothrow_af2e8aac22263adab5ca2c771b1864e17}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!iterable\_range\_nothrow@{iterable\_range\_nothrow}}
+\index{iterable\_range\_nothrow@{iterable\_range\_nothrow}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{iterable\_range\_nothrow()}{iterable\_range\_nothrow()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_af2e8aac22263adab5ca2c771b1864e17} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+iterable\+\_\+range\+\_\+nothrow (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IIterable$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{iterable}{, }\item[{HRESULT \texorpdfstring{$\ast$}{*}}]{result}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{classwil_1_1iterable__range__nothrow_doc-func-members}
+\Hypertarget{classwil_1_1iterable__range__nothrow_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1iterable__range__nothrow_a0c2a2f71d7e9d561b490602ed863c30e}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!begin@{begin}}
+\index{begin@{begin}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_a0c2a2f71d7e9d561b490602ed863c30e} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_1_1iterable__iterator__nothrow}{iterable\+\_\+iterator\+\_\+nothrow}} \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1iterable__range__nothrow_a0c2a2f71d7e9d561b490602ed863c30e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1iterable__range__nothrow_a088cf9c60f0e4b704493dc60eacd9b81}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!end@{end}}
+\index{end@{end}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_a088cf9c60f0e4b704493dc60eacd9b81} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_1_1iterable__iterator__nothrow}{iterable\+\_\+iterator\+\_\+nothrow}} \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1iterable__range__nothrow_a088cf9c60f0e4b704493dc60eacd9b81_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1iterable__range__nothrow_a0448fb344da7d4e439332172481888b2}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_a0448fb344da7d4e439332172481888b2} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148}{iterable\+\_\+range\+\_\+nothrow}} \& \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148}{iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=342pt]{classwil_1_1iterable__range__nothrow_a0448fb344da7d4e439332172481888b2_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1iterable__range__nothrow_a474df0c83f0de69e45bf20baef3a09f3}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_a474df0c83f0de69e45bf20baef3a09f3} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148}{iterable\+\_\+range\+\_\+nothrow}} \& \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a0cc8165b51faacce19a0bf06b9ff7148}{iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$ \&\&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=342pt]{classwil_1_1iterable__range__nothrow_a474df0c83f0de69e45bf20baef3a09f3_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1iterable__range__nothrow_doc-variable-members}
+\Hypertarget{classwil_1_1iterable__range__nothrow_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1iterable__range__nothrow_a212cde7f7e82b2237de15c3f61f63ad2}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!m\_element@{m\_element}}
+\index{m\_element@{m\_element}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{m\_element}{m\_element}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_a212cde7f7e82b2237de15c3f61f63ad2} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow_a8ca2428ccd5aa885c5e95443d735abf4}{TSmart}} \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+m\+\_\+element\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1iterable__range__nothrow_a4706d2c74b784c0b2b38c55b8d3b8b94}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!m\_iterator@{m\_iterator}}
+\index{m\_iterator@{m\_iterator}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{m\_iterator}{m\_iterator}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_a4706d2c74b784c0b2b38c55b8d3b8b94} 
+template$<$typename T$>$ \\
+Microsoft::\+\+WRL::\+\+Com\+Ptr$<$ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IIterator$<$T$>$ $>$ \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+m\+\_\+iterator\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1iterable__range__nothrow_aa42635a19273045ece38ceb2fd8ada57}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!m\_result@{m\_result}}
+\index{m\_result@{m\_result}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{m\_result}{m\_result}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_aa42635a19273045ece38ceb2fd8ada57} 
+template$<$typename T$>$ \\
+HRESULT\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+m\+\_\+result\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1iterable__range__nothrow_abb7c4dc0fd49b8ab7735e671fff10f86}\index{wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}!m\_resultStorage@{m\_resultStorage}}
+\index{m\_resultStorage@{m\_resultStorage}!wil::iterable\_range\_nothrow$<$ T $>$@{wil::iterable\_range\_nothrow$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{m\_resultStorage}{m\_resultStorage}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range__nothrow_abb7c4dc0fd49b8ab7735e671fff10f86} 
+template$<$typename T$>$ \\
+HRESULT \doxymbox{\hyperlink{classwil_1_1iterable__range__nothrow}{wil::\+iterable\+\_\+range\+\_\+nothrow}}$<$ T $>$::\+m\+\_\+result\+Storage = S\+\_\+\+OK\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{winrt_8h}{winrt.\+h}}\end{DoxyCompactItemize}

@@ -112,24 +112,27 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_c
 </div><!--header-->
 <div class="contents">
 
-<p>Powiadomienie w aplikacji (np. o nieudanej publikacji posta) dla administratora firmy lub managera.  
+<p>Powiadomienie w aplikacji (post, decyzja klienta, nowa wiadomość czatu) dla firmy, managera lub klienta; może prowadzić do celu (post, rozmowa).  
  <a href="#details">Więcej...</a></p>
 <div class="dynheader">
 Diagram współpracy dla SocialContent.Api.Domain.Entities.Notification:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_domain_8_entities_8_notification_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_domain_8_entities_8_notification_coll__map" id="a_social_content_8_api_8_domain_8_entities_8_notification_coll__map">
-<area shape="rect" title="Powiadomienie w aplikacji (np. o nieudanej publikacji posta) dla administratora firmy lub managera." alt="" coords="5,5,174,261"/>
+<area shape="rect" title="Powiadomienie w aplikacji (post, decyzja klienta, nowa wiadomość czatu) dla firmy,..." alt="" coords="5,5,174,347"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:a3ba55e2b84f8a55e326817ae8e9e8591" id="r_a3ba55e2b84f8a55e326817ae8e9e8591"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3ba55e2b84f8a55e326817ae8e9e8591">MarkRead</a> ()</td></tr>
+<tr class="memitem:a3ba55e2b84f8a55e326817ae8e9e8591" id="r_a3ba55e2b84f8a55e326817ae8e9e8591"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3ba55e2b84f8a55e326817ae8e9e8591">MarkRead</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Statyczne metody publiczne</h2></td></tr>
 <tr class="memitem:a6bd81ee9f897ce7e55c9a8dc14773e9d" id="r_a6bd81ee9f897ce7e55c9a8dc14773e9d"><td class="memItemLeft">static <a class="el" href="#aeb05f17792d4b0458ce270f5ca6d92ed">Notification</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6bd81ee9f897ce7e55c9a8dc14773e9d">Create</a> (Guid recipientId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> recipientRole, Guid? postId, string message)</td></tr>
+<tr class="memdesc:a6bd81ee9f897ce7e55c9a8dc14773e9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Powiadomienie o poście (postId = GroupId posta): kliknięcie prowadzi do posta. Bez postId nie ma celu.  <br /></td></tr>
+<tr class="memitem:ae9dacd3d7912b05889df2e0f734381b4" id="r_ae9dacd3d7912b05889df2e0f734381b4"><td class="memItemLeft">static <a class="el" href="#aeb05f17792d4b0458ce270f5ca6d92ed">Notification</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae9dacd3d7912b05889df2e0f734381b4">CreateChat</a> (Guid recipientId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> recipientRole, Guid conversationId, string message)</td></tr>
+<tr class="memdesc:ae9dacd3d7912b05889df2e0f734381b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Powiadomienie o nowej wiadomości czatu: kliknięcie prowadzi do rozmowy.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
 Właściwości</h2></td></tr>
@@ -137,6 +140,10 @@ Właściwości</h2></td></tr>
 <tr class="memitem:a006d2836ac9e7a6c5f8df1f929d1ea35" id="r_a006d2836ac9e7a6c5f8df1f929d1ea35"><td class="memItemLeft">Guid&#160;</td><td class="memItemRight"><a class="el" href="#a006d2836ac9e7a6c5f8df1f929d1ea35">RecipientId</a><code> [get, private set]</code></td></tr>
 <tr class="memitem:aa5437185da9f74afab513a4925922ff3" id="r_aa5437185da9f74afab513a4925922ff3"><td class="memItemLeft"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa5437185da9f74afab513a4925922ff3">RecipientRole</a><code> [get, private set]</code></td></tr>
 <tr class="memitem:a756d85c14ff869d89fa727872851245b" id="r_a756d85c14ff869d89fa727872851245b"><td class="memItemLeft">Guid?&#160;</td><td class="memItemRight"><a class="el" href="#a756d85c14ff869d89fa727872851245b">PostId</a><code> [get, private set]</code></td></tr>
+<tr class="memitem:aac30240d5454a5d66d0ddac84445e649" id="r_aac30240d5454a5d66d0ddac84445e649"><td class="memItemLeft"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a3a5ab4d7678c692778534f057256c1ea">NotificationTarget</a>&#160;</td><td class="memItemRight"><a class="el" href="#aac30240d5454a5d66d0ddac84445e649">TargetType</a><code> [get, private set]</code></td></tr>
+<tr class="memdesc:aac30240d5454a5d66d0ddac84445e649"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typ celu powiadomienia (v9): dokąd prowadzi kliknięcie. Dla powiadomień o postach: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html" title="Post ogólny (bez platformy). Klasy FacebookPost, InstagramPost i TikTokPost dziedziczą po nim (TPH).">Post</a> (TargetId = GroupId posta).  <br /></td></tr>
+<tr class="memitem:a76e82c6450c39f9450548330a6d6a3e5" id="r_a76e82c6450c39f9450548330a6d6a3e5"><td class="memItemLeft">Guid?&#160;</td><td class="memItemRight"><a class="el" href="#a76e82c6450c39f9450548330a6d6a3e5">TargetId</a><code> [get, private set]</code></td></tr>
+<tr class="memdesc:a76e82c6450c39f9450548330a6d6a3e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identyfikator celu: GroupId posta albo identyfikator rozmowy (zależnie od TargetType).  <br /></td></tr>
 <tr class="memitem:a15c1e166e2c0dcab08a342a383fdbc8f" id="r_a15c1e166e2c0dcab08a342a383fdbc8f"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#a15c1e166e2c0dcab08a342a383fdbc8f">Message</a> = null!<code> [get, private set]</code></td></tr>
 <tr class="memitem:a9104abb81edf49949b3d26e58cb4f008" id="r_a9104abb81edf49949b3d26e58cb4f008"><td class="memItemLeft">DateTime&#160;</td><td class="memItemRight"><a class="el" href="#a9104abb81edf49949b3d26e58cb4f008">CreatedAt</a><code> [get, private set]</code></td></tr>
 <tr class="memitem:a1866283330ed11a02f160cfa097bc56e" id="r_a1866283330ed11a02f160cfa097bc56e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1866283330ed11a02f160cfa097bc56e">IsRead</a><code> [get, private set]</code></td></tr>
@@ -144,9 +151,13 @@ Właściwości</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Metody prywatne</h2></td></tr>
 <tr class="memitem:aeb05f17792d4b0458ce270f5ca6d92ed" id="r_aeb05f17792d4b0458ce270f5ca6d92ed"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aeb05f17792d4b0458ce270f5ca6d92ed">Notification</a> ()</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Statyczne metody prywatne</h2></td></tr>
+<tr class="memitem:a412b471388ee71c988b85af59e5ed56d" id="r_a412b471388ee71c988b85af59e5ed56d"><td class="memItemLeft">static string&#160;</td><td class="memItemRight"><a class="el" href="#a412b471388ee71c988b85af59e5ed56d">Trim</a> (string message)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
-<div class="textblock"><p>Powiadomienie w aplikacji (np. o nieudanej publikacji posta) dla administratora firmy lub managera. </p>
+<div class="textblock"><p>Powiadomienie w aplikacji (post, decyzja klienta, nowa wiadomość czatu) dla firmy, managera lub klienta; może prowadzić do celu (post, rozmowa). </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Dokumentacja konstruktora i destruktora</h2>
 <a id="aeb05f17792d4b0458ce270f5ca6d92ed" name="aeb05f17792d4b0458ce270f5ca6d92ed"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aeb05f17792d4b0458ce270f5ca6d92ed">&#9670;&#160;</a></span>Notification()</h2>
@@ -175,11 +186,19 @@ Oto graf wywoływań tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_aeb05f17792d4b0458ce270f5ca6d92ed_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_aeb05f17792d4b0458ce270f5ca6d92ed_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_aeb05f17792d4b0458ce270f5ca6d92ed_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_aeb05f17792d4b0458ce270f5ca6d92ed_icgraph">
-<area shape="rect" title=" " alt="" coords="517,5,722,48"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html#a6bd81ee9f897ce7e55c9a8dc14773e9d" title=" " alt="" coords="290,5,469,48"/>
-<area shape="poly" title=" " alt="" coords="499,27,470,29,469,24,504,27"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a306141be6e38d231c617a11a028de1bb" title="Dodaje (bez zapisu &#45; zapisuje wywołujący) powiadomienia o nieudanej publikacji posta." alt="" coords="5,5,242,48"/>
-<area shape="poly" title=" " alt="" coords="271,27,242,29,242,24,277,27"/>
+<area shape="rect" title=" " alt="" coords="547,155,752,197"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html#a6bd81ee9f897ce7e55c9a8dc14773e9d" title="Powiadomienie o poście (postId = GroupId posta): kliknięcie prowadzi do posta. Bez postId nie ma celu..." alt="" coords="306,105,486,148"/>
+<area shape="poly" title=" " alt="" coords="529,153,486,147,486,141,534,153"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html#ae9dacd3d7912b05889df2e0f734381b4" title="Powiadomienie o nowej wiadomości czatu: kliknięcie prowadzi do rozmowy." alt="" coords="293,188,499,231"/>
+<area shape="poly" title=" " alt="" coords="529,192,500,198,499,193,534,191"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a8662853c465fb3e9ae60470c4d0e512a" title="Powiadamia firmę i autorów o decyzji klienta: zaakceptował albo odrzucił post (bez zapisu)...." alt="" coords="20,5,230,64"/>
+<area shape="poly" title=" " alt="" coords="314,101,214,67,214,62,319,99"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a93640dc8b5328be43f59eb011893b2f6" title="Powiadamia firmę i autorów, że post został opublikowany (bez zapisu)." alt="" coords="17,88,233,131"/>
+<area shape="poly" title=" " alt="" coords="288,121,234,119,233,114,293,119"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a306141be6e38d231c617a11a028de1bb" title="Dodaje (bez zapisu &#45; zapisuje wywołujący) powiadomienia o nieudanej publikacji posta." alt="" coords="7,155,243,197"/>
+<area shape="poly" title=" " alt="" coords="288,147,244,157,243,152,293,145"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a41d79683b0cc700555a3b89266e3a66f" title="Powiadamia uczestnika o nowej wiadomości w rozmowie (jedno nieprzeczytane powiadomienie na rozmowę; b..." alt="" coords="5,221,245,264"/>
+<area shape="poly" title=" " alt="" coords="275,224,246,231,245,225,280,224"/>
 </map>
 </div>
 
@@ -222,14 +241,18 @@ Oto graf wywoływań tej funkcji:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Powiadomienie o poście (postId = GroupId posta): kliknięcie prowadzi do posta. Bez postId nie ma celu. </p>
 <div class="dynheader">
 Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a6bd81ee9f897ce7e55c9a8dc14773e9d_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a6bd81ee9f897ce7e55c9a8dc14773e9d_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a6bd81ee9f897ce7e55c9a8dc14773e9d_cgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a6bd81ee9f897ce7e55c9a8dc14773e9d_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,185,48"/>
+<area shape="rect" title="Powiadomienie o poście (postId = GroupId posta): kliknięcie prowadzi do posta. Bez postId nie ma celu..." alt="" coords="5,39,185,81"/>
 <area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html#aeb05f17792d4b0458ce270f5ca6d92ed" title=" " alt="" coords="233,5,438,48"/>
-<area shape="poly" title=" " alt="" coords="185,24,220,26,214,27,185,29"/>
+<area shape="poly" title=" " alt="" coords="185,45,220,42,214,44,186,50"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html#a412b471388ee71c988b85af59e5ed56d" title=" " alt="" coords="246,72,425,115"/>
+<area shape="poly" title=" " alt="" coords="185,70,233,79,228,79,185,75"/>
 </map>
 </div>
 <div class="dynheader">
@@ -237,9 +260,76 @@ Oto graf wywoływań tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a6bd81ee9f897ce7e55c9a8dc14773e9d_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a6bd81ee9f897ce7e55c9a8dc14773e9d_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a6bd81ee9f897ce7e55c9a8dc14773e9d_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a6bd81ee9f897ce7e55c9a8dc14773e9d_icgraph">
-<area shape="rect" title=" " alt="" coords="290,5,469,48"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a306141be6e38d231c617a11a028de1bb" title="Dodaje (bez zapisu &#45; zapisuje wywołujący) powiadomienia o nieudanej publikacji posta." alt="" coords="5,5,242,48"/>
-<area shape="poly" title=" " alt="" coords="271,27,242,29,242,24,277,27"/>
+<area shape="rect" title="Powiadomienie o poście (postId = GroupId posta): kliknięcie prowadzi do posta. Bez postId nie ma celu..." alt="" coords="290,88,469,131"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a8662853c465fb3e9ae60470c4d0e512a" title="Powiadamia firmę i autorów o decyzji klienta: zaakceptował albo odrzucił post (bez zapisu)...." alt="" coords="19,5,228,64"/>
+<area shape="poly" title=" " alt="" coords="286,84,226,67,226,62,291,82"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a93640dc8b5328be43f59eb011893b2f6" title="Powiadamia firmę i autorów, że post został opublikowany (bez zapisu)." alt="" coords="16,88,231,131"/>
+<area shape="poly" title=" " alt="" coords="272,110,232,112,231,107,277,109"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a306141be6e38d231c617a11a028de1bb" title="Dodaje (bez zapisu &#45; zapisuje wywołujący) powiadomienia o nieudanej publikacji posta." alt="" coords="5,155,242,197"/>
+<area shape="poly" title=" " alt="" coords="283,135,209,157,207,151,278,136"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae9dacd3d7912b05889df2e0f734381b4" name="ae9dacd3d7912b05889df2e0f734381b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9dacd3d7912b05889df2e0f734381b4">&#9670;&#160;</a></span>CreateChat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aeb05f17792d4b0458ce270f5ca6d92ed">Notification</a> SocialContent.Api.Domain.Entities.Notification.CreateChat </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>recipientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>recipientRole</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>conversationId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>message</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Powiadomienie o nowej wiadomości czatu: kliknięcie prowadzi do rozmowy. </p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_ae9dacd3d7912b05889df2e0f734381b4_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_ae9dacd3d7912b05889df2e0f734381b4_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_ae9dacd3d7912b05889df2e0f734381b4_cgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_ae9dacd3d7912b05889df2e0f734381b4_cgraph">
+<area shape="rect" title="Powiadomienie o nowej wiadomości czatu: kliknięcie prowadzi do rozmowy." alt="" coords="5,39,212,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html#aeb05f17792d4b0458ce270f5ca6d92ed" title=" " alt="" coords="260,5,465,48"/>
+<area shape="poly" title=" " alt="" coords="211,44,247,42,242,43,213,49"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html#a412b471388ee71c988b85af59e5ed56d" title=" " alt="" coords="273,72,452,115"/>
+<area shape="poly" title=" " alt="" coords="212,71,260,79,255,80,212,76"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_ae9dacd3d7912b05889df2e0f734381b4_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_ae9dacd3d7912b05889df2e0f734381b4_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_ae9dacd3d7912b05889df2e0f734381b4_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_ae9dacd3d7912b05889df2e0f734381b4_icgraph">
+<area shape="rect" title="Powiadomienie o nowej wiadomości czatu: kliknięcie prowadzi do rozmowy." alt="" coords="293,5,499,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a41d79683b0cc700555a3b89266e3a66f" title="Powiadamia uczestnika o nowej wiadomości w rozmowie (jedno nieprzeczytane powiadomienie na rozmowę; b..." alt="" coords="5,5,245,48"/>
+<area shape="poly" title=" " alt="" coords="274,27,245,29,245,24,280,27"/>
 </map>
 </div>
 
@@ -255,7 +345,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Domain.Entities.Notification.MarkRead </td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.Notification.MarkRead </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -267,6 +357,51 @@ Oto graf wywoływań tej funkcji:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a412b471388ee71c988b85af59e5ed56d" name="a412b471388ee71c988b85af59e5ed56d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a412b471388ee71c988b85af59e5ed56d">&#9670;&#160;</a></span>Trim()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string SocialContent.Api.Domain.Entities.Notification.Trim </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a412b471388ee71c988b85af59e5ed56d_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a412b471388ee71c988b85af59e5ed56d_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a412b471388ee71c988b85af59e5ed56d_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification_a412b471388ee71c988b85af59e5ed56d_icgraph">
+<area shape="rect" title=" " alt="" coords="547,155,726,197"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html#a6bd81ee9f897ce7e55c9a8dc14773e9d" title="Powiadomienie o poście (postId = GroupId posta): kliknięcie prowadzi do posta. Bez postId nie ma celu..." alt="" coords="306,105,486,148"/>
+<area shape="poly" title=" " alt="" coords="529,155,486,148,486,142,535,154"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification.html#ae9dacd3d7912b05889df2e0f734381b4" title="Powiadomienie o nowej wiadomości czatu: kliknięcie prowadzi do rozmowy." alt="" coords="293,188,499,231"/>
+<area shape="poly" title=" " alt="" coords="534,190,500,198,499,192,529,191"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a8662853c465fb3e9ae60470c4d0e512a" title="Powiadamia firmę i autorów o decyzji klienta: zaakceptował albo odrzucił post (bez zapisu)...." alt="" coords="20,5,230,64"/>
+<area shape="poly" title=" " alt="" coords="314,101,214,67,214,62,319,99"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a93640dc8b5328be43f59eb011893b2f6" title="Powiadamia firmę i autorów, że post został opublikowany (bez zapisu)." alt="" coords="17,88,233,131"/>
+<area shape="poly" title=" " alt="" coords="288,121,234,119,233,114,293,119"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a306141be6e38d231c617a11a028de1bb" title="Dodaje (bez zapisu &#45; zapisuje wywołujący) powiadomienia o nieudanej publikacji posta." alt="" coords="7,155,243,197"/>
+<area shape="poly" title=" " alt="" coords="288,147,244,157,243,152,293,145"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_notification_service.html#a41d79683b0cc700555a3b89266e3a66f" title="Powiadamia uczestnika o nowej wiadomości w rozmowie (jedno nieprzeczytane powiadomienie na rozmowę; b..." alt="" coords="5,221,245,264"/>
+<area shape="poly" title=" " alt="" coords="275,224,246,231,245,225,280,224"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -422,6 +557,54 @@ Oto graf wywoływań tej funkcji:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a76e82c6450c39f9450548330a6d6a3e5" name="a76e82c6450c39f9450548330a6d6a3e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76e82c6450c39f9450548330a6d6a3e5">&#9670;&#160;</a></span>TargetId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Guid? SocialContent.Api.Domain.Entities.Notification.TargetId</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Identyfikator celu: GroupId posta albo identyfikator rozmowy (zależnie od TargetType). </p>
+
+</div>
+</div>
+<a id="aac30240d5454a5d66d0ddac84445e649" name="aac30240d5454a5d66d0ddac84445e649"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac30240d5454a5d66d0ddac84445e649">&#9670;&#160;</a></span>TargetType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a3a5ab4d7678c692778534f057256c1ea">NotificationTarget</a> SocialContent.Api.Domain.Entities.Notification.TargetType</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Typ celu powiadomienia (v9): dokąd prowadzi kliknięcie. Dla powiadomień o postach: <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post.html" title="Post ogólny (bez platformy). Klasy FacebookPost, InstagramPost i TikTokPost dziedziczą po nim (TPH).">Post</a> (TargetId = GroupId posta). </p>
 
 </div>
 </div>

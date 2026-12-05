@@ -1,0 +1,145 @@
+\doxysection{Dokumentacja szablonu klasy flutter::Engine\+Method\+Result\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{classflutter_1_1_engine_method_result}{}\label{classflutter_1_1_engine_method_result}\index{flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}}
+
+
+{\ttfamily \+\#include $<$engine\+\_\+method\+\_\+result.\+h$>$}
+
+
+
+Diagram dziedziczenia dla flutter::Engine\+Method\+Result\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=233pt]{classflutter_1_1_engine_method_result__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla flutter::Engine\+Method\+Result\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=233pt]{classflutter_1_1_engine_method_result__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_engine_method_result_af7c2525c46b64895f126bfed94077d33}{Engine\+Method\+Result}} (\doxymbox{\hyperlink{namespaceflutter_a6a5e50ed6280614eb3711a0acf379973}{Binary\+Reply}} reply\+\_\+handler, const \doxymbox{\hyperlink{classflutter_1_1_method_codec}{Method\+Codec}}$<$ T $>$ \texorpdfstring{$\ast$}{*}codec)
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_engine_method_result_aa706ec2ad414374b1b562d75a87b2bf2}{\texorpdfstring{$\sim$}{\string~}\+Engine\+Method\+Result}} ()=default
+\end{DoxyCompactItemize}
+\doxysubsection*{Metody publiczne dziedziczone z \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result$<$ T $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{Method\+Result}} ()=default
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_method_result_acd9ab8da5e7177c7061f7b1d15f73402}{\texorpdfstring{$\sim$}{\string~}\+Method\+Result}} ()=default
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{Method\+Result}} \& \doxymbox{\hyperlink{classflutter_1_1_method_result_a13a6f9fe50a47839ef73c2597b5457f4}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{Method\+Result}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_a990b98e11c55aef031cb433bc1b6f433}{Success}} (const T \&result)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_a38a441cbe542b14eee155ff992b86a29}{Error}} (const std::\+string \&error\+\_\+code, const std::\+string \&error\+\_\+message, const T \&error\+\_\+details)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_a321ba4e0a38d4c683ffd275afedb52a2}{Not\+Implemented}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_engine_method_result_a31c7321d477d5342f64d7a45a29586e4}{Success\+Internal}} (const T \texorpdfstring{$\ast$}{*}result) override
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_engine_method_result_ac4f0eadf9d6951ba6a9ffc51d5a82439}{Error\+Internal}} (const std::\+string \&error\+\_\+code, const std::\+string \&error\+\_\+message, const T \texorpdfstring{$\ast$}{*}error\+\_\+details) override
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_engine_method_result_ae313be87945d43e03c34d0abbd94270f}{Not\+Implemented\+Internal}} () override
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1internal_1_1_reply_manager}{internal::\+\+Reply\+Manager}} $>$ \doxymbox{\hyperlink{classflutter_1_1_engine_method_result_a0a0006e24bc42aecaede7d47fa78b894}{reply\+\_\+manager\_}}
+\item 
+const \doxymbox{\hyperlink{classflutter_1_1_method_codec}{Method\+Codec}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_engine_method_result_a44674ff4cb031030fef794b4312c0b69}{codec\_}}
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_engine_method_result_doc-constructors}
+\Hypertarget{classflutter_1_1_engine_method_result_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_engine_method_result_af7c2525c46b64895f126bfed94077d33}\index{flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}!EngineMethodResult@{EngineMethodResult}}
+\index{EngineMethodResult@{EngineMethodResult}!flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{EngineMethodResult()}{EngineMethodResult()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_engine_method_result_af7c2525c46b64895f126bfed94077d33} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_engine_method_result}{flutter::\+\+Engine\+Method\+Result}}$<$ T $>$::\+\+Engine\+Method\+Result (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespaceflutter_a6a5e50ed6280614eb3711a0acf379973}{Binary\+Reply}}}]{reply\+\_\+handler}{, }\item[{const \doxymbox{\hyperlink{classflutter_1_1_method_codec}{Method\+Codec}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{codec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classflutter_1_1_engine_method_result_aa706ec2ad414374b1b562d75a87b2bf2}\index{flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}!````~EngineMethodResult@{\texorpdfstring{$\sim$}{\string~}EngineMethodResult}}
+\index{````~EngineMethodResult@{\texorpdfstring{$\sim$}{\string~}EngineMethodResult}!flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}EngineMethodResult()}{\string~EngineMethodResult()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_engine_method_result_aa706ec2ad414374b1b562d75a87b2bf2} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_engine_method_result}{flutter::\+\+Engine\+Method\+Result}}$<$ T $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classflutter_1_1_engine_method_result_af7c2525c46b64895f126bfed94077d33}{Engine\+Method\+Result}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+\label{classflutter_1_1_engine_method_result_doc-func-members}
+\Hypertarget{classflutter_1_1_engine_method_result_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_engine_method_result_ac4f0eadf9d6951ba6a9ffc51d5a82439}\index{flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}!ErrorInternal@{ErrorInternal}}
+\index{ErrorInternal@{ErrorInternal}!flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{ErrorInternal()}{ErrorInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_engine_method_result_ac4f0eadf9d6951ba6a9ffc51d5a82439} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_engine_method_result}{flutter::\+\+Engine\+Method\+Result}}$<$ T $>$::\+\+Error\+Internal (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{error\+\_\+code}{, }\item[{const std::\+string \&}]{error\+\_\+message}{, }\item[{const T \texorpdfstring{$\ast$}{*}}]{error\+\_\+details}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{classflutter_1_1_method_result_a10cfc17a9e6da00650bf4727af21e048}{flutter::\+\+Method\+Result$<$ T $>$}}.
+
+\Hypertarget{classflutter_1_1_engine_method_result_ae313be87945d43e03c34d0abbd94270f}\index{flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}!NotImplementedInternal@{NotImplementedInternal}}
+\index{NotImplementedInternal@{NotImplementedInternal}!flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{NotImplementedInternal()}{NotImplementedInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_engine_method_result_ae313be87945d43e03c34d0abbd94270f} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_engine_method_result}{flutter::\+\+Engine\+Method\+Result}}$<$ T $>$::\+\+Not\+Implemented\+Internal (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{classflutter_1_1_method_result_a6e5940fb7d7f513ff3da28333424a0f6}{flutter::\+\+Method\+Result$<$ T $>$}}.
+
+\Hypertarget{classflutter_1_1_engine_method_result_a31c7321d477d5342f64d7a45a29586e4}\index{flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}!SuccessInternal@{SuccessInternal}}
+\index{SuccessInternal@{SuccessInternal}!flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{SuccessInternal()}{SuccessInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_engine_method_result_a31c7321d477d5342f64d7a45a29586e4} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_engine_method_result}{flutter::\+\+Engine\+Method\+Result}}$<$ T $>$::\+\+Success\+Internal (\begin{DoxyParamCaption}\item[{const T \texorpdfstring{$\ast$}{*}}]{result}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{classflutter_1_1_method_result_a41539dc1554138e4f52da7051f365571}{flutter::\+\+Method\+Result$<$ T $>$}}.
+
+
+
+\label{classflutter_1_1_engine_method_result_doc-variable-members}
+\Hypertarget{classflutter_1_1_engine_method_result_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classflutter_1_1_engine_method_result_a44674ff4cb031030fef794b4312c0b69}\index{flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}!codec\_@{codec\_}}
+\index{codec\_@{codec\_}!flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{codec\_}{codec\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_engine_method_result_a44674ff4cb031030fef794b4312c0b69} 
+template$<$typename T$>$ \\
+const \doxymbox{\hyperlink{classflutter_1_1_method_codec}{Method\+Codec}}$<$T$>$\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_engine_method_result}{flutter::\+\+Engine\+Method\+Result}}$<$ T $>$::\+codec\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_engine_method_result_a0a0006e24bc42aecaede7d47fa78b894}\index{flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}!reply\_manager\_@{reply\_manager\_}}
+\index{reply\_manager\_@{reply\_manager\_}!flutter::EngineMethodResult$<$ T $>$@{flutter::EngineMethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{reply\_manager\_}{reply\_manager\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_engine_method_result_a0a0006e24bc42aecaede7d47fa78b894} 
+template$<$typename T$>$ \\
+std::\+unique\+\_\+ptr$<$\doxymbox{\hyperlink{classflutter_1_1internal_1_1_reply_manager}{internal::\+\+Reply\+Manager}}$>$ \doxymbox{\hyperlink{classflutter_1_1_engine_method_result}{flutter::\+\+Engine\+Method\+Result}}$<$ T $>$::\+reply\+\_\+manager\_\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{engine__method__result_8h}{engine\+\_\+method\+\_\+result.\+h}}\end{DoxyCompactItemize}

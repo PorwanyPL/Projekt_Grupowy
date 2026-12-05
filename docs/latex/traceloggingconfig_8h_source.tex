@@ -1,0 +1,77 @@
+\doxysection{traceloggingconfig.\+h}
+\hypertarget{traceloggingconfig_8h_source}{}\label{traceloggingconfig_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/traceloggingconfig.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/traceloggingconfig.h}}
+\doxymbox{\hyperlink{traceloggingconfig_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_TRACELOGGING\_CONFIG\_H}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ \_\_WIL\_TRACELOGGING\_CONFIG\_H}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ Configuration\ macro\ for\ use\ in\ TRACELOGGING\_DEFINE\_PROVIDER.\ The\ definition}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ in\ this\ file\ configures\ the\ provider\ as\ a\ normal\ (non-\/telemetry)\ provider.}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ TraceLoggingOptionMicrosoftTelemetry()\ \(\backslash\)}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\ \ \ \ }\textcolor{comment}{//\ Empty\ definition\ for\ TraceLoggingOptionMicrosoftTelemetry}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ Configuration\ macro\ for\ use\ in\ TRACELOGGING\_DEFINE\_PROVIDER.\ The\ definition}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ in\ this\ file\ configures\ the\ provider\ as\ a\ normal\ (non-\/telemetry)\ provider.}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ TraceLoggingOptionWindowsCoreTelemetry()\ \(\backslash\)}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\ \ \ \ }\textcolor{comment}{//\ Empty\ definition\ for\ TraceLoggingOptionWindowsCoreTelemetry}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ Event\ privacy\ tags.\ Use\ the\ PDT\ macro\ values\ for\ the\ tag\ parameter,\ e.g.:}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ TraceLoggingWrite(...,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ \ \ TelemetryPrivacyDataTag(PDT\_BrowsingHistory\ |\ PDT\_ProductAndServiceUsage),}}
+\DoxyCodeLine{00029\ \textcolor{comment}{//\ \ \ ...);}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ TelemetryPrivacyDataTag(tag)\ TraceLoggingUInt64((tag),\ "{}PartA\_PrivTags"{})}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ PDT\_BrowsingHistory\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x0000000000000002u}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ PDT\_DeviceConnectivityAndConfiguration\ 0x0000000000000800u}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ PDT\_InkingTypingAndSpeechUtterance\ \ \ \ \ 0x0000000000020000u}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ PDT\_ProductAndServicePerformance\ \ \ \ \ \ \ 0x0000000001000000u}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ PDT\_ProductAndServiceUsage\ \ \ \ \ \ \ \ \ \ \ \ \ 0x0000000002000000u}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ PDT\_SoftwareSetupAndInventory\ \ \ \ \ \ \ \ \ \ 0x0000000080000000u}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ Event\ categories\ specified\ via\ keywords,\ e.g.:}}
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ TraceLoggingWrite(...,}}
+\DoxyCodeLine{00040\ \textcolor{comment}{//\ \ \ \ \ TraceLoggingKeyword(MICROSOFT\_KEYWORD\_MEASURES),}}
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ \ \ \ \ ...);}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ MICROSOFT\_KEYWORD\_CRITICAL\_DATA\ 0x0000800000000000\ }\textcolor{comment}{//\ Bit\ 47}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ MICROSOFT\_KEYWORD\_MEASURES\ \ \ \ \ \ 0x0000400000000000\ }\textcolor{comment}{//\ Bit\ 46}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ MICROSOFT\_KEYWORD\_TELEMETRY\ \ \ \ \ 0x0000200000000000\ }\textcolor{comment}{//\ Bit\ 45}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ MICROSOFT\_KEYWORD\_RESERVED\_44\ \ \ 0x0000100000000000\ }\textcolor{comment}{//\ Bit\ 44\ (reserved\ for\ future\ assignment)}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ Event\ categories\ specified\ via\ event\ tags,\ e.g.:}}
+\DoxyCodeLine{00048\ \textcolor{comment}{//\ TraceLoggingWrite(...,}}
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ \ \ \ \ TraceLoggingEventTag(MICROSOFT\_EVENTTAG\_REALTIME\_LATENCY),}}
+\DoxyCodeLine{00050\ \textcolor{comment}{//\ \ \ \ \ ...);}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_DROP\_USER\_IDS\ \ \ \ \ \ \ \ \ \ \ \ 0x00008000}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_AGGREGATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x00010000}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_DROP\_PII\_EXCEPT\_IP\ \ \ \ \ \ \ 0x00020000}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_COSTDEFERRED\_LATENCY\ \ \ \ \ 0x00040000}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_CORE\_DATA\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x00080000}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_INJECT\_XTOKEN\ \ \ \ \ \ \ \ \ \ \ \ 0x00100000}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_REALTIME\_LATENCY\ \ \ \ \ \ \ \ \ 0x00200000}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_NORMAL\_LATENCY\ \ \ \ \ \ \ \ \ \ \ 0x00400000}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_CRITICAL\_PERSISTENCE\ \ \ \ \ 0x00800000}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_NORMAL\_PERSISTENCE\ \ \ \ \ \ \ 0x01000000}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_DROP\_PII\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x02000000}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_HASH\_PII\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x04000000}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#define\ MICROSOFT\_EVENTTAG\_MARK\_PII\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x08000000}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{comment}{//\ Field\ categories\ specified\ via\ field\ tags,\ e.g.:}}
+\DoxyCodeLine{00066\ \textcolor{comment}{//\ TraceLoggingWrite(...,}}
+\DoxyCodeLine{00067\ \textcolor{comment}{//\ \ \ \ \ TraceLoggingString(szUser,\ "{}UserName"{},\ "{}User's\ name"{},\ MICROSOFT\_FIELDTAG\_HASH\_PII),}}
+\DoxyCodeLine{00068\ \textcolor{comment}{//\ \ \ \ \ ...);}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ MICROSOFT\_FIELDTAG\_DROP\_PII\ 0x04000000}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ MICROSOFT\_FIELDTAG\_HASH\_PII\ 0x08000000}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_WIL\_TRACELOGGING\_CONFIG\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,177 @@
+\doxysection{Dokumentacja klasy wil::last\+\_\+error\+\_\+context}
+\hypertarget{classwil_1_1last__error__context}{}\label{classwil_1_1last__error__context}\index{wil::last\_error\_context@{wil::last\_error\_context}}
+
+
+{\ttfamily \+\#include $<$resource.\+h$>$}
+
+
+
+Diagram współpracy dla wil::last\+\_\+error\+\_\+context:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=188pt]{classwil_1_1last__error__context__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1last__error__context_aa518902c281a5301e92618e4650056cd}{last\+\_\+error\+\_\+context}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1last__error__context_a9b95ff770c017ffbca7e008171791f57}{last\+\_\+error\+\_\+context}} (DWORD error) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1last__error__context_a89d16bedda0c021b79ae0a780a1ce6bb}{last\+\_\+error\+\_\+context}} (last\+\_\+error\+\_\+context \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1last__error__context_aa518902c281a5301e92618e4650056cd}{last\+\_\+error\+\_\+context}} \& \doxymbox{\hyperlink{classwil_1_1last__error__context_a55161bf9a8f4de0760da1285040c2e61}{operator=}} (\doxymbox{\hyperlink{classwil_1_1last__error__context_aa518902c281a5301e92618e4650056cd}{last\+\_\+error\+\_\+context}} \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1last__error__context_a44f8afecac1cd68140578af05589f11a}{\texorpdfstring{$\sim$}{\string~}last\+\_\+error\+\_\+context}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1last__error__context_afd7d6c26a7ba4be58a9720f5c066e732}{release}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+auto \doxymbox{\hyperlink{classwil_1_1last__error__context_a6a3b1f54cea07e04bb1cd3d37a0c0a8f}{value}} () const \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{classwil_1_1last__error__context_a381f88f931d6e9d865aecc8e09f925c1}{m\+\_\+dismissed}} = false
+\item 
+DWORD \doxymbox{\hyperlink{classwil_1_1last__error__context_a048d3f893b87a094e54560516779ef21}{m\+\_\+error}} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+This type copies the current value of Get\+Last\+Error at construction and resets the last error to that value when it is destroyed.
+
+This is useful in library code that runs during a value\textquotesingle{}s destructor. If the library code could inadvertantly change the value of Get\+Last\+Error (by calling a Win32 API or similar), it should instantiate a value of this type before calling the library function in order to preserve the Get\+Last\+Error value the user would expect.
+
+This construct exists to hide kernel mode/\+user mode differences in wil library code.
+
+Example usage: \begin{DoxyVerb}if (!CreateFile(...))
+{
+    auto lastError = wil::last_error_context();
+    WriteFile(g_hlog, logdata);
+}
+\end{DoxyVerb}
+ 
+
+\label{classwil_1_1last__error__context_doc-constructors}
+\Hypertarget{classwil_1_1last__error__context_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1last__error__context_aa518902c281a5301e92618e4650056cd}\index{wil::last\_error\_context@{wil::last\_error\_context}!last\_error\_context@{last\_error\_context}}
+\index{last\_error\_context@{last\_error\_context}!wil::last\_error\_context@{wil::last\_error\_context}}
+\doxysubsubsection{\texorpdfstring{last\_error\_context()}{last\_error\_context()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1last__error__context_aa518902c281a5301e92618e4650056cd} 
+wil::\+last\+\_\+error\+\_\+context::\+last\+\_\+error\+\_\+context (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=318pt]{classwil_1_1last__error__context_aa518902c281a5301e92618e4650056cd_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1last__error__context_aa518902c281a5301e92618e4650056cd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1last__error__context_a9b95ff770c017ffbca7e008171791f57}\index{wil::last\_error\_context@{wil::last\_error\_context}!last\_error\_context@{last\_error\_context}}
+\index{last\_error\_context@{last\_error\_context}!wil::last\_error\_context@{wil::last\_error\_context}}
+\doxysubsubsection{\texorpdfstring{last\_error\_context()}{last\_error\_context()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1last__error__context_a9b95ff770c017ffbca7e008171791f57} 
+wil::\+last\+\_\+error\+\_\+context::\+last\+\_\+error\+\_\+context (\begin{DoxyParamCaption}\item[{DWORD}]{error}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+\Hypertarget{classwil_1_1last__error__context_a89d16bedda0c021b79ae0a780a1ce6bb}\index{wil::last\_error\_context@{wil::last\_error\_context}!last\_error\_context@{last\_error\_context}}
+\index{last\_error\_context@{last\_error\_context}!wil::last\_error\_context@{wil::last\_error\_context}}
+\doxysubsubsection{\texorpdfstring{last\_error\_context()}{last\_error\_context()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1last__error__context_a89d16bedda0c021b79ae0a780a1ce6bb} 
+wil::\+last\+\_\+error\+\_\+context::\+last\+\_\+error\+\_\+context (\begin{DoxyParamCaption}\item[{last\+\_\+error\+\_\+context \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1last__error__context_a89d16bedda0c021b79ae0a780a1ce6bb_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1last__error__context_a44f8afecac1cd68140578af05589f11a}\index{wil::last\_error\_context@{wil::last\_error\_context}!````~last\_error\_context@{\texorpdfstring{$\sim$}{\string~}last\_error\_context}}
+\index{````~last\_error\_context@{\texorpdfstring{$\sim$}{\string~}last\_error\_context}!wil::last\_error\_context@{wil::last\_error\_context}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}last\_error\_context()}{\string~last\_error\_context()}}
+{\footnotesize\ttfamily \label{classwil_1_1last__error__context_a44f8afecac1cd68140578af05589f11a} 
+wil::\+last\+\_\+error\+\_\+context::\+\texorpdfstring{$\sim$}{\string~}last\+\_\+error\+\_\+context (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=317pt]{classwil_1_1last__error__context_a44f8afecac1cd68140578af05589f11a_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1last__error__context_doc-func-members}
+\Hypertarget{classwil_1_1last__error__context_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1last__error__context_a55161bf9a8f4de0760da1285040c2e61}\index{wil::last\_error\_context@{wil::last\_error\_context}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::last\_error\_context@{wil::last\_error\_context}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classwil_1_1last__error__context_a55161bf9a8f4de0760da1285040c2e61} 
+\doxymbox{\hyperlink{classwil_1_1last__error__context_aa518902c281a5301e92618e4650056cd}{last\+\_\+error\+\_\+context}} \& wil::\+last\+\_\+error\+\_\+context::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1last__error__context_aa518902c281a5301e92618e4650056cd}{last\+\_\+error\+\_\+context}} \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1last__error__context_a55161bf9a8f4de0760da1285040c2e61_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=340pt]{classwil_1_1last__error__context_a55161bf9a8f4de0760da1285040c2e61_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1last__error__context_afd7d6c26a7ba4be58a9720f5c066e732}\index{wil::last\_error\_context@{wil::last\_error\_context}!release@{release}}
+\index{release@{release}!wil::last\_error\_context@{wil::last\_error\_context}}
+\doxysubsubsection{\texorpdfstring{release()}{release()}}
+{\footnotesize\ttfamily \label{classwil_1_1last__error__context_afd7d6c26a7ba4be58a9720f5c066e732} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+last\+\_\+error\+\_\+context::\+release (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\doxylink{classwil_1_1last__error__context}{last\+\_\+error\+\_\+context} doesn\textquotesingle{}t own a concrete resource, so therefore it just disarms its destructor and returns void. \Hypertarget{classwil_1_1last__error__context_a6a3b1f54cea07e04bb1cd3d37a0c0a8f}\index{wil::last\_error\_context@{wil::last\_error\_context}!value@{value}}
+\index{value@{value}!wil::last\_error\_context@{wil::last\_error\_context}}
+\doxysubsubsection{\texorpdfstring{value()}{value()}}
+{\footnotesize\ttfamily \label{classwil_1_1last__error__context_a6a3b1f54cea07e04bb1cd3d37a0c0a8f} 
+auto wil::\+last\+\_\+error\+\_\+context::\+value (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{classwil_1_1last__error__context_doc-variable-members}
+\Hypertarget{classwil_1_1last__error__context_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1last__error__context_a381f88f931d6e9d865aecc8e09f925c1}\index{wil::last\_error\_context@{wil::last\_error\_context}!m\_dismissed@{m\_dismissed}}
+\index{m\_dismissed@{m\_dismissed}!wil::last\_error\_context@{wil::last\_error\_context}}
+\doxysubsubsection{\texorpdfstring{m\_dismissed}{m\_dismissed}}
+{\footnotesize\ttfamily \label{classwil_1_1last__error__context_a381f88f931d6e9d865aecc8e09f925c1} 
+bool wil::\+last\+\_\+error\+\_\+context::\+m\+\_\+dismissed = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1last__error__context_a048d3f893b87a094e54560516779ef21}\index{wil::last\_error\_context@{wil::last\_error\_context}!m\_error@{m\_error}}
+\index{m\_error@{m\_error}!wil::last\_error\_context@{wil::last\_error\_context}}
+\doxysubsubsection{\texorpdfstring{m\_error}{m\_error}}
+{\footnotesize\ttfamily \label{classwil_1_1last__error__context_a048d3f893b87a094e54560516779ef21} 
+DWORD wil::\+last\+\_\+error\+\_\+context::\+m\+\_\+error = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.\+h}}\end{DoxyCompactItemize}

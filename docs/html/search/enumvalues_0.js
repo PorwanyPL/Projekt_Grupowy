@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['carousel_0',['CAROUSEL',['../namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a5fdfb97e47ce6fb595c3781fc2a9d897a6c38017c9c7935f76502898f31679048',1,'SocialContent::Api::Domain::Enums']]],
-  ['clientuser_1',['ClientUser',['../namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38ca2032398aae8d6aab8ab5e282697e35b8',1,'SocialContent::Api::Domain::Enums']]],
-  ['companyuser_2',['CompanyUser',['../namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38cad4bf96e78ee4168955033d04d855c7a9',1,'SocialContent::Api::Domain::Enums']]]
+  ['accepted_0',['Accepted',['../namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#ab068e974a7580b8929c6a2deab3135a2a382ab522931673c11e398ead1b7b1678',1,'SocialContent::Api::Domain::Enums']]],
+  ['awaitingapproval_1',['AwaitingApproval',['../namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#af3e3ea6c27a6d6b271f34baf8522450daea72e71fa1606c0facdc757f5c1f39f6',1,'SocialContent::Api::Domain::Enums']]]
 ];

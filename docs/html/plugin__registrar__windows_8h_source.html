@@ -1,0 +1,334 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/include/flutter/plugin_registrar_windows.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('plugin__registrar__windows_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">plugin_registrar_windows.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="plugin__registrar__windows_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2013 The Flutter Authors. All rights reserved.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Use of this source code is governed by a BSD-style license that can be</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// found in the LICENSE file.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_PLUGIN_REGISTRAR_WINDOWS_H_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_PLUGIN_REGISTRAR_WINDOWS_H_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;<a class="code" href="flutter__windows_8h.html">flutter_windows.h</a>&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;windows.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="flutter__view_8h.html">flutter_view.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="plugin__registrar_8h.html">plugin_registrar.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceflutter.html">flutter</a> {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">// A delegate callback for WindowProc delegation.</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">//</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">// Implementations should return a value only if they have handled the message</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// and want to stop all further handling.</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="namespaceflutter.html#a14d30acbf397b00ed1cf4c77ebd5e276">   23</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespaceflutter.html#a14d30acbf397b00ed1cf4c77ebd5e276">WindowProcDelegate</a> = std::function&lt;std::optional&lt;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    LRESULT&gt;(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam)&gt;;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">// An extension to PluginRegistrar providing access to Windows-specific</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">// functionality.</span></div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html">   28</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a86243eb9a51c66bf83cffb4a81be8dd6">PluginRegistrarWindows</a> : <span class="keyword">public</span> <a class="code hl_function" href="classflutter_1_1_plugin_registrar.html#a620c3610dc6a1a81d5528f8caca2cb78">PluginRegistrar</a> {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="comment">// Creates a new PluginRegistrar. |core_registrar| and the messenger it</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  <span class="comment">// provides must remain valid as long as this object exists.</span></div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#a86243eb9a51c66bf83cffb4a81be8dd6">   32</a></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a86243eb9a51c66bf83cffb4a81be8dd6">PluginRegistrarWindows</a>(</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>      <a class="code hl_typedef" href="flutter__plugin__registrar_8h.html#a14d8082bd462b15eb9b6504529f87d6d">FlutterDesktopPluginRegistrarRef</a> core_registrar)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>      : <a class="code hl_function" href="classflutter_1_1_plugin_registrar.html#a620c3610dc6a1a81d5528f8caca2cb78">PluginRegistrar</a>(core_registrar) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <a class="code hl_typedef" href="flutter__windows_8h.html#a606889b0ac8935fe01fd6adbe29816e4">FlutterDesktopViewRef</a> implicit_view =</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <a class="code hl_function" href="flutter__windows_8h.html#afd90c86aad0f159aceb827f28d85bde5">FlutterDesktopPluginRegistrarGetView</a>(core_registrar);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordflow">if</span> (implicit_view) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>      <a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#ad349d7854936e10ecae20b131ff64e08">implicit_view_</a> = std::make_unique&lt;FlutterView&gt;(implicit_view);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    }</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  }</div>
+</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="}">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#ad6017fcc6ceae29e8f8b04f6509a50e5">   42</a></span>  <span class="keyword">virtual</span> <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#ad6017fcc6ceae29e8f8b04f6509a50e5">~PluginRegistrarWindows</a>() {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="comment">// Must be the first call.</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_function" href="classflutter_1_1_plugin_registrar.html#aec626cd56885b1e91daf447fc58f5b95">ClearPlugins</a>();</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="comment">// Explicitly cleared to facilitate destruction order testing.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#ad349d7854936e10ecae20b131ff64e08">implicit_view_</a>.reset();</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  }</div>
+</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="comment">// Prevent copying.</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#aba51bc9f567e29345a07b986996efe49">   50</a></span>  <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#aba51bc9f567e29345a07b986996efe49">PluginRegistrarWindows</a>(<a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a86243eb9a51c66bf83cffb4a81be8dd6">PluginRegistrarWindows</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#a69ede89bc7196e09a88b8c97319a99b7">   51</a></span>  <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a86243eb9a51c66bf83cffb4a81be8dd6">PluginRegistrarWindows</a>&amp; <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a69ede89bc7196e09a88b8c97319a99b7">operator=</a>(<a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a86243eb9a51c66bf83cffb4a81be8dd6">PluginRegistrarWindows</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="comment">// Returns the implicit view, or nullptr if there is no implicit view.</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="comment">// See:</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="comment">// https://api.flutter.dev/flutter/dart-ui/PlatformDispatcher/implicitView.html</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="comment">// DEPRECATED: Use |GetViewById| instead.</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#a78f4db6b5c7fcc5a898d057c6eb7609e">   59</a></span>  <a class="code hl_class" href="classflutter_1_1_flutter_view.html">FlutterView</a>* <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a78f4db6b5c7fcc5a898d057c6eb7609e">GetView</a>() { <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#ad349d7854936e10ecae20b131ff64e08">implicit_view_</a>.get(); }</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <span class="comment">// Returns the view with the given ID, or nullptr if the view does not exist.</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="comment">// Destroying the shared pointer destroys the reference to the view; it does</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="comment">// not destroy the underlying view.</span></div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#a61a215dd83b8982db93e87a514c0e3c4">   65</a></span>  std::shared_ptr&lt;FlutterView&gt; <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a61a215dd83b8982db93e87a514c0e3c4">GetViewById</a>(<a class="code hl_typedef" href="namespaceflutter.html#aa6fc991da83dec3f0308ac1aac075fb1">FlutterViewId</a> view_id)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_typedef" href="flutter__windows_8h.html#a606889b0ac8935fe01fd6adbe29816e4">FlutterDesktopViewRef</a> view =</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <a class="code hl_function" href="flutter__windows_8h.html#a7cb9fa41c929bbf8317bd33717e8c747">FlutterDesktopPluginRegistrarGetViewById</a>(<a class="code hl_function" href="classflutter_1_1_plugin_registrar.html#a09f4d1ea0fb6e81ab3e15bc62c1e6ac2">registrar</a>(), view_id);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">if</span> (!view) {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>      <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordflow">return</span> std::make_shared&lt;FlutterView&gt;(view);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  }</div>
+</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <span class="comment">// Registers |delegate| to receive WindowProc callbacks for the top-level</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <span class="comment">// window containing this Flutter instance. Returns an ID that can be used to</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  <span class="comment">// unregister the handler.</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="comment">// Delegates are not guaranteed to be called:</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  <span class="comment">// - The application may choose not to delegate WindowProc calls.</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="comment">// - If multiple plugins are registered, the first one that returns a value</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="comment">//   from the delegate message will &quot;win&quot;, and others will not be called.</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="comment">//   The order of delegate calls is not defined.</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="comment">// Delegates should be implemented as narrowly as possible, only returning</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  <span class="comment">// a value in cases where it&#39;s important that other delegates not run, to</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  <span class="comment">// minimize the chances of conflicts between plugins.</span></div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#a30f63cb8869aef4371c00591b197e09c">   88</a></span>  <span class="keywordtype">int</span> <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a30f63cb8869aef4371c00591b197e09c">RegisterTopLevelWindowProcDelegate</a>(<a class="code hl_typedef" href="namespaceflutter.html#a14d30acbf397b00ed1cf4c77ebd5e276">WindowProcDelegate</a> delegate) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#a6ec1786485636637b8e2c458f12604a5">window_proc_delegates_</a>.empty()) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>      <a class="code hl_function" href="flutter__windows_8h.html#a6c24072f1515e7130a38e8c4adfdb25e">FlutterDesktopPluginRegistrarRegisterTopLevelWindowProcDelegate</a>(</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>          <a class="code hl_function" href="classflutter_1_1_plugin_registrar.html#a09f4d1ea0fb6e81ab3e15bc62c1e6ac2">registrar</a>(), <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#acc24997118e4d95dc6de9446ccf0bc3b">PluginRegistrarWindows::OnTopLevelWindowProc</a>, <span class="keyword">this</span>);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    }</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordtype">int</span> delegate_id = <a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#a6b762f1ea1b458b0e2554e4b39da0fa7">next_window_proc_delegate_id_</a>++;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#a6ec1786485636637b8e2c458f12604a5">window_proc_delegates_</a>.emplace(delegate_id, std::move(delegate));</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">return</span> delegate_id;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  }</div>
+</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  <span class="comment">// Unregisters a previously registered delegate.</span></div>
+<div class="foldopen" id="foldopen00099" data-start="{" data-end="}">
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#a8295b1ecd210ca6bfaccb158657fc730">   99</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a8295b1ecd210ca6bfaccb158657fc730">UnregisterTopLevelWindowProcDelegate</a>(<span class="keywordtype">int</span> proc_id) {</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#a6ec1786485636637b8e2c458f12604a5">window_proc_delegates_</a>.erase(proc_id);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#a6ec1786485636637b8e2c458f12604a5">window_proc_delegates_</a>.empty()) {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>      <a class="code hl_function" href="flutter__windows_8h.html#ad727473ec2052fdb1c84bcc70312d15d">FlutterDesktopPluginRegistrarUnregisterTopLevelWindowProcDelegate</a>(</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>          <a class="code hl_function" href="classflutter_1_1_plugin_registrar.html#a09f4d1ea0fb6e81ab3e15bc62c1e6ac2">registrar</a>(), <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#acc24997118e4d95dc6de9446ccf0bc3b">PluginRegistrarWindows::OnTopLevelWindowProc</a>);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  }</div>
+</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  <span class="comment">// Retrieves the DXGI adapter used for rendering. Returns true if the adapter</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <span class="comment">// was successfully retrieved, or false if an error occured.</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <span class="comment">// The caller must provide a valid pointer to an IDXGIAdapter* and is</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>  <span class="comment">// responsible for releasing the adapter.</span></div>
+<div class="foldopen" id="foldopen00111" data-start="{" data-end="}">
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#a28d27ecf6b8504b72bd302a4f1d52968">  111</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a28d27ecf6b8504b72bd302a4f1d52968">GetGraphicsAdapter</a>(IDXGIAdapter** adapter_out) {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="flutter__windows_8h.html#a01c1806bd2967697092b78bf0a0142ff">FlutterDesktopPluginRegistrarGetGraphicsAdapter</a>(<a class="code hl_function" href="classflutter_1_1_plugin_registrar.html#a09f4d1ea0fb6e81ab3e15bc62c1e6ac2">registrar</a>(),</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>                                                           adapter_out);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  }</div>
+</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  <span class="comment">// A FlutterDesktopWindowProcCallback implementation that forwards back to</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>  <span class="comment">// a PluginRegistarWindows instance provided as |user_data|.</span></div>
+<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#acc24997118e4d95dc6de9446ccf0bc3b">  119</a></span>  <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#acc24997118e4d95dc6de9446ccf0bc3b">OnTopLevelWindowProc</a>(HWND hwnd,</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>                                   UINT message,</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                                   WPARAM wparam,</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                                   LPARAM lparam,</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>                                   <span class="keywordtype">void</span>* user_data,</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>                                   LRESULT* result) {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keyword">const</span> <span class="keyword">auto</span>* <a class="code hl_function" href="classflutter_1_1_plugin_registrar.html#a09f4d1ea0fb6e81ab3e15bc62c1e6ac2">registrar</a> = <span class="keyword">static_cast&lt;</span><a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a86243eb9a51c66bf83cffb4a81be8dd6">PluginRegistrarWindows</a>*<span class="keyword">&gt;</span>(user_data);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    std::optional optional_result = <a class="code hl_function" href="classflutter_1_1_plugin_registrar.html#a09f4d1ea0fb6e81ab3e15bc62c1e6ac2">registrar</a>-&gt;CallTopLevelWindowProcDelegates(</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        hwnd, message, wparam, lparam);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordflow">if</span> (optional_result) {</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>      *result = *optional_result;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    }</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordflow">return</span> optional_result.has_value();</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>  }</div>
+</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="foldopen" id="foldopen00134" data-start="{" data-end="}">
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#a69f2c26378e7ccb0e9f398f808d9fd1c">  134</a></span>  std::optional&lt;LRESULT&gt; <a class="code hl_function" href="classflutter_1_1_plugin_registrar_windows.html#a69f2c26378e7ccb0e9f398f808d9fd1c">CallTopLevelWindowProcDelegates</a>(HWND hwnd,</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>                                                         UINT message,</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>                                                         WPARAM wparam,</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>                                                         LPARAM lparam)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    std::optional&lt;LRESULT&gt; result;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; pair : <a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#a6ec1786485636637b8e2c458f12604a5">window_proc_delegates_</a>) {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>      result = pair.second(hwnd, message, wparam, lparam);</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>      <span class="comment">// Stop as soon as any delegate indicates that it has handled the message.</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>      <span class="keywordflow">if</span> (result) {</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>      }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    }</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>  }</div>
+</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>  <span class="comment">// The associated FlutterView, if any.</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#ad349d7854936e10ecae20b131ff64e08">  150</a></span>  std::unique_ptr&lt;FlutterView&gt; <a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#ad349d7854936e10ecae20b131ff64e08">implicit_view_</a>;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>  <span class="comment">// The next ID to return from RegisterWindowProcDelegate.</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#a6b762f1ea1b458b0e2554e4b39da0fa7">  153</a></span>  <span class="keywordtype">int</span> <a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#a6b762f1ea1b458b0e2554e4b39da0fa7">next_window_proc_delegate_id_</a> = 1;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="classflutter_1_1_plugin_registrar_windows.html#a6ec1786485636637b8e2c458f12604a5">  155</a></span>  std::map&lt;int, WindowProcDelegate&gt; <a class="code hl_variable" href="classflutter_1_1_plugin_registrar_windows.html#a6ec1786485636637b8e2c458f12604a5">window_proc_delegates_</a>;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>};</div>
+</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>}  <span class="comment">// namespace flutter</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="preprocessor">#endif  </span><span class="comment">// FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_PLUGIN_REGISTRAR_WINDOWS_H_</span></div>
+<div class="ttc" id="aclassflutter_1_1_flutter_view_html"><div class="ttname"><a href="classflutter_1_1_flutter_view.html">flutter::FlutterView</a></div><div class="ttdef"><b>Definicja</b> flutter_view.h:16</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_html_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2"><div class="ttname"><a href="classflutter_1_1_plugin_registrar.html#a09f4d1ea0fb6e81ab3e15bc62c1e6ac2">flutter::PluginRegistrar::registrar</a></div><div class="ttdeci">FlutterDesktopPluginRegistrarRef registrar() const</div><div class="ttdef"><b>Definicja</b> plugin_registrar.h:57</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_html_a620c3610dc6a1a81d5528f8caca2cb78"><div class="ttname"><a href="classflutter_1_1_plugin_registrar.html#a620c3610dc6a1a81d5528f8caca2cb78">flutter::PluginRegistrar::PluginRegistrar</a></div><div class="ttdeci">PluginRegistrar(FlutterDesktopPluginRegistrarRef core_registrar)</div><div class="ttdef"><b>Definicja</b> plugin_registrar.cc:19</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_html_aec626cd56885b1e91daf447fc58f5b95"><div class="ttname"><a href="classflutter_1_1_plugin_registrar.html#aec626cd56885b1e91daf447fc58f5b95">flutter::PluginRegistrar::ClearPlugins</a></div><div class="ttdeci">void ClearPlugins()</div><div class="ttdef"><b>Definicja</b> plugin_registrar.cc:42</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_a28d27ecf6b8504b72bd302a4f1d52968"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#a28d27ecf6b8504b72bd302a4f1d52968">flutter::PluginRegistrarWindows::GetGraphicsAdapter</a></div><div class="ttdeci">bool GetGraphicsAdapter(IDXGIAdapter **adapter_out)</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:111</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_a30f63cb8869aef4371c00591b197e09c"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#a30f63cb8869aef4371c00591b197e09c">flutter::PluginRegistrarWindows::RegisterTopLevelWindowProcDelegate</a></div><div class="ttdeci">int RegisterTopLevelWindowProcDelegate(WindowProcDelegate delegate)</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:88</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_a61a215dd83b8982db93e87a514c0e3c4"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#a61a215dd83b8982db93e87a514c0e3c4">flutter::PluginRegistrarWindows::GetViewById</a></div><div class="ttdeci">std::shared_ptr&lt; FlutterView &gt; GetViewById(FlutterViewId view_id) const</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:65</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_a69ede89bc7196e09a88b8c97319a99b7"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#a69ede89bc7196e09a88b8c97319a99b7">flutter::PluginRegistrarWindows::operator=</a></div><div class="ttdeci">PluginRegistrarWindows &amp; operator=(PluginRegistrarWindows const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_a69f2c26378e7ccb0e9f398f808d9fd1c"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#a69f2c26378e7ccb0e9f398f808d9fd1c">flutter::PluginRegistrarWindows::CallTopLevelWindowProcDelegates</a></div><div class="ttdeci">std::optional&lt; LRESULT &gt; CallTopLevelWindowProcDelegates(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) const</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:134</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_a6b762f1ea1b458b0e2554e4b39da0fa7"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#a6b762f1ea1b458b0e2554e4b39da0fa7">flutter::PluginRegistrarWindows::next_window_proc_delegate_id_</a></div><div class="ttdeci">int next_window_proc_delegate_id_</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:153</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_a6ec1786485636637b8e2c458f12604a5"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#a6ec1786485636637b8e2c458f12604a5">flutter::PluginRegistrarWindows::window_proc_delegates_</a></div><div class="ttdeci">std::map&lt; int, WindowProcDelegate &gt; window_proc_delegates_</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:155</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_a78f4db6b5c7fcc5a898d057c6eb7609e"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#a78f4db6b5c7fcc5a898d057c6eb7609e">flutter::PluginRegistrarWindows::GetView</a></div><div class="ttdeci">FlutterView * GetView()</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:59</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_a8295b1ecd210ca6bfaccb158657fc730"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#a8295b1ecd210ca6bfaccb158657fc730">flutter::PluginRegistrarWindows::UnregisterTopLevelWindowProcDelegate</a></div><div class="ttdeci">void UnregisterTopLevelWindowProcDelegate(int proc_id)</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:99</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_a86243eb9a51c66bf83cffb4a81be8dd6"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#a86243eb9a51c66bf83cffb4a81be8dd6">flutter::PluginRegistrarWindows::PluginRegistrarWindows</a></div><div class="ttdeci">PluginRegistrarWindows(FlutterDesktopPluginRegistrarRef core_registrar)</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:32</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_aba51bc9f567e29345a07b986996efe49"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#aba51bc9f567e29345a07b986996efe49">flutter::PluginRegistrarWindows::PluginRegistrarWindows</a></div><div class="ttdeci">PluginRegistrarWindows(PluginRegistrarWindows const &amp;)=delete</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_acc24997118e4d95dc6de9446ccf0bc3b"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#acc24997118e4d95dc6de9446ccf0bc3b">flutter::PluginRegistrarWindows::OnTopLevelWindowProc</a></div><div class="ttdeci">static bool OnTopLevelWindowProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam, void *user_data, LRESULT *result)</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:119</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_ad349d7854936e10ecae20b131ff64e08"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#ad349d7854936e10ecae20b131ff64e08">flutter::PluginRegistrarWindows::implicit_view_</a></div><div class="ttdeci">std::unique_ptr&lt; FlutterView &gt; implicit_view_</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:150</div></div>
+<div class="ttc" id="aclassflutter_1_1_plugin_registrar_windows_html_ad6017fcc6ceae29e8f8b04f6509a50e5"><div class="ttname"><a href="classflutter_1_1_plugin_registrar_windows.html#ad6017fcc6ceae29e8f8b04f6509a50e5">flutter::PluginRegistrarWindows::~PluginRegistrarWindows</a></div><div class="ttdeci">virtual ~PluginRegistrarWindows()</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:42</div></div>
+<div class="ttc" id="aflutter__plugin__registrar_8h_html_a14d8082bd462b15eb9b6504529f87d6d"><div class="ttname"><a href="flutter__plugin__registrar_8h.html#a14d8082bd462b15eb9b6504529f87d6d">FlutterDesktopPluginRegistrarRef</a></div><div class="ttdeci">struct FlutterDesktopPluginRegistrar * FlutterDesktopPluginRegistrarRef</div><div class="ttdef"><b>Definicja</b> flutter_plugin_registrar.h:20</div></div>
+<div class="ttc" id="aflutter__view_8h_html"><div class="ttname"><a href="flutter__view_8h.html">flutter_view.h</a></div></div>
+<div class="ttc" id="aflutter__windows_8h_html"><div class="ttname"><a href="flutter__windows_8h.html">flutter_windows.h</a></div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a01c1806bd2967697092b78bf0a0142ff"><div class="ttname"><a href="flutter__windows_8h.html#a01c1806bd2967697092b78bf0a0142ff">FlutterDesktopPluginRegistrarGetGraphicsAdapter</a></div><div class="ttdeci">FLUTTER_EXPORT bool FlutterDesktopPluginRegistrarGetGraphicsAdapter(FlutterDesktopPluginRegistrarRef registrar, IDXGIAdapter **adapter_out)</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a606889b0ac8935fe01fd6adbe29816e4"><div class="ttname"><a href="flutter__windows_8h.html#a606889b0ac8935fe01fd6adbe29816e4">FlutterDesktopViewRef</a></div><div class="ttdeci">struct FlutterDesktopView * FlutterDesktopViewRef</div><div class="ttdef"><b>Definicja</b> flutter_windows.h:29</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a6c24072f1515e7130a38e8c4adfdb25e"><div class="ttname"><a href="flutter__windows_8h.html#a6c24072f1515e7130a38e8c4adfdb25e">FlutterDesktopPluginRegistrarRegisterTopLevelWindowProcDelegate</a></div><div class="ttdeci">FLUTTER_EXPORT void FlutterDesktopPluginRegistrarRegisterTopLevelWindowProcDelegate(FlutterDesktopPluginRegistrarRef registrar, FlutterDesktopWindowProcCallback delegate, void *user_data)</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a7cb9fa41c929bbf8317bd33717e8c747"><div class="ttname"><a href="flutter__windows_8h.html#a7cb9fa41c929bbf8317bd33717e8c747">FlutterDesktopPluginRegistrarGetViewById</a></div><div class="ttdeci">FLUTTER_EXPORT FlutterDesktopViewRef FlutterDesktopPluginRegistrarGetViewById(FlutterDesktopPluginRegistrarRef registrar, FlutterDesktopViewId view_id)</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_ad727473ec2052fdb1c84bcc70312d15d"><div class="ttname"><a href="flutter__windows_8h.html#ad727473ec2052fdb1c84bcc70312d15d">FlutterDesktopPluginRegistrarUnregisterTopLevelWindowProcDelegate</a></div><div class="ttdeci">FLUTTER_EXPORT void FlutterDesktopPluginRegistrarUnregisterTopLevelWindowProcDelegate(FlutterDesktopPluginRegistrarRef registrar, FlutterDesktopWindowProcCallback delegate)</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_afd90c86aad0f159aceb827f28d85bde5"><div class="ttname"><a href="flutter__windows_8h.html#afd90c86aad0f159aceb827f28d85bde5">FlutterDesktopPluginRegistrarGetView</a></div><div class="ttdeci">FLUTTER_EXPORT FlutterDesktopViewRef FlutterDesktopPluginRegistrarGetView(FlutterDesktopPluginRegistrarRef registrar)</div></div>
+<div class="ttc" id="anamespaceflutter_html"><div class="ttname"><a href="namespaceflutter.html">flutter</a></div><div class="ttdef"><b>Definicja</b> binary_messenger_impl.h:15</div></div>
+<div class="ttc" id="anamespaceflutter_html_a14d30acbf397b00ed1cf4c77ebd5e276"><div class="ttname"><a href="namespaceflutter.html#a14d30acbf397b00ed1cf4c77ebd5e276">flutter::WindowProcDelegate</a></div><div class="ttdeci">std::function&lt; std::optional&lt; LRESULT &gt;(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam)&gt; WindowProcDelegate</div><div class="ttdef"><b>Definicja</b> plugin_registrar_windows.h:23</div></div>
+<div class="ttc" id="anamespaceflutter_html_aa6fc991da83dec3f0308ac1aac075fb1"><div class="ttname"><a href="namespaceflutter.html#aa6fc991da83dec3f0308ac1aac075fb1">flutter::FlutterViewId</a></div><div class="ttdeci">int64_t FlutterViewId</div><div class="ttdef"><b>Definicja</b> flutter_view.h:13</div></div>
+<div class="ttc" id="aplugin__registrar_8h_html"><div class="ttname"><a href="plugin__registrar_8h.html">plugin_registrar.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="dir_1f79792809c9a1f2e135da2cca27c4ca.html">include</a></li><li class="navelem"><a href="dir_141e10fab89ee74546cf62f9ec9db89f.html">flutter</a></li><li class="navelem"><a href="plugin__registrar__windows_8h.html">plugin_registrar_windows.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

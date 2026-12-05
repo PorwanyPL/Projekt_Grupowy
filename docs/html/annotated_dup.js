@@ -1,9 +1,77 @@
 var annotated_dup =
 [
+    [ "ABI", null, [
+      [ "Windows", null, [
+        [ "Foundation", null, [
+          [ "IAsyncOperation&lt; ABI::Windows::Foundation::IAsyncAction * &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_3_01_a_b_i_1_1_windows_1_1_foundatd920e13b868b907d1437972918b39511.html", null ],
+          [ "IAsyncOperationWithProgress&lt; ABI::Windows::Foundation::IAsyncAction *, P &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_3_01_a_b_i_1_1_windo029bbaeb2c8524fcb20122b29b26f776.html", null ],
+          [ "IAsyncOperation&lt; ABI::Windows::Foundation::IAsyncOperation&lt; T &gt; * &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_3_01_a_b_i_1_1_windows_1_1_foundata0d237c8a4fa06c7d46cb7c8669c9fb8.html", null ],
+          [ "IAsyncOperationWithProgress&lt; ABI::Windows::Foundation::IAsyncOperation&lt; T &gt; *, P &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_3_01_a_b_i_1_1_windo9731d8c859c71facdc5c9adb79a5d9bb.html", null ],
+          [ "IAsyncOperation&lt; ABI::Windows::Foundation::IAsyncOperationWithProgress&lt; T, P &gt; * &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_3_01_a_b_i_1_1_windows_1_1_foundatb82974ccd171f468ad775cb4ef82ae5c.html", null ],
+          [ "IAsyncOperationWithProgress&lt; ABI::Windows::Foundation::IAsyncOperationWithProgress&lt; T, P &gt; *, Z &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_3_01_a_b_i_1_1_windoff76619cfcc5ada8bdb6d66d51ed7c45.html", null ],
+          [ "IAsyncOperationCompletedHandler&lt; ABI::Windows::Foundation::IAsyncAction * &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_completed_handler_3_01_a_b_i_1_1_wca47e3fa87380ae2f563014ae0a14082.html", null ],
+          [ "IAsyncOperationWithProgressCompletedHandler&lt; ABI::Windows::Foundation::IAsyncAction *, P &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_completed_handler_3_03393a15497057867a4aa274c69d9d09.html", null ],
+          [ "IAsyncOperationCompletedHandler&lt; ABI::Windows::Foundation::IAsyncOperation&lt; T &gt; * &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_completed_handler_3_01_a_b_i_1_1_wd2b6ba515733c43c33f5d6fda4b0c1ac.html", null ],
+          [ "IAsyncOperationWithProgressCompletedHandler&lt; ABI::Windows::Foundation::IAsyncOperation&lt; T &gt; *, P &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_completed_handler_3_64ec7e6d25fba4188b957ef4f85327e3.html", null ],
+          [ "IAsyncOperationCompletedHandler&lt; ABI::Windows::Foundation::IAsyncOperationWithProgress&lt; T, P &gt; * &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_completed_handler_3_01_a_b_i_1_1_we9a438fd65e112db0b05025380d79061.html", null ],
+          [ "IAsyncOperationWithProgressCompletedHandler&lt; ABI::Windows::Foundation::IAsyncOperationWithProgress&lt; T, P &gt; *, Z &gt;", "struct_a_b_i_1_1_windows_1_1_foundation_1_1_i_async_operation_with_progress_completed_handler_3_70f2fa388ae14a49355fe1ecbe4570a7.html", null ]
+        ] ]
+      ] ]
+    ] ],
+    [ "flutter", "namespaceflutter.html", [
+      [ "internal", "namespaceflutter_1_1internal.html", [
+        [ "ReplyManager", "classflutter_1_1internal_1_1_reply_manager.html", "classflutter_1_1internal_1_1_reply_manager" ]
+      ] ],
+      [ "BasicMessageChannel", "classflutter_1_1_basic_message_channel.html", "classflutter_1_1_basic_message_channel" ],
+      [ "BinaryMessenger", "classflutter_1_1_binary_messenger.html", "classflutter_1_1_binary_messenger" ],
+      [ "BinaryMessengerImpl", "classflutter_1_1_binary_messenger_impl.html", "classflutter_1_1_binary_messenger_impl" ],
+      [ "ByteBufferStreamReader", "classflutter_1_1_byte_buffer_stream_reader.html", "classflutter_1_1_byte_buffer_stream_reader" ],
+      [ "ByteBufferStreamWriter", "classflutter_1_1_byte_buffer_stream_writer.html", "classflutter_1_1_byte_buffer_stream_writer" ],
+      [ "ByteStreamReader", "classflutter_1_1_byte_stream_reader.html", "classflutter_1_1_byte_stream_reader" ],
+      [ "ByteStreamWriter", "classflutter_1_1_byte_stream_writer.html", "classflutter_1_1_byte_stream_writer" ],
+      [ "CustomEncodableValue", "classflutter_1_1_custom_encodable_value.html", "classflutter_1_1_custom_encodable_value" ],
+      [ "DartProject", "classflutter_1_1_dart_project.html", "classflutter_1_1_dart_project" ],
+      [ "EncodableValue", "classflutter_1_1_encodable_value.html", "classflutter_1_1_encodable_value" ],
+      [ "EngineMethodResult", "classflutter_1_1_engine_method_result.html", "classflutter_1_1_engine_method_result" ],
+      [ "EventChannel", "classflutter_1_1_event_channel.html", "classflutter_1_1_event_channel" ],
+      [ "EventSink", "classflutter_1_1_event_sink.html", "classflutter_1_1_event_sink" ],
+      [ "FlutterEngine", "classflutter_1_1_flutter_engine.html", "classflutter_1_1_flutter_engine" ],
+      [ "FlutterView", "classflutter_1_1_flutter_view.html", "classflutter_1_1_flutter_view" ],
+      [ "FlutterViewController", "classflutter_1_1_flutter_view_controller.html", "classflutter_1_1_flutter_view_controller" ],
+      [ "GpuSurfaceTexture", "classflutter_1_1_gpu_surface_texture.html", "classflutter_1_1_gpu_surface_texture" ],
+      [ "MessageCodec", "classflutter_1_1_message_codec.html", "classflutter_1_1_message_codec" ],
+      [ "MethodCall", "classflutter_1_1_method_call.html", "classflutter_1_1_method_call" ],
+      [ "MethodChannel", "classflutter_1_1_method_channel.html", "classflutter_1_1_method_channel" ],
+      [ "MethodCodec", "classflutter_1_1_method_codec.html", "classflutter_1_1_method_codec" ],
+      [ "MethodResult", "classflutter_1_1_method_result.html", "classflutter_1_1_method_result" ],
+      [ "MethodResultFunctions", "classflutter_1_1_method_result_functions.html", "classflutter_1_1_method_result_functions" ],
+      [ "PixelBufferTexture", "classflutter_1_1_pixel_buffer_texture.html", "classflutter_1_1_pixel_buffer_texture" ],
+      [ "Plugin", "classflutter_1_1_plugin.html", "classflutter_1_1_plugin" ],
+      [ "PluginRegistrar", "classflutter_1_1_plugin_registrar.html", "classflutter_1_1_plugin_registrar" ],
+      [ "PluginRegistrarManager", "classflutter_1_1_plugin_registrar_manager.html", "classflutter_1_1_plugin_registrar_manager" ],
+      [ "PluginRegistrarWindows", "classflutter_1_1_plugin_registrar_windows.html", "classflutter_1_1_plugin_registrar_windows" ],
+      [ "PluginRegistry", "classflutter_1_1_plugin_registry.html", "classflutter_1_1_plugin_registry" ],
+      [ "StandardCodecSerializer", "classflutter_1_1_standard_codec_serializer.html", "classflutter_1_1_standard_codec_serializer" ],
+      [ "StandardMessageCodec", "classflutter_1_1_standard_message_codec.html", "classflutter_1_1_standard_message_codec" ],
+      [ "StandardMethodCodec", "classflutter_1_1_standard_method_codec.html", "classflutter_1_1_standard_method_codec" ],
+      [ "StreamHandler", "classflutter_1_1_stream_handler.html", "classflutter_1_1_stream_handler" ],
+      [ "StreamHandlerError", "structflutter_1_1_stream_handler_error.html", "structflutter_1_1_stream_handler_error" ],
+      [ "StreamHandlerFunctions", "classflutter_1_1_stream_handler_functions.html", "classflutter_1_1_stream_handler_functions" ],
+      [ "TextureRegistrar", "classflutter_1_1_texture_registrar.html", "classflutter_1_1_texture_registrar" ],
+      [ "TextureRegistrarImpl", "classflutter_1_1_texture_registrar_impl.html", "classflutter_1_1_texture_registrar_impl" ]
+    ] ],
+    [ "io", null, [
+      [ "flutter", null, [
+        [ "plugins", "namespaceio_1_1flutter_1_1plugins.html", [
+          [ "GeneratedPluginRegistrant", "classio_1_1flutter_1_1plugins_1_1_generated_plugin_registrant.html", null ]
+        ] ]
+      ] ]
+    ] ],
     [ "SocialContent", "namespace_social_content.html", [
       [ "Api", "namespace_social_content_1_1_api.html", [
         [ "Controllers", "namespace_social_content_1_1_api_1_1_controllers.html", [
           [ "AuthController", "class_social_content_1_1_api_1_1_controllers_1_1_auth_controller.html", "class_social_content_1_1_api_1_1_controllers_1_1_auth_controller" ],
+          [ "ChatController", "class_social_content_1_1_api_1_1_controllers_1_1_chat_controller.html", "class_social_content_1_1_api_1_1_controllers_1_1_chat_controller" ],
           [ "ClientUsersController", "class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller.html", "class_social_content_1_1_api_1_1_controllers_1_1_client_users_controller" ],
           [ "ManagerUsersController", "class_social_content_1_1_api_1_1_controllers_1_1_manager_users_controller.html", "class_social_content_1_1_api_1_1_controllers_1_1_manager_users_controller" ],
           [ "MediaController", "class_social_content_1_1_api_1_1_controllers_1_1_media_controller.html", "class_social_content_1_1_api_1_1_controllers_1_1_media_controller" ],
@@ -12,12 +80,17 @@ var annotated_dup =
           [ "SocialAccountsController", "class_social_content_1_1_api_1_1_controllers_1_1_social_accounts_controller.html", "class_social_content_1_1_api_1_1_controllers_1_1_social_accounts_controller" ]
         ] ],
         [ "Data", "namespace_social_content_1_1_api_1_1_data.html", [
-          [ "AppDbContext", "class_social_content_1_1_api_1_1_data_1_1_app_db_context.html", "class_social_content_1_1_api_1_1_data_1_1_app_db_context" ]
+          [ "AppDbContext", "class_social_content_1_1_api_1_1_data_1_1_app_db_context.html", "class_social_content_1_1_api_1_1_data_1_1_app_db_context" ],
+          [ "NotificationPushInterceptor", "class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor.html", "class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor" ]
         ] ],
         [ "Domain", "namespace_social_content_1_1_api_1_1_domain.html", [
           [ "Entities", "namespace_social_content_1_1_api_1_1_domain_1_1_entities.html", [
+            [ "ChatMessage", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_chat_message" ],
             [ "ClientUser", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user" ],
+            [ "CompanyClient", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client" ],
             [ "CompanyUser", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user" ],
+            [ "Conversation", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation" ],
+            [ "ConversationParticipant", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_conversation_participant" ],
             [ "FacebookPost", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_facebook_post.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_facebook_post" ],
             [ "FileType", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_file_type.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_file_type" ],
             [ "InstagramPost", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_instagram_post.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_instagram_post" ],
@@ -29,26 +102,40 @@ var annotated_dup =
             [ "PostEditLock", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock" ],
             [ "SocialAccount", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account" ],
             [ "TikTokPost", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_tik_tok_post.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_tik_tok_post" ],
+            [ "TwoFactorChallenge", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_two_factor_challenge" ],
             [ "Video", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video.html", "class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_video" ]
           ] ]
         ] ],
         [ "Dtos", "namespace_social_content_1_1_api_1_1_dtos.html", [
+          [ "ApprovalModeDto", "class_social_content_1_1_api_1_1_dtos_1_1_approval_mode_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_approval_mode_dto" ],
           [ "AssignManagersDto", "class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto" ],
+          [ "ClientAliasDto", "class_social_content_1_1_api_1_1_dtos_1_1_client_alias_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_client_alias_dto" ],
+          [ "CreateGroupDto", "class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto" ],
           [ "FacebookPostDetailsDto", "class_social_content_1_1_api_1_1_dtos_1_1_facebook_post_details_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_facebook_post_details_dto" ],
           [ "InstagramPostDetailsDto", "class_social_content_1_1_api_1_1_dtos_1_1_instagram_post_details_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_instagram_post_details_dto" ],
-          [ "LinkClientDto", "class_social_content_1_1_api_1_1_dtos_1_1_link_client_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_link_client_dto" ],
+          [ "InviteCompanyDto", "class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto" ],
           [ "LoginDto", "class_social_content_1_1_api_1_1_dtos_1_1_login_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_login_dto" ],
           [ "ManagerAccessDto", "class_social_content_1_1_api_1_1_dtos_1_1_manager_access_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_manager_access_dto" ],
           [ "ManagerCredentialsUpdateDto", "class_social_content_1_1_api_1_1_dtos_1_1_manager_credentials_update_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_manager_credentials_update_dto" ],
           [ "ManagerUserCreateDto", "class_social_content_1_1_api_1_1_dtos_1_1_manager_user_create_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_manager_user_create_dto" ],
           [ "ManagerUserWriteDto", "class_social_content_1_1_api_1_1_dtos_1_1_manager_user_write_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_manager_user_write_dto" ],
+          [ "OpenDirectConversationDto", "class_social_content_1_1_api_1_1_dtos_1_1_open_direct_conversation_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_open_direct_conversation_dto" ],
           [ "PictureWriteDto", "class_social_content_1_1_api_1_1_dtos_1_1_picture_write_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_picture_write_dto" ],
+          [ "PostFilterDto", "class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_post_filter_dto" ],
           [ "PostWriteDto", "class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_post_write_dto" ],
           [ "RegisterClientDto", "class_social_content_1_1_api_1_1_dtos_1_1_register_client_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_register_client_dto" ],
           [ "RegisterCompanyDto", "class_social_content_1_1_api_1_1_dtos_1_1_register_company_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_register_company_dto" ],
+          [ "RejectPostDto", "class_social_content_1_1_api_1_1_dtos_1_1_reject_post_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_reject_post_dto" ],
+          [ "SendChatMessageDto", "class_social_content_1_1_api_1_1_dtos_1_1_send_chat_message_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_send_chat_message_dto" ],
+          [ "SetChatManagerDto", "class_social_content_1_1_api_1_1_dtos_1_1_set_chat_manager_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_set_chat_manager_dto" ],
           [ "SocialAccountWriteDto", "class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto" ],
           [ "TikTokPostDetailsDto", "class_social_content_1_1_api_1_1_dtos_1_1_tik_tok_post_details_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_tik_tok_post_details_dto" ],
+          [ "TwoFactorSettingDto", "class_social_content_1_1_api_1_1_dtos_1_1_two_factor_setting_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_two_factor_setting_dto" ],
+          [ "VerifyCodeDto", "class_social_content_1_1_api_1_1_dtos_1_1_verify_code_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_verify_code_dto" ],
           [ "VideoWriteDto", "class_social_content_1_1_api_1_1_dtos_1_1_video_write_dto.html", "class_social_content_1_1_api_1_1_dtos_1_1_video_write_dto" ]
+        ] ],
+        [ "Hubs", "namespace_social_content_1_1_api_1_1_hubs.html", [
+          [ "ChatHub", "class_social_content_1_1_api_1_1_hubs_1_1_chat_hub.html", "class_social_content_1_1_api_1_1_hubs_1_1_chat_hub" ]
         ] ],
         [ "Mapping", "namespace_social_content_1_1_api_1_1_mapping.html", [
           [ "ClientUserProfile", "class_social_content_1_1_api_1_1_mapping_1_1_client_user_profile.html", "class_social_content_1_1_api_1_1_mapping_1_1_client_user_profile" ],
@@ -70,9 +157,12 @@ var annotated_dup =
         ] ],
         [ "Services", "namespace_social_content_1_1_api_1_1_services.html", [
           [ "AuthService", "class_social_content_1_1_api_1_1_services_1_1_auth_service.html", "class_social_content_1_1_api_1_1_services_1_1_auth_service" ],
+          [ "ChatService", "class_social_content_1_1_api_1_1_services_1_1_chat_service.html", "class_social_content_1_1_api_1_1_services_1_1_chat_service" ],
           [ "ClientUserService", "class_social_content_1_1_api_1_1_services_1_1_client_user_service.html", "class_social_content_1_1_api_1_1_services_1_1_client_user_service" ],
           [ "IAuthService", "interface_social_content_1_1_api_1_1_services_1_1_i_auth_service.html", "interface_social_content_1_1_api_1_1_services_1_1_i_auth_service" ],
+          [ "IChatService", "interface_social_content_1_1_api_1_1_services_1_1_i_chat_service.html", "interface_social_content_1_1_api_1_1_services_1_1_i_chat_service" ],
           [ "IClientUserService", "interface_social_content_1_1_api_1_1_services_1_1_i_client_user_service.html", "interface_social_content_1_1_api_1_1_services_1_1_i_client_user_service" ],
+          [ "IEmailSender", "interface_social_content_1_1_api_1_1_services_1_1_i_email_sender.html", "interface_social_content_1_1_api_1_1_services_1_1_i_email_sender" ],
           [ "IManagerUserService", "interface_social_content_1_1_api_1_1_services_1_1_i_manager_user_service.html", "interface_social_content_1_1_api_1_1_services_1_1_i_manager_user_service" ],
           [ "IMediaService", "interface_social_content_1_1_api_1_1_services_1_1_i_media_service.html", "interface_social_content_1_1_api_1_1_services_1_1_i_media_service" ],
           [ "IMediaStorage", "interface_social_content_1_1_api_1_1_services_1_1_i_media_storage.html", "interface_social_content_1_1_api_1_1_services_1_1_i_media_storage" ],
@@ -81,27 +171,91 @@ var annotated_dup =
           [ "IPostEditLockService", "interface_social_content_1_1_api_1_1_services_1_1_i_post_edit_lock_service.html", "interface_social_content_1_1_api_1_1_services_1_1_i_post_edit_lock_service" ],
           [ "IPostPublisher", "interface_social_content_1_1_api_1_1_services_1_1_i_post_publisher.html", "interface_social_content_1_1_api_1_1_services_1_1_i_post_publisher" ],
           [ "IPostService", "interface_social_content_1_1_api_1_1_services_1_1_i_post_service.html", "interface_social_content_1_1_api_1_1_services_1_1_i_post_service" ],
+          [ "IRealtimeNotifier", "interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier.html", "interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier" ],
           [ "ISocialAccountService", "interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service.html", "interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service" ],
           [ "ITokenService", "interface_social_content_1_1_api_1_1_services_1_1_i_token_service.html", "interface_social_content_1_1_api_1_1_services_1_1_i_token_service" ],
+          [ "ITwoFactorService", "interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service.html", "interface_social_content_1_1_api_1_1_services_1_1_i_two_factor_service" ],
           [ "JwtOptions", "class_social_content_1_1_api_1_1_services_1_1_jwt_options.html", "class_social_content_1_1_api_1_1_services_1_1_jwt_options" ],
           [ "JwtTokenService", "class_social_content_1_1_api_1_1_services_1_1_jwt_token_service.html", "class_social_content_1_1_api_1_1_services_1_1_jwt_token_service" ],
+          [ "LoggingEmailSender", "class_social_content_1_1_api_1_1_services_1_1_logging_email_sender.html", "class_social_content_1_1_api_1_1_services_1_1_logging_email_sender" ],
           [ "ManagerUserService", "class_social_content_1_1_api_1_1_services_1_1_manager_user_service.html", "class_social_content_1_1_api_1_1_services_1_1_manager_user_service" ],
           [ "MediaService", "class_social_content_1_1_api_1_1_services_1_1_media_service.html", "class_social_content_1_1_api_1_1_services_1_1_media_service" ],
           [ "MediaStorage", "class_social_content_1_1_api_1_1_services_1_1_media_storage.html", "class_social_content_1_1_api_1_1_services_1_1_media_storage" ],
           [ "NotificationService", "class_social_content_1_1_api_1_1_services_1_1_notification_service.html", "class_social_content_1_1_api_1_1_services_1_1_notification_service" ],
+          [ "NullRealtimeNotifier", "class_social_content_1_1_api_1_1_services_1_1_null_realtime_notifier.html", "class_social_content_1_1_api_1_1_services_1_1_null_realtime_notifier" ],
           [ "Pbkdf2PasswordHasher", "class_social_content_1_1_api_1_1_services_1_1_pbkdf2_password_hasher.html", "class_social_content_1_1_api_1_1_services_1_1_pbkdf2_password_hasher" ],
           [ "PostEditLockService", "class_social_content_1_1_api_1_1_services_1_1_post_edit_lock_service.html", "class_social_content_1_1_api_1_1_services_1_1_post_edit_lock_service" ],
           [ "PostPublisher", "class_social_content_1_1_api_1_1_services_1_1_post_publisher.html", "class_social_content_1_1_api_1_1_services_1_1_post_publisher" ],
           [ "PostService", "class_social_content_1_1_api_1_1_services_1_1_post_service.html", "class_social_content_1_1_api_1_1_services_1_1_post_service" ],
           [ "ScheduledPostWorker", "class_social_content_1_1_api_1_1_services_1_1_scheduled_post_worker.html", "class_social_content_1_1_api_1_1_services_1_1_scheduled_post_worker" ],
-          [ "SocialAccountService", "class_social_content_1_1_api_1_1_services_1_1_social_account_service.html", "class_social_content_1_1_api_1_1_services_1_1_social_account_service" ]
+          [ "SignalRRealtimeNotifier", "class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier.html", "class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier" ],
+          [ "SocialAccountService", "class_social_content_1_1_api_1_1_services_1_1_social_account_service.html", "class_social_content_1_1_api_1_1_services_1_1_social_account_service" ],
+          [ "TwoFactorService", "class_social_content_1_1_api_1_1_services_1_1_two_factor_service.html", "class_social_content_1_1_api_1_1_services_1_1_two_factor_service" ]
         ] ],
         [ "Swagger", "namespace_social_content_1_1_api_1_1_swagger.html", [
           [ "AuthorizeOperationFilter", "class_social_content_1_1_api_1_1_swagger_1_1_authorize_operation_filter.html", "class_social_content_1_1_api_1_1_swagger_1_1_authorize_operation_filter" ]
         ] ]
       ] ]
     ] ],
+    [ "wil", "namespacewil.html", [
+      [ "details", "namespacewil_1_1details.html", [
+        [ "any_maker", "structwil_1_1details_1_1any__maker.html", "structwil_1_1details_1_1any__maker" ],
+        [ "any_maker_base", "structwil_1_1details_1_1any__maker__base.html", "structwil_1_1details_1_1any__maker__base" ],
+        [ "apartment_variable_base", "structwil_1_1details_1_1apartment__variable__base.html", "structwil_1_1details_1_1apartment__variable__base" ],
+        [ "exclusive_lock_proof", "structwil_1_1details_1_1exclusive__lock__proof.html", null ],
+        [ "lock_proof_traits", "structwil_1_1details_1_1lock__proof__traits.html", null ],
+        [ "module_count_wrapper", "classwil_1_1details_1_1module__count__wrapper.html", "classwil_1_1details_1_1module__count__wrapper" ],
+        [ "rpc_closer_t", "structwil_1_1details_1_1rpc__closer__t.html", null ],
+        [ "shared_lock_proof", "structwil_1_1details_1_1shared__lock__proof.html", null ],
+        [ "static_sid_t", "structwil_1_1details_1_1static__sid__t.html", "structwil_1_1details_1_1static__sid__t" ],
+        [ "string_maker", "structwil_1_1details_1_1string__maker.html", null ]
+      ] ],
+      [ "ActivityBase", "classwil_1_1_activity_base.html", "classwil_1_1_activity_base" ],
+      [ "ActivityThreadWatcher", "classwil_1_1_activity_thread_watcher.html", "classwil_1_1_activity_thread_watcher" ],
+      [ "apartment_variable", "structwil_1_1apartment__variable.html", "structwil_1_1apartment__variable" ],
+      [ "apartment_variable_platform", "structwil_1_1apartment__variable__platform.html", "structwil_1_1apartment__variable__platform" ],
+      [ "BasicActivity", "classwil_1_1_basic_activity.html", "classwil_1_1_basic_activity" ],
+      [ "BasicThreadActivity", "classwil_1_1_basic_thread_activity.html", "classwil_1_1_basic_thread_activity" ],
+      [ "com_ptr_t", "classwil_1_1com__ptr__t.html", "classwil_1_1com__ptr__t" ],
+      [ "empty_deleter", "structwil_1_1empty__deleter.html", "structwil_1_1empty__deleter" ],
+      [ "function_deleter", "structwil_1_1function__deleter.html", "structwil_1_1function__deleter" ],
+      [ "hstring_insensitive_less", "structwil_1_1hstring__insensitive__less.html", "structwil_1_1hstring__insensitive__less" ],
+      [ "hstring_less", "structwil_1_1hstring__less.html", "structwil_1_1hstring__less" ],
+      [ "iterable_range", "classwil_1_1iterable__range.html", "classwil_1_1iterable__range" ],
+      [ "iterable_range_nothrow", "classwil_1_1iterable__range__nothrow.html", "classwil_1_1iterable__range__nothrow" ],
+      [ "last_error_context", "classwil_1_1last__error__context.html", "classwil_1_1last__error__context" ],
+      [ "read_lock_required", "structwil_1_1read__lock__required.html", "structwil_1_1read__lock__required" ],
+      [ "registry_watcher_t", "classwil_1_1registry__watcher__t.html", "classwil_1_1registry__watcher__t" ],
+      [ "smart_pointer_details", "structwil_1_1smart__pointer__details.html", "structwil_1_1smart__pointer__details" ],
+      [ "ThreadErrorContext", "classwil_1_1_thread_error_context.html", "classwil_1_1_thread_error_context" ],
+      [ "ThreadFailureCache", "classwil_1_1_thread_failure_cache.html", "classwil_1_1_thread_failure_cache" ],
+      [ "TraceLoggingProvider", "classwil_1_1_trace_logging_provider.html", "classwil_1_1_trace_logging_provider" ],
+      [ "TwoPhaseHStringConstructor", "structwil_1_1_two_phase_h_string_constructor.html", "structwil_1_1_two_phase_h_string_constructor" ],
+      [ "unique_any_array_ptr", "classwil_1_1unique__any__array__ptr.html", "classwil_1_1unique__any__array__ptr" ],
+      [ "unique_any_t", "classwil_1_1unique__any__t.html", "classwil_1_1unique__any__t" ],
+      [ "unique_call", "classwil_1_1unique__call.html", "classwil_1_1unique__call" ],
+      [ "unique_com_call", "classwil_1_1unique__com__call.html", "classwil_1_1unique__com__call" ],
+      [ "unique_com_token", "classwil_1_1unique__com__token.html", "classwil_1_1unique__com__token" ],
+      [ "unique_struct", "classwil_1_1unique__struct.html", "classwil_1_1unique__struct" ],
+      [ "unique_winrt_event_token", "classwil_1_1unique__winrt__event__token.html", "classwil_1_1unique__winrt__event__token" ],
+      [ "vector_range", "classwil_1_1vector__range.html", "classwil_1_1vector__range" ],
+      [ "vector_range_nothrow", "classwil_1_1vector__range__nothrow.html", "classwil_1_1vector__range__nothrow" ],
+      [ "winrt_module_reference", "structwil_1_1winrt__module__reference.html", "structwil_1_1winrt__module__reference" ],
+      [ "write_lock_required", "structwil_1_1write__lock__required.html", "structwil_1_1write__lock__required" ],
+      [ "wrl_factory_for_winrt_com_class", "classwil_1_1wrl__factory__for__winrt__com__class.html", "classwil_1_1wrl__factory__for__winrt__com__class" ],
+      [ "wrl_module_reference", "structwil_1_1wrl__module__reference.html", "structwil_1_1wrl__module__reference" ]
+    ] ],
+    [ "_MyApplication", "struct___my_application.html", "struct___my_application" ],
+    [ "ActivityErrorTracer", "class_activity_error_tracer.html", "class_activity_error_tracer" ],
+    [ "FlutterDesktopEngineProperties", "struct_flutter_desktop_engine_properties.html", "struct_flutter_desktop_engine_properties" ],
+    [ "FlutterDesktopGpuSurfaceDescriptor", "struct_flutter_desktop_gpu_surface_descriptor.html", "struct_flutter_desktop_gpu_surface_descriptor" ],
+    [ "FlutterDesktopGpuSurfaceTextureConfig", "struct_flutter_desktop_gpu_surface_texture_config.html", "struct_flutter_desktop_gpu_surface_texture_config" ],
+    [ "FlutterDesktopMessage", "struct_flutter_desktop_message.html", "struct_flutter_desktop_message" ],
+    [ "FlutterDesktopPixelBuffer", "struct_flutter_desktop_pixel_buffer.html", "struct_flutter_desktop_pixel_buffer" ],
+    [ "FlutterDesktopPixelBufferTextureConfig", "struct_flutter_desktop_pixel_buffer_texture_config.html", "struct_flutter_desktop_pixel_buffer_texture_config" ],
+    [ "FlutterDesktopTextureInfo", "struct_flutter_desktop_texture_info.html", "struct_flutter_desktop_texture_info" ],
     [ "FlutterWindow", "class_flutter_window.html", "class_flutter_window" ],
+    [ "GeneratedPluginRegistrant", "interface_generated_plugin_registrant.html", null ],
     [ "Win32Window", "class_win32_window.html", "class_win32_window" ],
     [ "WindowClassRegistrar", "class_window_class_registrar.html", "class_window_class_registrar" ]
 ];

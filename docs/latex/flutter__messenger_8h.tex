@@ -1,0 +1,291 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+flutter\+\_\+messenger.h}
+\hypertarget{flutter__messenger_8h}{}\label{flutter__messenger_8h}\index{frontend/social\_content\_app/windows/flutter/ephemeral/flutter\_messenger.h@{frontend/social\_content\_app/windows/flutter/ephemeral/flutter\_messenger.h}}
+{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include "{}flutter\+\_\+export.\+h"{}}\newline
+Wykres zależności załączania dla flutter\+\_\+messenger.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__messenger_8h__incl}
+\end{center}
+\end{figure}
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__messenger_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{struct_flutter_desktop_message}{Flutter\+Desktop\+Message}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje typów}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct Flutter\+Desktop\+Messenger \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}
+\item 
+typedef struct \+\_\+\+Flutter\+Platform\+Message\+Response\+Handle \doxymbox{\hyperlink{flutter__messenger_8h_acdd1c2bde04e8801e3518745173ec751}{Flutter\+Desktop\+Message\+Response\+Handle}}
+\item 
+typedef \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\texorpdfstring{$\ast$}{*}) \doxymbox{\hyperlink{flutter__messenger_8h_af866ad9d98887f0bea6afa996e640455}{Flutter\+Desktop\+Binary\+Reply}}(const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, size\+\_\+t data\+\_\+size, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)
+\item 
+typedef \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\texorpdfstring{$\ast$}{*}) \doxymbox{\hyperlink{flutter__messenger_8h_afb6ce8daa7d803bb34611ee4ddcd0101}{Flutter\+Desktop\+Message\+Callback}}(\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}, const \doxymbox{\hyperlink{struct_flutter_desktop_message}{Flutter\+Desktop\+Message}} \texorpdfstring{$\ast$}{*}, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__messenger_8h_a761e69c4579252c42fe98d9c49a001f7}{Flutter\+Desktop\+Messenger\+Send}} (\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} messenger, const char \texorpdfstring{$\ast$}{*}channel, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}message, const size\+\_\+t message\+\_\+size)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__messenger_8h_a56671d70ab7f8478858bce717b9a0bda}{Flutter\+Desktop\+Messenger\+Send\+With\+Reply}} (\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} messenger, const char \texorpdfstring{$\ast$}{*}channel, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}message, const size\+\_\+t message\+\_\+size, const \doxymbox{\hyperlink{flutter__messenger_8h_af866ad9d98887f0bea6afa996e640455}{Flutter\+Desktop\+Binary\+Reply}} reply, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__messenger_8h_a390428c0279f921f35aa35085b554495}{Flutter\+Desktop\+Messenger\+Send\+Response}} (\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} messenger, const \doxymbox{\hyperlink{flutter__messenger_8h_acdd1c2bde04e8801e3518745173ec751}{Flutter\+Desktop\+Message\+Response\+Handle}} \texorpdfstring{$\ast$}{*}handle, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, size\+\_\+t data\+\_\+length)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__messenger_8h_a5b62eb6b6495925f212111902f85ff40}{Flutter\+Desktop\+Messenger\+Set\+Callback}} (\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} messenger, const char \texorpdfstring{$\ast$}{*}channel, \doxymbox{\hyperlink{flutter__messenger_8h_afb6ce8daa7d803bb34611ee4ddcd0101}{Flutter\+Desktop\+Message\+Callback}} callback, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} \doxymbox{\hyperlink{flutter__messenger_8h_a6ed782d1d7ba9173f6d03d5c7230e92d}{Flutter\+Desktop\+Messenger\+Add\+Ref}} (\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} messenger)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__messenger_8h_ab917aea9faefe17f2aa11d65f64f1569}{Flutter\+Desktop\+Messenger\+Release}} (\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} messenger)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__messenger_8h_a48d508fe8d43903aeebc18b5c9a2354c}{Flutter\+Desktop\+Messenger\+Is\+Available}} (\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} messenger)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} \doxymbox{\hyperlink{flutter__messenger_8h_a4c9c443da573a6b5315e51a7d985ab6d}{Flutter\+Desktop\+Messenger\+Lock}} (\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} messenger)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__messenger_8h_ad346902fcb555176cb5bd6da35394331}{Flutter\+Desktop\+Messenger\+Unlock}} (\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} messenger)
+\end{DoxyCompactItemize}
+
+
+\label{flutter__messenger_8h_doc-typedef-members}
+\Hypertarget{flutter__messenger_8h_doc-typedef-members}
+\doxysubsection{Dokumentacja definicji typów}
+\Hypertarget{flutter__messenger_8h_af866ad9d98887f0bea6afa996e640455}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopBinaryReply@{FlutterDesktopBinaryReply}}
+\index{FlutterDesktopBinaryReply@{FlutterDesktopBinaryReply}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopBinaryReply}{FlutterDesktopBinaryReply}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_af866ad9d98887f0bea6afa996e640455} 
+typedef \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\texorpdfstring{$\ast$}{*}) Flutter\+Desktop\+Binary\+Reply(const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, size\+\_\+t data\+\_\+size, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)}
+
+\Hypertarget{flutter__messenger_8h_afb6ce8daa7d803bb34611ee4ddcd0101}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessageCallback@{FlutterDesktopMessageCallback}}
+\index{FlutterDesktopMessageCallback@{FlutterDesktopMessageCallback}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessageCallback}{FlutterDesktopMessageCallback}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_afb6ce8daa7d803bb34611ee4ddcd0101} 
+typedef \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\texorpdfstring{$\ast$}{*}) Flutter\+Desktop\+Message\+Callback(\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}, const \doxymbox{\hyperlink{struct_flutter_desktop_message}{Flutter\+Desktop\+Message}} \texorpdfstring{$\ast$}{*}, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*})}
+
+\Hypertarget{flutter__messenger_8h_acdd1c2bde04e8801e3518745173ec751}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessageResponseHandle@{FlutterDesktopMessageResponseHandle}}
+\index{FlutterDesktopMessageResponseHandle@{FlutterDesktopMessageResponseHandle}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessageResponseHandle}{FlutterDesktopMessageResponseHandle}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_acdd1c2bde04e8801e3518745173ec751} 
+typedef struct \+\_\+\+Flutter\+Platform\+Message\+Response\+Handle \doxymbox{\hyperlink{flutter__messenger_8h_acdd1c2bde04e8801e3518745173ec751}{Flutter\+Desktop\+Message\+Response\+Handle}}}
+
+\Hypertarget{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessengerRef@{FlutterDesktopMessengerRef}}
+\index{FlutterDesktopMessengerRef@{FlutterDesktopMessengerRef}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessengerRef}{FlutterDesktopMessengerRef}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838} 
+typedef struct Flutter\+Desktop\+Messenger\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}}
+
+
+
+\label{flutter__messenger_8h_doc-func-members}
+\Hypertarget{flutter__messenger_8h_doc-func-members}
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{flutter__messenger_8h_a6ed782d1d7ba9173f6d03d5c7230e92d}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessengerAddRef@{FlutterDesktopMessengerAddRef}}
+\index{FlutterDesktopMessengerAddRef@{FlutterDesktopMessengerAddRef}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessengerAddRef()}{FlutterDesktopMessengerAddRef()}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_a6ed782d1d7ba9173f6d03d5c7230e92d} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} Flutter\+Desktop\+Messenger\+Add\+Ref (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}}]{messenger}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=242pt]{flutter__messenger_8h_a6ed782d1d7ba9173f6d03d5c7230e92d_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=242pt]{flutter__messenger_8h_a6ed782d1d7ba9173f6d03d5c7230e92d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__messenger_8h_a48d508fe8d43903aeebc18b5c9a2354c}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessengerIsAvailable@{FlutterDesktopMessengerIsAvailable}}
+\index{FlutterDesktopMessengerIsAvailable@{FlutterDesktopMessengerIsAvailable}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessengerIsAvailable()}{FlutterDesktopMessengerIsAvailable()}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_a48d508fe8d43903aeebc18b5c9a2354c} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+Messenger\+Is\+Available (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}}]{messenger}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=217pt]{flutter__messenger_8h_a48d508fe8d43903aeebc18b5c9a2354c_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=217pt]{flutter__messenger_8h_a48d508fe8d43903aeebc18b5c9a2354c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__messenger_8h_a4c9c443da573a6b5315e51a7d985ab6d}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessengerLock@{FlutterDesktopMessengerLock}}
+\index{FlutterDesktopMessengerLock@{FlutterDesktopMessengerLock}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessengerLock()}{FlutterDesktopMessengerLock()}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_a4c9c443da573a6b5315e51a7d985ab6d} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} Flutter\+Desktop\+Messenger\+Lock (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}}]{messenger}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{flutter__messenger_8h_a4c9c443da573a6b5315e51a7d985ab6d_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{flutter__messenger_8h_a4c9c443da573a6b5315e51a7d985ab6d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__messenger_8h_ab917aea9faefe17f2aa11d65f64f1569}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessengerRelease@{FlutterDesktopMessengerRelease}}
+\index{FlutterDesktopMessengerRelease@{FlutterDesktopMessengerRelease}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessengerRelease()}{FlutterDesktopMessengerRelease()}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_ab917aea9faefe17f2aa11d65f64f1569} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Messenger\+Release (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}}]{messenger}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=245pt]{flutter__messenger_8h_ab917aea9faefe17f2aa11d65f64f1569_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=245pt]{flutter__messenger_8h_ab917aea9faefe17f2aa11d65f64f1569_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__messenger_8h_a761e69c4579252c42fe98d9c49a001f7}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessengerSend@{FlutterDesktopMessengerSend}}
+\index{FlutterDesktopMessengerSend@{FlutterDesktopMessengerSend}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessengerSend()}{FlutterDesktopMessengerSend()}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_a761e69c4579252c42fe98d9c49a001f7} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+Messenger\+Send (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}}]{messenger}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{channel}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{message}{, }\item[{const size\+\_\+t}]{message\+\_\+size}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=231pt]{flutter__messenger_8h_a761e69c4579252c42fe98d9c49a001f7_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__messenger_8h_a761e69c4579252c42fe98d9c49a001f7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__messenger_8h_a390428c0279f921f35aa35085b554495}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessengerSendResponse@{FlutterDesktopMessengerSendResponse}}
+\index{FlutterDesktopMessengerSendResponse@{FlutterDesktopMessengerSendResponse}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessengerSendResponse()}{FlutterDesktopMessengerSendResponse()}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_a390428c0279f921f35aa35085b554495} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Messenger\+Send\+Response (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}}]{messenger}{, }\item[{const \doxymbox{\hyperlink{flutter__messenger_8h_acdd1c2bde04e8801e3518745173ec751}{Flutter\+Desktop\+Message\+Response\+Handle}} \texorpdfstring{$\ast$}{*}}]{handle}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{data\+\_\+length}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=231pt]{flutter__messenger_8h_a390428c0279f921f35aa35085b554495_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=231pt]{flutter__messenger_8h_a390428c0279f921f35aa35085b554495_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__messenger_8h_a56671d70ab7f8478858bce717b9a0bda}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessengerSendWithReply@{FlutterDesktopMessengerSendWithReply}}
+\index{FlutterDesktopMessengerSendWithReply@{FlutterDesktopMessengerSendWithReply}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessengerSendWithReply()}{FlutterDesktopMessengerSendWithReply()}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_a56671d70ab7f8478858bce717b9a0bda} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+Messenger\+Send\+With\+Reply (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}}]{messenger}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{channel}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{message}{, }\item[{const size\+\_\+t}]{message\+\_\+size}{, }\item[{const \doxymbox{\hyperlink{flutter__messenger_8h_af866ad9d98887f0bea6afa996e640455}{Flutter\+Desktop\+Binary\+Reply}}}]{reply}{, }\item[{\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}}]{user\+\_\+data}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=231pt]{flutter__messenger_8h_a56671d70ab7f8478858bce717b9a0bda_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__messenger_8h_a56671d70ab7f8478858bce717b9a0bda_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__messenger_8h_a5b62eb6b6495925f212111902f85ff40}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessengerSetCallback@{FlutterDesktopMessengerSetCallback}}
+\index{FlutterDesktopMessengerSetCallback@{FlutterDesktopMessengerSetCallback}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessengerSetCallback()}{FlutterDesktopMessengerSetCallback()}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_a5b62eb6b6495925f212111902f85ff40} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Messenger\+Set\+Callback (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}}]{messenger}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{channel}{, }\item[{\doxymbox{\hyperlink{flutter__messenger_8h_afb6ce8daa7d803bb34611ee4ddcd0101}{Flutter\+Desktop\+Message\+Callback}}}]{callback}{, }\item[{\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}}]{user\+\_\+data}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{flutter__messenger_8h_a5b62eb6b6495925f212111902f85ff40_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__messenger_8h_a5b62eb6b6495925f212111902f85ff40_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__messenger_8h_ad346902fcb555176cb5bd6da35394331}\index{flutter\_messenger.h@{flutter\_messenger.h}!FlutterDesktopMessengerUnlock@{FlutterDesktopMessengerUnlock}}
+\index{FlutterDesktopMessengerUnlock@{FlutterDesktopMessengerUnlock}!flutter\_messenger.h@{flutter\_messenger.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopMessengerUnlock()}{FlutterDesktopMessengerUnlock()}}
+{\footnotesize\ttfamily \label{flutter__messenger_8h_ad346902fcb555176cb5bd6da35394331} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Messenger\+Unlock (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}}}]{messenger}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=239pt]{flutter__messenger_8h_ad346902fcb555176cb5bd6da35394331_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=239pt]{flutter__messenger_8h_ad346902fcb555176cb5bd6da35394331_icgraph}
+\end{center}
+\end{figure}

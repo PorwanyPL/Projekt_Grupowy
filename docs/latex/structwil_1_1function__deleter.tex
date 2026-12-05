@@ -1,0 +1,46 @@
+\doxysection{Dokumentacja szablonu struktury wil::function\+\_\+deleter\texorpdfstring{$<$}{<} Q, TDeleter \texorpdfstring{$>$}{>}}
+\hypertarget{structwil_1_1function__deleter}{}\label{structwil_1_1function__deleter}\index{wil::function\_deleter$<$ Q, TDeleter $>$@{wil::function\_deleter$<$ Q, TDeleter $>$}}
+
+
+{\ttfamily \+\#include $<$resource.\+h$>$}
+
+
+
+Diagram współpracy dla wil::function\+\_\+deleter\texorpdfstring{$<$}{<} Q, TDeleter \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=175pt]{structwil_1_1function__deleter__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1function__deleter_ae75ac9f7e07b3b989d8479ca959969dd}{operator()}} (\+\_\+\+Frees\+\_\+ptr\+\_\+opt\_ T \texorpdfstring{$\ast$}{*}to\+Free) const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+\subsubsection*{template$<$typename Q, Q TDeleter$>$\newline
+struct wil::\+function\+\_\+deleter$<$ Q, TDeleter $>$}
+Adapter for single-\/parameter \textquotesingle{}free memory\textquotesingle{} for {\ttfamily wistd::\+unique\+\_\+ptr}. This struct provides a standard wrapper for calling a platform function to deallocate memory held by a {\ttfamily wistd::\+unique\+\_\+ptr}, making declaring them as easy as declaring \doxylink{namespacewil_abb98ea4ebdb876c95c842ea58e7b4429}{wil::\+unique\+\_\+any$<$$>$}.
+
+Consider this adapter in preference to {\ttfamily \doxylink{namespacewil_abb98ea4ebdb876c95c842ea58e7b4429}{wil::\+unique\+\_\+any}\texorpdfstring{$<$}{<}\texorpdfstring{$>$}{>}} when the returned type is really a pointer or an array of items; {\ttfamily wistd::\+unique\+\_\+ptr\texorpdfstring{$<$}{<}\texorpdfstring{$>$}{>}} exposes {\ttfamily operator-\/\texorpdfstring{$>$}{>}()} and {\ttfamily operator\+[]} for array-\/typed things safely. \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} EXTERN\+\_\+C VOID WINAPI My\+Dll\+Free\+Memory(void\texorpdfstring{$\ast$}{*} p); EXTERN\+\_\+C HRESULT My\+Dll\+Get\+String({\itshape Outptr} PWSTR\texorpdfstring{$\ast$}{*} p\+String); EXTERN\+\_\+C HRESULT My\+Dll\+Get\+Thing({\itshape In} PCWSTR p\+String, {\itshape Outptr} PMYSTRUCT\texorpdfstring{$\ast$}{*} pp\+Thing); template$<$typename T$>$ using unique\+\_\+mydll\+\_\+ptr = wistd::\+unique\+\_\+ptr$<$\+T, wil::\+function\+\_\+deleter$<$decltype(\&\+My\+Dll\+Free\+Memory), My\+Dll\+Free\+Memory$>$$>$; HRESULT Test() \{ unique\+\_\+mydll\+\_\+ptr$<$\+WCHAR\+[$\,$]\+$>$ dll\+String; unique\+\_\+mydll\+\_\+ptr$<$\+MYSTRUCT$>$ thing; RETURN\+\_\+\+IF\+\_\+\+FAILED(My\+Dll\+Get\+String(wil::\+out\+\_\+param(dll\+String))); RETURN\+\_\+\+IF\+\_\+\+FAILED(My\+Dll\+Get\+Thing(dll\+String.\+get(), wil::\+out\+\_\+param(thing))); if (thing-\/\texorpdfstring{$>$}{>}Member) \{ ... \} return S\+\_\+\+OK; \} \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} 
+
+\label{structwil_1_1function__deleter_doc-func-members}
+\Hypertarget{structwil_1_1function__deleter_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{structwil_1_1function__deleter_ae75ac9f7e07b3b989d8479ca959969dd}\index{wil::function\_deleter$<$ Q, TDeleter $>$@{wil::function\_deleter$<$ Q, TDeleter $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!wil::function\_deleter$<$ Q, TDeleter $>$@{wil::function\_deleter$<$ Q, TDeleter $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{structwil_1_1function__deleter_ae75ac9f7e07b3b989d8479ca959969dd} 
+template$<$typename Q, Q TDeleter$>$ \\
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1function__deleter}{wil::\+function\+\_\+deleter}}$<$ Q, TDeleter $>$::\+operator() (\begin{DoxyParamCaption}\item[{\+\_\+\+Frees\+\_\+ptr\+\_\+opt\_ T \texorpdfstring{$\ast$}{*}}]{to\+Free}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Dokumentacja dla tej struktury została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.\+h}}\end{DoxyCompactItemize}

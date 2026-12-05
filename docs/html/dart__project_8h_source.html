@@ -1,0 +1,411 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Plik źródłowy frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/include/flutter/dart_project.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dart__project_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">dart_project.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dart__project_8h.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2013 The Flutter Authors. All rights reserved.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Use of this source code is governed by a BSD-style license that can be</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// found in the LICENSE file.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_DART_PROJECT_H_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_DART_PROJECT_H_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceflutter.html">flutter</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">// Configures how the Flutter engine selects a GPU.</span></div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="};">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86">   14</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86">GpuPreference</a> {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>  <span class="comment">// No preference.</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86a9c66f2227b4dc7054e34ea7bb3d1e010">   16</a></span>  <a class="code hl_enumvalue" href="flutter__windows_8h.html#a6a1d30476855b41df7d373340e7c1290a86fc304072fcf968fedb8a7bba3e7cef">NoPreference</a>,</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <span class="comment">// Prefer energy efficiency over performance, such as an integrated GPU.</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>  <span class="comment">// This falls back to a high performance GPU if no low power GPU is</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="comment">// available.</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86aaee24b4a15d909ec25129a19e36bb64a">   20</a></span>  <a class="code hl_enumvalue" href="flutter__windows_8h.html#a6a1d30476855b41df7d373340e7c1290a0fb9ebfee627933f61180e0e186d1d75">LowPowerPreference</a>,</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <span class="comment">// Prefer performance over energy efficiency, such as a discrete GPU or</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="comment">// dedicated GPU.</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="comment">// This falls back to a low power GPU if no high performance GPU is available.</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86a876b7a0f827c411d3c3aff466221f602">   24</a></span>  <a class="code hl_enumvalue" href="flutter__windows_8h.html#a6a1d30476855b41df7d373340e7c1290a187f9704114feaa552f2969904e45bbf">HighPerformancePreference</a>,</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>};</div>
+</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">// Configures the thread policy for running the UI isolate.</span></div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524">   28</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524">UIThreadPolicy</a> {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="comment">// Default value. Currently will run the UI isolate on separate thread,</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="comment">// later will be changed to running the UI isolate on platform thread.</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524a7a1920d61156abc05a60135aefe8bc67">   31</a></span>  <a class="code hl_enumvalue" href="flutter__windows_8h.html#a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051">Default</a>,</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="comment">// Run the UI isolate on platform thread.</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524a5e87ae7b7c0cdb5414c4a8d678f7e597">   33</a></span>  <a class="code hl_enumvalue" href="flutter__windows_8h.html#a41f4c6dd6dfd44edf61f16c103877e3ea02144584a73ac14808b9ea58a766c087">RunOnPlatformThread</a>,</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  <span class="comment">// Run the UI isolate on a separate thread.</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524a8b0cb5b405c2b413944b97e4959aac5e">   35</a></span>  <a class="code hl_enumvalue" href="flutter__windows_8h.html#a41f4c6dd6dfd44edf61f16c103877e3ea5b0fe69c6b229334fa8292d16c4a1f85">RunOnSeparateThread</a>,</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">// Configures the accessibility implementation used by Flutter.</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4">   39</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4">AccessibilityMode</a> {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <span class="comment">// Default value. Flutter will automatically select the best available</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="comment">// implementation.</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4a7a1920d61156abc05a60135aefe8bc67">   42</a></span>  <a class="code hl_enumvalue" href="flutter__windows_8h.html#a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051">Default</a>,</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="comment">// Use the IAccessible implementation.</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4a7301e50fad200fda5e6948e7986eb248">   44</a></span>  <a class="code hl_enumvalue" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4a7301e50fad200fda5e6948e7986eb248">IAccessible</a>,</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="comment">// Use the experimental IAccessibleEx implementation.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4a1cc532a447dce83ecd36104ec1d1a68e">   46</a></span>  <a class="code hl_enumvalue" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4a1cc532a447dce83ecd36104ec1d1a68e">IAccessibleEx</a>,</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>};</div>
+</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">// Configures the Impeller enablement switch.</span></div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0d">   50</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0d">ImpellerSwitch</a> {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="comment">// Use the default Impeller enablement behavior.</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0da7a1920d61156abc05a60135aefe8bc67">   52</a></span>  <a class="code hl_enumvalue" href="flutter__windows_8h.html#a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051">Default</a>,</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="comment">// Enable Impeller.</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0da00d23a76e43b46dae9ec7aa9dcbebb32">   54</a></span>  <a class="code hl_enumvalue" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0da00d23a76e43b46dae9ec7aa9dcbebb32">Enabled</a>,</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="comment">// Disable Impeller.</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0dab9f5c797ebbf55adccdd8539a65a0241">   56</a></span>  <a class="code hl_enumvalue" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0dab9f5c797ebbf55adccdd8539a65a0241">Disabled</a>,</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>};</div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment">// A set of Flutter and Dart assets used to initialize a Flutter engine.</span></div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="};">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html">   60</a></span><span class="keyword">class </span><a class="code hl_function" href="classflutter_1_1_dart_project.html#a4f98323cf18a1decd37cebb6c0eb454c">DartProject</a> {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  <span class="comment">// Creates a DartProject from a series of absolute paths.</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="comment">// The three paths are:</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="comment">// - assets_path: Path to the assets directory as built by the Flutter tool.</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <span class="comment">// - icu_data_path: Path to the icudtl.dat file.</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <span class="comment">// - aot_library_path: Path to the AOT snapshot file.</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="comment">// The paths may either be absolute or relative to the directory containing</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  <span class="comment">// the running executable.</span></div>
+<div class="foldopen" id="foldopen00070" data-start="{" data-end="}">
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a4f98323cf18a1decd37cebb6c0eb454c">   70</a></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a4f98323cf18a1decd37cebb6c0eb454c">DartProject</a>(<span class="keyword">const</span> std::wstring&amp; <a class="code hl_function" href="classflutter_1_1_dart_project.html#aad1aeb4d73caa2cdef20fb5f57b92549">assets_path</a>,</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                       <span class="keyword">const</span> std::wstring&amp; <a class="code hl_function" href="classflutter_1_1_dart_project.html#afda0f48f3bb74b2eefb42035338fc1d1">icu_data_path</a>,</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                       <span class="keyword">const</span> std::wstring&amp; <a class="code hl_function" href="classflutter_1_1_dart_project.html#ac3355df759eeb8d6c6aee970b3b8131e">aot_library_path</a>) {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a90ee4789edb816e269f4503960bcfb10">assets_path_</a> = <a class="code hl_function" href="classflutter_1_1_dart_project.html#aad1aeb4d73caa2cdef20fb5f57b92549">assets_path</a>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a4e79dd9aff2ac31a38bf71c37330297a">icu_data_path_</a> = <a class="code hl_function" href="classflutter_1_1_dart_project.html#afda0f48f3bb74b2eefb42035338fc1d1">icu_data_path</a>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a4bcdb3865bb20d8c8d92daaba3225f49">aot_library_path_</a> = <a class="code hl_function" href="classflutter_1_1_dart_project.html#ac3355df759eeb8d6c6aee970b3b8131e">aot_library_path</a>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  }</div>
+</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  <span class="comment">// Creates a DartProject from a directory path. The directory should contain</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="comment">// the following top-level items:</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  <span class="comment">// - icudtl.dat (provided as a resource by the Flutter tool)</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="comment">// - flutter_assets (as built by the Flutter tool)</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="comment">// - app.so, for an AOT build (as built by the Flutter tool)</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  <span class="comment">// The path can either be absolute, or relative to the directory containing</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="comment">// the running executable.</span></div>
+<div class="foldopen" id="foldopen00086" data-start="{" data-end="}">
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a83f20ebd4f95e2e8ba1230b7f58a7055">   86</a></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a83f20ebd4f95e2e8ba1230b7f58a7055">DartProject</a>(<span class="keyword">const</span> std::wstring&amp; path) {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a90ee4789edb816e269f4503960bcfb10">assets_path_</a> = path + L<span class="stringliteral">&quot;\\flutter_assets&quot;</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a4e79dd9aff2ac31a38bf71c37330297a">icu_data_path_</a> = path + L<span class="stringliteral">&quot;\\icudtl.dat&quot;</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a4bcdb3865bb20d8c8d92daaba3225f49">aot_library_path_</a> = path + L<span class="stringliteral">&quot;\\app.so&quot;</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  }</div>
+</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#aca08a1f8f9bfb7eb11c5e49b5e06dca7">   92</a></span>  <a class="code hl_function" href="classflutter_1_1_dart_project.html#aca08a1f8f9bfb7eb11c5e49b5e06dca7">~DartProject</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <span class="comment">// Sets the Dart entrypoint to the specified value.</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <span class="comment">//</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <span class="comment">// If not set, the default entrypoint (main) is used. Custom Dart entrypoints</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  <span class="comment">// must be decorated with `@pragma(&#39;vm:entry-point&#39;)`.</span></div>
+<div class="foldopen" id="foldopen00098" data-start="{" data-end="}">
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a00b78dd36e6938d63ab6bbce0ef28312">   98</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a00b78dd36e6938d63ab6bbce0ef28312">set_dart_entrypoint</a>(<span class="keyword">const</span> std::string&amp; entrypoint) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordflow">if</span> (entrypoint.empty()) {</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>      <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a36d5d0adc79129667dfca83c28035a5d">dart_entrypoint_</a> = entrypoint;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  }</div>
+</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  <span class="comment">// Returns the Dart entrypoint.</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a70654c948d625a0e8fc056d544032efa">  106</a></span>  <span class="keyword">const</span> std::string&amp; <a class="code hl_function" href="classflutter_1_1_dart_project.html#a70654c948d625a0e8fc056d544032efa">dart_entrypoint</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a36d5d0adc79129667dfca83c28035a5d">dart_entrypoint_</a>; }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <span class="comment">// Sets the command line arguments that should be passed to the Dart</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <span class="comment">// entrypoint.</span></div>
+<div class="foldopen" id="foldopen00110" data-start="{" data-end="}">
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a9c6df85160fa0a8f9985245b681b5ec3">  110</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a9c6df85160fa0a8f9985245b681b5ec3">set_dart_entrypoint_arguments</a>(std::vector&lt;std::string&gt; arguments) {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a501791a79622eede22d3835a492f7cb2">dart_entrypoint_arguments_</a> = std::move(arguments);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  }</div>
+</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  <span class="comment">// Returns any command line arguments that should be passed to the Dart</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  <span class="comment">// entrypoint.</span></div>
+<div class="foldopen" id="foldopen00116" data-start="{" data-end="}">
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a5f8d339ed2962ca07ea1f4d7815dfd7a">  116</a></span>  <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; <a class="code hl_function" href="classflutter_1_1_dart_project.html#a5f8d339ed2962ca07ea1f4d7815dfd7a">dart_entrypoint_arguments</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a501791a79622eede22d3835a492f7cb2">dart_entrypoint_arguments_</a>;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>  }</div>
+</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>  <span class="comment">// Sets the GPU usage preference for flutter engine.</span></div>
+<div class="foldopen" id="foldopen00121" data-start="{" data-end="}">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a46a33d1f578da5d2e141fd00f21c4cee">  121</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a46a33d1f578da5d2e141fd00f21c4cee">set_gpu_preference</a>(<a class="code hl_enumeration" href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86">GpuPreference</a> <a class="code hl_function" href="classflutter_1_1_dart_project.html#aec9123d52323eb3d3735814dc0fdd4ab">gpu_preference</a>) {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a5971afbf868155ecf0f381a3adad9a36">gpu_preference_</a> = <a class="code hl_function" href="classflutter_1_1_dart_project.html#aec9123d52323eb3d3735814dc0fdd4ab">gpu_preference</a>;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>  }</div>
+</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>  <span class="comment">// Returns the project&#39;s GPU preference.</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>  <span class="comment">// Defaults to NoPreference.</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#aec9123d52323eb3d3735814dc0fdd4ab">  127</a></span>  <a class="code hl_enumeration" href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86">GpuPreference</a> <a class="code hl_function" href="classflutter_1_1_dart_project.html#aec9123d52323eb3d3735814dc0fdd4ab">gpu_preference</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a5971afbf868155ecf0f381a3adad9a36">gpu_preference_</a>; }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>  <span class="comment">// Sets the thread policy for UI isolate.</span></div>
+<div class="foldopen" id="foldopen00130" data-start="{" data-end="}">
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a4072a0af983fe5875b946121781ec9d1">  130</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a4072a0af983fe5875b946121781ec9d1">set_ui_thread_policy</a>(<a class="code hl_enumeration" href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524">UIThreadPolicy</a> policy) {</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a9554f57e79a8f79177d7cf036df7cf60">ui_thread_policy_</a> = policy;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>  }</div>
+</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>  <span class="comment">// Returns the policy for UI isolate.</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>  <span class="comment">// Defaults to UIThreadPolicy::Default.</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#aa7caeafd2eb7cb5c95086c425ca569a5">  136</a></span>  <a class="code hl_enumeration" href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524">UIThreadPolicy</a> <a class="code hl_function" href="classflutter_1_1_dart_project.html#aa7caeafd2eb7cb5c95086c425ca569a5">ui_thread_policy</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a9554f57e79a8f79177d7cf036df7cf60">ui_thread_policy_</a>; }</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>  <span class="comment">// Sets the accessibility implementation used by Flutter.</span></div>
+<div class="foldopen" id="foldopen00139" data-start="{" data-end="}">
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#aec18cb3878fb74103f152710e33ea391">  139</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#aec18cb3878fb74103f152710e33ea391">set_accessibility_mode</a>(<a class="code hl_enumeration" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4">AccessibilityMode</a> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a8d42a30d374fae8e248d904befa14960">accessibility_mode</a>) {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a7a669e71ea287bb87e869abddc23a4b6">accessibility_mode_</a> = <a class="code hl_function" href="classflutter_1_1_dart_project.html#a8d42a30d374fae8e248d904befa14960">accessibility_mode</a>;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>  }</div>
+</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>  <span class="comment">// Returns the accessibility implementation used by Flutter.</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>  <span class="comment">// Defaults to AccessibilityMode::Defaults.</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a8d42a30d374fae8e248d904befa14960">  145</a></span>  <a class="code hl_enumeration" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4">AccessibilityMode</a> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a8d42a30d374fae8e248d904befa14960">accessibility_mode</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a7a669e71ea287bb87e869abddc23a4b6">accessibility_mode_</a>; }</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>  <span class="comment">// Sets the Impeller enablement switch.</span></div>
+<div class="foldopen" id="foldopen00148" data-start="{" data-end="}">
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#aba6c12e6bb56a88e5741c24d7699fdb7">  148</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#aba6c12e6bb56a88e5741c24d7699fdb7">set_impeller_switch</a>(<a class="code hl_enumeration" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0d">ImpellerSwitch</a> <a class="code hl_function" href="classflutter_1_1_dart_project.html#af451cde89d161caa5907abc4987b3e4c">impeller_switch</a>) {</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a50d1b3259c9a7bd83a815cd65ce3c442">impeller_switch_</a> = <a class="code hl_function" href="classflutter_1_1_dart_project.html#af451cde89d161caa5907abc4987b3e4c">impeller_switch</a>;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>  }</div>
+</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>  <span class="comment">// Returns the Impeller enablement switch.</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>  <span class="comment">// Defaults to ImpellerSwitch::Default.</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#af451cde89d161caa5907abc4987b3e4c">  154</a></span>  <a class="code hl_enumeration" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0d">ImpellerSwitch</a> <a class="code hl_function" href="classflutter_1_1_dart_project.html#af451cde89d161caa5907abc4987b3e4c">impeller_switch</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a50d1b3259c9a7bd83a815cd65ce3c442">impeller_switch_</a>; }</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>  <span class="comment">// Sets whether the Flutter GPU API (package:flutter_gpu) is enabled.</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>  <span class="comment">// Flutter GPU requires the Impeller renderer.</span></div>
+<div class="foldopen" id="foldopen00158" data-start="{" data-end="}">
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a2fc426d55ba8594cf0f7fe36431f0a86">  158</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a2fc426d55ba8594cf0f7fe36431f0a86">set_enable_flutter_gpu</a>(<span class="keywordtype">bool</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a3d32e7b19df583241b08f0cf22c3acfe">enable_flutter_gpu</a>) {</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <a class="code hl_variable" href="classflutter_1_1_dart_project.html#afcff9d6ad5986115ab795282372c238c">enable_flutter_gpu_</a> = <a class="code hl_function" href="classflutter_1_1_dart_project.html#a3d32e7b19df583241b08f0cf22c3acfe">enable_flutter_gpu</a>;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>  }</div>
+</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>  <span class="comment">// Returns whether the Flutter GPU API is enabled.</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>  <span class="comment">// Defaults to false.</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a3d32e7b19df583241b08f0cf22c3acfe">  164</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classflutter_1_1_dart_project.html#a3d32e7b19df583241b08f0cf22c3acfe">enable_flutter_gpu</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#afcff9d6ad5986115ab795282372c238c">enable_flutter_gpu_</a>; }</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>  <span class="comment">// Accessors for internals are private, so that they can be changed if more</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>  <span class="comment">// flexible options for project structures are needed later without it</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>  <span class="comment">// being a breaking change. Provide access to internal classes that need</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>  <span class="comment">// them.</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a1cda424deb190620c156278715bfbabc">  171</a></span>  <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_friend" href="classflutter_1_1_dart_project.html#a1cda424deb190620c156278715bfbabc">FlutterEngine</a>;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a3203bbad71b58c2f78b32e948aa76073">  172</a></span>  <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_friend" href="classflutter_1_1_dart_project.html#a3203bbad71b58c2f78b32e948aa76073">FlutterViewController</a>;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#af4e7666345fdc9d3b65fc9e41bc6d0eb">  173</a></span>  <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_friend" href="classflutter_1_1_dart_project.html#af4e7666345fdc9d3b65fc9e41bc6d0eb">DartProjectTest</a>;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#aad1aeb4d73caa2cdef20fb5f57b92549">  175</a></span>  <span class="keyword">const</span> std::wstring&amp; <a class="code hl_function" href="classflutter_1_1_dart_project.html#aad1aeb4d73caa2cdef20fb5f57b92549">assets_path</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a90ee4789edb816e269f4503960bcfb10">assets_path_</a>; }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#afda0f48f3bb74b2eefb42035338fc1d1">  176</a></span>  <span class="keyword">const</span> std::wstring&amp; <a class="code hl_function" href="classflutter_1_1_dart_project.html#afda0f48f3bb74b2eefb42035338fc1d1">icu_data_path</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a4e79dd9aff2ac31a38bf71c37330297a">icu_data_path_</a>; }</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#ac3355df759eeb8d6c6aee970b3b8131e">  177</a></span>  <span class="keyword">const</span> std::wstring&amp; <a class="code hl_function" href="classflutter_1_1_dart_project.html#ac3355df759eeb8d6c6aee970b3b8131e">aot_library_path</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a4bcdb3865bb20d8c8d92daaba3225f49">aot_library_path_</a>; }</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>  <span class="comment">// The path to the assets directory.</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a90ee4789edb816e269f4503960bcfb10">  180</a></span>  std::wstring <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a90ee4789edb816e269f4503960bcfb10">assets_path_</a>;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>  <span class="comment">// The path to the ICU data.</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a4e79dd9aff2ac31a38bf71c37330297a">  182</a></span>  std::wstring <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a4e79dd9aff2ac31a38bf71c37330297a">icu_data_path_</a>;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>  <span class="comment">// The path to the AOT library. This will always return a path, but non-AOT</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>  <span class="comment">// builds will not be expected to actually have a library at that path.</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a4bcdb3865bb20d8c8d92daaba3225f49">  185</a></span>  std::wstring <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a4bcdb3865bb20d8c8d92daaba3225f49">aot_library_path_</a>;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>  <span class="comment">// The Dart entrypoint to launch.</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a36d5d0adc79129667dfca83c28035a5d">  187</a></span>  std::string <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a36d5d0adc79129667dfca83c28035a5d">dart_entrypoint_</a>;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>  <span class="comment">// The list of arguments to pass through to the Dart entrypoint.</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a501791a79622eede22d3835a492f7cb2">  189</a></span>  std::vector&lt;std::string&gt; <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a501791a79622eede22d3835a492f7cb2">dart_entrypoint_arguments_</a>;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>  <span class="comment">// The preference for GPU to be used by flutter engine.</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a5971afbf868155ecf0f381a3adad9a36">  191</a></span>  <a class="code hl_enumeration" href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86">GpuPreference</a> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a5971afbf868155ecf0f381a3adad9a36">gpu_preference_</a> = <a class="code hl_enumvalue" href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86a9c66f2227b4dc7054e34ea7bb3d1e010">GpuPreference::NoPreference</a>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>  <span class="comment">// Thread policy for UI isolate.</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a9554f57e79a8f79177d7cf036df7cf60">  193</a></span>  <a class="code hl_enumeration" href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524">UIThreadPolicy</a> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a9554f57e79a8f79177d7cf036df7cf60">ui_thread_policy_</a> = <a class="code hl_enumvalue" href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524a7a1920d61156abc05a60135aefe8bc67">UIThreadPolicy::Default</a>;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>  <span class="comment">// The accessibility implementation used by Flutter.</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a7a669e71ea287bb87e869abddc23a4b6">  195</a></span>  <a class="code hl_enumeration" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4">AccessibilityMode</a> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a7a669e71ea287bb87e869abddc23a4b6">accessibility_mode_</a> = <a class="code hl_enumvalue" href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4a7a1920d61156abc05a60135aefe8bc67">AccessibilityMode::Default</a>;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>  <span class="comment">// The Impeller enablement switch.</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#a50d1b3259c9a7bd83a815cd65ce3c442">  197</a></span>  <a class="code hl_enumeration" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0d">ImpellerSwitch</a> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#a50d1b3259c9a7bd83a815cd65ce3c442">impeller_switch_</a> = <a class="code hl_enumvalue" href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0da7a1920d61156abc05a60135aefe8bc67">ImpellerSwitch::Default</a>;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>  <span class="comment">// Whether the Flutter GPU API is enabled.</span></div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno"><a class="line" href="classflutter_1_1_dart_project.html#afcff9d6ad5986115ab795282372c238c">  199</a></span>  <span class="keywordtype">bool</span> <a class="code hl_variable" href="classflutter_1_1_dart_project.html#afcff9d6ad5986115ab795282372c238c">enable_flutter_gpu_</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>};</div>
+</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>}  <span class="comment">// namespace flutter</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="preprocessor">#endif  </span><span class="comment">// FLUTTER_SHELL_PLATFORM_WINDOWS_CLIENT_WRAPPER_INCLUDE_FLUTTER_DART_PROJECT_H_</span></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a00b78dd36e6938d63ab6bbce0ef28312"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a00b78dd36e6938d63ab6bbce0ef28312">flutter::DartProject::set_dart_entrypoint</a></div><div class="ttdeci">void set_dart_entrypoint(const std::string &amp;entrypoint)</div><div class="ttdef"><b>Definicja</b> dart_project.h:98</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a1cda424deb190620c156278715bfbabc"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a1cda424deb190620c156278715bfbabc">flutter::DartProject::FlutterEngine</a></div><div class="ttdeci">friend class FlutterEngine</div><div class="ttdef"><b>Definicja</b> dart_project.h:171</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a2fc426d55ba8594cf0f7fe36431f0a86"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a2fc426d55ba8594cf0f7fe36431f0a86">flutter::DartProject::set_enable_flutter_gpu</a></div><div class="ttdeci">void set_enable_flutter_gpu(bool enable_flutter_gpu)</div><div class="ttdef"><b>Definicja</b> dart_project.h:158</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a3203bbad71b58c2f78b32e948aa76073"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a3203bbad71b58c2f78b32e948aa76073">flutter::DartProject::FlutterViewController</a></div><div class="ttdeci">friend class FlutterViewController</div><div class="ttdef"><b>Definicja</b> dart_project.h:172</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a36d5d0adc79129667dfca83c28035a5d"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a36d5d0adc79129667dfca83c28035a5d">flutter::DartProject::dart_entrypoint_</a></div><div class="ttdeci">std::string dart_entrypoint_</div><div class="ttdef"><b>Definicja</b> dart_project.h:187</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a3d32e7b19df583241b08f0cf22c3acfe"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a3d32e7b19df583241b08f0cf22c3acfe">flutter::DartProject::enable_flutter_gpu</a></div><div class="ttdeci">bool enable_flutter_gpu() const</div><div class="ttdef"><b>Definicja</b> dart_project.h:164</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a4072a0af983fe5875b946121781ec9d1"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a4072a0af983fe5875b946121781ec9d1">flutter::DartProject::set_ui_thread_policy</a></div><div class="ttdeci">void set_ui_thread_policy(UIThreadPolicy policy)</div><div class="ttdef"><b>Definicja</b> dart_project.h:130</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a46a33d1f578da5d2e141fd00f21c4cee"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a46a33d1f578da5d2e141fd00f21c4cee">flutter::DartProject::set_gpu_preference</a></div><div class="ttdeci">void set_gpu_preference(GpuPreference gpu_preference)</div><div class="ttdef"><b>Definicja</b> dart_project.h:121</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a4bcdb3865bb20d8c8d92daaba3225f49"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a4bcdb3865bb20d8c8d92daaba3225f49">flutter::DartProject::aot_library_path_</a></div><div class="ttdeci">std::wstring aot_library_path_</div><div class="ttdef"><b>Definicja</b> dart_project.h:185</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a4e79dd9aff2ac31a38bf71c37330297a"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a4e79dd9aff2ac31a38bf71c37330297a">flutter::DartProject::icu_data_path_</a></div><div class="ttdeci">std::wstring icu_data_path_</div><div class="ttdef"><b>Definicja</b> dart_project.h:182</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a4f98323cf18a1decd37cebb6c0eb454c"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a4f98323cf18a1decd37cebb6c0eb454c">flutter::DartProject::DartProject</a></div><div class="ttdeci">DartProject(const std::wstring &amp;assets_path, const std::wstring &amp;icu_data_path, const std::wstring &amp;aot_library_path)</div><div class="ttdef"><b>Definicja</b> dart_project.h:70</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a501791a79622eede22d3835a492f7cb2"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a501791a79622eede22d3835a492f7cb2">flutter::DartProject::dart_entrypoint_arguments_</a></div><div class="ttdeci">std::vector&lt; std::string &gt; dart_entrypoint_arguments_</div><div class="ttdef"><b>Definicja</b> dart_project.h:189</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a50d1b3259c9a7bd83a815cd65ce3c442"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a50d1b3259c9a7bd83a815cd65ce3c442">flutter::DartProject::impeller_switch_</a></div><div class="ttdeci">ImpellerSwitch impeller_switch_</div><div class="ttdef"><b>Definicja</b> dart_project.h:197</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a5971afbf868155ecf0f381a3adad9a36"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a5971afbf868155ecf0f381a3adad9a36">flutter::DartProject::gpu_preference_</a></div><div class="ttdeci">GpuPreference gpu_preference_</div><div class="ttdef"><b>Definicja</b> dart_project.h:191</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a5f8d339ed2962ca07ea1f4d7815dfd7a"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a5f8d339ed2962ca07ea1f4d7815dfd7a">flutter::DartProject::dart_entrypoint_arguments</a></div><div class="ttdeci">const std::vector&lt; std::string &gt; &amp; dart_entrypoint_arguments() const</div><div class="ttdef"><b>Definicja</b> dart_project.h:116</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a70654c948d625a0e8fc056d544032efa"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a70654c948d625a0e8fc056d544032efa">flutter::DartProject::dart_entrypoint</a></div><div class="ttdeci">const std::string &amp; dart_entrypoint() const</div><div class="ttdef"><b>Definicja</b> dart_project.h:106</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a7a669e71ea287bb87e869abddc23a4b6"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a7a669e71ea287bb87e869abddc23a4b6">flutter::DartProject::accessibility_mode_</a></div><div class="ttdeci">AccessibilityMode accessibility_mode_</div><div class="ttdef"><b>Definicja</b> dart_project.h:195</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a83f20ebd4f95e2e8ba1230b7f58a7055"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a83f20ebd4f95e2e8ba1230b7f58a7055">flutter::DartProject::DartProject</a></div><div class="ttdeci">DartProject(const std::wstring &amp;path)</div><div class="ttdef"><b>Definicja</b> dart_project.h:86</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a8d42a30d374fae8e248d904befa14960"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a8d42a30d374fae8e248d904befa14960">flutter::DartProject::accessibility_mode</a></div><div class="ttdeci">AccessibilityMode accessibility_mode() const</div><div class="ttdef"><b>Definicja</b> dart_project.h:145</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a90ee4789edb816e269f4503960bcfb10"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a90ee4789edb816e269f4503960bcfb10">flutter::DartProject::assets_path_</a></div><div class="ttdeci">std::wstring assets_path_</div><div class="ttdef"><b>Definicja</b> dart_project.h:180</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a9554f57e79a8f79177d7cf036df7cf60"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a9554f57e79a8f79177d7cf036df7cf60">flutter::DartProject::ui_thread_policy_</a></div><div class="ttdeci">UIThreadPolicy ui_thread_policy_</div><div class="ttdef"><b>Definicja</b> dart_project.h:193</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_a9c6df85160fa0a8f9985245b681b5ec3"><div class="ttname"><a href="classflutter_1_1_dart_project.html#a9c6df85160fa0a8f9985245b681b5ec3">flutter::DartProject::set_dart_entrypoint_arguments</a></div><div class="ttdeci">void set_dart_entrypoint_arguments(std::vector&lt; std::string &gt; arguments)</div><div class="ttdef"><b>Definicja</b> dart_project.h:110</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_aa7caeafd2eb7cb5c95086c425ca569a5"><div class="ttname"><a href="classflutter_1_1_dart_project.html#aa7caeafd2eb7cb5c95086c425ca569a5">flutter::DartProject::ui_thread_policy</a></div><div class="ttdeci">UIThreadPolicy ui_thread_policy() const</div><div class="ttdef"><b>Definicja</b> dart_project.h:136</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_aad1aeb4d73caa2cdef20fb5f57b92549"><div class="ttname"><a href="classflutter_1_1_dart_project.html#aad1aeb4d73caa2cdef20fb5f57b92549">flutter::DartProject::assets_path</a></div><div class="ttdeci">const std::wstring &amp; assets_path() const</div><div class="ttdef"><b>Definicja</b> dart_project.h:175</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_aba6c12e6bb56a88e5741c24d7699fdb7"><div class="ttname"><a href="classflutter_1_1_dart_project.html#aba6c12e6bb56a88e5741c24d7699fdb7">flutter::DartProject::set_impeller_switch</a></div><div class="ttdeci">void set_impeller_switch(ImpellerSwitch impeller_switch)</div><div class="ttdef"><b>Definicja</b> dart_project.h:148</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_ac3355df759eeb8d6c6aee970b3b8131e"><div class="ttname"><a href="classflutter_1_1_dart_project.html#ac3355df759eeb8d6c6aee970b3b8131e">flutter::DartProject::aot_library_path</a></div><div class="ttdeci">const std::wstring &amp; aot_library_path() const</div><div class="ttdef"><b>Definicja</b> dart_project.h:177</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_aca08a1f8f9bfb7eb11c5e49b5e06dca7"><div class="ttname"><a href="classflutter_1_1_dart_project.html#aca08a1f8f9bfb7eb11c5e49b5e06dca7">flutter::DartProject::~DartProject</a></div><div class="ttdeci">~DartProject()=default</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_aec18cb3878fb74103f152710e33ea391"><div class="ttname"><a href="classflutter_1_1_dart_project.html#aec18cb3878fb74103f152710e33ea391">flutter::DartProject::set_accessibility_mode</a></div><div class="ttdeci">void set_accessibility_mode(AccessibilityMode accessibility_mode)</div><div class="ttdef"><b>Definicja</b> dart_project.h:139</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_aec9123d52323eb3d3735814dc0fdd4ab"><div class="ttname"><a href="classflutter_1_1_dart_project.html#aec9123d52323eb3d3735814dc0fdd4ab">flutter::DartProject::gpu_preference</a></div><div class="ttdeci">GpuPreference gpu_preference() const</div><div class="ttdef"><b>Definicja</b> dart_project.h:127</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_af451cde89d161caa5907abc4987b3e4c"><div class="ttname"><a href="classflutter_1_1_dart_project.html#af451cde89d161caa5907abc4987b3e4c">flutter::DartProject::impeller_switch</a></div><div class="ttdeci">ImpellerSwitch impeller_switch() const</div><div class="ttdef"><b>Definicja</b> dart_project.h:154</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_af4e7666345fdc9d3b65fc9e41bc6d0eb"><div class="ttname"><a href="classflutter_1_1_dart_project.html#af4e7666345fdc9d3b65fc9e41bc6d0eb">flutter::DartProject::DartProjectTest</a></div><div class="ttdeci">friend class DartProjectTest</div><div class="ttdef"><b>Definicja</b> dart_project.h:173</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_afcff9d6ad5986115ab795282372c238c"><div class="ttname"><a href="classflutter_1_1_dart_project.html#afcff9d6ad5986115ab795282372c238c">flutter::DartProject::enable_flutter_gpu_</a></div><div class="ttdeci">bool enable_flutter_gpu_</div><div class="ttdef"><b>Definicja</b> dart_project.h:199</div></div>
+<div class="ttc" id="aclassflutter_1_1_dart_project_html_afda0f48f3bb74b2eefb42035338fc1d1"><div class="ttname"><a href="classflutter_1_1_dart_project.html#afda0f48f3bb74b2eefb42035338fc1d1">flutter::DartProject::icu_data_path</a></div><div class="ttdeci">const std::wstring &amp; icu_data_path() const</div><div class="ttdef"><b>Definicja</b> dart_project.h:176</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a41f4c6dd6dfd44edf61f16c103877e3ea02144584a73ac14808b9ea58a766c087"><div class="ttname"><a href="flutter__windows_8h.html#a41f4c6dd6dfd44edf61f16c103877e3ea02144584a73ac14808b9ea58a766c087">RunOnPlatformThread</a></div><div class="ttdeci">@ RunOnPlatformThread</div><div class="ttdef"><b>Definicja</b> flutter_windows.h:58</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a41f4c6dd6dfd44edf61f16c103877e3ea5b0fe69c6b229334fa8292d16c4a1f85"><div class="ttname"><a href="flutter__windows_8h.html#a41f4c6dd6dfd44edf61f16c103877e3ea5b0fe69c6b229334fa8292d16c4a1f85">RunOnSeparateThread</a></div><div class="ttdeci">@ RunOnSeparateThread</div><div class="ttdef"><b>Definicja</b> flutter_windows.h:60</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051"><div class="ttname"><a href="flutter__windows_8h.html#a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051">Default</a></div><div class="ttdeci">@ Default</div><div class="ttdef"><b>Definicja</b> flutter_windows.h:56</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a6a1d30476855b41df7d373340e7c1290a0fb9ebfee627933f61180e0e186d1d75"><div class="ttname"><a href="flutter__windows_8h.html#a6a1d30476855b41df7d373340e7c1290a0fb9ebfee627933f61180e0e186d1d75">LowPowerPreference</a></div><div class="ttdeci">@ LowPowerPreference</div><div class="ttdef"><b>Definicja</b> flutter_windows.h:45</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a6a1d30476855b41df7d373340e7c1290a187f9704114feaa552f2969904e45bbf"><div class="ttname"><a href="flutter__windows_8h.html#a6a1d30476855b41df7d373340e7c1290a187f9704114feaa552f2969904e45bbf">HighPerformancePreference</a></div><div class="ttdeci">@ HighPerformancePreference</div><div class="ttdef"><b>Definicja</b> flutter_windows.h:49</div></div>
+<div class="ttc" id="aflutter__windows_8h_html_a6a1d30476855b41df7d373340e7c1290a86fc304072fcf968fedb8a7bba3e7cef"><div class="ttname"><a href="flutter__windows_8h.html#a6a1d30476855b41df7d373340e7c1290a86fc304072fcf968fedb8a7bba3e7cef">NoPreference</a></div><div class="ttdeci">@ NoPreference</div><div class="ttdef"><b>Definicja</b> flutter_windows.h:41</div></div>
+<div class="ttc" id="anamespaceflutter_html"><div class="ttname"><a href="namespaceflutter.html">flutter</a></div><div class="ttdef"><b>Definicja</b> binary_messenger_impl.h:15</div></div>
+<div class="ttc" id="anamespaceflutter_html_a2919b74ed2f2f4d951917a560e3a8c0d"><div class="ttname"><a href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0d">flutter::ImpellerSwitch</a></div><div class="ttdeci">ImpellerSwitch</div><div class="ttdef"><b>Definicja</b> dart_project.h:50</div></div>
+<div class="ttc" id="anamespaceflutter_html_a2919b74ed2f2f4d951917a560e3a8c0da00d23a76e43b46dae9ec7aa9dcbebb32"><div class="ttname"><a href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0da00d23a76e43b46dae9ec7aa9dcbebb32">flutter::ImpellerSwitch::Enabled</a></div><div class="ttdeci">@ Enabled</div><div class="ttdef"><b>Definicja</b> dart_project.h:54</div></div>
+<div class="ttc" id="anamespaceflutter_html_a2919b74ed2f2f4d951917a560e3a8c0da7a1920d61156abc05a60135aefe8bc67"><div class="ttname"><a href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0da7a1920d61156abc05a60135aefe8bc67">flutter::ImpellerSwitch::Default</a></div><div class="ttdeci">@ Default</div><div class="ttdef"><b>Definicja</b> dart_project.h:52</div></div>
+<div class="ttc" id="anamespaceflutter_html_a2919b74ed2f2f4d951917a560e3a8c0dab9f5c797ebbf55adccdd8539a65a0241"><div class="ttname"><a href="namespaceflutter.html#a2919b74ed2f2f4d951917a560e3a8c0dab9f5c797ebbf55adccdd8539a65a0241">flutter::ImpellerSwitch::Disabled</a></div><div class="ttdeci">@ Disabled</div><div class="ttdef"><b>Definicja</b> dart_project.h:56</div></div>
+<div class="ttc" id="anamespaceflutter_html_a8637c3741bf5574832c3616388d99a86"><div class="ttname"><a href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86">flutter::GpuPreference</a></div><div class="ttdeci">GpuPreference</div><div class="ttdef"><b>Definicja</b> dart_project.h:14</div></div>
+<div class="ttc" id="anamespaceflutter_html_a8637c3741bf5574832c3616388d99a86a9c66f2227b4dc7054e34ea7bb3d1e010"><div class="ttname"><a href="namespaceflutter.html#a8637c3741bf5574832c3616388d99a86a9c66f2227b4dc7054e34ea7bb3d1e010">flutter::GpuPreference::NoPreference</a></div><div class="ttdeci">@ NoPreference</div><div class="ttdef"><b>Definicja</b> dart_project.h:16</div></div>
+<div class="ttc" id="anamespaceflutter_html_aa01e816ee743cb3b2e84a5aa6efeb524"><div class="ttname"><a href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524">flutter::UIThreadPolicy</a></div><div class="ttdeci">UIThreadPolicy</div><div class="ttdef"><b>Definicja</b> dart_project.h:28</div></div>
+<div class="ttc" id="anamespaceflutter_html_aa01e816ee743cb3b2e84a5aa6efeb524a7a1920d61156abc05a60135aefe8bc67"><div class="ttname"><a href="namespaceflutter.html#aa01e816ee743cb3b2e84a5aa6efeb524a7a1920d61156abc05a60135aefe8bc67">flutter::UIThreadPolicy::Default</a></div><div class="ttdeci">@ Default</div><div class="ttdef"><b>Definicja</b> dart_project.h:31</div></div>
+<div class="ttc" id="anamespaceflutter_html_af8692935f34b2ae67964ac54b5caacc4"><div class="ttname"><a href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4">flutter::AccessibilityMode</a></div><div class="ttdeci">AccessibilityMode</div><div class="ttdef"><b>Definicja</b> dart_project.h:39</div></div>
+<div class="ttc" id="anamespaceflutter_html_af8692935f34b2ae67964ac54b5caacc4a1cc532a447dce83ecd36104ec1d1a68e"><div class="ttname"><a href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4a1cc532a447dce83ecd36104ec1d1a68e">flutter::AccessibilityMode::IAccessibleEx</a></div><div class="ttdeci">@ IAccessibleEx</div><div class="ttdef"><b>Definicja</b> dart_project.h:46</div></div>
+<div class="ttc" id="anamespaceflutter_html_af8692935f34b2ae67964ac54b5caacc4a7301e50fad200fda5e6948e7986eb248"><div class="ttname"><a href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4a7301e50fad200fda5e6948e7986eb248">flutter::AccessibilityMode::IAccessible</a></div><div class="ttdeci">@ IAccessible</div><div class="ttdef"><b>Definicja</b> dart_project.h:44</div></div>
+<div class="ttc" id="anamespaceflutter_html_af8692935f34b2ae67964ac54b5caacc4a7a1920d61156abc05a60135aefe8bc67"><div class="ttname"><a href="namespaceflutter.html#af8692935f34b2ae67964ac54b5caacc4a7a1920d61156abc05a60135aefe8bc67">flutter::AccessibilityMode::Default</a></div><div class="ttdeci">@ Default</div><div class="ttdef"><b>Definicja</b> dart_project.h:42</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="dir_1f79792809c9a1f2e135da2cca27c4ca.html">include</a></li><li class="navelem"><a href="dir_141e10fab89ee74546cf62f9ec9db89f.html">flutter</a></li><li class="navelem"><a href="dart__project_8h.html">dart_project.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

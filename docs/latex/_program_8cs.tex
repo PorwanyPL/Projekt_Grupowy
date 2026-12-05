@@ -3,7 +3,7 @@
 \doxysubsubsection*{Definicje typów}
 \begin{DoxyCompactItemize}
 \item 
-using \doxymbox{\hyperlink{_program_8cs_a6d8c3289d428b637dfaaca5ea46ae5ed}{scope}}
+using \doxymbox{\hyperlink{_program_8cs_a2f0f31237c8ec9fa1e0e8787692c6ebe}{scope}}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Funkcje}
 \begin{DoxyCompactItemize}
@@ -16,19 +16,27 @@ o. \doxymbox{\hyperlink{_program_8cs_a4e69d5d7bd4e11782e3b0edcde7d4520}{Add\+Sec
 \item 
 o. \doxymbox{\hyperlink{_program_8cs_a70fac86275ed1baa171082f3f8de6a6e}{Operation\+Filter$<$ Authorize\+Operation\+Filter $>$}} ()
 \item 
-builder.\+Services. \doxymbox{\hyperlink{_program_8cs_a22b0dc6e41ce92ffa45875e65c5f489f}{Add\+Cors}} (o=$>$ o.\+Add\+Default\+Policy(p=$>$ p.\+Allow\+Any\+Origin().Allow\+Any\+Header().Allow\+Any\+Method()))
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_a626aa9644c2b4098e58865ef018e497e}{Add\+Cors}} (o=$>$ o.\+Add\+Default\+Policy(p=$>$ \{ p.\+Allow\+Any\+Header().Allow\+Any\+Method().Allow\+Credentials();p.\+Set\+Is\+Origin\+Allowed(origin=$>$ \{ \doxymbox{\hyperlink{_program_8cs_a5833ae5c758b859235144a19b9644918}{if}}(allowed\+Origins.\+Contains(origin, String\+Comparer.\+Ordinal\+Ignore\+Case)) return true;return builder.\+Environment.\+Is\+Development() \&\&Uri.\+Try\+Create(origin, Uri\+Kind.\+Absolute, out var uri) \&\&(uri.\+Host=="{}localhost"{}\texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|}uri.\+Host=="{}127.\+0.\+0.\+1"{});\});\}))
+\item 
+\doxymbox{\hyperlink{_program_8cs_a51e1b0d1c2803203f1740c698bc1e858}{if}} (require\+Https)
+\item 
+app. \doxymbox{\hyperlink{_program_8cs_ad0a2172ee1b6c4c18291fdf3bb190b75}{Use}} (async(context, next)=$>$ \{ var headers=context.\+Response.\+Headers;headers\+["{}X-\/Content-\/Type-\/Options"{}]\+="{}nosniff"{};headers\+["{}X-\/Frame-\/Options"{}]\+="{}DENY"{};headers\+["{}Referrer-\/Policy"{}]\+="{}no-\/referrer"{};headers\+["{}Permissions-\/Policy"{}]\+="{}camera=(), microphone=(), geolocation=()"{};if(!context.\+Request.\+Path.\+Starts\+With\+Segments("{}/swagger"{})) headers\+["{}Content-\/Security-\/Policy"{}]\+="{}default-\/src \textquotesingle{}none\textquotesingle{}; frame-\/ancestors \textquotesingle{}none\textquotesingle{}"{};if(context.\+Request.\+Path.\+Starts\+With\+Segments("{}/api/Auth"{})\texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|}context.\+Request.\+Query.\+Contains\+Key("{}access\+\_\+token"{})) headers\+["{}Cache-\/Control"{}]\+="{}no-\/store"{};await next();\})
+\item 
+app. \doxymbox{\hyperlink{_program_8cs_ad079bef961545b4473939a559e146e92}{Use\+Middleware$<$ Exception\+Middleware $>$}} ()
 \item 
 app. \doxymbox{\hyperlink{_program_8cs_a0a7b080f8fbf578227b41f824d2bcec5}{Use\+Cors}} ()
+\item 
+app. \doxymbox{\hyperlink{_program_8cs_ac3cbd287cb5d921884f5b4f88acc92ef}{Use\+Rate\+Limiter}} ()
 \item 
 app. \doxymbox{\hyperlink{_program_8cs_a6435d8beeff4999dc0b0c6d60a86a4e2}{Use\+Authentication}} ()
 \item 
 app. \doxymbox{\hyperlink{_program_8cs_af6f72d752b2e73aa0292f74bd13237ab}{Use\+Authorization}} ()
 \item 
-app. \doxymbox{\hyperlink{_program_8cs_a9a5cfe7fee09f478241b98af703affea}{Use\+Swagger}} ()
-\item 
-app. \doxymbox{\hyperlink{_program_8cs_a968f30949d31f6febdcf7f3fe40bfa42}{Use\+Swagger\+UI}} ()
+\doxymbox{\hyperlink{_program_8cs_a79a944c7f0e25196ca3c5a8638b919b9}{if}} (app.\+Environment.\+Is\+Development())
 \item 
 app. \doxymbox{\hyperlink{_program_8cs_a9e2ee3170aa6279b68eefd1651f7d96c}{Map\+Controllers}} ()
+\item 
+app. \doxymbox{\hyperlink{_program_8cs_a813f7fe99b981ae86bdf3d0473c6c05b}{Map\+Hub$<$ Chat\+Hub $>$}} ("{}/hubs/chat"{})
 \item 
 app. \doxymbox{\hyperlink{_program_8cs_aaa3dbf02e269c3ef7e8546d290c6b3dd}{Run}} ()
 \end{DoxyCompactItemize}
@@ -52,20 +60,28 @@ var \doxymbox{\hyperlink{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d}{app}} =
 \label{_program_8cs_doc-typedef-members}
 \Hypertarget{_program_8cs_doc-typedef-members}
 \doxysubsection{Dokumentacja definicji typów}
-\Hypertarget{_program_8cs_a6d8c3289d428b637dfaaca5ea46ae5ed}\index{Program.cs@{Program.cs}!scope@{scope}}
+\Hypertarget{_program_8cs_a2f0f31237c8ec9fa1e0e8787692c6ebe}\index{Program.cs@{Program.cs}!scope@{scope}}
 \index{scope@{scope}!Program.cs@{Program.cs}}
 \doxysubsubsection{\texorpdfstring{scope}{scope}}
-{\footnotesize\ttfamily \label{_program_8cs_a6d8c3289d428b637dfaaca5ea46ae5ed} 
-using \doxymbox{\hyperlink{_program_8cs_a6d8c3289d428b637dfaaca5ea46ae5ed}{scope}}}
+{\footnotesize\ttfamily \label{_program_8cs_a2f0f31237c8ec9fa1e0e8787692c6ebe} 
+using \doxymbox{\hyperlink{_program_8cs_a2f0f31237c8ec9fa1e0e8787692c6ebe}{scope}}}
 
 {\bfseries Wartość początkowa:}
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\ \doxymbox{\hyperlink{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d}{app}}.Services.CreateScope())}
 \DoxyCodeLine{\{}
-\DoxyCodeLine{\ \ \ \ DatabaseInitializer.Initialize(\doxymbox{\hyperlink{_program_8cs_a6d8c3289d428b637dfaaca5ea46ae5ed}{scope}}.ServiceProvider.GetRequiredService<\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context}{AppDbContext}}>(),\ \doxymbox{\hyperlink{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d}{app}}.Logger);}
+\DoxyCodeLine{\ \ \ \ var\ db\ =\ \doxymbox{\hyperlink{_program_8cs_a2f0f31237c8ec9fa1e0e8787692c6ebe}{scope}}.ServiceProvider.GetRequiredService<\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_app_db_context}{AppDbContext}}>();}
+\DoxyCodeLine{\ \ \ \ DatabaseInitializer.Initialize(db,\ \doxymbox{\hyperlink{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d}{app}}.Logger);}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d}{app}}.Environment.IsDevelopment())}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ DatabaseSeeder.Seed(db,\ \doxymbox{\hyperlink{_program_8cs_a2f0f31237c8ec9fa1e0e8787692c6ebe}{scope}}.ServiceProvider.GetRequiredService<\doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_password_hasher}{IPasswordHasher}}>(),\ \doxymbox{\hyperlink{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d}{app}}.Logger);}
 \DoxyCodeLine{\}}
 \DoxyCodeLine{}
-\DoxyCodeLine{\doxymbox{\hyperlink{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d}{app}}.UseMiddleware<\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_middleware_1_1_exception_middleware}{ExceptionMiddleware}}>()}
+\DoxyCodeLine{}
+\DoxyCodeLine{\doxymbox{\hyperlink{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d}{app}}.UseForwardedHeaders(\textcolor{keyword}{new}\ ForwardedHeadersOptions}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ ForwardedHeaders\ =\ ForwardedHeaders.XForwardedFor\ |\ ForwardedHeaders.XForwardedProto}
+\DoxyCodeLine{\})}
 
 \end{DoxyCode}
 
@@ -73,11 +89,11 @@ using \doxymbox{\hyperlink{_program_8cs_a6d8c3289d428b637dfaaca5ea46ae5ed}{scope
 \label{_program_8cs_doc-func-members}
 \Hypertarget{_program_8cs_doc-func-members}
 \doxysubsection{Dokumentacja funkcji}
-\Hypertarget{_program_8cs_a22b0dc6e41ce92ffa45875e65c5f489f}\index{Program.cs@{Program.cs}!AddCors@{AddCors}}
+\Hypertarget{_program_8cs_a626aa9644c2b4098e58865ef018e497e}\index{Program.cs@{Program.cs}!AddCors@{AddCors}}
 \index{AddCors@{AddCors}!Program.cs@{Program.cs}}
 \doxysubsubsection{\texorpdfstring{AddCors()}{AddCors()}}
-{\footnotesize\ttfamily \label{_program_8cs_a22b0dc6e41ce92ffa45875e65c5f489f} 
-builder.\+Services. Add\+Cors (\begin{DoxyParamCaption}\item[{o}]{}{, }\item[{o.}]{Add\+Default\+Policy}{p=$>$ p.\+Allow\+Any\+Origin().\+Allow\+Any\+Header().\+Allow\+Any\+Method()}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{_program_8cs_a626aa9644c2b4098e58865ef018e497e} 
+builder.\+Services. Add\+Cors (\begin{DoxyParamCaption}\item[{o}]{}{, }\item[{o.}]{Add\+Default\+Policy}{p=$>$ \{ p.\+Allow\+Any\+Header().\+Allow\+Any\+Method().\+Allow\+Credentials();p.\+Set\+Is\+Origin\+Allowed(origin=$>$ \{ if(allowed\+Origins.\+Contains(origin, String\+Comparer.\+Ordinal\+Ignore\+Case)) return true;return builder.\+Environment.\+Is\+Development() \&\&\+Uri.\+Try\+Create(origin, Uri\+Kind.\+Absolute, out var uri) \&\&(uri.\+Host=="{}localhost"{}\texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|}uri.\+Host=="{}127.\+0.\+0.\+1"{});\});\}}\end{DoxyParamCaption})}
 
 \Hypertarget{_program_8cs_a4e69d5d7bd4e11782e3b0edcde7d4520}\index{Program.cs@{Program.cs}!AddSecurityDefinition@{AddSecurityDefinition}}
 \index{AddSecurityDefinition@{AddSecurityDefinition}!Program.cs@{Program.cs}}
@@ -85,23 +101,41 @@ builder.\+Services. Add\+Cors (\begin{DoxyParamCaption}\item[{o}]{}{, }\item[{o.
 {\footnotesize\ttfamily \label{_program_8cs_a4e69d5d7bd4e11782e3b0edcde7d4520} 
 o. Add\+Security\+Definition (\begin{DoxyParamCaption}\item[{"{}Bearer"{}}]{}{, }\item[{new Open\+Api\+Security\+Scheme \{ Name="{}Authorization"{}, Type=Security\+Scheme\+Type.\+Http, Scheme="{}bearer"{}, Bearer\+Format="{}JWT"{}, In=Parameter\+Location.\+Header, Description="{}Wklej token JWT otrzymany z /api/Auth/login, /api/Auth/register-\/company lub /api/Auth/register-\/client (bez słowa Bearer)."{} \}}]{}{}\end{DoxyParamCaption})}
 
+\Hypertarget{_program_8cs_a79a944c7f0e25196ca3c5a8638b919b9}\index{Program.cs@{Program.cs}!if@{if}}
+\index{if@{if}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{if()}{if()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{_program_8cs_a79a944c7f0e25196ca3c5a8638b919b9} 
+if (\begin{DoxyParamCaption}\item[{app.\+Environment.\+Is\+Development()}]{}{}\end{DoxyParamCaption})}
+
 \Hypertarget{_program_8cs_a5833ae5c758b859235144a19b9644918}\index{Program.cs@{Program.cs}!if@{if}}
 \index{if@{if}!Program.cs@{Program.cs}}
-\doxysubsubsection{\texorpdfstring{if()}{if()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+\doxysubsubsection{\texorpdfstring{if()}{if()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
 {\footnotesize\ttfamily \label{_program_8cs_a5833ae5c758b859235144a19b9644918} 
 if (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [new]}}
 
 \Hypertarget{_program_8cs_a711855c639a06acae9d07805cb51f9b1}\index{Program.cs@{Program.cs}!if@{if}}
 \index{if@{if}!Program.cs@{Program.cs}}
-\doxysubsubsection{\texorpdfstring{if()}{if()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+\doxysubsubsection{\texorpdfstring{if()}{if()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
 {\footnotesize\ttfamily \label{_program_8cs_a711855c639a06acae9d07805cb51f9b1} 
 if (\begin{DoxyParamCaption}\item[{File.\+Exists(\doxymbox{\hyperlink{_program_8cs_a522fb8db8e9d25f5545f0a97d2b51ea4}{xml\+Path}})}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_a51e1b0d1c2803203f1740c698bc1e858}\index{Program.cs@{Program.cs}!if@{if}}
+\index{if@{if}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{if()}{if()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{_program_8cs_a51e1b0d1c2803203f1740c698bc1e858} 
+if (\begin{DoxyParamCaption}\item[{require\+Https}]{}{}\end{DoxyParamCaption})}
 
 \Hypertarget{_program_8cs_a9e2ee3170aa6279b68eefd1651f7d96c}\index{Program.cs@{Program.cs}!MapControllers@{MapControllers}}
 \index{MapControllers@{MapControllers}!Program.cs@{Program.cs}}
 \doxysubsubsection{\texorpdfstring{MapControllers()}{MapControllers()}}
 {\footnotesize\ttfamily \label{_program_8cs_a9e2ee3170aa6279b68eefd1651f7d96c} 
 app. Map\+Controllers (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_a813f7fe99b981ae86bdf3d0473c6c05b}\index{Program.cs@{Program.cs}!MapHub$<$ ChatHub $>$@{MapHub$<$ ChatHub $>$}}
+\index{MapHub$<$ ChatHub $>$@{MapHub$<$ ChatHub $>$}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{MapHub$<$ ChatHub $>$()}{MapHub< ChatHub >()}}
+{\footnotesize\ttfamily \label{_program_8cs_a813f7fe99b981ae86bdf3d0473c6c05b} 
+app. Map\+Hub$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_hubs_1_1_chat_hub}{Chat\+Hub}} $>$ (\begin{DoxyParamCaption}\item[{"{}/hubs/chat"{}}]{}{}\end{DoxyParamCaption})}
 
 \Hypertarget{_program_8cs_a70fac86275ed1baa171082f3f8de6a6e}\index{Program.cs@{Program.cs}!OperationFilter$<$ AuthorizeOperationFilter $>$@{OperationFilter$<$ AuthorizeOperationFilter $>$}}
 \index{OperationFilter$<$ AuthorizeOperationFilter $>$@{OperationFilter$<$ AuthorizeOperationFilter $>$}!Program.cs@{Program.cs}}
@@ -114,6 +148,12 @@ o. Operation\+Filter$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_sw
 \doxysubsubsection{\texorpdfstring{Run()}{Run()}}
 {\footnotesize\ttfamily \label{_program_8cs_aaa3dbf02e269c3ef7e8546d290c6b3dd} 
 app. Run (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_ad0a2172ee1b6c4c18291fdf3bb190b75}\index{Program.cs@{Program.cs}!Use@{Use}}
+\index{Use@{Use}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{Use()}{Use()}}
+{\footnotesize\ttfamily \label{_program_8cs_ad0a2172ee1b6c4c18291fdf3bb190b75} 
+app. Use (\begin{DoxyParamCaption}\item[{async(context, next)}]{}{, }\item[{\{ var headers=context.\+Response.\+Headers;headers\+["{}X-\/Content-\/Type-\/Options"{}]\+="{}nosniff"{};headers\+["{}X-\/Frame-\/Options"{}]\+="{}DENY"{};headers\+["{}Referrer-\/Policy"{}]\+="{}no-\/referrer"{};headers\+["{}Permissions-\/Policy"{}]\+="{}camera=(), microphone=(), geolocation=()"{};if(!context.\+Request.\+Path.\+Starts\+With\+Segments("{}/swagger"{})) headers\+["{}Content-\/Security-\/Policy"{}]\+="{}default-\/src \textquotesingle{}none\textquotesingle{}; frame-\/ancestors \textquotesingle{}none\textquotesingle{}"{};if(context.\+Request.\+Path.\+Starts\+With\+Segments("{}/api/Auth"{})\texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|}context.\+Request.\+Query.\+Contains\+Key("{}access\+\_\+token"{})) headers\+["{}Cache-\/Control"{}]\+="{}no-\/store"{};await next();\}}]{}{}\end{DoxyParamCaption})}
 
 \Hypertarget{_program_8cs_a6435d8beeff4999dc0b0c6d60a86a4e2}\index{Program.cs@{Program.cs}!UseAuthentication@{UseAuthentication}}
 \index{UseAuthentication@{UseAuthentication}!Program.cs@{Program.cs}}
@@ -133,17 +173,17 @@ app. Use\+Authorization (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 {\footnotesize\ttfamily \label{_program_8cs_a0a7b080f8fbf578227b41f824d2bcec5} 
 app. Use\+Cors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
-\Hypertarget{_program_8cs_a9a5cfe7fee09f478241b98af703affea}\index{Program.cs@{Program.cs}!UseSwagger@{UseSwagger}}
-\index{UseSwagger@{UseSwagger}!Program.cs@{Program.cs}}
-\doxysubsubsection{\texorpdfstring{UseSwagger()}{UseSwagger()}}
-{\footnotesize\ttfamily \label{_program_8cs_a9a5cfe7fee09f478241b98af703affea} 
-app. Use\+Swagger (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+\Hypertarget{_program_8cs_ad079bef961545b4473939a559e146e92}\index{Program.cs@{Program.cs}!UseMiddleware$<$ ExceptionMiddleware $>$@{UseMiddleware$<$ ExceptionMiddleware $>$}}
+\index{UseMiddleware$<$ ExceptionMiddleware $>$@{UseMiddleware$<$ ExceptionMiddleware $>$}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{UseMiddleware$<$ ExceptionMiddleware $>$()}{UseMiddleware< ExceptionMiddleware >()}}
+{\footnotesize\ttfamily \label{_program_8cs_ad079bef961545b4473939a559e146e92} 
+app. Use\+Middleware$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_middleware_1_1_exception_middleware}{Exception\+Middleware}} $>$ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
-\Hypertarget{_program_8cs_a968f30949d31f6febdcf7f3fe40bfa42}\index{Program.cs@{Program.cs}!UseSwaggerUI@{UseSwaggerUI}}
-\index{UseSwaggerUI@{UseSwaggerUI}!Program.cs@{Program.cs}}
-\doxysubsubsection{\texorpdfstring{UseSwaggerUI()}{UseSwaggerUI()}}
-{\footnotesize\ttfamily \label{_program_8cs_a968f30949d31f6febdcf7f3fe40bfa42} 
-app. Use\+Swagger\+UI (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+\Hypertarget{_program_8cs_ac3cbd287cb5d921884f5b4f88acc92ef}\index{Program.cs@{Program.cs}!UseRateLimiter@{UseRateLimiter}}
+\index{UseRateLimiter@{UseRateLimiter}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{UseRateLimiter()}{UseRateLimiter()}}
+{\footnotesize\ttfamily \label{_program_8cs_ac3cbd287cb5d921884f5b4f88acc92ef} 
+app. Use\+Rate\+Limiter (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
 
 

@@ -1,0 +1,946 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+flutter\+\_\+windows.h}
+\hypertarget{flutter__windows_8h}{}\label{flutter__windows_8h}\index{frontend/social\_content\_app/windows/flutter/ephemeral/flutter\_windows.h@{frontend/social\_content\_app/windows/flutter/ephemeral/flutter\_windows.h}}
+{\ttfamily \+\#include $<$dxgi.\+h$>$}\newline
+{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include $<$windows.\+h$>$}\newline
+{\ttfamily \+\#include "{}flutter\+\_\+export.\+h"{}}\newline
+{\ttfamily \+\#include "{}flutter\+\_\+messenger.\+h"{}}\newline
+{\ttfamily \+\#include "{}flutter\+\_\+plugin\+\_\+registrar.\+h"{}}\newline
+Wykres zależności załączania dla flutter\+\_\+windows.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h__incl}
+\end{center}
+\end{figure}
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{struct_flutter_desktop_engine_properties}{Flutter\+Desktop\+Engine\+Properties}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje typów}
+\begin{DoxyCompactItemize}
+\item 
+typedef \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\texorpdfstring{$\ast$}{*}) \doxymbox{\hyperlink{flutter__windows_8h_a8445fca883af5b4bcf4f2a3e592d22fa}{Void\+Callback}}(\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*})
+\item 
+typedef struct Flutter\+Desktop\+View\+Controller \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}}
+\item 
+typedef struct Flutter\+Desktop\+View \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}}
+\item 
+typedef struct Flutter\+Desktop\+Engine \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}
+\item 
+typedef int64\+\_\+t \doxymbox{\hyperlink{flutter__windows_8h_a4da2a70df6cfa7b8a7763fcacaa270ee}{Flutter\+Desktop\+View\+Id}}
+\item 
+typedef bool(\texorpdfstring{$\ast$}{*}) \doxymbox{\hyperlink{flutter__windows_8h_aa96c7395e496475ee02fbf6d129b4cd8}{Flutter\+Desktop\+Window\+Proc\+Callback}}(HWND, UINT, WPARAM, LPARAM, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}, LRESULT \texorpdfstring{$\ast$}{*}result)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Wyliczenia}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290}{Flutter\+Desktop\+Gpu\+Preference}} \{ \doxymbox{\hyperlink{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a86fc304072fcf968fedb8a7bba3e7cef}{No\+Preference}}
+, \doxymbox{\hyperlink{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a0fb9ebfee627933f61180e0e186d1d75}{Low\+Power\+Preference}}
+, \doxymbox{\hyperlink{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a187f9704114feaa552f2969904e45bbf}{High\+Performance\+Preference}}
+ \}
+\item 
+enum \doxymbox{\hyperlink{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3e}{Flutter\+Desktop\+UIThread\+Policy}} \{ \doxymbox{\hyperlink{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051}{Default}}
+, \doxymbox{\hyperlink{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea02144584a73ac14808b9ea58a766c087}{Run\+On\+Platform\+Thread}}
+, \doxymbox{\hyperlink{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea5b0fe69c6b229334fa8292d16c4a1f85}{Run\+On\+Separate\+Thread}}
+ \}
+\item 
+enum \doxymbox{\hyperlink{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861b}{Flutter\+Desktop\+Accessibility\+Mode}} \{ \doxymbox{\hyperlink{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861baa2c6928ad450cabb32e89aed98edf931}{Default\+Accessibility\+Mode}}
+, \doxymbox{\hyperlink{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861ba252055d074f0376564ce7f4fd7635ddf}{IAccessible\+Mode}}
+, \doxymbox{\hyperlink{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861ba591d8cc93fd16f4acdc5ee05e5bf822a}{IAccessible\+Ex\+Mode}}
+ \}
+\item 
+enum \doxymbox{\hyperlink{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010b}{Flutter\+Desktop\+Impeller\+Switch}} \{ \doxymbox{\hyperlink{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010ba1f210772b1f494cb222e6fbd18b2ad63}{Default\+Impeller}}
+, \doxymbox{\hyperlink{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010ba2878898a493100f3c2983adaecbc7140}{Enabled\+Impeller}}
+, \doxymbox{\hyperlink{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010ba88c8a7375c908f25b4ae7b5204e34026}{Disabled\+Impeller}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}} \doxymbox{\hyperlink{flutter__windows_8h_af56f638de7d7115cf9317e2c182c4d86}{Flutter\+Desktop\+View\+Controller\+Create}} (int width, int height, \doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__windows_8h_a15e0db93d2fef80e9a4f5009a657581b}{Flutter\+Desktop\+View\+Controller\+Destroy}} (\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}} controller)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a4da2a70df6cfa7b8a7763fcacaa270ee}{Flutter\+Desktop\+View\+Id}} \doxymbox{\hyperlink{flutter__windows_8h_ae1c6d4dbc43aebd67dbed340c27b71b9}{Flutter\+Desktop\+View\+Controller\+Get\+View\+Id}} (\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}} view\+\_\+controller)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} \doxymbox{\hyperlink{flutter__windows_8h_a91c1a80a433b27fdb4c054b4a097d185}{Flutter\+Desktop\+View\+Controller\+Get\+Engine}} (\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}} controller)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}} \doxymbox{\hyperlink{flutter__windows_8h_a0638bbbc3d7ca3f1719e2e5171962e86}{Flutter\+Desktop\+View\+Controller\+Get\+View}} (\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}} controller)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__windows_8h_a52e38310808c197e8189a2074895315f}{Flutter\+Desktop\+View\+Controller\+Force\+Redraw}} (\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}} controller)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__windows_8h_af7127145d049547b77a4acf3d3046943}{Flutter\+Desktop\+View\+Controller\+Handle\+Top\+Level\+Window\+Proc}} (\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}} controller, HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam, LRESULT \texorpdfstring{$\ast$}{*}result)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} \doxymbox{\hyperlink{flutter__windows_8h_aef19ade54c1fa4429e0e724fa28cb552}{Flutter\+Desktop\+Engine\+Create}} (const \doxymbox{\hyperlink{struct_flutter_desktop_engine_properties}{Flutter\+Desktop\+Engine\+Properties}} \texorpdfstring{$\ast$}{*}engine\+\_\+properties)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__windows_8h_a88f65d5a1d60befebd9eb41bda49e9c9}{Flutter\+Desktop\+Engine\+Destroy}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__windows_8h_a29b7ed44fe570bb228120255a094b289}{Flutter\+Desktop\+Engine\+Run}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine, const char \texorpdfstring{$\ast$}{*}entry\+\_\+point)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} uint64\+\_\+t \doxymbox{\hyperlink{flutter__windows_8h_afb3b8cb8d9c746a9e019040832fc5531}{Flutter\+Desktop\+Engine\+Process\+Messages}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__windows_8h_adea9d75a3235c8a9bac16ee7c9b7544d}{Flutter\+Desktop\+Engine\+Reload\+System\+Fonts}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} \doxymbox{\hyperlink{flutter__windows_8h_aa189d0f32e2da20b578b7f8ab9b45fdf}{Flutter\+Desktop\+Engine\+Get\+Plugin\+Registrar}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine, const char \texorpdfstring{$\ast$}{*}plugin\+\_\+name)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} \doxymbox{\hyperlink{flutter__windows_8h_a59840c92589d9aa1de1d6ac8864f8f45}{Flutter\+Desktop\+Engine\+Get\+Messenger}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}} \doxymbox{\hyperlink{flutter__windows_8h_a08bc23bb7575a0c412997849ad6e066b}{Flutter\+Desktop\+Engine\+Get\+Texture\+Registrar}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__windows_8h_af9ce1b7e19d3c23342237288e6d9eeec}{Flutter\+Desktop\+Engine\+Set\+Next\+Frame\+Callback}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine, \doxymbox{\hyperlink{flutter__windows_8h_a8445fca883af5b4bcf4f2a3e592d22fa}{Void\+Callback}} callback, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__windows_8h_a3860be47602e815a3f3aba14fdb15029}{Flutter\+Desktop\+Engine\+Is\+Platform\+Thread}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__windows_8h_a9c4a8c56e5b5ba9ee2a15494e5ea1782}{Flutter\+Desktop\+Engine\+Post\+Platform\+Thread\+Task}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine, \doxymbox{\hyperlink{flutter__windows_8h_a8445fca883af5b4bcf4f2a3e592d22fa}{Void\+Callback}} callback, \doxymbox{\hyperlink{flutter__windows_8h_a8445fca883af5b4bcf4f2a3e592d22fa}{Void\+Callback}} on\+\_\+cancel, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} HWND \doxymbox{\hyperlink{flutter__windows_8h_a52deb30f9cdd1b5e672206bd802193bb}{Flutter\+Desktop\+View\+Get\+HWND}} (\doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}} view)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} IDXGIAdapter \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__windows_8h_adc1ff7b590a98d9fafdd1fc31fac086b}{Flutter\+Desktop\+View\+Get\+Graphics\+Adapter}} (\doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}} view)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__windows_8h_ac328cfd6c3f02a153df8ddf6fcb8950a}{Flutter\+Desktop\+Engine\+Get\+Graphics\+Adapter}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine, IDXGIAdapter \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}adapter\+\_\+out)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__windows_8h_a45006c5ea82f0e13dce2fed69b683a22}{Flutter\+Desktop\+Engine\+Process\+External\+Window\+Message}} (\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} engine, HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam, LRESULT \texorpdfstring{$\ast$}{*}result)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}} \doxymbox{\hyperlink{flutter__windows_8h_afd90c86aad0f159aceb827f28d85bde5}{Flutter\+Desktop\+Plugin\+Registrar\+Get\+View}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} registrar)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}} \doxymbox{\hyperlink{flutter__windows_8h_a7cb9fa41c929bbf8317bd33717e8c747}{Flutter\+Desktop\+Plugin\+Registrar\+Get\+View\+By\+Id}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} registrar, \doxymbox{\hyperlink{flutter__windows_8h_a4da2a70df6cfa7b8a7763fcacaa270ee}{Flutter\+Desktop\+View\+Id}} view\+\_\+id)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__windows_8h_a6c24072f1515e7130a38e8c4adfdb25e}{Flutter\+Desktop\+Plugin\+Registrar\+Register\+Top\+Level\+Window\+Proc\+Delegate}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} registrar, \doxymbox{\hyperlink{flutter__windows_8h_aa96c7395e496475ee02fbf6d129b4cd8}{Flutter\+Desktop\+Window\+Proc\+Callback}} delegate, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__windows_8h_ad727473ec2052fdb1c84bcc70312d15d}{Flutter\+Desktop\+Plugin\+Registrar\+Unregister\+Top\+Level\+Window\+Proc\+Delegate}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} registrar, \doxymbox{\hyperlink{flutter__windows_8h_aa96c7395e496475ee02fbf6d129b4cd8}{Flutter\+Desktop\+Window\+Proc\+Callback}} delegate)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool \doxymbox{\hyperlink{flutter__windows_8h_a01c1806bd2967697092b78bf0a0142ff}{Flutter\+Desktop\+Plugin\+Registrar\+Get\+Graphics\+Adapter}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} registrar, IDXGIAdapter \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}adapter\+\_\+out)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} UINT \doxymbox{\hyperlink{flutter__windows_8h_a98263769c6dfa22364cfa7f727aa8426}{Flutter\+Desktop\+Get\+Dpi\+For\+HWND}} (HWND hwnd)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} UINT \doxymbox{\hyperlink{flutter__windows_8h_ad7c098ed81ab723cd7d1f3d567c2d374}{Flutter\+Desktop\+Get\+Dpi\+For\+Monitor}} (HMONITOR monitor)
+\item 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{flutter__windows_8h_a022776cb9b266fb83a19c5192706535c}{Flutter\+Desktop\+Resync\+Output\+Streams}} ()
+\end{DoxyCompactItemize}
+
+
+\label{flutter__windows_8h_doc-typedef-members}
+\Hypertarget{flutter__windows_8h_doc-typedef-members}
+\doxysubsection{Dokumentacja definicji typów}
+\Hypertarget{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineRef@{FlutterDesktopEngineRef}}
+\index{FlutterDesktopEngineRef@{FlutterDesktopEngineRef}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineRef}{FlutterDesktopEngineRef}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9} 
+typedef struct Flutter\+Desktop\+Engine\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}
+
+\Hypertarget{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewControllerRef@{FlutterDesktopViewControllerRef}}
+\index{FlutterDesktopViewControllerRef@{FlutterDesktopViewControllerRef}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewControllerRef}{FlutterDesktopViewControllerRef}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a1379789dead6a038987966f6494dcab0} 
+typedef struct Flutter\+Desktop\+View\+Controller\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}}}
+
+\Hypertarget{flutter__windows_8h_a4da2a70df6cfa7b8a7763fcacaa270ee}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewId@{FlutterDesktopViewId}}
+\index{FlutterDesktopViewId@{FlutterDesktopViewId}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewId}{FlutterDesktopViewId}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a4da2a70df6cfa7b8a7763fcacaa270ee} 
+typedef int64\+\_\+t \doxymbox{\hyperlink{flutter__windows_8h_a4da2a70df6cfa7b8a7763fcacaa270ee}{Flutter\+Desktop\+View\+Id}}}
+
+\Hypertarget{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewRef@{FlutterDesktopViewRef}}
+\index{FlutterDesktopViewRef@{FlutterDesktopViewRef}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewRef}{FlutterDesktopViewRef}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4} 
+typedef struct Flutter\+Desktop\+View\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}}}
+
+\Hypertarget{flutter__windows_8h_aa96c7395e496475ee02fbf6d129b4cd8}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopWindowProcCallback@{FlutterDesktopWindowProcCallback}}
+\index{FlutterDesktopWindowProcCallback@{FlutterDesktopWindowProcCallback}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopWindowProcCallback}{FlutterDesktopWindowProcCallback}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_aa96c7395e496475ee02fbf6d129b4cd8} 
+typedef bool(\texorpdfstring{$\ast$}{*}) Flutter\+Desktop\+Window\+Proc\+Callback(HWND, UINT, WPARAM, LPARAM, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}, LRESULT \texorpdfstring{$\ast$}{*}result)}
+
+\Hypertarget{flutter__windows_8h_a8445fca883af5b4bcf4f2a3e592d22fa}\index{flutter\_windows.h@{flutter\_windows.h}!VoidCallback@{VoidCallback}}
+\index{VoidCallback@{VoidCallback}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{VoidCallback}{VoidCallback}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a8445fca883af5b4bcf4f2a3e592d22fa} 
+typedef \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\texorpdfstring{$\ast$}{*}) Void\+Callback(\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*})}
+
+
+
+\label{flutter__windows_8h_doc-enum-members}
+\Hypertarget{flutter__windows_8h_doc-enum-members}
+\doxysubsection{Dokumentacja typów wyliczanych}
+\Hypertarget{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861b}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopAccessibilityMode@{FlutterDesktopAccessibilityMode}}
+\index{FlutterDesktopAccessibilityMode@{FlutterDesktopAccessibilityMode}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopAccessibilityMode}{FlutterDesktopAccessibilityMode}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861b} 
+enum \doxymbox{\hyperlink{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861b}{Flutter\+Desktop\+Accessibility\+Mode}}}
+
+\begin{DoxyEnumFields}[2]{Wartości wyliczeń}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DefaultAccessibilityMode@{DefaultAccessibilityMode}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!DefaultAccessibilityMode@{DefaultAccessibilityMode}}
+}\Hypertarget{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861baa2c6928ad450cabb32e89aed98edf931}\label{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861baa2c6928ad450cabb32e89aed98edf931} 
+Default\+Accessibility\+Mode&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IAccessibleMode@{IAccessibleMode}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!IAccessibleMode@{IAccessibleMode}}
+}\Hypertarget{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861ba252055d074f0376564ce7f4fd7635ddf}\label{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861ba252055d074f0376564ce7f4fd7635ddf} 
+IAccessible\+Mode&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IAccessibleExMode@{IAccessibleExMode}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!IAccessibleExMode@{IAccessibleExMode}}
+}\Hypertarget{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861ba591d8cc93fd16f4acdc5ee05e5bf822a}\label{flutter__windows_8h_aa78af7288872bbae04beea2a8c8a861ba591d8cc93fd16f4acdc5ee05e5bf822a} 
+IAccessible\+Ex\+Mode&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopGpuPreference@{FlutterDesktopGpuPreference}}
+\index{FlutterDesktopGpuPreference@{FlutterDesktopGpuPreference}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopGpuPreference}{FlutterDesktopGpuPreference}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290} 
+enum \doxymbox{\hyperlink{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290}{Flutter\+Desktop\+Gpu\+Preference}}}
+
+\begin{DoxyEnumFields}[2]{Wartości wyliczeń}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NoPreference@{NoPreference}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!NoPreference@{NoPreference}}
+}\Hypertarget{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a86fc304072fcf968fedb8a7bba3e7cef}\label{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a86fc304072fcf968fedb8a7bba3e7cef} 
+No\+Preference&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LowPowerPreference@{LowPowerPreference}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!LowPowerPreference@{LowPowerPreference}}
+}\Hypertarget{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a0fb9ebfee627933f61180e0e186d1d75}\label{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a0fb9ebfee627933f61180e0e186d1d75} 
+Low\+Power\+Preference&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HighPerformancePreference@{HighPerformancePreference}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!HighPerformancePreference@{HighPerformancePreference}}
+}\Hypertarget{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a187f9704114feaa552f2969904e45bbf}\label{flutter__windows_8h_a6a1d30476855b41df7d373340e7c1290a187f9704114feaa552f2969904e45bbf} 
+High\+Performance\+Preference&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010b}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopImpellerSwitch@{FlutterDesktopImpellerSwitch}}
+\index{FlutterDesktopImpellerSwitch@{FlutterDesktopImpellerSwitch}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopImpellerSwitch}{FlutterDesktopImpellerSwitch}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010b} 
+enum \doxymbox{\hyperlink{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010b}{Flutter\+Desktop\+Impeller\+Switch}}}
+
+\begin{DoxyEnumFields}[2]{Wartości wyliczeń}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DefaultImpeller@{DefaultImpeller}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!DefaultImpeller@{DefaultImpeller}}
+}\Hypertarget{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010ba1f210772b1f494cb222e6fbd18b2ad63}\label{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010ba1f210772b1f494cb222e6fbd18b2ad63} 
+Default\+Impeller&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EnabledImpeller@{EnabledImpeller}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!EnabledImpeller@{EnabledImpeller}}
+}\Hypertarget{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010ba2878898a493100f3c2983adaecbc7140}\label{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010ba2878898a493100f3c2983adaecbc7140} 
+Enabled\+Impeller&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DisabledImpeller@{DisabledImpeller}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!DisabledImpeller@{DisabledImpeller}}
+}\Hypertarget{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010ba88c8a7375c908f25b4ae7b5204e34026}\label{flutter__windows_8h_aa5defa9206e5d7eb3100c3a0a9ed010ba88c8a7375c908f25b4ae7b5204e34026} 
+Disabled\+Impeller&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3e}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopUIThreadPolicy@{FlutterDesktopUIThreadPolicy}}
+\index{FlutterDesktopUIThreadPolicy@{FlutterDesktopUIThreadPolicy}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopUIThreadPolicy}{FlutterDesktopUIThreadPolicy}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3e} 
+enum \doxymbox{\hyperlink{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3e}{Flutter\+Desktop\+UIThread\+Policy}}}
+
+\begin{DoxyEnumFields}[2]{Wartości wyliczeń}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Default@{Default}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!Default@{Default}}
+}\Hypertarget{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051}\label{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea79935518a3889663d8688b6b01fff051} 
+Default&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RunOnPlatformThread@{RunOnPlatformThread}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!RunOnPlatformThread@{RunOnPlatformThread}}
+}\Hypertarget{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea02144584a73ac14808b9ea58a766c087}\label{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea02144584a73ac14808b9ea58a766c087} 
+Run\+On\+Platform\+Thread&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RunOnSeparateThread@{RunOnSeparateThread}!flutter\_windows.h@{flutter\_windows.h}}
+\index{flutter\_windows.h@{flutter\_windows.h}!RunOnSeparateThread@{RunOnSeparateThread}}
+}\Hypertarget{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea5b0fe69c6b229334fa8292d16c4a1f85}\label{flutter__windows_8h_a41f4c6dd6dfd44edf61f16c103877e3ea5b0fe69c6b229334fa8292d16c4a1f85} 
+Run\+On\+Separate\+Thread&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{flutter__windows_8h_doc-func-members}
+\Hypertarget{flutter__windows_8h_doc-func-members}
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{flutter__windows_8h_aef19ade54c1fa4429e0e724fa28cb552}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineCreate@{FlutterDesktopEngineCreate}}
+\index{FlutterDesktopEngineCreate@{FlutterDesktopEngineCreate}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineCreate()}{FlutterDesktopEngineCreate()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_aef19ade54c1fa4429e0e724fa28cb552} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} Flutter\+Desktop\+Engine\+Create (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{struct_flutter_desktop_engine_properties}{Flutter\+Desktop\+Engine\+Properties}} \texorpdfstring{$\ast$}{*}}]{engine\+\_\+properties}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=220pt]{flutter__windows_8h_aef19ade54c1fa4429e0e724fa28cb552_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_aef19ade54c1fa4429e0e724fa28cb552_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a88f65d5a1d60befebd9eb41bda49e9c9}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineDestroy@{FlutterDesktopEngineDestroy}}
+\index{FlutterDesktopEngineDestroy@{FlutterDesktopEngineDestroy}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineDestroy()}{FlutterDesktopEngineDestroy()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a88f65d5a1d60befebd9eb41bda49e9c9} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+Engine\+Destroy (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=225pt]{flutter__windows_8h_a88f65d5a1d60befebd9eb41bda49e9c9_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a88f65d5a1d60befebd9eb41bda49e9c9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_ac328cfd6c3f02a153df8ddf6fcb8950a}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineGetGraphicsAdapter@{FlutterDesktopEngineGetGraphicsAdapter}}
+\index{FlutterDesktopEngineGetGraphicsAdapter@{FlutterDesktopEngineGetGraphicsAdapter}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineGetGraphicsAdapter()}{FlutterDesktopEngineGetGraphicsAdapter()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_ac328cfd6c3f02a153df8ddf6fcb8950a} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+Engine\+Get\+Graphics\+Adapter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{, }\item[{IDXGIAdapter \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{adapter\+\_\+out}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=245pt]{flutter__windows_8h_ac328cfd6c3f02a153df8ddf6fcb8950a_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_ac328cfd6c3f02a153df8ddf6fcb8950a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a59840c92589d9aa1de1d6ac8864f8f45}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineGetMessenger@{FlutterDesktopEngineGetMessenger}}
+\index{FlutterDesktopEngineGetMessenger@{FlutterDesktopEngineGetMessenger}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineGetMessenger()}{FlutterDesktopEngineGetMessenger()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a59840c92589d9aa1de1d6ac8864f8f45} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__messenger_8h_a1a6199fd17b6f3a19e4450260b622838}{Flutter\+Desktop\+Messenger\+Ref}} Flutter\+Desktop\+Engine\+Get\+Messenger (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=254pt]{flutter__windows_8h_a59840c92589d9aa1de1d6ac8864f8f45_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a59840c92589d9aa1de1d6ac8864f8f45_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_aa189d0f32e2da20b578b7f8ab9b45fdf}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineGetPluginRegistrar@{FlutterDesktopEngineGetPluginRegistrar}}
+\index{FlutterDesktopEngineGetPluginRegistrar@{FlutterDesktopEngineGetPluginRegistrar}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineGetPluginRegistrar()}{FlutterDesktopEngineGetPluginRegistrar()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_aa189d0f32e2da20b578b7f8ab9b45fdf} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} Flutter\+Desktop\+Engine\+Get\+Plugin\+Registrar (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{plugin\+\_\+name}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=233pt]{flutter__windows_8h_aa189d0f32e2da20b578b7f8ab9b45fdf_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_aa189d0f32e2da20b578b7f8ab9b45fdf_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a08bc23bb7575a0c412997849ad6e066b}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineGetTextureRegistrar@{FlutterDesktopEngineGetTextureRegistrar}}
+\index{FlutterDesktopEngineGetTextureRegistrar@{FlutterDesktopEngineGetTextureRegistrar}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineGetTextureRegistrar()}{FlutterDesktopEngineGetTextureRegistrar()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a08bc23bb7575a0c412997849ad6e066b} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__texture__registrar_8h_a28eef7744c17e13184fbc1985ad1cf2e}{Flutter\+Desktop\+Texture\+Registrar\+Ref}} Flutter\+Desktop\+Engine\+Get\+Texture\+Registrar (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=239pt]{flutter__windows_8h_a08bc23bb7575a0c412997849ad6e066b_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=239pt]{flutter__windows_8h_a08bc23bb7575a0c412997849ad6e066b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a3860be47602e815a3f3aba14fdb15029}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineIsPlatformThread@{FlutterDesktopEngineIsPlatformThread}}
+\index{FlutterDesktopEngineIsPlatformThread@{FlutterDesktopEngineIsPlatformThread}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineIsPlatformThread()}{FlutterDesktopEngineIsPlatformThread()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a3860be47602e815a3f3aba14fdb15029} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+Engine\+Is\+Platform\+Thread (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=236pt]{flutter__windows_8h_a3860be47602e815a3f3aba14fdb15029_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a3860be47602e815a3f3aba14fdb15029_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a9c4a8c56e5b5ba9ee2a15494e5ea1782}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEnginePostPlatformThreadTask@{FlutterDesktopEnginePostPlatformThreadTask}}
+\index{FlutterDesktopEnginePostPlatformThreadTask@{FlutterDesktopEnginePostPlatformThreadTask}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEnginePostPlatformThreadTask()}{FlutterDesktopEnginePostPlatformThreadTask()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a9c4a8c56e5b5ba9ee2a15494e5ea1782} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Engine\+Post\+Platform\+Thread\+Task (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{, }\item[{\doxymbox{\hyperlink{flutter__windows_8h_a8445fca883af5b4bcf4f2a3e592d22fa}{Void\+Callback}}}]{callback}{, }\item[{\doxymbox{\hyperlink{flutter__windows_8h_a8445fca883af5b4bcf4f2a3e592d22fa}{Void\+Callback}}}]{on\+\_\+cancel}{, }\item[{\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}}]{user\+\_\+data}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{flutter__windows_8h_a9c4a8c56e5b5ba9ee2a15494e5ea1782_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a9c4a8c56e5b5ba9ee2a15494e5ea1782_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a45006c5ea82f0e13dce2fed69b683a22}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineProcessExternalWindowMessage@{FlutterDesktopEngineProcessExternalWindowMessage}}
+\index{FlutterDesktopEngineProcessExternalWindowMessage@{FlutterDesktopEngineProcessExternalWindowMessage}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineProcessExternalWindowMessage()}{FlutterDesktopEngineProcessExternalWindowMessage()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a45006c5ea82f0e13dce2fed69b683a22} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+Engine\+Process\+External\+Window\+Message (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{, }\item[{HWND}]{hwnd}{, }\item[{UINT}]{message}{, }\item[{WPARAM}]{wparam}{, }\item[{LPARAM}]{lparam}{, }\item[{LRESULT \texorpdfstring{$\ast$}{*}}]{result}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{flutter__windows_8h_a45006c5ea82f0e13dce2fed69b683a22_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a45006c5ea82f0e13dce2fed69b683a22_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_afb3b8cb8d9c746a9e019040832fc5531}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineProcessMessages@{FlutterDesktopEngineProcessMessages}}
+\index{FlutterDesktopEngineProcessMessages@{FlutterDesktopEngineProcessMessages}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineProcessMessages()}{FlutterDesktopEngineProcessMessages()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_afb3b8cb8d9c746a9e019040832fc5531} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} uint64\+\_\+t Flutter\+Desktop\+Engine\+Process\+Messages (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{flutter__windows_8h_afb3b8cb8d9c746a9e019040832fc5531_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_afb3b8cb8d9c746a9e019040832fc5531_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_adea9d75a3235c8a9bac16ee7c9b7544d}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineReloadSystemFonts@{FlutterDesktopEngineReloadSystemFonts}}
+\index{FlutterDesktopEngineReloadSystemFonts@{FlutterDesktopEngineReloadSystemFonts}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineReloadSystemFonts()}{FlutterDesktopEngineReloadSystemFonts()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_adea9d75a3235c8a9bac16ee7c9b7544d} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Engine\+Reload\+System\+Fonts (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=221pt]{flutter__windows_8h_adea9d75a3235c8a9bac16ee7c9b7544d_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_adea9d75a3235c8a9bac16ee7c9b7544d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a29b7ed44fe570bb228120255a094b289}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineRun@{FlutterDesktopEngineRun}}
+\index{FlutterDesktopEngineRun@{FlutterDesktopEngineRun}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineRun()}{FlutterDesktopEngineRun()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a29b7ed44fe570bb228120255a094b289} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+Engine\+Run (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{entry\+\_\+point}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=209pt]{flutter__windows_8h_a29b7ed44fe570bb228120255a094b289_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a29b7ed44fe570bb228120255a094b289_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_af9ce1b7e19d3c23342237288e6d9eeec}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopEngineSetNextFrameCallback@{FlutterDesktopEngineSetNextFrameCallback}}
+\index{FlutterDesktopEngineSetNextFrameCallback@{FlutterDesktopEngineSetNextFrameCallback}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopEngineSetNextFrameCallback()}{FlutterDesktopEngineSetNextFrameCallback()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_af9ce1b7e19d3c23342237288e6d9eeec} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Engine\+Set\+Next\+Frame\+Callback (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{, }\item[{\doxymbox{\hyperlink{flutter__windows_8h_a8445fca883af5b4bcf4f2a3e592d22fa}{Void\+Callback}}}]{callback}{, }\item[{\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}}]{user\+\_\+data}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{flutter__windows_8h_af9ce1b7e19d3c23342237288e6d9eeec_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_af9ce1b7e19d3c23342237288e6d9eeec_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a98263769c6dfa22364cfa7f727aa8426}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopGetDpiForHWND@{FlutterDesktopGetDpiForHWND}}
+\index{FlutterDesktopGetDpiForHWND@{FlutterDesktopGetDpiForHWND}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopGetDpiForHWND()}{FlutterDesktopGetDpiForHWND()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a98263769c6dfa22364cfa7f727aa8426} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} UINT Flutter\+Desktop\+Get\+Dpi\+For\+HWND (\begin{DoxyParamCaption}\item[{HWND}]{hwnd}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=238pt]{flutter__windows_8h_a98263769c6dfa22364cfa7f727aa8426_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=238pt]{flutter__windows_8h_a98263769c6dfa22364cfa7f727aa8426_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_ad7c098ed81ab723cd7d1f3d567c2d374}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopGetDpiForMonitor@{FlutterDesktopGetDpiForMonitor}}
+\index{FlutterDesktopGetDpiForMonitor@{FlutterDesktopGetDpiForMonitor}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopGetDpiForMonitor()}{FlutterDesktopGetDpiForMonitor()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_ad7c098ed81ab723cd7d1f3d567c2d374} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} UINT Flutter\+Desktop\+Get\+Dpi\+For\+Monitor (\begin{DoxyParamCaption}\item[{HMONITOR}]{monitor}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=238pt]{flutter__windows_8h_ad7c098ed81ab723cd7d1f3d567c2d374_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_ad7c098ed81ab723cd7d1f3d567c2d374_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a01c1806bd2967697092b78bf0a0142ff}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopPluginRegistrarGetGraphicsAdapter@{FlutterDesktopPluginRegistrarGetGraphicsAdapter}}
+\index{FlutterDesktopPluginRegistrarGetGraphicsAdapter@{FlutterDesktopPluginRegistrarGetGraphicsAdapter}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopPluginRegistrarGetGraphicsAdapter()}{FlutterDesktopPluginRegistrarGetGraphicsAdapter()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a01c1806bd2967697092b78bf0a0142ff} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+Plugin\+Registrar\+Get\+Graphics\+Adapter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}]{registrar}{, }\item[{IDXGIAdapter \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{adapter\+\_\+out}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{flutter__windows_8h_a01c1806bd2967697092b78bf0a0142ff_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a01c1806bd2967697092b78bf0a0142ff_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_afd90c86aad0f159aceb827f28d85bde5}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopPluginRegistrarGetView@{FlutterDesktopPluginRegistrarGetView}}
+\index{FlutterDesktopPluginRegistrarGetView@{FlutterDesktopPluginRegistrarGetView}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopPluginRegistrarGetView()}{FlutterDesktopPluginRegistrarGetView()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_afd90c86aad0f159aceb827f28d85bde5} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}} Flutter\+Desktop\+Plugin\+Registrar\+Get\+View (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}]{registrar}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{flutter__windows_8h_afd90c86aad0f159aceb827f28d85bde5_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_afd90c86aad0f159aceb827f28d85bde5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a7cb9fa41c929bbf8317bd33717e8c747}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopPluginRegistrarGetViewById@{FlutterDesktopPluginRegistrarGetViewById}}
+\index{FlutterDesktopPluginRegistrarGetViewById@{FlutterDesktopPluginRegistrarGetViewById}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopPluginRegistrarGetViewById()}{FlutterDesktopPluginRegistrarGetViewById()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a7cb9fa41c929bbf8317bd33717e8c747} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}} Flutter\+Desktop\+Plugin\+Registrar\+Get\+View\+By\+Id (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}]{registrar}{, }\item[{\doxymbox{\hyperlink{flutter__windows_8h_a4da2a70df6cfa7b8a7763fcacaa270ee}{Flutter\+Desktop\+View\+Id}}}]{view\+\_\+id}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{flutter__windows_8h_a7cb9fa41c929bbf8317bd33717e8c747_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a7cb9fa41c929bbf8317bd33717e8c747_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a6c24072f1515e7130a38e8c4adfdb25e}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopPluginRegistrarRegisterTopLevelWindowProcDelegate@{FlutterDesktopPluginRegistrarRegisterTopLevelWindowProcDelegate}}
+\index{FlutterDesktopPluginRegistrarRegisterTopLevelWindowProcDelegate@{FlutterDesktopPluginRegistrarRegisterTopLevelWindowProcDelegate}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopPluginRegistrarRegisterTopLevelWindowProcDelegate()}{FlutterDesktopPluginRegistrarRegisterTopLevelWindowProcDelegate()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a6c24072f1515e7130a38e8c4adfdb25e} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Plugin\+Registrar\+Register\+Top\+Level\+Window\+Proc\+Delegate (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}]{registrar}{, }\item[{\doxymbox{\hyperlink{flutter__windows_8h_aa96c7395e496475ee02fbf6d129b4cd8}{Flutter\+Desktop\+Window\+Proc\+Callback}}}]{delegate}{, }\item[{\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}}]{user\+\_\+data}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=266pt]{flutter__windows_8h_a6c24072f1515e7130a38e8c4adfdb25e_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a6c24072f1515e7130a38e8c4adfdb25e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_ad727473ec2052fdb1c84bcc70312d15d}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopPluginRegistrarUnregisterTopLevelWindowProcDelegate@{FlutterDesktopPluginRegistrarUnregisterTopLevelWindowProcDelegate}}
+\index{FlutterDesktopPluginRegistrarUnregisterTopLevelWindowProcDelegate@{FlutterDesktopPluginRegistrarUnregisterTopLevelWindowProcDelegate}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopPluginRegistrarUnregisterTopLevelWindowProcDelegate()}{FlutterDesktopPluginRegistrarUnregisterTopLevelWindowProcDelegate()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_ad727473ec2052fdb1c84bcc70312d15d} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Plugin\+Registrar\+Unregister\+Top\+Level\+Window\+Proc\+Delegate (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}]{registrar}{, }\item[{\doxymbox{\hyperlink{flutter__windows_8h_aa96c7395e496475ee02fbf6d129b4cd8}{Flutter\+Desktop\+Window\+Proc\+Callback}}}]{delegate}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=275pt]{flutter__windows_8h_ad727473ec2052fdb1c84bcc70312d15d_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_ad727473ec2052fdb1c84bcc70312d15d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a022776cb9b266fb83a19c5192706535c}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopResyncOutputStreams@{FlutterDesktopResyncOutputStreams}}
+\index{FlutterDesktopResyncOutputStreams@{FlutterDesktopResyncOutputStreams}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopResyncOutputStreams()}{FlutterDesktopResyncOutputStreams()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a022776cb9b266fb83a19c5192706535c} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+Resync\+Output\+Streams (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{flutter__windows_8h_a022776cb9b266fb83a19c5192706535c_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a022776cb9b266fb83a19c5192706535c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_af56f638de7d7115cf9317e2c182c4d86}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewControllerCreate@{FlutterDesktopViewControllerCreate}}
+\index{FlutterDesktopViewControllerCreate@{FlutterDesktopViewControllerCreate}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewControllerCreate()}{FlutterDesktopViewControllerCreate()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_af56f638de7d7115cf9317e2c182c4d86} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}} Flutter\+Desktop\+View\+Controller\+Create (\begin{DoxyParamCaption}\item[{int}]{width}{, }\item[{int}]{height}{, }\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}}}]{engine}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{flutter__windows_8h_af56f638de7d7115cf9317e2c182c4d86_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_af56f638de7d7115cf9317e2c182c4d86_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a15e0db93d2fef80e9a4f5009a657581b}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewControllerDestroy@{FlutterDesktopViewControllerDestroy}}
+\index{FlutterDesktopViewControllerDestroy@{FlutterDesktopViewControllerDestroy}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewControllerDestroy()}{FlutterDesktopViewControllerDestroy()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a15e0db93d2fef80e9a4f5009a657581b} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+View\+Controller\+Destroy (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}}}]{controller}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{flutter__windows_8h_a15e0db93d2fef80e9a4f5009a657581b_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a15e0db93d2fef80e9a4f5009a657581b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a52e38310808c197e8189a2074895315f}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewControllerForceRedraw@{FlutterDesktopViewControllerForceRedraw}}
+\index{FlutterDesktopViewControllerForceRedraw@{FlutterDesktopViewControllerForceRedraw}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewControllerForceRedraw()}{FlutterDesktopViewControllerForceRedraw()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a52e38310808c197e8189a2074895315f} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Flutter\+Desktop\+View\+Controller\+Force\+Redraw (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}}}]{controller}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{flutter__windows_8h_a52e38310808c197e8189a2074895315f_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a52e38310808c197e8189a2074895315f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a91c1a80a433b27fdb4c054b4a097d185}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewControllerGetEngine@{FlutterDesktopViewControllerGetEngine}}
+\index{FlutterDesktopViewControllerGetEngine@{FlutterDesktopViewControllerGetEngine}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewControllerGetEngine()}{FlutterDesktopViewControllerGetEngine()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a91c1a80a433b27fdb4c054b4a097d185} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a1add5213a9dc0315e63957fcba3117b9}{Flutter\+Desktop\+Engine\+Ref}} Flutter\+Desktop\+View\+Controller\+Get\+Engine (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}}}]{controller}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{flutter__windows_8h_a91c1a80a433b27fdb4c054b4a097d185_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{flutter__windows_8h_a91c1a80a433b27fdb4c054b4a097d185_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a0638bbbc3d7ca3f1719e2e5171962e86}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewControllerGetView@{FlutterDesktopViewControllerGetView}}
+\index{FlutterDesktopViewControllerGetView@{FlutterDesktopViewControllerGetView}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewControllerGetView()}{FlutterDesktopViewControllerGetView()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a0638bbbc3d7ca3f1719e2e5171962e86} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}} Flutter\+Desktop\+View\+Controller\+Get\+View (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}}}]{controller}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{flutter__windows_8h_a0638bbbc3d7ca3f1719e2e5171962e86_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a0638bbbc3d7ca3f1719e2e5171962e86_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_ae1c6d4dbc43aebd67dbed340c27b71b9}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewControllerGetViewId@{FlutterDesktopViewControllerGetViewId}}
+\index{FlutterDesktopViewControllerGetViewId@{FlutterDesktopViewControllerGetViewId}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewControllerGetViewId()}{FlutterDesktopViewControllerGetViewId()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_ae1c6d4dbc43aebd67dbed340c27b71b9} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} \doxymbox{\hyperlink{flutter__windows_8h_a4da2a70df6cfa7b8a7763fcacaa270ee}{Flutter\+Desktop\+View\+Id}} Flutter\+Desktop\+View\+Controller\+Get\+View\+Id (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}}}]{view\+\_\+controller}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{flutter__windows_8h_ae1c6d4dbc43aebd67dbed340c27b71b9_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_ae1c6d4dbc43aebd67dbed340c27b71b9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_af7127145d049547b77a4acf3d3046943}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewControllerHandleTopLevelWindowProc@{FlutterDesktopViewControllerHandleTopLevelWindowProc}}
+\index{FlutterDesktopViewControllerHandleTopLevelWindowProc@{FlutterDesktopViewControllerHandleTopLevelWindowProc}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewControllerHandleTopLevelWindowProc()}{FlutterDesktopViewControllerHandleTopLevelWindowProc()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_af7127145d049547b77a4acf3d3046943} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} bool Flutter\+Desktop\+View\+Controller\+Handle\+Top\+Level\+Window\+Proc (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}}}]{controller}{, }\item[{HWND}]{hwnd}{, }\item[{UINT}]{message}{, }\item[{WPARAM}]{wparam}{, }\item[{LPARAM}]{lparam}{, }\item[{LRESULT \texorpdfstring{$\ast$}{*}}]{result}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{flutter__windows_8h_af7127145d049547b77a4acf3d3046943_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_af7127145d049547b77a4acf3d3046943_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_adc1ff7b590a98d9fafdd1fc31fac086b}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewGetGraphicsAdapter@{FlutterDesktopViewGetGraphicsAdapter}}
+\index{FlutterDesktopViewGetGraphicsAdapter@{FlutterDesktopViewGetGraphicsAdapter}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewGetGraphicsAdapter()}{FlutterDesktopViewGetGraphicsAdapter()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_adc1ff7b590a98d9fafdd1fc31fac086b} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} IDXGIAdapter \texorpdfstring{$\ast$}{*} Flutter\+Desktop\+View\+Get\+Graphics\+Adapter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}}}]{view}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{flutter__windows_8h_adc1ff7b590a98d9fafdd1fc31fac086b_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_adc1ff7b590a98d9fafdd1fc31fac086b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{flutter__windows_8h_a52deb30f9cdd1b5e672206bd802193bb}\index{flutter\_windows.h@{flutter\_windows.h}!FlutterDesktopViewGetHWND@{FlutterDesktopViewGetHWND}}
+\index{FlutterDesktopViewGetHWND@{FlutterDesktopViewGetHWND}!flutter\_windows.h@{flutter\_windows.h}}
+\doxysubsubsection{\texorpdfstring{FlutterDesktopViewGetHWND()}{FlutterDesktopViewGetHWND()}}
+{\footnotesize\ttfamily \label{flutter__windows_8h_a52deb30f9cdd1b5e672206bd802193bb} 
+\doxymbox{\hyperlink{flutter__export_8h_aadb5eb54a3cd71f446756dd444a7ef28}{FLUTTER\+\_\+\+EXPORT}} HWND Flutter\+Desktop\+View\+Get\+HWND (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{Flutter\+Desktop\+View\+Ref}}}]{view}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{flutter__windows_8h_a52deb30f9cdd1b5e672206bd802193bb_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{flutter__windows_8h_a52deb30f9cdd1b5e672206bd802193bb_icgraph}
+\end{center}
+\end{figure}

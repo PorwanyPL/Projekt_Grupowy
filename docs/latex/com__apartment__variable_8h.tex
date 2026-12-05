@@ -1,0 +1,53 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+com\+\_\+apartment\+\_\+variable.h}
+\hypertarget{com__apartment__variable_8h}{}\label{com__apartment__variable_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/com\_apartment\_variable.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/com\_apartment\_variable.h}}
+{\ttfamily \+\#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \+\#include $<$any$>$}\newline
+{\ttfamily \+\#include $<$type\+\_\+traits$>$}\newline
+{\ttfamily \+\#include "{}com.\+h"{}}\newline
+{\ttfamily \+\#include "{}cppwinrt.\+h"{}}\newline
+{\ttfamily \+\#include $<$roapi.\+h$>$}\newline
+{\ttfamily \+\#include $<$objidl.\+h$>$}\newline
+{\ttfamily \+\#include "{}result\+\_\+macros.\+h"{}}\newline
+{\ttfamily \+\#include $<$winrt/\+\+Windows.\+Foundation.\+h$>$}\newline
+Wykres zależności załączania dla com\+\_\+apartment\+\_\+variable.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{com__apartment__variable_8h__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1apartment__variable__platform}{wil::\+apartment\+\_\+variable\+\_\+platform}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker__base}{wil::\+details::\+any\+\_\+maker\+\_\+base}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1any__maker}{wil::\+details::\+any\+\_\+maker$<$ T $>$}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base}{wil::\+details::\+apartment\+\_\+variable\+\_\+base$<$ test\+\_\+hook $>$}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1details_1_1apartment__variable__base_1_1apartment__variable__storage}{wil::\+details::\+apartment\+\_\+variable\+\_\+base$<$ test\+\_\+hook $>$::\+apartment\+\_\+variable\+\_\+storage}}
+\item 
+struct \doxymbox{\hyperlink{structwil_1_1apartment__variable}{wil::\+apartment\+\_\+variable$<$ T, test\+\_\+hook $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1details}{wil::\+details}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje typów}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{namespacewil_a5c9a1491360371f0f40b87145a29b373}{wil::\+unique\+\_\+apartment\+\_\+shutdown\+\_\+registration}} = \doxymbox{\hyperlink{namespacewil_abb98ea4ebdb876c95c842ea58e7b4429}{unique\+\_\+any}}$<$APARTMENT\+\_\+\+SHUTDOWN\+\_\+\+REGISTRATION\+\_\+\+COOKIE, decltype(\&::\+\+Ro\+Unregister\+For\+Apartment\+Shutdown), ::\+\+Ro\+Unregister\+For\+Apartment\+Shutdown$>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{namespacewil_a362997d91e22af8aea3a71de70246986}{wil::\+are\+\_\+apartment\+\_\+variables\+\_\+supported}} ()
+\item 
+bool \doxymbox{\hyperlink{namespacewil_1_1details_ab3fae4b0ef3edc82808bd70abd8f4527}{wil::\+details::\+\+Is\+Global\+Variable}} (const \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}module\+Address) \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}
+\end{DoxyCompactItemize}

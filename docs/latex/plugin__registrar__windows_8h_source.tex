@@ -1,0 +1,166 @@
+\doxysection{plugin\+\_\+registrar\+\_\+windows.\+h}
+\hypertarget{plugin__registrar__windows_8h_source}{}\label{plugin__registrar__windows_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/plugin\_registrar\_windows.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/plugin\_registrar\_windows.h}}
+\doxymbox{\hyperlink{plugin__registrar__windows_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_PLUGIN\_REGISTRAR\_WINDOWS\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_PLUGIN\_REGISTRAR\_WINDOWS\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{flutter__windows_8h}{flutter\_windows.h}}>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <windows.h>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <optional>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{flutter__view_8h}{flutter\_view.h}}"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{plugin__registrar_8h}{plugin\_registrar.h}}"{}}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ A\ delegate\ callback\ for\ WindowProc\ delegation.}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ Implementations\ should\ return\ a\ value\ only\ if\ they\ have\ handled\ the\ message}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ and\ want\ to\ stop\ all\ further\ handling.}}
+\DoxyCodeLine{00023\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespaceflutter_a14d30acbf397b00ed1cf4c77ebd5e276}{WindowProcDelegate}}\ =\ std::function<std::optional<}
+\DoxyCodeLine{00024\ \ \ \ \ LRESULT>(HWND\ hwnd,\ UINT\ message,\ WPARAM\ wparam,\ LPARAM\ lparam)>;}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ An\ extension\ to\ PluginRegistrar\ providing\ access\ to\ Windows-\/specific}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ functionality.}}
+\DoxyCodeLine{00028\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{PluginRegistrarWindows}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}{PluginRegistrar}}\ \{}
+\DoxyCodeLine{00029\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ \ \ \textcolor{comment}{//\ Creates\ a\ new\ PluginRegistrar.\ |core\_registrar|\ and\ the\ messenger\ it}}
+\DoxyCodeLine{00031\ \ \ \textcolor{comment}{//\ provides\ must\ remain\ valid\ as\ long\ as\ this\ object\ exists.}}
+\DoxyCodeLine{00032\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{PluginRegistrarWindows}}(}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{FlutterDesktopPluginRegistrarRef}}\ core\_registrar)}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}{PluginRegistrar}}(core\_registrar)\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{FlutterDesktopViewRef}}\ implicit\_view\ =}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{flutter__windows_8h_afd90c86aad0f159aceb827f28d85bde5}{FlutterDesktopPluginRegistrarGetView}}(core\_registrar);}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordflow}{if}\ (implicit\_view)\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_ad349d7854936e10ecae20b131ff64e08}{implicit\_view\_}}\ =\ std::make\_unique<FlutterView>(implicit\_view);}
+\DoxyCodeLine{00039\ \ \ \ \ \}}
+\DoxyCodeLine{00040\ \ \ \}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_ad6017fcc6ceae29e8f8b04f6509a50e5}{\string~PluginRegistrarWindows}}()\ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{//\ Must\ be\ the\ first\ call.}}
+\DoxyCodeLine{00044\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_aec626cd56885b1e91daf447fc58f5b95}{ClearPlugins}}();}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ Explicitly\ cleared\ to\ facilitate\ destruction\ order\ testing.}}
+\DoxyCodeLine{00046\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_ad349d7854936e10ecae20b131ff64e08}{implicit\_view\_}}.reset();}
+\DoxyCodeLine{00047\ \ \ \}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \textcolor{comment}{//\ Prevent\ copying.}}
+\DoxyCodeLine{00050\ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_aba51bc9f567e29345a07b986996efe49}{PluginRegistrarWindows}}(\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{PluginRegistrarWindows}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00051\ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{PluginRegistrarWindows}}\&\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a69ede89bc7196e09a88b8c97319a99b7}{operator=}}(\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{PluginRegistrarWindows}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \textcolor{comment}{//\ Returns\ the\ implicit\ view,\ or\ nullptr\ if\ there\ is\ no\ implicit\ view.}}
+\DoxyCodeLine{00054\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00055\ \ \ \textcolor{comment}{//\ See:}}
+\DoxyCodeLine{00056\ \ \ \textcolor{comment}{//\ https://api.flutter.dev/flutter/dart-\/ui/PlatformDispatcher/implicitView.html}}
+\DoxyCodeLine{00057\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00058\ \ \ \textcolor{comment}{//\ DEPRECATED:\ Use\ |GetViewById|\ instead.}}
+\DoxyCodeLine{00059\ \ \ \doxymbox{\hyperlink{classflutter_1_1_flutter_view}{FlutterView}}*\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a78f4db6b5c7fcc5a898d057c6eb7609e}{GetView}}()\ \{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_ad349d7854936e10ecae20b131ff64e08}{implicit\_view\_}}.get();\ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \textcolor{comment}{//\ Returns\ the\ view\ with\ the\ given\ ID,\ or\ nullptr\ if\ the\ view\ does\ not\ exist.}}
+\DoxyCodeLine{00062\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00063\ \ \ \textcolor{comment}{//\ Destroying\ the\ shared\ pointer\ destroys\ the\ reference\ to\ the\ view;\ it\ does}}
+\DoxyCodeLine{00064\ \ \ \textcolor{comment}{//\ not\ destroy\ the\ underlying\ view.}}
+\DoxyCodeLine{00065\ \ \ std::shared\_ptr<FlutterView>\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a61a215dd83b8982db93e87a514c0e3c4}{GetViewById}}(\doxymbox{\hyperlink{namespaceflutter_aa6fc991da83dec3f0308ac1aac075fb1}{FlutterViewId}}\ view\_id)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00066\ \ \ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a606889b0ac8935fe01fd6adbe29816e4}{FlutterDesktopViewRef}}\ view\ =}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a7cb9fa41c929bbf8317bd33717e8c747}{FlutterDesktopPluginRegistrarGetViewById}}(\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2}{registrar}}(),\ view\_id);}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordflow}{if}\ (!view)\ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00070\ \ \ \ \ \}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordflow}{return}\ std::make\_shared<FlutterView>(view);}
+\DoxyCodeLine{00073\ \ \ \}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \textcolor{comment}{//\ Registers\ |delegate|\ to\ receive\ WindowProc\ callbacks\ for\ the\ top-\/level}}
+\DoxyCodeLine{00076\ \ \ \textcolor{comment}{//\ window\ containing\ this\ Flutter\ instance.\ Returns\ an\ ID\ that\ can\ be\ used\ to}}
+\DoxyCodeLine{00077\ \ \ \textcolor{comment}{//\ unregister\ the\ handler.}}
+\DoxyCodeLine{00078\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00079\ \ \ \textcolor{comment}{//\ Delegates\ are\ not\ guaranteed\ to\ be\ called:}}
+\DoxyCodeLine{00080\ \ \ \textcolor{comment}{//\ -\/\ The\ application\ may\ choose\ not\ to\ delegate\ WindowProc\ calls.}}
+\DoxyCodeLine{00081\ \ \ \textcolor{comment}{//\ -\/\ If\ multiple\ plugins\ are\ registered,\ the\ first\ one\ that\ returns\ a\ value}}
+\DoxyCodeLine{00082\ \ \ \textcolor{comment}{//\ \ \ from\ the\ delegate\ message\ will\ "{}win"{},\ and\ others\ will\ not\ be\ called.}}
+\DoxyCodeLine{00083\ \ \ \textcolor{comment}{//\ \ \ The\ order\ of\ delegate\ calls\ is\ not\ defined.}}
+\DoxyCodeLine{00084\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00085\ \ \ \textcolor{comment}{//\ Delegates\ should\ be\ implemented\ as\ narrowly\ as\ possible,\ only\ returning}}
+\DoxyCodeLine{00086\ \ \ \textcolor{comment}{//\ a\ value\ in\ cases\ where\ it's\ important\ that\ other\ delegates\ not\ run,\ to}}
+\DoxyCodeLine{00087\ \ \ \textcolor{comment}{//\ minimize\ the\ chances\ of\ conflicts\ between\ plugins.}}
+\DoxyCodeLine{00088\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a30f63cb8869aef4371c00591b197e09c}{RegisterTopLevelWindowProcDelegate}}(\doxymbox{\hyperlink{namespaceflutter_a14d30acbf397b00ed1cf4c77ebd5e276}{WindowProcDelegate}}\ delegate)\ \{}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a6ec1786485636637b8e2c458f12604a5}{window\_proc\_delegates\_}}.empty())\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \doxymbox{\hyperlink{flutter__windows_8h_a6c24072f1515e7130a38e8c4adfdb25e}{FlutterDesktopPluginRegistrarRegisterTopLevelWindowProcDelegate}}(}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2}{registrar}}(),\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_acc24997118e4d95dc6de9446ccf0bc3b}{PluginRegistrarWindows::OnTopLevelWindowProc}},\ \textcolor{keyword}{this});}
+\DoxyCodeLine{00092\ \ \ \ \ \}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{int}\ delegate\_id\ =\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a6b762f1ea1b458b0e2554e4b39da0fa7}{next\_window\_proc\_delegate\_id\_}}++;}
+\DoxyCodeLine{00094\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a6ec1786485636637b8e2c458f12604a5}{window\_proc\_delegates\_}}.emplace(delegate\_id,\ std::move(delegate));}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordflow}{return}\ delegate\_id;}
+\DoxyCodeLine{00096\ \ \ \}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \textcolor{comment}{//\ Unregisters\ a\ previously\ registered\ delegate.}}
+\DoxyCodeLine{00099\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a8295b1ecd210ca6bfaccb158657fc730}{UnregisterTopLevelWindowProcDelegate}}(\textcolor{keywordtype}{int}\ proc\_id)\ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a6ec1786485636637b8e2c458f12604a5}{window\_proc\_delegates\_}}.erase(proc\_id);}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a6ec1786485636637b8e2c458f12604a5}{window\_proc\_delegates\_}}.empty())\ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \doxymbox{\hyperlink{flutter__windows_8h_ad727473ec2052fdb1c84bcc70312d15d}{FlutterDesktopPluginRegistrarUnregisterTopLevelWindowProcDelegate}}(}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2}{registrar}}(),\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_acc24997118e4d95dc6de9446ccf0bc3b}{PluginRegistrarWindows::OnTopLevelWindowProc}});}
+\DoxyCodeLine{00104\ \ \ \ \ \}}
+\DoxyCodeLine{00105\ \ \ \}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \textcolor{comment}{//\ Retrieves\ the\ DXGI\ adapter\ used\ for\ rendering.\ Returns\ true\ if\ the\ adapter}}
+\DoxyCodeLine{00108\ \ \ \textcolor{comment}{//\ was\ successfully\ retrieved,\ or\ false\ if\ an\ error\ occured.}}
+\DoxyCodeLine{00109\ \ \ \textcolor{comment}{//\ The\ caller\ must\ provide\ a\ valid\ pointer\ to\ an\ IDXGIAdapter*\ and\ is}}
+\DoxyCodeLine{00110\ \ \ \textcolor{comment}{//\ responsible\ for\ releasing\ the\ adapter.}}
+\DoxyCodeLine{00111\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a28d27ecf6b8504b72bd302a4f1d52968}{GetGraphicsAdapter}}(IDXGIAdapter**\ adapter\_out)\ \{}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{flutter__windows_8h_a01c1806bd2967697092b78bf0a0142ff}{FlutterDesktopPluginRegistrarGetGraphicsAdapter}}(\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2}{registrar}}(),}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ adapter\_out);}
+\DoxyCodeLine{00114\ \ \ \}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00117\ \ \ \textcolor{comment}{//\ A\ FlutterDesktopWindowProcCallback\ implementation\ that\ forwards\ back\ to}}
+\DoxyCodeLine{00118\ \ \ \textcolor{comment}{//\ a\ PluginRegistarWindows\ instance\ provided\ as\ |user\_data|.}}
+\DoxyCodeLine{00119\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_acc24997118e4d95dc6de9446ccf0bc3b}{OnTopLevelWindowProc}}(HWND\ hwnd,}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ UINT\ message,}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WPARAM\ wparam,}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LPARAM\ lparam,}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ user\_data,}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LRESULT*\ result)\ \{}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}*\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2}{registrar}}\ =\ \textcolor{keyword}{static\_cast<}\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{PluginRegistrarWindows}}*\textcolor{keyword}{>}(user\_data);}
+\DoxyCodeLine{00126\ \ \ \ \ std::optional\ optional\_result\ =\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2}{registrar}}-\/>CallTopLevelWindowProcDelegates(}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ hwnd,\ message,\ wparam,\ lparam);}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordflow}{if}\ (optional\_result)\ \{}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ *result\ =\ *optional\_result;}
+\DoxyCodeLine{00130\ \ \ \ \ \}}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordflow}{return}\ optional\_result.has\_value();}
+\DoxyCodeLine{00132\ \ \ \}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ std::optional<LRESULT>\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a69f2c26378e7ccb0e9f398f808d9fd1c}{CallTopLevelWindowProcDelegates}}(HWND\ hwnd,}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ UINT\ message,}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ WPARAM\ wparam,}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LPARAM\ lparam)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00138\ \ \ \ \ std::optional<LRESULT>\ result;}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ pair\ :\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a6ec1786485636637b8e2c458f12604a5}{window\_proc\_delegates\_}})\ \{}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ result\ =\ pair.second(hwnd,\ message,\ wparam,\ lparam);}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \textcolor{comment}{//\ Stop\ as\ soon\ as\ any\ delegate\ indicates\ that\ it\ has\ handled\ the\ message.}}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (result)\ \{}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00145\ \ \ \ \ \}}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00147\ \ \ \}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \textcolor{comment}{//\ The\ associated\ FlutterView,\ if\ any.}}
+\DoxyCodeLine{00150\ \ \ std::unique\_ptr<FlutterView>\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_ad349d7854936e10ecae20b131ff64e08}{implicit\_view\_}};}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \ \ \textcolor{comment}{//\ The\ next\ ID\ to\ return\ from\ RegisterWindowProcDelegate.}}
+\DoxyCodeLine{00153\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a6b762f1ea1b458b0e2554e4b39da0fa7}{next\_window\_proc\_delegate\_id\_}}\ =\ 1;}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \ \ std::map<int,\ WindowProcDelegate>\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a6ec1786485636637b8e2c458f12604a5}{window\_proc\_delegates\_}};}
+\DoxyCodeLine{00156\ \};}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_WINDOWS\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_PLUGIN\_REGISTRAR\_WINDOWS\_H\_}}
+
+\end{DoxyCode}

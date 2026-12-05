@@ -1,0 +1,122 @@
+\doxysection{rpc\+\_\+helpers.\+h}
+\hypertarget{rpc__helpers_8h_source}{}\label{rpc__helpers_8h_source}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/rpc\_helpers.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/rpc\_helpers.h}}
+\doxymbox{\hyperlink{rpc__helpers_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \ \ \ Copyright\ (c)\ Microsoft.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \ \ \ This\ code\ is\ licensed\ under\ the\ MIT\ License.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ \ \ \ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ \ \ \ ANY\ KIND,\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \ \ \ TO\ THE\ WARRANTIES\ OF\ MERCHANTABILITY,\ FITNESS\ FOR\ A}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ \ PARTICULAR\ PURPOSE\ AND\ NONINFRINGEMENT.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//*********************************************************}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ \_\_WIL\_RPC\_HELPERS\_INCLUDED}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_\_WIL\_RPC\_HELPERS\_INCLUDED}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result_8h}{result.h}}"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.h}}"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{wistd__functional_8h}{wistd\_functional.h}}"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{wistd__type__traits_8h}{wistd\_type\_traits.h}}"{}}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil}{wil}}}
+\DoxyCodeLine{00020\ \{}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacewil_1_1details}{details}}}
+\DoxyCodeLine{00024\ \ \ \ \ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ call-\/adapter\ template\ converts\ a\ void-\/returning\ 'wistd::invoke'\ into}}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ an\ HRESULT-\/returning\ 'wistd::invoke'\ that\ emits\ S\_OK.\ It\ can\ be\ eliminated}}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ with\ 'if\ constexpr'\ when\ C++17\ is\ in\ wide\ use.}}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ TReturnType>\ \textcolor{keyword}{struct\ }call\_adapter}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}...\ TArgs>\ \textcolor{keyword}{static}\ HRESULT\ call(TArgs\&\&\ ...\ args)}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ wistd::invoke(wistd::forward<TArgs>(args)...);}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<>\ \textcolor{keyword}{struct\ }call\_adapter<\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}>}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}...\ TArgs>\ \textcolor{keyword}{static}\ HRESULT\ call(TArgs\&\&\ ...\ args)}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ wistd::invoke(wistd::forward<TArgs>(args)...);}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Some\ RPC\ exceptions\ are\ already\ HRESULTs.\ Others\ are\ in\ the\ regular\ Win32}}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ error\ space.\ If\ the\ incoming\ exception\ code\ isn't\ an\ HRESULT,\ wrap\ it.}}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ HRESULT\ map\_rpc\_exception(DWORD\ code)}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ IS\_ERROR(code)\ ?\ code\ :\ \_\_HRESULT\_FROM\_WIN32(code);}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00051\ \ \ \ \ \}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}...\ TCall>\ HRESULT\ \doxymbox{\hyperlink{namespacewil_a664adf37d2f320b1b31fe467b54ddb38}{invoke\_rpc\_nothrow}}(TCall\&\&...\ args)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00081\ \ \ \ \ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ RpcTryExcept}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Note:\ this\ helper\ type\ can\ be\ removed\ with\ C++17\ enabled\ via}}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 'if\ constexpr(wistd::is\_same\_v<void,\ result\_t>)'}}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }result\_t\ =\ \textcolor{keyword}{typename}\ wistd::\_\_invoke\_of<TCall...>::type;}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_IF\_FAILED(details::call\_adapter<result\_t>::call(wistd::forward<TCall>(args)...));}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ RpcExcept(RpcExceptionFilter(RpcExceptionCode()))}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_HR(details::map\_rpc\_exception(RpcExceptionCode()));}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ RpcEndExcept}
+\DoxyCodeLine{00095\ \ \ \ \ \}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ TResult,\ \textcolor{keyword}{typename}...\ TCall>\ HRESULT\ \doxymbox{\hyperlink{namespacewil_af40b8cfa7855d6630d4b9721cf9e4449}{invoke\_rpc\_result\_nothrow}}(TResult\&\ result,\ TCall\&\&...\ args)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00121\ \ \ \ \ \{}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ RpcTryExcept}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ result\ =\ wistd::invoke(wistd::forward<TCall>(args)...);}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ S\_OK;}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ RpcExcept(RpcExceptionFilter(RpcExceptionCode()))}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ RETURN\_HR(details::map\_rpc\_exception(RpcExceptionCode()));}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ RpcEndExcept}
+\DoxyCodeLine{00132\ \ \ \ \ \}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keyword}{namespace\ }details}
+\DoxyCodeLine{00135\ \ \ \ \ \{}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Provides\ an\ adapter\ around\ calling\ the\ context-\/handle-\/close\ method\ on\ an}}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ RPC\ interface,\ which\ itself\ is\ an\ RPC\ call.}}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ TStorage,\ \textcolor{keyword}{typename}\ close\_fn\_t,\ close\_fn\_t\ close\_fn>}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structwil_1_1details_1_1rpc__closer__t}{rpc\_closer\_t}}}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structwil_1_1details_1_1rpc__closer__t_aa062633df5710bfb572e0cbdd2ac9c8c}{Close}}(TStorage\ arg)\ \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\_NOEXCEPT}}}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LOG\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_a664adf37d2f320b1b31fe467b54ddb38}{invoke\_rpc\_nothrow}}(close\_fn,\ \&arg));}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00146\ \ \ \ \ \}}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ TContext,\ \textcolor{keyword}{typename}\ close\_fn\_t,\ close\_fn\_t\ close\_fn>}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacewil_a153c5a7e7cce048d767a0f12d5238193}{unique\_rpc\_context\_handle}}\ =\ \doxymbox{\hyperlink{namespacewil_abb98ea4ebdb876c95c842ea58e7b4429}{unique\_any}}<TContext,\ \textcolor{keyword}{decltype}(\&\doxymbox{\hyperlink{structwil_1_1details_1_1rpc__closer__t_aa062633df5710bfb572e0cbdd2ac9c8c}{details::rpc\_closer\_t<TContext,\ close\_fn\_t,\ close\_fn>::Close}}),\ \doxymbox{\hyperlink{structwil_1_1details_1_1rpc__closer__t_aa062633df5710bfb572e0cbdd2ac9c8c}{details::rpc\_closer\_t<TContext,\ close\_fn\_t,\ close\_fn>::Close}}>;}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#ifdef\ WIL\_ENABLE\_EXCEPTIONS}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00182\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}...\ TCall>\ \textcolor{keywordtype}{void}\ invoke\_rpc(TCall\&\&\ ...\ args)}
+\DoxyCodeLine{00183\ \ \ \ \ \{}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_a664adf37d2f320b1b31fe467b54ddb38}{invoke\_rpc\_nothrow}}(wistd::forward<TCall>(args)...));}
+\DoxyCodeLine{00185\ \ \ \ \ \}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}...\ TCall>\ \textcolor{keyword}{auto}\ invoke\_rpc\_result(TCall\&\&\ ...\ args)}
+\DoxyCodeLine{00197\ \ \ \ \ \{}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }result\_t\ =\ \textcolor{keyword}{typename}\ wistd::\_\_invoke\_of<TCall...>::type;}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ result\_t\ result\{\};}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ THROW\_IF\_FAILED(\doxymbox{\hyperlink{namespacewil_af40b8cfa7855d6630d4b9721cf9e4449}{invoke\_rpc\_result\_nothrow}}(result,\ wistd::forward<TCall>(args)...));}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00202\ \ \ \ \ \}}
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00204\ \}}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,198 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor(IService\+Provider services, ILogger\texorpdfstring{$<$}{<} Notification\+Push\+Interceptor \texorpdfstring{$>$}{>} logger)}
+\hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor}{}\label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor}\index{SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}}
+
+
+Dostarcza powiadomienia w czasie rzeczywistym po UDANYM zapisie. Powiadomienia powstają w wielu miejscach (\doxylink{class_social_content_1_1_api_1_1_services_1_1_notification_service}{Notification\+Service}, publikacja, worker), a zapisuje je wywołujący, więc jedno miejsce nasłuchujące na Save\+Changes pokrywa wszystkie przypadki: przed zapisem zbiera dodane wiersze \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification}{Notification}, po zapisie wysyła je przez IRealtime\+Notifier (SignalR). Gdy zapis się nie powiedzie, nic nie jest wysyłane.  
+
+
+
+
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=243pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=243pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+override Interception\+Result$<$ int $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_ae0ac974e48df322d06c9d7d6db34bb57}{Saving\+Changes}} (Db\+Context\+Event\+Data event\+Data, Interception\+Result$<$ int $>$ result)
+\item 
+override Value\+Task$<$ Interception\+Result$<$ int $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_aab21b404fb869eeb68ed0d5ed218dc75}{Saving\+Changes\+Async}} (Db\+Context\+Event\+Data event\+Data, Interception\+Result$<$ int $>$ result, Cancellation\+Token cancellation\+Token=default)
+\item 
+override int \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a29280d3d8e2fd3814200aa5150a6d24f}{Saved\+Changes}} (Save\+Changes\+Completed\+Event\+Data event\+Data, int result)
+\item 
+override async Value\+Task$<$ int $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a94c18b944f769b77861762fb85eaac7e}{Saved\+Changes\+Async}} (Save\+Changes\+Completed\+Event\+Data event\+Data, int result, Cancellation\+Token cancellation\+Token=default)
+\item 
+override \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_affb810fed2b9fde2c70f48fb08677138}{Save\+Changes\+Failed}} (Db\+Context\+Error\+Event\+Data event\+Data)
+\item 
+override Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_acc31312646238d8423d6ea866de0641a}{Save\+Changes\+Failed\+Async}} (Db\+Context\+Error\+Event\+Data event\+Data, Cancellation\+Token cancellation\+Token=default)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a5c3f69619d58ce262fe707970b54bf22}{Collect}} (Db\+Context? context)
+\item 
+async Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19}{Push\+Async}} (Db\+Context? context, Cancellation\+Token ct)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+readonly Conditional\+Weak\+Table$<$ Db\+Context, List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification}{Notification}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a4a748a9a2137cedcf53cabbc5187a3b0}{\+\_\+pending}} = new()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+Dostarcza powiadomienia w czasie rzeczywistym po UDANYM zapisie. Powiadomienia powstają w wielu miejscach (\doxylink{class_social_content_1_1_api_1_1_services_1_1_notification_service}{Notification\+Service}, publikacja, worker), a zapisuje je wywołujący, więc jedno miejsce nasłuchujące na Save\+Changes pokrywa wszystkie przypadki: przed zapisem zbiera dodane wiersze \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification}{Notification}, po zapisie wysyła je przez IRealtime\+Notifier (SignalR). Gdy zapis się nie powiedzie, nic nie jest wysyłane. 
+
+\label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_doc-func-members}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a5c3f69619d58ce262fe707970b54bf22}\index{SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}!Collect@{Collect}}
+\index{Collect@{Collect}!SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}}
+\doxysubsubsection{\texorpdfstring{Collect()}{Collect()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a5c3f69619d58ce262fe707970b54bf22} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor.\+Collect (\begin{DoxyParamCaption}\item[{Db\+Context?}]{context}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a5c3f69619d58ce262fe707970b54bf22_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19}\index{SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}!PushAsync@{PushAsync}}
+\index{PushAsync@{PushAsync}!SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}}
+\doxysubsubsection{\texorpdfstring{PushAsync()}{PushAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19} 
+async Task Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor.\+Push\+Async (\begin{DoxyParamCaption}\item[{Db\+Context?}]{context}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_abf3e79863a765efba4134df3782e8c19_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_affb810fed2b9fde2c70f48fb08677138}\index{SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}!SaveChangesFailed@{SaveChangesFailed}}
+\index{SaveChangesFailed@{SaveChangesFailed}!SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}}
+\doxysubsubsection{\texorpdfstring{SaveChangesFailed()}{SaveChangesFailed()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_affb810fed2b9fde2c70f48fb08677138} 
+override \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor.\+Save\+Changes\+Failed (\begin{DoxyParamCaption}\item[{Db\+Context\+Error\+Event\+Data}]{event\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_affb810fed2b9fde2c70f48fb08677138_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_acc31312646238d8423d6ea866de0641a}\index{SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}!SaveChangesFailedAsync@{SaveChangesFailedAsync}}
+\index{SaveChangesFailedAsync@{SaveChangesFailedAsync}!SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}}
+\doxysubsubsection{\texorpdfstring{SaveChangesFailedAsync()}{SaveChangesFailedAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_acc31312646238d8423d6ea866de0641a} 
+override Task Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor.\+Save\+Changes\+Failed\+Async (\begin{DoxyParamCaption}\item[{Db\+Context\+Error\+Event\+Data}]{event\+Data}{, }\item[{Cancellation\+Token}]{cancellation\+Token}{ = {\ttfamily default}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_acc31312646238d8423d6ea866de0641a_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a29280d3d8e2fd3814200aa5150a6d24f}\index{SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}!SavedChanges@{SavedChanges}}
+\index{SavedChanges@{SavedChanges}!SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}}
+\doxysubsubsection{\texorpdfstring{SavedChanges()}{SavedChanges()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a29280d3d8e2fd3814200aa5150a6d24f} 
+override int Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor.\+Saved\+Changes (\begin{DoxyParamCaption}\item[{Save\+Changes\+Completed\+Event\+Data}]{event\+Data}{, }\item[{int}]{result}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a29280d3d8e2fd3814200aa5150a6d24f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a94c18b944f769b77861762fb85eaac7e}\index{SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}!SavedChangesAsync@{SavedChangesAsync}}
+\index{SavedChangesAsync@{SavedChangesAsync}!SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}}
+\doxysubsubsection{\texorpdfstring{SavedChangesAsync()}{SavedChangesAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a94c18b944f769b77861762fb85eaac7e} 
+override async Value\+Task$<$ int $>$ Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor.\+Saved\+Changes\+Async (\begin{DoxyParamCaption}\item[{Save\+Changes\+Completed\+Event\+Data}]{event\+Data}{, }\item[{int}]{result}{, }\item[{Cancellation\+Token}]{cancellation\+Token}{ = {\ttfamily default}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a94c18b944f769b77861762fb85eaac7e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_ae0ac974e48df322d06c9d7d6db34bb57}\index{SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}!SavingChanges@{SavingChanges}}
+\index{SavingChanges@{SavingChanges}!SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}}
+\doxysubsubsection{\texorpdfstring{SavingChanges()}{SavingChanges()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_ae0ac974e48df322d06c9d7d6db34bb57} 
+override Interception\+Result$<$ int $>$ Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor.\+Saving\+Changes (\begin{DoxyParamCaption}\item[{Db\+Context\+Event\+Data}]{event\+Data}{, }\item[{Interception\+Result$<$ int $>$}]{result}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_ae0ac974e48df322d06c9d7d6db34bb57_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_aab21b404fb869eeb68ed0d5ed218dc75}\index{SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}!SavingChangesAsync@{SavingChangesAsync}}
+\index{SavingChangesAsync@{SavingChangesAsync}!SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}}
+\doxysubsubsection{\texorpdfstring{SavingChangesAsync()}{SavingChangesAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_aab21b404fb869eeb68ed0d5ed218dc75} 
+override Value\+Task$<$ Interception\+Result$<$ int $>$ $>$ Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor.\+Saving\+Changes\+Async (\begin{DoxyParamCaption}\item[{Db\+Context\+Event\+Data}]{event\+Data}{, }\item[{Interception\+Result$<$ int $>$}]{result}{, }\item[{Cancellation\+Token}]{cancellation\+Token}{ = {\ttfamily default}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_aab21b404fb869eeb68ed0d5ed218dc75_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_doc-variable-members}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a4a748a9a2137cedcf53cabbc5187a3b0}\index{SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}!\_pending@{\_pending}}
+\index{\_pending@{\_pending}!SocialContent.Api.Data.NotificationPushInterceptor@{SocialContent.Api.Data.NotificationPushInterceptor}}
+\doxysubsubsection{\texorpdfstring{\_pending}{\_pending}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor_a4a748a9a2137cedcf53cabbc5187a3b0} 
+readonly Conditional\+Weak\+Table$<$Db\+Context, List$<$\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification}{Notification}}$>$ $>$ Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor.\+\_\+pending = new()\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Data/\doxymbox{\hyperlink{_notification_push_interceptor_8cs}{Notification\+Push\+Interceptor.\+cs}}\end{DoxyCompactItemize}

@@ -1,0 +1,16 @@
+\doxysection{Dokumentacja pliku backend/\+\+Social\+Content.Api/\+\+Data/\+\+Notification\+Push\+Interceptor.cs}
+\hypertarget{_notification_push_interceptor_8cs}{}\label{_notification_push_interceptor_8cs}\index{backend/SocialContent.Api/Data/NotificationPushInterceptor.cs@{backend/SocialContent.Api/Data/NotificationPushInterceptor.cs}}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_data_1_1_notification_push_interceptor}{Social\+Content.\+Api.\+Data.\+Notification\+Push\+Interceptor}}
+\begin{DoxyCompactList}\small\item\em Dostarcza powiadomienia w czasie rzeczywistym po UDANYM zapisie. Powiadomienia powstają w wielu miejscach (\doxylink{class_social_content_1_1_api_1_1_services_1_1_notification_service}{Notification\+Service}, publikacja, worker), a zapisuje je wywołujący, więc jedno miejsce nasłuchujące na Save\+Changes pokrywa wszystkie przypadki: przed zapisem zbiera dodane wiersze \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_notification}{Notification}, po zapisie wysyła je przez IRealtime\+Notifier (SignalR). Gdy zapis się nie powiedzie, nic nie jest wysyłane. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content}{Social\+Content}}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content_1_1_api}{Social\+Content.\+Api}}
+\item 
+namespace \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_data}{Social\+Content.\+Api.\+Data}}
+\end{DoxyCompactItemize}

@@ -1,0 +1,298 @@
+\doxysection{encodable\+\_\+value.\+h}
+\hypertarget{encodable__value_8h_source}{}\label{encodable__value_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/encodable\_value.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/encodable\_value.h}}
+\doxymbox{\hyperlink{encodable__value_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_ENCODABLE\_VALUE\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_ENCODABLE\_VALUE\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <any>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <cassert>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <optional>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <variant>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ Unless\ overridden,\ attempt\ to\ detect\ the\ RTTI\ state\ from\ the\ compiler.}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_ENABLE\_RTTI}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#if\ defined(\_MSC\_VER)}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#ifdef\ \_CPPRTTI}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ FLUTTER\_ENABLE\_RTTI\ 1}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#elif\ defined(\_\_clang\_\_)}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#if\ \_\_has\_feature(cxx\_rtti)}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ FLUTTER\_ENABLE\_RTTI\ 1}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#elif\ defined(\_\_GNUC\_\_)}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#ifdef\ \_\_GXX\_RTTI}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ FLUTTER\_ENABLE\_RTTI\ 1}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \#ifndef\ FLUTTER\_ENABLE\_RTTI}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}(double)\ ==\ 8,\ \textcolor{stringliteral}{"{}EncodableValue\ requires\ a\ 64-\/bit\ double"{}});}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ A\ container\ for\ arbitrary\ types\ in\ EncodableValue.}}
+\DoxyCodeLine{00040\ \textcolor{comment}{//}}
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ This\ is\ used\ in\ conjunction\ with\ StandardCodecExtension\ to\ allow\ using\ other}}
+\DoxyCodeLine{00042\ \textcolor{comment}{//\ types\ with\ a\ StandardMethodCodec/StandardMessageCodec.\ It\ is\ implicitly}}
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ convertible\ to\ EncodableValue,\ so\ constructing\ an\ EncodableValue\ from\ a}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ custom\ type\ can\ generally\ be\ written\ as:}}
+\DoxyCodeLine{00045\ \textcolor{comment}{//\ \ \ CustomEncodableValue(MyType(...))}}
+\DoxyCodeLine{00046\ \textcolor{comment}{//\ rather\ than:}}
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ \ \ EncodableValue(CustomEncodableValue(MyType(...)))}}
+\DoxyCodeLine{00048\ \textcolor{comment}{//}}
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ For\ extracting\ received\ custom\ types,\ it\ is\ implicitly\ convertible\ to}}
+\DoxyCodeLine{00050\ \textcolor{comment}{//\ std::any.\ For\ example:}}
+\DoxyCodeLine{00051\ \textcolor{comment}{//\ \ \ const\ MyType\&\ my\_type\_value\ =}}
+\DoxyCodeLine{00052\ \textcolor{comment}{//\ \ \ \ \ \ \ \ std::any\_cast<MyType>(std::get<CustomEncodableValue>(value));}}
+\DoxyCodeLine{00053\ \textcolor{comment}{//}}
+\DoxyCodeLine{00054\ \textcolor{comment}{//\ If\ RTTI\ is\ enabled,\ different\ extension\ types\ can\ be\ checked\ with\ type():}}
+\DoxyCodeLine{00055\ \textcolor{comment}{//\ \ \ if\ (custom\_value-\/>type()\ ==\ typeid(SomeData))\ \{\ ...\ \}}}
+\DoxyCodeLine{00056\ \textcolor{comment}{//\ Clients\ that\ wish\ to\ disable\ RTTI\ would\ need\ to\ decide\ on\ another\ approach}}
+\DoxyCodeLine{00057\ \textcolor{comment}{//\ for\ distinguishing\ types\ (e.g.,\ in\ StandardCodecExtension::WriteValueOfType)}}
+\DoxyCodeLine{00058\ \textcolor{comment}{//\ if\ multiple\ custom\ types\ are\ needed.\ For\ instance,\ wrapping\ all\ of\ the}}
+\DoxyCodeLine{00059\ \textcolor{comment}{//\ extension\ types\ in\ an\ EncodableValue-\/style\ variant,\ and\ only\ ever\ storing}}
+\DoxyCodeLine{00060\ \textcolor{comment}{//\ that\ variant\ in\ CustomEncodableValue.}}
+\DoxyCodeLine{00061\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_a270d2b233fd68e0794387ef63fea1dc2}{CustomEncodableValue}}\ \{}
+\DoxyCodeLine{00062\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00063\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_a270d2b233fd68e0794387ef63fea1dc2}{CustomEncodableValue}}(\textcolor{keyword}{const}\ std::any\&\ value)\ :\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_a316f6eb81a4094f67c61c3c2eb808ca0}{value\_}}(value)\ \{\}}
+\DoxyCodeLine{00064\ \ \ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_a44f7a92f50bb66dced933e48510af783}{\string~CustomEncodableValue}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \textcolor{comment}{//\ Allow\ implicit\ conversion\ to\ std::any\ to\ allow\ direct\ use\ of\ any\_cast.}}
+\DoxyCodeLine{00067\ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(google-\/explicit-\/constructor)}}
+\DoxyCodeLine{00068\ \ \ \textcolor{keyword}{operator}\ std::any\&()\ \{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_a316f6eb81a4094f67c61c3c2eb808ca0}{value\_}};\ \}}
+\DoxyCodeLine{00069\ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(google-\/explicit-\/constructor)}}
+\DoxyCodeLine{00070\ \ \ \textcolor{keyword}{operator}\ \textcolor{keyword}{const}\ std::any\&()\ \textcolor{keyword}{const}\ \{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_a316f6eb81a4094f67c61c3c2eb808ca0}{value\_}};\ \}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#if\ defined(FLUTTER\_ENABLE\_RTTI)\ \&\&\ FLUTTER\_ENABLE\_RTTI}}
+\DoxyCodeLine{00073\ \ \ \textcolor{comment}{//\ Passthrough\ to\ std::any's\ type().}}
+\DoxyCodeLine{00074\ \ \ \textcolor{keyword}{const}\ std::type\_info\&\ type()\ const\ \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}\ \{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_a316f6eb81a4094f67c61c3c2eb808ca0}{value\_}}.type();\ \}}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \textcolor{comment}{//\ This\ operator\ exists\ only\ to\ provide\ a\ stable\ ordering\ for\ use\ as\ a}}
+\DoxyCodeLine{00078\ \ \ \textcolor{comment}{//\ std::map\ key,\ to\ satisfy\ the\ compiler\ requirements\ for\ EncodableValue.}}
+\DoxyCodeLine{00079\ \ \ \textcolor{comment}{//\ It\ does\ not\ attempt\ to\ provide\ useful\ ordering\ semantics,\ and\ using\ a}}
+\DoxyCodeLine{00080\ \ \ \textcolor{comment}{//\ custom\ value\ as\ a\ map\ key\ is\ not\ recommended.}}
+\DoxyCodeLine{00081\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_aff5204a186f790d5f0179e1ca3d33de0}{operator<}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_a270d2b233fd68e0794387ef63fea1dc2}{CustomEncodableValue}}\&\ other)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{this}\ <\ \&other;}
+\DoxyCodeLine{00083\ \ \ \}}
+\DoxyCodeLine{00084\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_af8f4625d8603baab8c6ea3686c17b224}{operator==}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_a270d2b233fd68e0794387ef63fea1dc2}{CustomEncodableValue}}\&\ other)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{this}\ ==\ \&other;}
+\DoxyCodeLine{00086\ \ \ \}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00089\ \ \ std::any\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value_a316f6eb81a4094f67c61c3c2eb808ca0}{value\_}};}
+\DoxyCodeLine{00090\ \};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value}{EncodableValue}};}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{comment}{//\ Convenience\ type\ aliases.}}
+\DoxyCodeLine{00095\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespaceflutter_a7ee876d087777b4d81c410bc65cd8246}{EncodableList}}\ =\ std::vector<EncodableValue>;}
+\DoxyCodeLine{00096\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespaceflutter_aad2b2974019151ba7144f6b182bf065c}{EncodableMap}}\ =\ std::map<EncodableValue,\ EncodableValue>;}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter_1_1internal}{internal}}\ \{}
+\DoxyCodeLine{00099\ \textcolor{comment}{//\ The\ base\ class\ for\ EncodableValue.\ Do\ not\ use\ this\ directly;\ it\ exists\ only}}
+\DoxyCodeLine{00100\ \textcolor{comment}{//\ for\ EncodableValue\ to\ inherit\ from.}}
+\DoxyCodeLine{00101\ \textcolor{comment}{//}}
+\DoxyCodeLine{00102\ \textcolor{comment}{//\ Do\ not\ change\ the\ order\ or\ indexes\ of\ the\ items\ here;\ see\ the\ comment\ on}}
+\DoxyCodeLine{00103\ \textcolor{comment}{//\ EncodableValue}}
+\DoxyCodeLine{00104\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespaceflutter_1_1internal_ae3a9d97148d447e19430eb047e796083}{EncodableValueVariant}}\ =\ std::variant<std::monostate,}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ bool,}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ int32\_t,}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ int64\_t,}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ double,}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::string,}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<uint8\_t>,}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<int32\_t>,}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<int64\_t>,}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<double>,}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespaceflutter_a7ee876d087777b4d81c410bc65cd8246}{EncodableList}},}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespaceflutter_aad2b2974019151ba7144f6b182bf065c}{EncodableMap}},}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value}{CustomEncodableValue}},}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<float>>;}
+\DoxyCodeLine{00118\ \}\ \ \textcolor{comment}{//\ namespace\ internal}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{comment}{//\ An\ object\ that\ can\ contain\ any\ value\ or\ collection\ type\ supported\ by}}
+\DoxyCodeLine{00121\ \textcolor{comment}{//\ Flutter's\ standard\ method\ codec.}}
+\DoxyCodeLine{00122\ \textcolor{comment}{//}}
+\DoxyCodeLine{00123\ \textcolor{comment}{//\ For\ details,\ see:}}
+\DoxyCodeLine{00124\ \textcolor{comment}{//\ https://api.flutter.dev/flutter/services/StandardMessageCodec-\/class.html}}
+\DoxyCodeLine{00125\ \textcolor{comment}{//}}
+\DoxyCodeLine{00126\ \textcolor{comment}{//\ As\ an\ example,\ the\ following\ Dart\ structure:}}
+\DoxyCodeLine{00127\ \textcolor{comment}{//\ \ \ \{}}
+\DoxyCodeLine{00128\ \textcolor{comment}{//\ \ \ \ \ 'flag':\ true,}}
+\DoxyCodeLine{00129\ \textcolor{comment}{//\ \ \ \ \ 'name':\ 'Thing',}}
+\DoxyCodeLine{00130\ \textcolor{comment}{//\ \ \ \ \ 'values':\ [1,\ 2.0,\ 4],}}
+\DoxyCodeLine{00131\ \textcolor{comment}{//\ \ \ \}}}
+\DoxyCodeLine{00132\ \textcolor{comment}{//\ would\ correspond\ to:}}
+\DoxyCodeLine{00133\ \textcolor{comment}{//\ \ \ EncodableValue(EncodableMap\{}}
+\DoxyCodeLine{00134\ \textcolor{comment}{//\ \ \ \ \ \ \ \{EncodableValue("{}flag"{}),\ EncodableValue(true)\},}}
+\DoxyCodeLine{00135\ \textcolor{comment}{//\ \ \ \ \ \ \ \{EncodableValue("{}name"{}),\ EncodableValue("{}Thing"{})\},}}
+\DoxyCodeLine{00136\ \textcolor{comment}{//\ \ \ \ \ \ \ \{EncodableValue("{}values"{}),\ EncodableValue(EncodableList\{}}
+\DoxyCodeLine{00137\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ EncodableValue(1),}}
+\DoxyCodeLine{00138\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ EncodableValue(2.0),}}
+\DoxyCodeLine{00139\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ EncodableValue(4),}}
+\DoxyCodeLine{00140\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \})\},}}
+\DoxyCodeLine{00141\ \textcolor{comment}{//\ \ \ \})}}
+\DoxyCodeLine{00142\ \textcolor{comment}{//}}
+\DoxyCodeLine{00143\ \textcolor{comment}{//\ The\ primary\ API\ surface\ for\ this\ object\ is\ std::variant.\ For\ instance,}}
+\DoxyCodeLine{00144\ \textcolor{comment}{//\ getting\ a\ string\ value\ from\ an\ EncodableValue,\ with\ type\ checking:}}
+\DoxyCodeLine{00145\ \textcolor{comment}{//\ \ \ if\ (std::holds\_alternative<std::string>(value))\ \{}}
+\DoxyCodeLine{00146\ \textcolor{comment}{//\ \ \ \ \ std::string\ some\_string\ =\ std::get<std::string>(value);}}
+\DoxyCodeLine{00147\ \textcolor{comment}{//\ \ \ \}}}
+\DoxyCodeLine{00148\ \textcolor{comment}{//}}
+\DoxyCodeLine{00149\ \textcolor{comment}{//\ The\ order/indexes\ of\ the\ variant\ types\ is\ part\ of\ the\ API\ surface,\ and\ is}}
+\DoxyCodeLine{00150\ \textcolor{comment}{//\ guaranteed\ not\ to\ change.}}
+\DoxyCodeLine{00151\ \textcolor{comment}{//}}
+\DoxyCodeLine{00152\ \textcolor{comment}{//\ The\ variant\ types\ are\ mapped\ with\ Dart\ types\ in\ following\ ways:}}
+\DoxyCodeLine{00153\ \textcolor{comment}{//\ std::monostate\ \ \ \ \ \ \ -\/>\ null}}
+\DoxyCodeLine{00154\ \textcolor{comment}{//\ bool\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ bool}}
+\DoxyCodeLine{00155\ \textcolor{comment}{//\ int32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ int}}
+\DoxyCodeLine{00156\ \textcolor{comment}{//\ int64\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ int}}
+\DoxyCodeLine{00157\ \textcolor{comment}{//\ double\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ double}}
+\DoxyCodeLine{00158\ \textcolor{comment}{//\ std::string\ \ \ \ \ \ \ \ \ \ -\/>\ String}}
+\DoxyCodeLine{00159\ \textcolor{comment}{//\ std::vector<uint8\_t>\ -\/>\ Uint8List}}
+\DoxyCodeLine{00160\ \textcolor{comment}{//\ std::vector<int32\_t>\ -\/>\ Int32List}}
+\DoxyCodeLine{00161\ \textcolor{comment}{//\ std::vector<int64\_t>\ -\/>\ Int64List}}
+\DoxyCodeLine{00162\ \textcolor{comment}{//\ std::vector<float>\ \ \ -\/>\ Float32List}}
+\DoxyCodeLine{00163\ \textcolor{comment}{//\ std::vector<double>\ \ -\/>\ Float64List}}
+\DoxyCodeLine{00164\ \textcolor{comment}{//\ EncodableList\ \ \ \ \ \ \ \ -\/>\ List}}
+\DoxyCodeLine{00165\ \textcolor{comment}{//\ EncodableMap\ \ \ \ \ \ \ \ \ -\/>\ Map}}
+\DoxyCodeLine{00166\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value_a9f97f432a30a0f9fe21d17815be9aa16}{EncodableValue}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{namespaceflutter_1_1internal_ae3a9d97148d447e19430eb047e796083}{internal::EncodableValueVariant}}\ \{}
+\DoxyCodeLine{00167\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00168\ \ \ \textcolor{comment}{//\ Rely\ on\ std::variant\ for\ most\ of\ the\ constructors/operators.}}
+\DoxyCodeLine{00169\ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value_ac0785df606f259ab2e0bfa9398b93147}{super}}\ =\ \doxymbox{\hyperlink{namespaceflutter_1_1internal_ae3a9d97148d447e19430eb047e796083}{internal::EncodableValueVariant}};}
+\DoxyCodeLine{00170\ \ \ \textcolor{keyword}{using\ }super::super;}
+\DoxyCodeLine{00171\ \ \ \textcolor{keyword}{using\ }super::operator=;}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_a9f97f432a30a0f9fe21d17815be9aa16}{EncodableValue}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \ \ \textcolor{comment}{//\ Avoid\ the\ C++17\ pitfall\ of\ conversion\ from\ char*\ to\ bool.\ Should\ not\ be}}
+\DoxyCodeLine{00176\ \ \ \textcolor{comment}{//\ needed\ for\ C++20.}}
+\DoxyCodeLine{00177\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_a20ebe0e49bedeecc6245b64aaf532e94}{EncodableValue}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \textcolor{keywordtype}{string})\ :\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_ac0785df606f259ab2e0bfa9398b93147}{super}}(std::string(string))\ \{\}}
+\DoxyCodeLine{00178\ \ \ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_a9f97f432a30a0f9fe21d17815be9aa16}{EncodableValue}}\&\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_a2b352ecf9b9af7a67115a4e73782921d}{operator=}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ other)\ \{}
+\DoxyCodeLine{00179\ \ \ \ \ *\textcolor{keyword}{this}\ =\ std::string(other);}
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00181\ \ \ \}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \ \ \textcolor{comment}{//\ Allow\ implicit\ conversion\ from\ CustomEncodableValue;\ the\ only\ reason\ to}}
+\DoxyCodeLine{00184\ \ \ \textcolor{comment}{//\ make\ a\ CustomEncodableValue\ (which\ can\ only\ be\ constructed\ explicitly)\ is}}
+\DoxyCodeLine{00185\ \ \ \textcolor{comment}{//\ to\ use\ it\ with\ EncodableValue,\ so\ the\ risk\ of\ unintended\ conversions\ is}}
+\DoxyCodeLine{00186\ \ \ \textcolor{comment}{//\ minimal,\ and\ it\ avoids\ the\ need\ for\ the\ verbose:}}
+\DoxyCodeLine{00187\ \ \ \textcolor{comment}{//\ \ \ EncodableValue(CustomEncodableValue(...)).}}
+\DoxyCodeLine{00188\ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(google-\/explicit-\/constructor)}}
+\DoxyCodeLine{00189\ \ \ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_ac59ca6a54805b8c2dd9e05cfab4002e8}{EncodableValue}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classflutter_1_1_custom_encodable_value}{CustomEncodableValue}}\&\ v)\ :\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_ac0785df606f259ab2e0bfa9398b93147}{super}}(v)\ \{\}}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \ \ \textcolor{comment}{//\ Override\ the\ conversion\ constructors\ from\ std::variant\ to\ make\ them}}
+\DoxyCodeLine{00192\ \ \ \textcolor{comment}{//\ explicit,\ to\ avoid\ implicit\ conversion.}}
+\DoxyCodeLine{00193\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00194\ \ \ \textcolor{comment}{//\ While\ implicit\ conversion\ can\ be\ convenient\ in\ some\ cases,\ it\ can\ have\ very}}
+\DoxyCodeLine{00195\ \ \ \textcolor{comment}{//\ surprising\ effects.\ E.g.,\ calling\ a\ function\ that\ takes\ an\ EncodableValue}}
+\DoxyCodeLine{00196\ \ \ \textcolor{comment}{//\ but\ accidentally\ passing\ an\ EncodableValue*\ would,\ instead\ of\ failing\ to}}
+\DoxyCodeLine{00197\ \ \ \textcolor{comment}{//\ compile,\ go\ through\ a\ pointer-\/>bool-\/>EncodableValue(bool)\ chain\ and}}
+\DoxyCodeLine{00198\ \ \ \textcolor{comment}{//\ silently\ call\ the\ function\ with\ a\ temp-\/constructed\ EncodableValue(true).}}
+\DoxyCodeLine{00199\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00200\ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_aef3fa27a2da6b261a775e8fd27fea918}{EncodableValue}}(T\&\&\ t)\ \doxymbox{\hyperlink{cppwinrt_8h_a662d74f55973cc83d8656435f236bdd3}{noexcept}}\ :\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_ac0785df606f259ab2e0bfa9398b93147}{super}}(t)\ \{\}}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \ \ \textcolor{comment}{//\ Returns\ true\ if\ the\ value\ is\ null.\ Convenience\ wrapper\ since\ unlike\ the}}
+\DoxyCodeLine{00203\ \ \ \textcolor{comment}{//\ other\ types,\ std::monostate\ uses\ aren't\ self-\/documenting.}}
+\DoxyCodeLine{00204\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_a43ba402daf966652dbb6cd0027396288}{IsNull}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ std::holds\_alternative<std::monostate>(*\textcolor{keyword}{this});\ \}}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \ \ \textcolor{comment}{//\ Convenience\ method\ to\ simplify\ handling\ objects\ received\ from\ Flutter}}
+\DoxyCodeLine{00207\ \ \ \textcolor{comment}{//\ where\ the\ values\ may\ be\ larger\ than\ 32-\/bit,\ since\ they\ have\ the\ same\ type}}
+\DoxyCodeLine{00208\ \ \ \textcolor{comment}{//\ on\ the\ Dart\ side,\ but\ will\ be\ either\ 32-\/bit\ or\ 64-\/bit\ here\ depending\ on}}
+\DoxyCodeLine{00209\ \ \ \textcolor{comment}{//\ the\ value.}}
+\DoxyCodeLine{00210\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00211\ \ \ \textcolor{comment}{//\ Calling\ this\ method\ if\ the\ value\ doesn't\ contain\ either\ an\ int32\_t\ or\ an}}
+\DoxyCodeLine{00212\ \ \ \textcolor{comment}{//\ int64\_t\ will\ throw\ an\ exception.}}
+\DoxyCodeLine{00213\ \ \ int64\_t\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_ad39ec266850bd96fee8f01cc6e95cf43}{LongValue}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keywordflow}{if}\ (std::holds\_alternative<int32\_t>(*\textcolor{keyword}{this}))\ \{}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::get<int32\_t>(*\textcolor{keyword}{this});}
+\DoxyCodeLine{00216\ \ \ \ \ \}}
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{keywordflow}{return}\ std::get<int64\_t>(*\textcolor{keyword}{this});}
+\DoxyCodeLine{00218\ \ \ \}}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ \ \ \textcolor{comment}{//\ Convenience\ method\ to\ simplify\ handling\ objects\ received\ from\ Flutter}}
+\DoxyCodeLine{00221\ \ \ \textcolor{comment}{//\ where\ the\ values\ may\ be\ larger\ than\ 32-\/bit,\ since\ they\ have\ the\ same\ type}}
+\DoxyCodeLine{00222\ \ \ \textcolor{comment}{//\ on\ the\ Dart\ side,\ but\ will\ be\ either\ 32-\/bit\ or\ 64-\/bit\ here\ depending\ on}}
+\DoxyCodeLine{00223\ \ \ \textcolor{comment}{//\ the\ value.}}
+\DoxyCodeLine{00224\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00225\ \ \ \textcolor{comment}{//\ Calling\ this\ method\ if\ the\ value\ doesn't\ contain\ either\ an\ int32\_t\ or\ an}}
+\DoxyCodeLine{00226\ \ \ \textcolor{comment}{//\ int64\_t\ will\ return\ std::nullopt.}}
+\DoxyCodeLine{00227\ \ \ std::optional<int64\_t>\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_a58c693efe2461d907b23e47cf065c3ac}{TryGetLongValue}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{keywordflow}{if}\ (std::holds\_alternative<int32\_t>(*\textcolor{keyword}{this}))\ \{}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::get<int32\_t>(*\textcolor{keyword}{this});}
+\DoxyCodeLine{00230\ \ \ \ \ \}}
+\DoxyCodeLine{00231\ \ \ \ \ \textcolor{keywordflow}{if}\ (std::holds\_alternative<int64\_t>(*\textcolor{keyword}{this}))\ \{}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::get<int64\_t>(*\textcolor{keyword}{this});}
+\DoxyCodeLine{00233\ \ \ \ \ \}}
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{keywordflow}{return}\ std::nullopt;}
+\DoxyCodeLine{00235\ \ \ \}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \textcolor{comment}{//\ The\ C++\ Standard\ Library\ implementations\ can\ get\ into\ issues\ with\ recursive}}
+\DoxyCodeLine{00238\ \textcolor{comment}{//\ constraint\ satisfaction\ when\ (among\ other\ things)\ objects\ of\ this\ type\ (which}}
+\DoxyCodeLine{00239\ \textcolor{comment}{//\ is\ an\ \`{}std::variant`\ subclass)\ are\ put\ into\ containers\ like\ \`{}std::vector`.}}
+\DoxyCodeLine{00240\ \textcolor{comment}{//}}
+\DoxyCodeLine{00241\ \textcolor{comment}{//\ A\ definition\ of\ \`{}operator<`\ is\ provided\ to\ break\ that\ recursion.\ However,\ in}}
+\DoxyCodeLine{00242\ \textcolor{comment}{//\ C++20\ with\ the\ latest\ compilers\ (Clang\ compilers\ newer\ than\ 20\ and\ the\ latest}}
+\DoxyCodeLine{00243\ \textcolor{comment}{//\ GCC\ variants,\ see\ https://gcc.godbolt.org/z/KM6n6qane)\ requiring\ that\ that}}
+\DoxyCodeLine{00244\ \textcolor{comment}{//\ the\ \`{}std::three\_way\_comparable`\ constraint\ be\ satisfied\ requires\ the}}
+\DoxyCodeLine{00245\ \textcolor{comment}{//\ provision\ of\ \`{}operator<=>`\ to\ do\ the\ same\ thing.}}
+\DoxyCodeLine{00246\ \textcolor{comment}{//}}
+\DoxyCodeLine{00247\ \textcolor{comment}{//\ The\ code\ below\ makes\ this\ translation\ unit\ be\ safe\ to\ include\ from\ both\ C++17}}
+\DoxyCodeLine{00248\ \textcolor{comment}{//\ and\ C++20\ translation\ units\ while\ also\ using\ the\ newest\ compilers.}}
+\DoxyCodeLine{00249\ \textcolor{comment}{//}}
+\DoxyCodeLine{00250\ \textcolor{comment}{//\ The\ correctness\ of\ the\ compiler's\ gripes\ with\ this\ code\ and\ the\ subsequent}}
+\DoxyCodeLine{00251\ \textcolor{comment}{//\ need\ for\ these\ workarounds\ is\ not\ fully\ understood\ or\ explored.\ If\ you\ run}}
+\DoxyCodeLine{00252\ \textcolor{comment}{//\ into\ issues\ with\ this\ code\ again,\ the\ following\ breadcrumbs\ may\ prove}}
+\DoxyCodeLine{00253\ \textcolor{comment}{//\ useful.\ If\ you\ cannot\ access\ some\ or\ all\ of\ these\ links,\ the\ compiler}}
+\DoxyCodeLine{00254\ \textcolor{comment}{//\ explorer\ link\ above\ should\ serve\ a\ reduced\ test\ case\ to\ base\ an\ investigation}}
+\DoxyCodeLine{00255\ \textcolor{comment}{//\ off\ of.}}
+\DoxyCodeLine{00256\ \textcolor{comment}{//}}
+\DoxyCodeLine{00257\ \textcolor{comment}{//\ *\ b/423885648\#comment8}}
+\DoxyCodeLine{00258\ \textcolor{comment}{//\ *\ b/423885648\#comment19}}
+\DoxyCodeLine{00259\ \textcolor{comment}{//\ *\ cl/542631351}}
+\DoxyCodeLine{00260\ \textcolor{comment}{//\ *\ cl/542541552}}
+\DoxyCodeLine{00261\ \textcolor{comment}{//\ *\ https://github.com/flutter/engine/pull/43091}}
+\DoxyCodeLine{00262\ \textcolor{comment}{//}}
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\#if\ \_\_cplusplus\ >=\ 202002L}}
+\DoxyCodeLine{00264\ \ \ \textcolor{keyword}{friend}\ std::partial\_ordering\ operator<=>(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value}{EncodableValue}}\&\ lhs,}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value}{EncodableValue}}\&\ rhs)\ \{}
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{keyword}{auto}\&\ lv\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keyword}{const\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value_ac0785df606f259ab2e0bfa9398b93147}{super}}\&\textcolor{keyword}{>}(lhs);}
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{keyword}{auto}\&\ rv\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keyword}{const\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value_ac0785df606f259ab2e0bfa9398b93147}{super}}\&\textcolor{keyword}{>}(rhs);}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{keywordflow}{if}\ (lv\ <\ rv)\ \{}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::partial\_ordering::less;}
+\DoxyCodeLine{00271\ \ \ \ \ \}}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{keywordflow}{if}\ (rv\ <\ lv)\ \{}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::partial\_ordering::greater;}
+\DoxyCodeLine{00275\ \ \ \ \ \}}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordflow}{if}\ (lv\ ==\ rv)\ \{}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::partial\_ordering::equivalent;}
+\DoxyCodeLine{00279\ \ \ \ \ \}}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00281\ \ \ \ \ \textcolor{keywordflow}{return}\ std::partial\_ordering::unordered;}
+\DoxyCodeLine{00282\ \ \ \}}
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\#else\ \ \ }\textcolor{comment}{//\ \ \_\_cplusplus\ >=\ 202002L}}
+\DoxyCodeLine{00284\ \ \ \textcolor{keyword}{friend}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_adbbc29383d2d4f163590561d651c191c}{operator<}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_a9f97f432a30a0f9fe21d17815be9aa16}{EncodableValue}}\&\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classflutter_1_1_encodable_value_a9f97f432a30a0f9fe21d17815be9aa16}{EncodableValue}}\&\ rhs)\ \{}
+\DoxyCodeLine{00285\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keyword}{const\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value_ac0785df606f259ab2e0bfa9398b93147}{super}}\&\textcolor{keyword}{>}(lhs)\ <\ \textcolor{keyword}{static\_cast<}\textcolor{keyword}{const\ }\doxymbox{\hyperlink{classflutter_1_1_encodable_value_ac0785df606f259ab2e0bfa9398b93147}{super}}\&\textcolor{keyword}{>}(rhs);}
+\DoxyCodeLine{00286\ \ \ \}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \ \_\_cplusplus\ >=\ 202002L}}
+\DoxyCodeLine{00288\ \};}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00291\ }
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_ENCODABLE\_VALUE\_H\_}}
+
+\end{DoxyCode}

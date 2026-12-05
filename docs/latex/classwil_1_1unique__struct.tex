@@ -1,0 +1,409 @@
+\doxysection{Dokumentacja szablonu klasy wil::unique\+\_\+struct\texorpdfstring{$<$}{<} struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1unique__struct}{}\label{classwil_1_1unique__struct}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+
+
+{\ttfamily \+\#include $<$resource.\+h$>$}
+
+
+
+Diagram dziedziczenia dla wil::unique\+\_\+struct\texorpdfstring{$<$}{<} struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn \texorpdfstring{$>$}{>}
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=173pt]{classwil_1_1unique__struct__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla wil::unique\+\_\+struct\texorpdfstring{$<$}{<} struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=173pt]{classwil_1_1unique__struct__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the managed struct using the user-\/provided initialization function, or Zero\+Memory if no function is specified. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a152d3e08ba7448fb24bb5d7b081a0b50}{unique\+\_\+struct}} (const struct\+\_\+t \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Takes ownership of the struct by doing a shallow copy. Must explicitly be type struct\+\_\+t. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a3156369c091ef777ce934bc409cccc40}{unique\+\_\+struct}} (unique\+\_\+struct \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} \& \doxymbox{\hyperlink{classwil_1_1unique__struct_a2238199dbb5737492e15134e8ac629f6}{operator=}} (\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a935b4673847a9ca9c2e79f0ec8dcb25f}{\texorpdfstring{$\sim$}{\string~}unique\+\_\+struct}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Calls the custom close function. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct_a93851ea88b0071fffac69dec2bd73d36}{reset}} (const \doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} \&)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct_a410c32f74900ceeda61922e2da56ce91}{reset}} (const struct\+\_\+t \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Resets this managed struct by calling the custom close function and begins management of the other struct. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct_a86bb210e87611f02ad027ff9811989d0}{reset}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct_a742687353d4594459db5e0c602e8e5c0}{swap}} (struct\+\_\+t \&)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct_a18a85157a4f75e2f7df3756799a145b7}{swap}} (\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} \&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Swaps the managed structs. \end{DoxyCompactList}\item 
+struct\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__struct_a1e8fc0e0ec3dbfa65156c39684464cfb}{release}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+struct\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__struct_a2defaa5a802dfd7222d7a40c4c011a4a}{addressof}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Returns address of the managed struct. \end{DoxyCompactList}\item 
+struct\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__struct_a465e2c2778f6791dbde46de2801975dd}{reset\+\_\+and\+\_\+addressof}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a3bf3c2d52129e244e6ace0c2f654fa5a}{unique\+\_\+struct}} (const unique\+\_\+struct \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} \& \doxymbox{\hyperlink{classwil_1_1unique__struct_a1a60ac91b845e865c78b7c835cd4a3c2}{operator=}} (const \doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} \&)=delete
+\item 
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} \& \doxymbox{\hyperlink{classwil_1_1unique__struct_ad56a75caad634f22315a073beb5c049e}{operator=}} (const struct\+\_\+t \&)=delete
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typy prywatne}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{classwil_1_1unique__struct_a5d9c8d139ea070b3e3bd4509f95752f1}{closer}} = details::\+close\+\_\+invoker$<$close\+\_\+fn\+\_\+t, close\+\_\+fn, struct\+\_\+t\texorpdfstring{$\ast$}{*}$>$
+\item 
+typedef wistd::\+is\+\_\+same$<$ init\+\_\+fn\+\_\+t, wistd::\+nullptr\+\_\+t $>$::\+type \doxymbox{\hyperlink{classwil_1_1unique__struct_a5dd962248db51b8dd92ce5ca6355fcc5}{use\+\_\+default\+\_\+init\+\_\+fn}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct_a38a1e55776e63ad6ab5021021eaffd17}{call\+\_\+init}} (wistd::\+true\+\_\+type)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct_ab64e3918b2fe3dd933dabd84115a9184}{call\+\_\+init}} (wistd::\+false\+\_\+type)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+\subsubsection*{template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$\newline
+class wil::\+unique\+\_\+struct$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$}
+Use \doxylink{classwil_1_1unique__struct}{unique\+\_\+struct} to define an RAII type for a trivial struct that references resources that must be cleaned up. Unique\+\_\+struct wraps a trivial struct using a custom clean up function and, optionally, custom initializer function. If no custom initialier function is defined in the template then Zero\+Memory is used. Unique\+\_\+struct is modeled off of std::\+unique\+\_\+ptr. However, \doxylink{classwil_1_1unique__struct}{unique\+\_\+struct} inherits from the defined type instead of managing the struct through a private member variable.
+
+If the type you\textquotesingle{}re wrapping is a system type, you can share the code by declaring it in this file (Resource.\+h). Send requests to wildisc. Otherwise, if the type is local to your project, declare it locally. 
+\begin{DoxyTemplParams}{Parametry Szablonu}
+{\em struct\+\_\+t} & The struct you want to manage \\
+\hline
+{\em close\+\_\+fn\+\_\+t} & The type of the function to clean up the struct. Takes one parameter: a pointer of struct\+\_\+t. Return values are ignored. \\
+\hline
+{\em close\+\_\+fn} & The function of type close\+\_\+fn\+\_\+t. This is called in the destructor and reset functions. \\
+\hline
+{\em init\+\_\+fn\+\_\+t} & Optional:The type of the function to initialize the struct. Takes one parameter: a pointer of struct\+\_\+t. Return values are ignored. \\
+\hline
+{\em init\+\_\+fn} & Optional:The function of type init\+\_\+fn\+\_\+t. This is called in the constructor, reset, and release functions. The default is Zero\+Memory to initialize the struct.\\
+\hline
+\end{DoxyTemplParams}
+Defined using the default zero memory initializer 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{typedef}\ wil::unique\_struct<PROPVARIANT,\ \textcolor{keyword}{decltype}(\&::PropVariantClear),\ ::PropVariantClear>\ unique\_prop\_variant\_default\_init;}
+\DoxyCodeLine{}
+\DoxyCodeLine{unique\_prop\_variant\ propvariant;}
+\DoxyCodeLine{SomeFunction(\&propvariant);}
+
+\end{DoxyCode}
+
+
+Defined using a custom initializer 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{typedef}\ wil::unique\_struct<PROPVARIANT,\ \textcolor{keyword}{decltype}(\&::PropVariantClear),\ ::PropVariantClear,\ \textcolor{keyword}{decltype}(\&::PropVariantInit),\ ::PropVariantInit>\ unique\_prop\_variant;}
+\DoxyCodeLine{}
+\DoxyCodeLine{unique\_prop\_variant\ propvariant;}
+\DoxyCodeLine{SomeFunction(\&propvariant);}
+
+\end{DoxyCode}
+ 
+
+\label{classwil_1_1unique__struct_doc-typedef-members}
+\Hypertarget{classwil_1_1unique__struct_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{classwil_1_1unique__struct_a5d9c8d139ea070b3e3bd4509f95752f1}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!closer@{closer}}
+\index{closer@{closer}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{closer}{closer}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a5d9c8d139ea070b3e3bd4509f95752f1} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+using \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+closer = details::\+close\+\_\+invoker$<$close\+\_\+fn\+\_\+t, close\+\_\+fn, struct\+\_\+t\texorpdfstring{$\ast$}{*}$>$\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1unique__struct_a5dd962248db51b8dd92ce5ca6355fcc5}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!use\_default\_init\_fn@{use\_default\_init\_fn}}
+\index{use\_default\_init\_fn@{use\_default\_init\_fn}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{use\_default\_init\_fn}{use\_default\_init\_fn}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a5dd962248db51b8dd92ce5ca6355fcc5} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+typedef wistd::\+is\+\_\+same$<$init\+\_\+fn\+\_\+t,wistd::\+nullptr\+\_\+t$>$::\+type \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+use\+\_\+default\+\_\+init\+\_\+fn\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\label{classwil_1_1unique__struct_doc-constructors}
+\Hypertarget{classwil_1_1unique__struct_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!unique\_struct@{unique\_struct}}
+\index{unique\_struct@{unique\_struct}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_struct()}{unique\_struct()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+unique\+\_\+struct (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Initializes the managed struct using the user-\/provided initialization function, or Zero\+Memory if no function is specified. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=301pt]{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__struct_a152d3e08ba7448fb24bb5d7b081a0b50}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!unique\_struct@{unique\_struct}}
+\index{unique\_struct@{unique\_struct}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_struct()}{unique\_struct()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a152d3e08ba7448fb24bb5d7b081a0b50} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+unique\+\_\+struct (\begin{DoxyParamCaption}\item[{const struct\+\_\+t \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Takes ownership of the struct by doing a shallow copy. Must explicitly be type struct\+\_\+t. 
+
+\Hypertarget{classwil_1_1unique__struct_a3156369c091ef777ce934bc409cccc40}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!unique\_struct@{unique\_struct}}
+\index{unique\_struct@{unique\_struct}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_struct()}{unique\_struct()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a3156369c091ef777ce934bc409cccc40} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+unique\+\_\+struct (\begin{DoxyParamCaption}\item[{unique\+\_\+struct$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Initializes the managed struct by taking the ownership of the other managed struct Then resets the other managed struct by calling the custom close function Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__struct_a3156369c091ef777ce934bc409cccc40_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__struct_a935b4673847a9ca9c2e79f0ec8dcb25f}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!````~unique\_struct@{\texorpdfstring{$\sim$}{\string~}unique\_struct}}
+\index{````~unique\_struct@{\texorpdfstring{$\sim$}{\string~}unique\_struct}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}unique\_struct()}{\string~unique\_struct()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a935b4673847a9ca9c2e79f0ec8dcb25f} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Calls the custom close function. 
+
+\Hypertarget{classwil_1_1unique__struct_a3bf3c2d52129e244e6ace0c2f654fa5a}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!unique\_struct@{unique\_struct}}
+\index{unique\_struct@{unique\_struct}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{unique\_struct()}{unique\_struct()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a3bf3c2d52129e244e6ace0c2f654fa5a} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+unique\+\_\+struct (\begin{DoxyParamCaption}\item[{const unique\+\_\+struct$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__struct_a3bf3c2d52129e244e6ace0c2f654fa5a_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1unique__struct_doc-func-members}
+\Hypertarget{classwil_1_1unique__struct_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1unique__struct_a2defaa5a802dfd7222d7a40c4c011a4a}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!addressof@{addressof}}
+\index{addressof@{addressof}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{addressof()}{addressof()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a2defaa5a802dfd7222d7a40c4c011a4a} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+struct\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+addressof (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns address of the managed struct. 
+
+\Hypertarget{classwil_1_1unique__struct_ab64e3918b2fe3dd933dabd84115a9184}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!call\_init@{call\_init}}
+\index{call\_init@{call\_init}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{call\_init()}{call\_init()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_ab64e3918b2fe3dd933dabd84115a9184} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+call\+\_\+init (\begin{DoxyParamCaption}\item[{wistd::\+false\+\_\+type}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classwil_1_1unique__struct_a38a1e55776e63ad6ab5021021eaffd17}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!call\_init@{call\_init}}
+\index{call\_init@{call\_init}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{call\_init()}{call\_init()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a38a1e55776e63ad6ab5021021eaffd17} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+call\+\_\+init (\begin{DoxyParamCaption}\item[{wistd::\+true\+\_\+type}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__struct_a38a1e55776e63ad6ab5021021eaffd17_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__struct_ad56a75caad634f22315a073beb5c049e}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_ad56a75caad634f22315a073beb5c049e} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} \& \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+operator= (\begin{DoxyParamCaption}\item[{const struct\+\_\+t \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__struct_ad56a75caad634f22315a073beb5c049e_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__struct_a1a60ac91b845e865c78b7c835cd4a3c2}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a1a60ac91b845e865c78b7c835cd4a3c2} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} \& \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__struct_a1a60ac91b845e865c78b7c835cd4a3c2_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__struct_a2238199dbb5737492e15134e8ac629f6}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a2238199dbb5737492e15134e8ac629f6} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}} \& \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Resets this managed struct by calling the custom close function and takes ownership of the other managed struct Then resets the other managed struct by calling the custom close function Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__struct_a2238199dbb5737492e15134e8ac629f6_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__struct_a1e8fc0e0ec3dbfa65156c39684464cfb}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!release@{release}}
+\index{release@{release}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{release()}{release()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a1e8fc0e0ec3dbfa65156c39684464cfb} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+struct\+\_\+t \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+release (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Returns the managed struct Then initializes this managed struct using the user-\/provided initialization function, or Zero\+Memory if no function is specified Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=301pt]{classwil_1_1unique__struct_a1e8fc0e0ec3dbfa65156c39684464cfb_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__struct_a86bb210e87611f02ad027ff9811989d0}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!reset@{reset}}
+\index{reset@{reset}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a86bb210e87611f02ad027ff9811989d0} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Resets this managed struct by calling the custom close function Then initializes this managed struct using the user-\/provided initialization function, or Zero\+Memory if no function is specified Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=301pt]{classwil_1_1unique__struct_a86bb210e87611f02ad027ff9811989d0_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__struct_a410c32f74900ceeda61922e2da56ce91}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!reset@{reset}}
+\index{reset@{reset}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a410c32f74900ceeda61922e2da56ce91} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+reset (\begin{DoxyParamCaption}\item[{const struct\+\_\+t \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Resets this managed struct by calling the custom close function and begins management of the other struct. 
+
+\Hypertarget{classwil_1_1unique__struct_a93851ea88b0071fffac69dec2bd73d36}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!reset@{reset}}
+\index{reset@{reset}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a93851ea88b0071fffac69dec2bd73d36} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+reset (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__struct_a93851ea88b0071fffac69dec2bd73d36_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=321pt]{classwil_1_1unique__struct_a93851ea88b0071fffac69dec2bd73d36_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__struct_a465e2c2778f6791dbde46de2801975dd}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!reset\_and\_addressof@{reset\_and\_addressof}}
+\index{reset\_and\_addressof@{reset\_and\_addressof}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{reset\_and\_addressof()}{reset\_and\_addressof()}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a465e2c2778f6791dbde46de2801975dd} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+struct\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+reset\+\_\+and\+\_\+addressof (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Resets this managed struct by calling the custom close function Then initializes this managed struct using the user-\/provided initialization function, or Zero\+Memory if no function is specified Returns address of the managed struct Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__struct_a465e2c2778f6791dbde46de2801975dd_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1unique__struct_a742687353d4594459db5e0c602e8e5c0}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!swap@{swap}}
+\index{swap@{swap}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a742687353d4594459db5e0c602e8e5c0} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+swap (\begin{DoxyParamCaption}\item[{struct\+\_\+t \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classwil_1_1unique__struct_a18a85157a4f75e2f7df3756799a145b7}\index{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}!swap@{swap}}
+\index{swap@{swap}!wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$@{wil::unique\_struct$<$ struct\_t, close\_fn\_t, close\_fn, init\_fn\_t, init\_fn $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1unique__struct_a18a85157a4f75e2f7df3756799a145b7} 
+template$<$typename struct\+\_\+t, typename close\+\_\+fn\+\_\+t, close\+\_\+fn\+\_\+t close\+\_\+fn, typename init\+\_\+fn\+\_\+t = wistd::\+nullptr\+\_\+t, init\+\_\+fn\+\_\+t init\+\_\+fn = wistd::\+nullptr\+\_\+t()$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classwil_1_1unique__struct}{wil::\+unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$::\+swap (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classwil_1_1unique__struct_a35751563e5402b995e4c5a396145bf1e}{unique\+\_\+struct}}$<$ struct\+\_\+t, close\+\_\+fn\+\_\+t, close\+\_\+fn, init\+\_\+fn\+\_\+t, init\+\_\+fn $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Swaps the managed structs. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1unique__struct_a18a85157a4f75e2f7df3756799a145b7_cgraph}
+\end{center}
+\end{figure}
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{build_2windows_2x64_2packages_2_microsoft_8_windows_8_implementation_library_2include_2wil_2resource_8h}{resource.\+h}}\end{DoxyCompactItemize}

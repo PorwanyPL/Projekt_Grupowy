@@ -1,0 +1,195 @@
+\doxysection{Dokumentacja szablonu klasy wil::registry\+\_\+watcher\+\_\+t\texorpdfstring{$<$}{<} storage\+\_\+t, err\+\_\+policy \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1registry__watcher__t}{}\label{classwil_1_1registry__watcher__t}\index{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}}
+
+
+{\ttfamily \+\#include $<$registry.\+h$>$}
+
+
+
+Diagram dziedziczenia dla wil::registry\+\_\+watcher\+\_\+t\texorpdfstring{$<$}{<} storage\+\_\+t, err\+\_\+policy \texorpdfstring{$>$}{>}
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classwil_1_1registry__watcher__t__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla wil::registry\+\_\+watcher\+\_\+t\texorpdfstring{$<$}{<} storage\+\_\+t, err\+\_\+policy \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=203pt]{classwil_1_1registry__watcher__t__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+typedef err\+\_\+policy::\+result \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a6cae0cd0098af9726e2e1b5f2978df08}{result}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename... args\+\_\+t$>$ }\\\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a55e62678a8da3b4020671ab647fdd761}{registry\+\_\+watcher\+\_\+t}} (args\+\_\+t \&\&... args) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a343c649a115678fb7e198120e5381352}{registry\+\_\+watcher\+\_\+t}} (HKEY root\+Key, \+\_\+\+In\_ PCWSTR sub\+Key, bool is\+Recursive, wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&callback)
+\item 
+\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_ad0f40776c2d154a49b8a2667bf389f28}{registry\+\_\+watcher\+\_\+t}} (unique\+\_\+hkey \&\&key\+To\+Watch, bool is\+Recursive, wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&callback)
+\item 
+\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a6cae0cd0098af9726e2e1b5f2978df08}{result}} \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a932c277262382d778314cda0e6ddc2cf}{create}} (HKEY root\+Key, \+\_\+\+In\_ PCWSTR sub\+Key, bool is\+Recursive, wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&callback)
+\item 
+\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a6cae0cd0098af9726e2e1b5f2978df08}{result}} \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_acb2f77c00512e54d10de4fa8bbb7545b}{create}} (unique\+\_\+hkey \&\&key\+To\+Watch, bool is\+Recursive, wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&callback)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+HRESULT \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a939f472262f1358804ebd94d431a17c2}{create\+\_\+common}} (unique\+\_\+hkey \&\&key\+To\+Watch, bool is\+Recursive, wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&callback)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \+\_\+\+\_\+stdcall \doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}{callback}} (PTP\+\_\+\+CALLBACK\+\_\+\+INSTANCE, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}context, TP\+\_\+\+WAIT \texorpdfstring{$\ast$}{*}, TP\+\_\+\+WAIT\+\_\+\+RESULT)
+\end{DoxyCompactItemize}
+
+
+\label{classwil_1_1registry__watcher__t_doc-typedef-members}
+\Hypertarget{classwil_1_1registry__watcher__t_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{classwil_1_1registry__watcher__t_a6cae0cd0098af9726e2e1b5f2978df08}\index{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}!result@{result}}
+\index{result@{result}!wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{result}{result}}
+{\footnotesize\ttfamily \label{classwil_1_1registry__watcher__t_a6cae0cd0098af9726e2e1b5f2978df08} 
+template$<$typename storage\+\_\+t, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+typedef err\+\_\+policy::\+result \doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{wil::\+registry\+\_\+watcher\+\_\+t}}$<$ storage\+\_\+t, err\+\_\+policy $>$::\+result}
+
+
+
+\label{classwil_1_1registry__watcher__t_doc-constructors}
+\Hypertarget{classwil_1_1registry__watcher__t_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1registry__watcher__t_a55e62678a8da3b4020671ab647fdd761}\index{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}!registry\_watcher\_t@{registry\_watcher\_t}}
+\index{registry\_watcher\_t@{registry\_watcher\_t}!wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{registry\_watcher\_t()}{registry\_watcher\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1registry__watcher__t_a55e62678a8da3b4020671ab647fdd761} 
+template$<$typename storage\+\_\+t, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+template$<$typename... args\+\_\+t$>$ \\
+\doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{wil::\+registry\+\_\+watcher\+\_\+t}}$<$ storage\+\_\+t, err\+\_\+policy $>$::\+registry\+\_\+watcher\+\_\+t (\begin{DoxyParamCaption}\item[{args\+\_\+t \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+\Hypertarget{classwil_1_1registry__watcher__t_a343c649a115678fb7e198120e5381352}\index{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}!registry\_watcher\_t@{registry\_watcher\_t}}
+\index{registry\_watcher\_t@{registry\_watcher\_t}!wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{registry\_watcher\_t()}{registry\_watcher\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1registry__watcher__t_a343c649a115678fb7e198120e5381352} 
+template$<$typename storage\+\_\+t, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{wil::\+registry\+\_\+watcher\+\_\+t}}$<$ storage\+\_\+t, err\+\_\+policy $>$::\+registry\+\_\+watcher\+\_\+t (\begin{DoxyParamCaption}\item[{HKEY}]{root\+Key}{, }\item[{\+\_\+\+In\_ PCWSTR}]{sub\+Key}{, }\item[{bool}]{is\+Recursive}{, }\item[{wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&}]{callback}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1registry__watcher__t_a343c649a115678fb7e198120e5381352_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1registry__watcher__t_ad0f40776c2d154a49b8a2667bf389f28}\index{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}!registry\_watcher\_t@{registry\_watcher\_t}}
+\index{registry\_watcher\_t@{registry\_watcher\_t}!wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{registry\_watcher\_t()}{registry\_watcher\_t()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classwil_1_1registry__watcher__t_ad0f40776c2d154a49b8a2667bf389f28} 
+template$<$typename storage\+\_\+t, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{wil::\+registry\+\_\+watcher\+\_\+t}}$<$ storage\+\_\+t, err\+\_\+policy $>$::\+registry\+\_\+watcher\+\_\+t (\begin{DoxyParamCaption}\item[{unique\+\_\+hkey \&\&}]{key\+To\+Watch}{, }\item[{bool}]{is\+Recursive}{, }\item[{wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&}]{callback}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1registry__watcher__t_ad0f40776c2d154a49b8a2667bf389f28_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1registry__watcher__t_doc-func-members}
+\Hypertarget{classwil_1_1registry__watcher__t_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9}\index{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}!callback@{callback}}
+\index{callback@{callback}!wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{callback()}{callback()}}
+{\footnotesize\ttfamily \label{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9} 
+template$<$typename storage\+\_\+t, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \+\_\+\+\_\+stdcall \doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{wil::\+registry\+\_\+watcher\+\_\+t}}$<$ storage\+\_\+t, err\+\_\+policy $>$::\+callback (\begin{DoxyParamCaption}\item[{PTP\+\_\+\+CALLBACK\+\_\+\+INSTANCE}]{}{, }\item[{\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}}]{context}{, }\item[{TP\+\_\+\+WAIT \texorpdfstring{$\ast$}{*}}]{}{, }\item[{TP\+\_\+\+WAIT\+\_\+\+RESULT}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1registry__watcher__t_a4d3412bf32acb5326d51670c16cc1fa9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1registry__watcher__t_a932c277262382d778314cda0e6ddc2cf}\index{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}!create@{create}}
+\index{create@{create}!wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{create()}{create()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1registry__watcher__t_a932c277262382d778314cda0e6ddc2cf} 
+template$<$typename storage\+\_\+t, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a6cae0cd0098af9726e2e1b5f2978df08}{result}} \doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{wil::\+registry\+\_\+watcher\+\_\+t}}$<$ storage\+\_\+t, err\+\_\+policy $>$::\+create (\begin{DoxyParamCaption}\item[{HKEY}]{root\+Key}{, }\item[{\+\_\+\+In\_ PCWSTR}]{sub\+Key}{, }\item[{bool}]{is\+Recursive}{, }\item[{wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&}]{callback}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1registry__watcher__t_a932c277262382d778314cda0e6ddc2cf_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1registry__watcher__t_a932c277262382d778314cda0e6ddc2cf_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1registry__watcher__t_acb2f77c00512e54d10de4fa8bbb7545b}\index{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}!create@{create}}
+\index{create@{create}!wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{create()}{create()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classwil_1_1registry__watcher__t_acb2f77c00512e54d10de4fa8bbb7545b} 
+template$<$typename storage\+\_\+t, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1registry__watcher__t_a6cae0cd0098af9726e2e1b5f2978df08}{result}} \doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{wil::\+registry\+\_\+watcher\+\_\+t}}$<$ storage\+\_\+t, err\+\_\+policy $>$::\+create (\begin{DoxyParamCaption}\item[{unique\+\_\+hkey \&\&}]{key\+To\+Watch}{, }\item[{bool}]{is\+Recursive}{, }\item[{wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&}]{callback}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1registry__watcher__t_acb2f77c00512e54d10de4fa8bbb7545b_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1registry__watcher__t_a939f472262f1358804ebd94d431a17c2}\index{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}!create\_common@{create\_common}}
+\index{create\_common@{create\_common}!wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$@{wil::registry\_watcher\_t$<$ storage\_t, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{create\_common()}{create\_common()}}
+{\footnotesize\ttfamily \label{classwil_1_1registry__watcher__t_a939f472262f1358804ebd94d431a17c2} 
+template$<$typename storage\+\_\+t, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+HRESULT \doxymbox{\hyperlink{classwil_1_1registry__watcher__t}{wil::\+registry\+\_\+watcher\+\_\+t}}$<$ storage\+\_\+t, err\+\_\+policy $>$::\+create\+\_\+common (\begin{DoxyParamCaption}\item[{unique\+\_\+hkey \&\&}]{key\+To\+Watch}{, }\item[{bool}]{is\+Recursive}{, }\item[{wistd::\+function$<$ \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}}(\doxymbox{\hyperlink{namespacewil_a03333f382c3354d383a6f0f55b52203d}{Registry\+Change\+Kind}})$>$ \&\&}]{callback}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=328pt]{classwil_1_1registry__watcher__t_a939f472262f1358804ebd94d431a17c2_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classwil_1_1registry__watcher__t_a939f472262f1358804ebd94d431a17c2_icgraph}
+\end{center}
+\end{figure}
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{registry_8h}{registry.\+h}}\end{DoxyCompactItemize}

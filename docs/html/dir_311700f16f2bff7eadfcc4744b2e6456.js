@@ -1,9 +1,11 @@
 var dir_311700f16f2bff7eadfcc4744b2e6456 =
 [
     [ "AuthService.cs", "_auth_service_8cs.html", "_auth_service_8cs" ],
+    [ "ChatService.cs", "_chat_service_8cs.html", "_chat_service_8cs" ],
     [ "ClientUserService.cs", "_client_user_service_8cs.html", "_client_user_service_8cs" ],
     [ "CurrentUser.cs", "_current_user_8cs.html", "_current_user_8cs" ],
     [ "EmailDirectory.cs", "_email_directory_8cs.html", null ],
+    [ "EmailSender.cs", "_email_sender_8cs.html", "_email_sender_8cs" ],
     [ "JwtOptions.cs", "_jwt_options_8cs.html", "_jwt_options_8cs" ],
     [ "ManagerLookup.cs", "_manager_lookup_8cs.html", null ],
     [ "ManagerUserService.cs", "_manager_user_service_8cs.html", "_manager_user_service_8cs" ],
@@ -15,7 +17,9 @@ var dir_311700f16f2bff7eadfcc4744b2e6456 =
     [ "PostPermissions.cs", "_post_permissions_8cs.html", null ],
     [ "PostPublisher.cs", "_post_publisher_8cs.html", "_post_publisher_8cs" ],
     [ "PostService.cs", "_post_service_8cs.html", "_post_service_8cs" ],
+    [ "RealtimeNotifier.cs", "_realtime_notifier_8cs.html", "_realtime_notifier_8cs" ],
     [ "ScheduledPostWorker.cs", "_scheduled_post_worker_8cs.html", "_scheduled_post_worker_8cs" ],
     [ "SocialAccountService.cs", "_social_account_service_8cs.html", "_social_account_service_8cs" ],
-    [ "TokenService.cs", "_token_service_8cs.html", "_token_service_8cs" ]
+    [ "TokenService.cs", "_token_service_8cs.html", "_token_service_8cs" ],
+    [ "TwoFactorService.cs", "_two_factor_service_8cs.html", "_two_factor_service_8cs" ]
 ];

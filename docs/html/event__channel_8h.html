@@ -1,0 +1,199 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja pliku frontend/social_content_app/windows/flutter/ephemeral/cpp_client_wrapper/include/flutter/event_channel.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('event__channel_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja pliku event_channel.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &quot;<a class="el" href="binary__messenger_8h_source.html">binary_messenger.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="engine__method__result_8h_source.html">engine_method_result.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="event__sink_8h_source.html">event_sink.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="event__stream__handler_8h_source.html">event_stream_handler.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Wykres zależności załączania dla event_channel.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="event__channel_8h__incl.png" border="0" usemap="#afrontend_2social__content__app_2windows_2flutter_2ephemeral_2cpp__client__wrapper_2include_2flutter_2event__channel_8h" loading="lazy" alt=""/></div>
+<map name="afrontend_2social__content__app_2windows_2flutter_2ephemeral_2cpp__client__wrapper_2include_2flutter_2event__channel_8h" id="afrontend_2social__content__app_2windows_2flutter_2ephemeral_2cpp__client__wrapper_2include_2flutter_2event__channel_8h">
+<area shape="rect" title=" " alt="" coords="389,5,595,80"/>
+<area shape="rect" title=" " alt="" coords="96,128,168,155"/>
+<area shape="poly" title=" " alt="" coords="387,74,184,129,182,124,390,69"/>
+<area shape="rect" title=" " alt="" coords="822,352,890,379"/>
+<area shape="poly" title=" " alt="" coords="595,47,675,56,765,71,860,94,950,126,1012,153,1034,171,1054,202,1062,228,1057,253,1042,276,1020,296,964,329,906,352,905,347,961,324,1017,292,1038,272,1052,251,1056,229,1050,204,1030,175,1009,157,948,130,858,99,764,76,674,61,596,52"/>
+<area shape="rect" title=" " alt="" coords="375,352,428,379"/>
+<area shape="poly" title=" " alt="" coords="448,79,402,130,374,168,354,199,339,233,327,278,324,291,326,303,342,324,364,344,359,343,339,328,322,305,318,291,321,277,334,231,349,196,369,165,398,126,444,82"/>
+<area shape="rect" href="binary__messenger_8h.html" title=" " alt="" coords="80,203,218,229"/>
+<area shape="poly" title=" " alt="" coords="387,68,313,94,239,130,200,160,170,193,166,189,197,156,236,126,311,89,391,65"/>
+<area shape="rect" href="engine__method__result_8h.html" title=" " alt="" coords="412,128,572,155"/>
+<area shape="poly" title=" " alt="" coords="493,78,494,114,490,111,491,83"/>
+<area shape="rect" href="event__sink_8h.html" title=" " alt="" coords="944,203,1040,229"/>
+<area shape="poly" title=" " alt="" coords="595,44,669,51,752,66,837,90,877,106,916,126,952,155,979,191,974,189,948,159,913,130,875,111,835,95,751,71,669,56,596,49"/>
+<area shape="rect" href="event__stream__handler_8h.html" title=" " alt="" coords="742,128,903,155"/>
+<area shape="poly" title=" " alt="" coords="595,71,768,123,762,124,595,77"/>
+<area shape="poly" title=" " alt="" coords="160,227,193,264,239,302,301,332,362,354,357,354,299,337,236,306,189,268,158,232"/>
+<area shape="rect" title=" " alt="" coords="107,277,168,304"/>
+<area shape="poly" title=" " alt="" coords="149,228,144,263,139,261,146,232"/>
+<area shape="rect" title=" " alt="" coords="5,277,83,304"/>
+<area shape="poly" title=" " alt="" coords="130,232,77,270,73,266,132,228"/>
+<area shape="poly" title=" " alt="" coords="535,153,589,171,652,198,719,232,782,275,814,307,841,341,836,339,810,310,778,279,717,237,650,202,587,176,535,158"/>
+<area shape="poly" title=" " alt="" coords="468,154,434,177,397,203,361,238,334,278,332,296,339,312,352,328,369,344,364,343,348,331,334,315,327,296,330,276,357,234,394,199,432,172,464,156"/>
+<area shape="poly" title=" " alt="" coords="430,157,225,201,223,196,434,153"/>
+<area shape="rect" title=" " alt="" coords="710,277,767,304"/>
+<area shape="poly" title=" " alt="" coords="520,153,613,200,712,268,707,268,611,205,519,158"/>
+<area shape="rect" href="method__codec_8h.html" title=" " alt="" coords="483,203,600,229"/>
+<area shape="poly" title=" " alt="" coords="501,153,527,190,522,189,500,158"/>
+<area shape="rect" href="method__result_8h.html" title=" " alt="" coords="344,277,458,304"/>
+<area shape="poly" title=" " alt="" coords="487,154,419,266,415,262,482,156"/>
+<area shape="poly" title=" " alt="" coords="564,227,700,302,810,348,805,347,698,306,562,232"/>
+<area shape="poly" title=" " alt="" coords="535,228,508,266,473,306,430,344,428,340,469,302,504,262,530,231"/>
+<area shape="poly" title=" " alt="" coords="576,227,699,274,693,274,575,233"/>
+<area shape="rect" href="method__call_8h.html" title=" " alt="" coords="533,277,635,304"/>
+<area shape="poly" title=" " alt="" coords="550,227,571,265,566,263,548,232"/>
+<area shape="poly" title=" " alt="" coords="519,229,441,272,439,267,514,231"/>
+<area shape="poly" title=" " alt="" coords="632,302,809,351,804,351,631,307"/>
+<area shape="poly" title=" " alt="" coords="555,304,444,350,442,345,550,305"/>
+<area shape="poly" title=" " alt="" coords="403,303,403,338,399,335,399,306"/>
+<area shape="poly" title=" " alt="" coords="839,152,861,174,877,202,885,238,884,275,877,310,868,339,865,335,872,308,878,274,879,238,872,204,856,177,838,158"/>
+<area shape="poly" title=" " alt="" coords="825,153,826,186,821,227,808,269,797,289,782,306,756,321,720,334,627,351,527,361,444,366,444,360,526,356,626,346,719,329,754,317,778,302,792,286,803,267,816,226,821,185,822,157"/>
+<area shape="poly" title=" " alt="" coords="853,153,951,196,946,196,852,158"/>
+</map>
+</div>
+</div>
+<p><a href="event__channel_8h_source.html">Idź do kodu źródłowego tego pliku.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Komponenty</h2></td></tr>
+<tr class="memitem:flutter_3A_3AEventChannel_3C_20T_20_3E" id="r_flutter_3A_3AEventChannel_3C_20T_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classflutter_1_1_event_channel.html">flutter::EventChannel&lt; T &gt;</a></td></tr>
+<tr class="memitem:flutter_3A_3AEventChannel_3C_20T_20_3E_3A_3AEventSinkImplementation" id="r_flutter_3A_3AEventChannel_3C_20T_20_3E_3A_3AEventSinkImplementation"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classflutter_1_1_event_channel_1_1_event_sink_implementation.html">flutter::EventChannel&lt; T &gt;::EventSinkImplementation</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Przestrzenie nazw</h2></td></tr>
+<tr class="memitem:flutter" id="r_flutter"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespaceflutter.html">flutter</a></td></tr>
+</table>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_ca0386ec887ae6362f93b0d653b52e0c.html">frontend</a></li><li class="navelem"><a href="dir_ad020450540a24c70efa4b074932d3d7.html">social_content_app</a></li><li class="navelem"><a href="dir_7fa4a51aecb2eb41f8d981fb4941832b.html">windows</a></li><li class="navelem"><a href="dir_ba74dd42a8d7c4a77ad20bbab32a25f0.html">flutter</a></li><li class="navelem"><a href="dir_ee415aff50ad8ec99b290aefe5e0d56d.html">ephemeral</a></li><li class="navelem"><a href="dir_27d49645c99e829200cd77f92a330dbb.html">cpp_client_wrapper</a></li><li class="navelem"><a href="dir_1f79792809c9a1f2e135da2cca27c4ca.html">include</a></li><li class="navelem"><a href="dir_141e10fab89ee74546cf62f9ec9db89f.html">flutter</a></li><li class="navelem"><a href="event__channel_8h.html">event_channel.h</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

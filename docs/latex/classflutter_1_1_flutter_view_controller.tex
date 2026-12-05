@@ -1,0 +1,211 @@
+\doxysection{Dokumentacja klasy flutter::Flutter\+View\+Controller}
+\hypertarget{classflutter_1_1_flutter_view_controller}{}\label{classflutter_1_1_flutter_view_controller}\index{flutter::FlutterViewController@{flutter::FlutterViewController}}
+
+
+{\ttfamily \+\#include $<$flutter\+\_\+view\+\_\+controller.\+h$>$}
+
+
+
+Diagram współpracy dla flutter::Flutter\+View\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=229pt]{classflutter_1_1_flutter_view_controller__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a520d1142998801f14f0ab03cfa8f6ddf}{Flutter\+View\+Controller}} (int width, int height, const \doxymbox{\hyperlink{classflutter_1_1_dart_project}{Dart\+Project}} \&project)
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_ab3ea68a7bdb97333e12b9b349c56fd34}{\texorpdfstring{$\sim$}{\string~}\+Flutter\+View\+Controller}} ()
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a688296ee469d17351274bf356da2b7a6}{Flutter\+View\+Controller}} (Flutter\+View\+Controller const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a520d1142998801f14f0ab03cfa8f6ddf}{Flutter\+View\+Controller}} \& \doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a583b14855b875e431b9aff1e56b5c5c2}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a520d1142998801f14f0ab03cfa8f6ddf}{Flutter\+View\+Controller}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{namespaceflutter_aa6fc991da83dec3f0308ac1aac075fb1}{Flutter\+View\+Id}} \doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_aa180394365c1cab2d7841b33ed45a612}{view\+\_\+id}} () const
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_engine}{Flutter\+Engine}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_ab6af3b4fa27fc5e520c3fa1f97996466}{engine}} () const
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_view}{Flutter\+View}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a336b01dfb9ac600c18bfe27285438d37}{view}} () const
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a4b66fc9f3c48683304fb6356dea9e581}{Force\+Redraw}} ()
+\item 
+std::\+optional$<$ LRESULT $>$ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a3673a933064b1a0da07a01a4f226fda5}{Handle\+Top\+Level\+Window\+Proc}} (HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}} \doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a007722a971862dddd90915fd66284912}{controller\_}} = nullptr
+\item 
+std::\+shared\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_flutter_engine}{Flutter\+Engine}} $>$ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a7b0bf0d58c73fb5121e3fe874962d865}{engine\_}}
+\item 
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_flutter_view}{Flutter\+View}} $>$ \doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a4fde3e4b12eb069b98d55923f7c96d88}{view\_}}
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_flutter_view_controller_doc-constructors}
+\Hypertarget{classflutter_1_1_flutter_view_controller_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_flutter_view_controller_a520d1142998801f14f0ab03cfa8f6ddf}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!FlutterViewController@{FlutterViewController}}
+\index{FlutterViewController@{FlutterViewController}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{FlutterViewController()}{FlutterViewController()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_a520d1142998801f14f0ab03cfa8f6ddf} 
+flutter::\+\+Flutter\+View\+Controller::\+\+Flutter\+View\+Controller (\begin{DoxyParamCaption}\item[{int}]{width}{, }\item[{int}]{height}{, }\item[{const \doxymbox{\hyperlink{classflutter_1_1_dart_project}{Dart\+Project}} \&}]{project}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_view_controller_a520d1142998801f14f0ab03cfa8f6ddf_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_view_controller_a520d1142998801f14f0ab03cfa8f6ddf_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_view_controller_ab3ea68a7bdb97333e12b9b349c56fd34}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!````~FlutterViewController@{\texorpdfstring{$\sim$}{\string~}FlutterViewController}}
+\index{````~FlutterViewController@{\texorpdfstring{$\sim$}{\string~}FlutterViewController}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}FlutterViewController()}{\string~FlutterViewController()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_ab3ea68a7bdb97333e12b9b349c56fd34} 
+flutter::\+\+Flutter\+View\+Controller::\+\texorpdfstring{$\sim$}{\string~}\+Flutter\+View\+Controller (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_view_controller_ab3ea68a7bdb97333e12b9b349c56fd34_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_view_controller_a688296ee469d17351274bf356da2b7a6}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!FlutterViewController@{FlutterViewController}}
+\index{FlutterViewController@{FlutterViewController}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{FlutterViewController()}{FlutterViewController()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_a688296ee469d17351274bf356da2b7a6} 
+flutter::\+\+Flutter\+View\+Controller::\+\+Flutter\+View\+Controller (\begin{DoxyParamCaption}\item[{Flutter\+View\+Controller const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_view_controller_a688296ee469d17351274bf356da2b7a6_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_flutter_view_controller_doc-func-members}
+\Hypertarget{classflutter_1_1_flutter_view_controller_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_flutter_view_controller_ab6af3b4fa27fc5e520c3fa1f97996466}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!engine@{engine}}
+\index{engine@{engine}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{engine()}{engine()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_ab6af3b4fa27fc5e520c3fa1f97996466} 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_engine}{Flutter\+Engine}} \texorpdfstring{$\ast$}{*} flutter::\+\+Flutter\+View\+Controller::\+engine (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classflutter_1_1_flutter_view_controller_a4b66fc9f3c48683304fb6356dea9e581}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!ForceRedraw@{ForceRedraw}}
+\index{ForceRedraw@{ForceRedraw}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{ForceRedraw()}{ForceRedraw()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_a4b66fc9f3c48683304fb6356dea9e581} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Flutter\+View\+Controller::\+\+Force\+Redraw (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_view_controller_a4b66fc9f3c48683304fb6356dea9e581_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_view_controller_a3673a933064b1a0da07a01a4f226fda5}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!HandleTopLevelWindowProc@{HandleTopLevelWindowProc}}
+\index{HandleTopLevelWindowProc@{HandleTopLevelWindowProc}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{HandleTopLevelWindowProc()}{HandleTopLevelWindowProc()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_a3673a933064b1a0da07a01a4f226fda5} 
+std::\+optional$<$ LRESULT $>$ flutter::\+\+Flutter\+View\+Controller::\+\+Handle\+Top\+Level\+Window\+Proc (\begin{DoxyParamCaption}\item[{HWND}]{hwnd}{, }\item[{UINT}]{message}{, }\item[{WPARAM}]{wparam}{, }\item[{LPARAM}]{lparam}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_view_controller_a3673a933064b1a0da07a01a4f226fda5_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_view_controller_a583b14855b875e431b9aff1e56b5c5c2}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_a583b14855b875e431b9aff1e56b5c5c2} 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a520d1142998801f14f0ab03cfa8f6ddf}{Flutter\+View\+Controller}} \& flutter::\+\+Flutter\+View\+Controller::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_flutter_view_controller_a520d1142998801f14f0ab03cfa8f6ddf}{Flutter\+View\+Controller}} const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_view_controller_a583b14855b875e431b9aff1e56b5c5c2_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_flutter_view_controller_a336b01dfb9ac600c18bfe27285438d37}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!view@{view}}
+\index{view@{view}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{view()}{view()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_a336b01dfb9ac600c18bfe27285438d37} 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_view}{Flutter\+View}} \texorpdfstring{$\ast$}{*} flutter::\+\+Flutter\+View\+Controller::\+view (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classflutter_1_1_flutter_view_controller_aa180394365c1cab2d7841b33ed45a612}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!view\_id@{view\_id}}
+\index{view\_id@{view\_id}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{view\_id()}{view\_id()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_aa180394365c1cab2d7841b33ed45a612} 
+\doxymbox{\hyperlink{namespaceflutter_aa6fc991da83dec3f0308ac1aac075fb1}{Flutter\+View\+Id}} flutter::\+\+Flutter\+View\+Controller::\+view\+\_\+id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_view_controller_aa180394365c1cab2d7841b33ed45a612_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_flutter_view_controller_aa180394365c1cab2d7841b33ed45a612_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_flutter_view_controller_doc-variable-members}
+\Hypertarget{classflutter_1_1_flutter_view_controller_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classflutter_1_1_flutter_view_controller_a007722a971862dddd90915fd66284912}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!controller\_@{controller\_}}
+\index{controller\_@{controller\_}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{controller\_}{controller\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_a007722a971862dddd90915fd66284912} 
+\doxymbox{\hyperlink{flutter__windows_8h_a1379789dead6a038987966f6494dcab0}{Flutter\+Desktop\+View\+Controller\+Ref}} flutter::\+\+Flutter\+View\+Controller::\+controller\_ = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_flutter_view_controller_a7b0bf0d58c73fb5121e3fe874962d865}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!engine\_@{engine\_}}
+\index{engine\_@{engine\_}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{engine\_}{engine\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_a7b0bf0d58c73fb5121e3fe874962d865} 
+std::\+shared\+\_\+ptr$<$\doxymbox{\hyperlink{classflutter_1_1_flutter_engine}{Flutter\+Engine}}$>$ flutter::\+\+Flutter\+View\+Controller::\+engine\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_flutter_view_controller_a4fde3e4b12eb069b98d55923f7c96d88}\index{flutter::FlutterViewController@{flutter::FlutterViewController}!view\_@{view\_}}
+\index{view\_@{view\_}!flutter::FlutterViewController@{flutter::FlutterViewController}}
+\doxysubsubsection{\texorpdfstring{view\_}{view\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_flutter_view_controller_a4fde3e4b12eb069b98d55923f7c96d88} 
+std::\+unique\+\_\+ptr$<$\doxymbox{\hyperlink{classflutter_1_1_flutter_view}{Flutter\+View}}$>$ flutter::\+\+Flutter\+View\+Controller::\+view\_\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z plików:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{flutter__view__controller_8h}{flutter\+\_\+view\+\_\+controller.\+h}}\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\doxymbox{\hyperlink{flutter__view__controller_8cc}{flutter\+\_\+view\+\_\+controller.\+cc}}\end{DoxyCompactItemize}

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>SocialContent: Dokumentacja klasy SocialContent.Api.Services.AuthService(AppDbContext db, IPasswordHasher hasher, ITokenService tokens, IMapper mapper)</title>
+<title>SocialContent: Dokumentacja klasy SocialContent.Api.Services.AuthService(AppDbContext db, IPasswordHasher hasher, ITokenService tokens, IMapper mapper, ITwoFactorService twoFactor)</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_c
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">Dokumentacja klasy SocialContent.Api.Services.AuthService(AppDbContext db, IPasswordHasher hasher, ITokenService tokens, IMapper mapper)</div></div>
+  <div class="headertitle"><div class="title">Dokumentacja klasy SocialContent.Api.Services.AuthService(AppDbContext db, IPasswordHasher hasher, ITokenService tokens, IMapper mapper, ITwoFactorService twoFactor)</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="dynheader">
@@ -116,9 +116,9 @@ Diagram dziedziczenia dla SocialContent.Api.Services.AuthService</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_auth_service_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="a_social_content_8_api_8_services_8_auth_service_inherit__map" id="a_social_content_8_api_8_services_8_auth_service_inherit__map">
-<area shape="rect" title=" " alt="" coords="5,224,180,501"/>
-<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_auth_service.html" title=" " alt="" coords="5,5,180,176"/>
-<area shape="poly" title=" " alt="" coords="93,188,95,225,90,224,92,193"/>
+<area shape="rect" title=" " alt="" coords="5,267,180,651"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_auth_service.html" title=" " alt="" coords="5,5,180,219"/>
+<area shape="poly" title=" " alt="" coords="93,231,95,267,90,267,92,236"/>
 </map>
 </div>
 <div class="dynheader">
@@ -126,28 +126,37 @@ Diagram współpracy dla SocialContent.Api.Services.AuthService:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_auth_service_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_services_8_auth_service_coll__map" id="a_social_content_8_api_8_services_8_auth_service_coll__map">
-<area shape="rect" title=" " alt="" coords="5,224,180,501"/>
-<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_auth_service.html" title=" " alt="" coords="5,5,180,176"/>
-<area shape="poly" title=" " alt="" coords="93,188,95,225,90,224,92,193"/>
+<area shape="rect" title=" " alt="" coords="5,267,180,651"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_auth_service.html" title=" " alt="" coords="5,5,180,219"/>
+<area shape="poly" title=" " alt="" coords="93,231,95,267,90,267,92,236"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:a023fc51622813b439600fe9980546f1a" id="r_a023fc51622813b439600fe9980546f1a"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adc100c67a5389ea3e3dba008ea2d9310">AuthResponseDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a023fc51622813b439600fe9980546f1a">RegisterCompanyAsync</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_register_company_dto.html">RegisterCompanyDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memitem:ac7fd31b220f6512ca8728d56f7942772" id="r_ac7fd31b220f6512ca8728d56f7942772"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adc100c67a5389ea3e3dba008ea2d9310">AuthResponseDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac7fd31b220f6512ca8728d56f7942772">RegisterClientAsync</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_register_client_dto.html">RegisterClientDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memitem:a520b5961e33ce83c2c1543eeabeaee06" id="r_a520b5961e33ce83c2c1543eeabeaee06"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adc100c67a5389ea3e3dba008ea2d9310">AuthResponseDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a520b5961e33ce83c2c1543eeabeaee06">LoginAsync</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_login_dto.html">LoginDto</a> dto, CancellationToken ct)</td></tr>
-<tr class="memitem:a49e8f07b052c290edffcf5e20c13a4c8" id="r_a49e8f07b052c290edffcf5e20c13a4c8"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a54fa4a1178843b0d4b61dbaa9a6c64f9">UserProfileDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a49e8f07b052c290edffcf5e20c13a4c8">GetProfileAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
+<tr class="memitem:a023fc51622813b439600fe9980546f1a" id="r_a023fc51622813b439600fe9980546f1a"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6">AuthResponseDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a023fc51622813b439600fe9980546f1a">RegisterCompanyAsync</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_register_company_dto.html">RegisterCompanyDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:ac7fd31b220f6512ca8728d56f7942772" id="r_ac7fd31b220f6512ca8728d56f7942772"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6">AuthResponseDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac7fd31b220f6512ca8728d56f7942772">RegisterClientAsync</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_register_client_dto.html">RegisterClientDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:a520b5961e33ce83c2c1543eeabeaee06" id="r_a520b5961e33ce83c2c1543eeabeaee06"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6">AuthResponseDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a520b5961e33ce83c2c1543eeabeaee06">LoginAsync</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_login_dto.html">LoginDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memitem:abafd32dcdddd793569dc7fc97062b545" id="r_abafd32dcdddd793569dc7fc97062b545"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6">AuthResponseDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#abafd32dcdddd793569dc7fc97062b545">VerifyCodeAsync</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_verify_code_dto.html">VerifyCodeDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memdesc:abafd32dcdddd793569dc7fc97062b545"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drugi krok logowania z weryfikacją dwuetapową: kod z e-maila.  <br /></td></tr>
+<tr class="memitem:a2c2be17d667e4986f18b119ce83c909d" id="r_a2c2be17d667e4986f18b119ce83c909d"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233">UserProfileDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2c2be17d667e4986f18b119ce83c909d">SetTwoFactorAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_two_factor_setting_dto.html">TwoFactorSettingDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memdesc:a2c2be17d667e4986f18b119ce83c909d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Włącza lub wyłącza weryfikację dwuetapową (po potwierdzeniu hasłem).  <br /></td></tr>
+<tr class="memitem:a49e8f07b052c290edffcf5e20c13a4c8" id="r_a49e8f07b052c290edffcf5e20c13a4c8"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233">UserProfileDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a49e8f07b052c290edffcf5e20c13a4c8">GetProfileAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
 <tr class="memitem:a9b4431451c1612f9dd28396cf2713f85" id="r_a9b4431451c1612f9dd28396cf2713f85"><td class="memItemLeft">async Task&lt; bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9b4431451c1612f9dd28396cf2713f85">IsSessionValidAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a> user, CancellationToken ct)</td></tr>
 <tr class="memdesc:a9b4431451c1612f9dd28396cf2713f85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Czy konto z tokenu nadal istnieje i nie jest zablokowane (sprawdzane przy każdym żądaniu).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Metody prywatne</h2></td></tr>
+<tr class="memitem:ae8127d994ca9d0056bd60505f74a6434" id="r_ae8127d994ca9d0056bd60505f74a6434"><td class="memItemLeft">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6">AuthResponseDto</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae8127d994ca9d0056bd60505f74a6434">FinishLoginAsync</a> (Guid id, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> role, string email, bool twoFactorEnabled, <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233">UserProfileDto</a> profile, CancellationToken ct)</td></tr>
+<tr class="memdesc:ae8127d994ca9d0056bd60505f74a6434"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hasło jest już sprawdzone: bez 2FA wydaje token, z 2FA wysyła kod i zwraca wyzwanie.  <br /></td></tr>
+<tr class="memitem:ac83693ff342089ebf3d396cd89f0562c" id="r_ac83693ff342089ebf3d396cd89f0562c"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac83693ff342089ebf3d396cd89f0562c">RequirePassword</a> (string? password, string hash)</td></tr>
 <tr class="memitem:a3fb8d2c31df1398b5de93bc7152a13cd" id="r_a3fb8d2c31df1398b5de93bc7152a13cd"><td class="memItemLeft">async Task&#160;</td><td class="memItemRight"><a class="el" href="#a3fb8d2c31df1398b5de93bc7152a13cd">EnsureEmailFreeAsync</a> (string email, CancellationToken ct)</td></tr>
 <tr class="memitem:ae541ee433369e1593657d2791b6ea7a4" id="r_ae541ee433369e1593657d2791b6ea7a4"><td class="memItemLeft">async Task&#160;</td><td class="memItemRight"><a class="el" href="#ae541ee433369e1593657d2791b6ea7a4">SaveRegistrationAsync</a> (CancellationToken ct)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Statyczne metody prywatne</h2></td></tr>
+<tr class="memitem:a0be5824581a87ffd322526268633a101" id="r_a0be5824581a87ffd322526268633a101"><td class="memItemLeft">static string&#160;</td><td class="memItemRight"><a class="el" href="#a0be5824581a87ffd322526268633a101">MaskEmail</a> (string email)</td></tr>
+<tr class="memdesc:a0be5824581a87ffd322526268633a101"><td class="mdescLeft">&#160;</td><td class="mdescRight">"kowalski@demo.pl" -&gt; "k***@demo.pl".  <br /></td></tr>
 <tr class="memitem:af3daa7b17c91cc74a302a16bb48d75fb" id="r_af3daa7b17c91cc74a302a16bb48d75fb"><td class="memItemLeft">static string&#160;</td><td class="memItemRight"><a class="el" href="#af3daa7b17c91cc74a302a16bb48d75fb">ValidateCredentials</a> (string? rawEmail, string? password)</td></tr>
 <tr class="memdesc:af3daa7b17c91cc74a302a16bb48d75fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalizuje i waliduje e-mail oraz hasło; zwraca znormalizowany e-mail.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -199,6 +208,84 @@ Oto graf wywoływań tej funkcji:</div>
 
 </div>
 </div>
+<a id="ae8127d994ca9d0056bd60505f74a6434" name="ae8127d994ca9d0056bd60505f74a6434"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8127d994ca9d0056bd60505f74a6434">&#9670;&#160;</a></span>FinishLoginAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6">AuthResponseDto</a> &gt; SocialContent.Api.Services.AuthService.FinishLoginAsync </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>role</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>email</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>twoFactorEnabled</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233">UserProfileDto</a></td>          <td class="paramname"><span class="paramname"><em>profile</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Hasło jest już sprawdzone: bez 2FA wydaje token, z 2FA wysyła kod i zwraca wyzwanie. </p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434_cgraph">
+<area shape="rect" title="Hasło jest już sprawdzone: bez 2FA wydaje token, z 2FA wysyła kod i zwraca wyzwanie." alt="" coords="5,88,205,131"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6" title="Wynik rejestracji lub logowania (także pierwszego kroku logowania z weryfikacją dwuetapową)." alt="" coords="253,29,442,72"/>
+<area shape="poly" title=" " alt="" coords="195,85,244,75,239,77,197,90"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="490,59,680,101"/>
+<area shape="poly" title=" " alt="" coords="205,101,475,84,473,89,206,106"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#a0be5824581a87ffd322526268633a101" title="&quot;kowalski@demo.pl&quot; &#45;&gt; &quot;k***@demo.pl&quot;." alt="" coords="255,147,440,189"/>
+<area shape="poly" title=" " alt="" coords="196,129,244,142,239,143,196,134"/>
+<area shape="poly" title=" " alt="" coords="302,28,300,19,308,10,324,5,347,3,373,5,390,14,384,14,371,10,347,8,325,10,311,15,306,21,307,30"/>
+<area shape="poly" title=" " alt="" coords="442,60,477,66,472,67,443,65"/>
+<area shape="poly" title=" " alt="" coords="540,57,538,49,546,40,562,34,585,32,611,34,627,43,622,43,609,40,585,37,563,39,549,44,543,50,545,59"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ae8127d994ca9d0056bd60505f74a6434_icgraph">
+<area shape="rect" title="Hasło jest już sprawdzone: bez 2FA wydaje token, z 2FA wysyła kod i zwraca wyzwanie." alt="" coords="239,5,438,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#a520b5961e33ce83c2c1543eeabeaee06" title=" " alt="" coords="5,5,191,48"/>
+<area shape="poly" title=" " alt="" coords="221,27,191,29,191,24,226,26"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a49e8f07b052c290edffcf5e20c13a4c8" name="a49e8f07b052c290edffcf5e20c13a4c8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a49e8f07b052c290edffcf5e20c13a4c8">&#9670;&#160;</a></span>GetProfileAsync()</h2>
 
@@ -209,7 +296,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a54fa4a1178843b0d4b61dbaa9a6c64f9">UserProfileDto</a> &gt; SocialContent.Api.Services.AuthService.GetProfileAsync </td>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233">UserProfileDto</a> &gt; SocialContent.Api.Services.AuthService.GetProfileAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
         </tr>
@@ -235,10 +322,22 @@ Oto graf wywołań dla tej funkcji:</div>
 <area shape="rect" title=" " alt="" coords="5,75,197,117"/>
 <area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="247,29,432,72"/>
 <area shape="poly" title=" " alt="" coords="196,75,235,70,230,72,198,80"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a54fa4a1178843b0d4b61dbaa9a6c64f9" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="245,120,435,163"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="245,120,435,163"/>
 <area shape="poly" title=" " alt="" coords="197,112,232,120,226,121,197,117"/>
 <area shape="poly" title=" " alt="" coords="295,28,293,19,300,10,316,5,340,3,365,5,382,14,377,14,364,10,340,8,317,10,303,15,298,21,300,30"/>
 <area shape="poly" title=" " alt="" coords="295,118,293,110,300,101,316,95,340,93,365,96,382,105,377,104,364,101,340,99,317,101,303,105,298,111,299,121"/>
+</map>
+</div>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service_a49e8f07b052c290edffcf5e20c13a4c8_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a49e8f07b052c290edffcf5e20c13a4c8_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a49e8f07b052c290edffcf5e20c13a4c8_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a49e8f07b052c290edffcf5e20c13a4c8_icgraph">
+<area shape="rect" title=" " alt="" coords="268,39,459,81"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#a2c2be17d667e4986f18b119ce83c909d" title="Włącza lub wyłącza weryfikację dwuetapową (po potwierdzeniu hasłem)." alt="" coords="5,5,220,48"/>
+<area shape="poly" title=" " alt="" coords="250,46,220,44,220,38,255,45"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#abafd32dcdddd793569dc7fc97062b545" title="Drugi krok logowania z weryfikacją dwuetapową: kod z e&#45;maila." alt="" coords="14,72,211,115"/>
+<area shape="poly" title=" " alt="" coords="249,75,212,83,211,78,255,74"/>
 </map>
 </div>
 
@@ -298,7 +397,7 @@ Oto graf wywołań dla tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adc100c67a5389ea3e3dba008ea2d9310">AuthResponseDto</a> &gt; SocialContent.Api.Services.AuthService.LoginAsync </td>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6">AuthResponseDto</a> &gt; SocialContent.Api.Services.AuthService.LoginAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_login_dto.html">LoginDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
         </tr>
@@ -321,14 +420,58 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service_a520b5961e33ce83c2c1543eeabeaee06_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a520b5961e33ce83c2c1543eeabeaee06_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a520b5961e33ce83c2c1543eeabeaee06_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a520b5961e33ce83c2c1543eeabeaee06_cgraph">
-<area shape="rect" title=" " alt="" coords="5,59,191,101"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#adc100c67a5389ea3e3dba008ea2d9310" title="Wynik rejestracji lub logowania." alt="" coords="239,29,428,72"/>
-<area shape="poly" title=" " alt="" coords="191,66,226,64,220,65,192,71"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a54fa4a1178843b0d4b61dbaa9a6c64f9" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="476,59,666,101"/>
-<area shape="poly" title=" " alt="" coords="191,80,239,81,428,81,463,83,458,83,428,87,239,87,191,86"/>
-<area shape="poly" title=" " alt="" coords="289,27,287,19,294,10,310,5,333,3,358,5,375,14,370,14,357,10,333,8,311,10,297,15,292,21,294,30"/>
-<area shape="poly" title=" " alt="" coords="429,60,463,66,458,66,429,65"/>
-<area shape="poly" title=" " alt="" coords="527,57,524,49,532,40,548,34,571,32,597,34,613,43,608,43,595,40,571,37,549,39,535,44,529,50,531,60"/>
+<area shape="rect" title=" " alt="" coords="5,176,191,219"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#ae8127d994ca9d0056bd60505f74a6434" title="Hasło jest już sprawdzone: bez 2FA wydaje token, z 2FA wysyła kod i zwraca wyzwanie." alt="" coords="239,117,438,160"/>
+<area shape="poly" title=" " alt="" coords="187,173,236,164,230,165,189,178"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="723,88,914,131"/>
+<area shape="poly" title=" " alt="" coords="191,211,292,224,415,230,480,229,546,224,611,214,675,199,704,187,732,172,779,142,784,140,735,177,706,192,676,204,612,219,547,229,480,234,414,235,292,229,191,217"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6" title="Wynik rejestracji lub logowania (także pierwszego kroku logowania z weryfikacją dwuetapową)." alt="" coords="486,29,675,72"/>
+<area shape="poly" title=" " alt="" coords="399,114,503,79,508,77,400,119"/>
+<area shape="poly" title=" " alt="" coords="438,130,710,115,705,117,439,135"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#a0be5824581a87ffd322526268633a101" title="&quot;kowalski@demo.pl&quot; &#45;&gt; &quot;k***@demo.pl&quot;." alt="" coords="488,147,673,189"/>
+<area shape="poly" title=" " alt="" coords="438,148,475,155,470,155,439,153"/>
+<area shape="poly" title=" " alt="" coords="536,27,534,19,541,10,557,5,581,3,606,5,623,14,618,14,605,10,581,8,558,10,544,15,539,21,541,30"/>
+<area shape="poly" title=" " alt="" coords="670,70,717,84,712,84,670,75"/>
+<area shape="poly" title=" " alt="" coords="774,86,772,78,779,69,795,63,819,61,844,64,861,73,855,72,843,69,818,67,796,69,782,73,777,79,778,89"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a0be5824581a87ffd322526268633a101" name="a0be5824581a87ffd322526268633a101"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0be5824581a87ffd322526268633a101">&#9670;&#160;</a></span>MaskEmail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string SocialContent.Api.Services.AuthService.MaskEmail </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>email</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>"kowalski@demo.pl" -&gt; "k***@demo.pl". </p>
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service_a0be5824581a87ffd322526268633a101_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a0be5824581a87ffd322526268633a101_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a0be5824581a87ffd322526268633a101_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a0be5824581a87ffd322526268633a101_icgraph">
+<area shape="rect" title="&quot;kowalski@demo.pl&quot; &#45;&gt; &quot;k***@demo.pl&quot;." alt="" coords="486,5,671,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#ae8127d994ca9d0056bd60505f74a6434" title="Hasło jest już sprawdzone: bez 2FA wydaje token, z 2FA wysyła kod i zwraca wyzwanie." alt="" coords="239,5,438,48"/>
+<area shape="poly" title=" " alt="" coords="467,27,438,29,438,24,473,27"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#a520b5961e33ce83c2c1543eeabeaee06" title=" " alt="" coords="5,5,191,48"/>
+<area shape="poly" title=" " alt="" coords="221,27,191,29,191,24,226,26"/>
 </map>
 </div>
 
@@ -344,7 +487,7 @@ Oto graf wywołań dla tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adc100c67a5389ea3e3dba008ea2d9310">AuthResponseDto</a> &gt; SocialContent.Api.Services.AuthService.RegisterClientAsync </td>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6">AuthResponseDto</a> &gt; SocialContent.Api.Services.AuthService.RegisterClientAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_register_client_dto.html">RegisterClientDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
         </tr>
@@ -368,9 +511,9 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service_ac7fd31b220f6512ca8728d56f7942772_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ac7fd31b220f6512ca8728d56f7942772_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ac7fd31b220f6512ca8728d56f7942772_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ac7fd31b220f6512ca8728d56f7942772_cgraph">
 <area shape="rect" title=" " alt="" coords="5,180,222,223"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#adc100c67a5389ea3e3dba008ea2d9310" title="Wynik rejestracji lub logowania." alt="" coords="292,29,481,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6" title="Wynik rejestracji lub logowania (także pierwszego kroku logowania z weryfikacją dwuetapową)." alt="" coords="292,29,481,72"/>
 <area shape="poly" title=" " alt="" coords="138,178,196,133,268,88,300,76,295,80,271,93,199,138,142,182"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a54fa4a1178843b0d4b61dbaa9a6c64f9" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="554,55,745,97"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="554,55,745,97"/>
 <area shape="poly" title=" " alt="" coords="156,177,210,153,269,132,338,115,409,101,541,84,537,87,409,106,339,120,270,137,211,158,159,182"/>
 <area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html#a5f947fa02ec61a6c7a1534043677ac14" title=" " alt="" coords="297,147,476,189"/>
 <area shape="poly" title=" " alt="" coords="221,186,284,179,279,182,223,191"/>
@@ -400,7 +543,7 @@ Oto graf wywołań dla tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adc100c67a5389ea3e3dba008ea2d9310">AuthResponseDto</a> &gt; SocialContent.Api.Services.AuthService.RegisterCompanyAsync </td>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6">AuthResponseDto</a> &gt; SocialContent.Api.Services.AuthService.RegisterCompanyAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_register_company_dto.html">RegisterCompanyDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
         </tr>
@@ -424,9 +567,9 @@ Oto graf wywołań dla tej funkcji:</div>
 <div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service_a023fc51622813b439600fe9980546f1a_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a023fc51622813b439600fe9980546f1a_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a023fc51622813b439600fe9980546f1a_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a023fc51622813b439600fe9980546f1a_cgraph">
 <area shape="rect" title=" " alt="" coords="5,180,244,223"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#adc100c67a5389ea3e3dba008ea2d9310" title="Wynik rejestracji lub logowania." alt="" coords="314,29,503,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6" title="Wynik rejestracji lub logowania (także pierwszego kroku logowania z weryfikacją dwuetapową)." alt="" coords="314,29,503,72"/>
 <area shape="poly" title=" " alt="" coords="152,177,214,133,290,88,322,77,318,80,293,93,217,138,156,181"/>
-<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a54fa4a1178843b0d4b61dbaa9a6c64f9" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="598,55,789,97"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="598,55,789,97"/>
 <area shape="poly" title=" " alt="" coords="171,177,228,153,291,132,366,114,443,100,586,84,581,86,444,106,367,120,292,137,229,158,173,182"/>
 <area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html#a910cc2d453187896e555d2e4273fa7ef" title=" " alt="" coords="310,147,506,189"/>
 <area shape="poly" title=" " alt="" coords="243,185,297,180,292,183,245,190"/>
@@ -441,6 +584,45 @@ Oto graf wywołań dla tej funkcji:</div>
 <area shape="poly" title=" " alt="" coords="640,53,638,45,647,35,666,30,694,28,724,30,744,39,739,39,723,36,694,33,667,35,650,40,643,46,645,55"/>
 <area shape="rect" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html#a76d7f6c0744d141596c86093a3f7e3cb" title=" " alt="" coords="573,147,814,189"/>
 <area shape="poly" title=" " alt="" coords="506,165,560,167,555,169,507,171"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ac83693ff342089ebf3d396cd89f0562c" name="ac83693ff342089ebf3d396cd89f0562c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac83693ff342089ebf3d396cd89f0562c">&#9670;&#160;</a></span>RequirePassword()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Services.AuthService.RequirePassword </td>
+          <td>(</td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>hash</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Oto graf wywoływań tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service_ac83693ff342089ebf3d396cd89f0562c_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ac83693ff342089ebf3d396cd89f0562c_icgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ac83693ff342089ebf3d396cd89f0562c_icgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_ac83693ff342089ebf3d396cd89f0562c_icgraph">
+<area shape="rect" title=" " alt="" coords="268,5,467,48"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#a2c2be17d667e4986f18b119ce83c909d" title="Włącza lub wyłącza weryfikację dwuetapową (po potwierdzeniu hasłem)." alt="" coords="5,5,220,48"/>
+<area shape="poly" title=" " alt="" coords="249,27,220,29,220,24,255,27"/>
 </map>
 </div>
 
@@ -478,6 +660,63 @@ Oto graf wywoływań tej funkcji:</div>
 <area shape="poly" title=" " alt="" coords="273,45,233,42,233,37,279,44"/>
 <area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#a023fc51622813b439600fe9980546f1a" title=" " alt="" coords="5,72,244,115"/>
 <area shape="poly" title=" " alt="" coords="273,76,245,82,244,77,279,75"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a2c2be17d667e4986f18b119ce83c909d" name="a2c2be17d667e4986f18b119ce83c909d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c2be17d667e4986f18b119ce83c909d">&#9670;&#160;</a></span>SetTwoFactorAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233">UserProfileDto</a> &gt; SocialContent.Api.Services.AuthService.SetTwoFactorAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5">CurrentUser</a></td>          <td class="paramname"><span class="paramname"><em>user</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_two_factor_setting_dto.html">TwoFactorSettingDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Włącza lub wyłącza weryfikację dwuetapową (po potwierdzeniu hasłem). </p>
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_auth_service.html#a0317e8efbe46bda0341db0be91c5d95f">SocialContent.Api.Services.IAuthService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service_a2c2be17d667e4986f18b119ce83c909d_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a2c2be17d667e4986f18b119ce83c909d_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a2c2be17d667e4986f18b119ce83c909d_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_a2c2be17d667e4986f18b119ce83c909d_cgraph">
+<area shape="rect" title="Włącza lub wyłącza weryfikację dwuetapową (po potwierdzeniu hasłem)." alt="" coords="5,88,220,131"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="518,29,703,72"/>
+<area shape="poly" title=" " alt="" coords="204,85,267,73,389,60,505,54,499,55,389,65,268,79,206,90"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#a49e8f07b052c290edffcf5e20c13a4c8" title=" " alt="" coords="272,88,463,131"/>
+<area shape="poly" title=" " alt="" coords="220,107,259,109,254,110,220,112"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#ac83693ff342089ebf3d396cd89f0562c" title=" " alt="" coords="268,155,467,197"/>
+<area shape="poly" title=" " alt="" coords="197,129,271,150,266,151,197,134"/>
+<area shape="poly" title=" " alt="" coords="565,27,562,19,570,10,586,5,610,3,636,5,653,14,648,14,635,10,610,8,587,10,573,15,568,21,569,30"/>
+<area shape="poly" title=" " alt="" coords="458,85,502,77,507,76,459,90"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="515,120,705,163"/>
+<area shape="poly" title=" " alt="" coords="464,119,502,127,497,127,464,125"/>
+<area shape="poly" title=" " alt="" coords="565,118,562,110,570,101,586,95,610,93,636,96,653,105,648,104,635,101,610,99,587,101,573,105,568,111,569,121"/>
 </map>
 </div>
 
@@ -521,6 +760,60 @@ Oto graf wywoływań tej funkcji:</div>
 <area shape="poly" title=" " alt="" coords="273,46,233,43,233,37,278,45"/>
 <area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#a023fc51622813b439600fe9980546f1a" title=" " alt="" coords="5,72,244,115"/>
 <area shape="poly" title=" " alt="" coords="273,75,244,81,244,76,279,74"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="abafd32dcdddd793569dc7fc97062b545" name="abafd32dcdddd793569dc7fc97062b545"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abafd32dcdddd793569dc7fc97062b545">&#9670;&#160;</a></span>VerifyCodeAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6">AuthResponseDto</a> &gt; SocialContent.Api.Services.AuthService.VerifyCodeAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_verify_code_dto.html">VerifyCodeDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Drugi krok logowania z weryfikacją dwuetapową: kod z e-maila. </p>
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_auth_service.html#a953d093866841216a1e9e4fcf39eb1a0">SocialContent.Api.Services.IAuthService</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_auth_service_abafd32dcdddd793569dc7fc97062b545_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_auth_service_abafd32dcdddd793569dc7fc97062b545_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_abafd32dcdddd793569dc7fc97062b545_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_auth_service_abafd32dcdddd793569dc7fc97062b545_cgraph">
+<area shape="rect" title="Drugi krok logowania z weryfikacją dwuetapową: kod z e&#45;maila." alt="" coords="5,96,203,139"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a00134e83e8e271f61c2cfe9c5e1cf9e6" title="Wynik rejestracji lub logowania (także pierwszego kroku logowania z weryfikacją dwuetapową)." alt="" coords="252,29,441,72"/>
+<area shape="poly" title=" " alt="" coords="183,93,254,76,249,78,185,98"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_services.html#a9fb9644da12e0264d7e5db7814cabee5" title="Tożsamość zalogowanego użytkownika odczytana z tokenu JWT." alt="" coords="492,137,678,180"/>
+<area shape="poly" title=" " alt="" coords="188,137,251,148,368,157,480,161,474,162,367,162,250,153,188,142"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_auth_service.html#a49e8f07b052c290edffcf5e20c13a4c8" title=" " alt="" coords="251,96,442,139"/>
+<area shape="poly" title=" " alt="" coords="203,115,238,117,233,118,203,120"/>
+<area shape="poly" title=" " alt="" coords="301,28,299,19,307,10,323,5,346,3,372,5,389,14,383,14,371,10,346,8,324,10,310,15,304,21,306,30"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#aba9e7903ed027e58c9cff9a218999233" title="Zalogowany użytkownik wraz z rolą i adresem e&#45;mail (widocznym tylko dla niego samego)." alt="" coords="490,39,680,81"/>
+<area shape="poly" title=" " alt="" coords="441,52,477,55,472,56,442,57"/>
+<area shape="poly" title=" " alt="" coords="540,37,538,29,546,20,561,14,585,12,611,14,628,23,622,23,609,20,585,17,563,19,549,24,543,30,545,39"/>
+<area shape="poly" title=" " alt="" coords="540,135,538,127,546,118,561,113,585,111,611,113,628,122,622,121,609,118,585,116,563,118,549,123,543,129,545,138"/>
+<area shape="poly" title=" " alt="" coords="437,93,476,86,482,85,439,98"/>
+<area shape="poly" title=" " alt="" coords="443,131,480,140,474,140,442,137"/>
 </map>
 </div>
 

@@ -1,0 +1,503 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja klasy SocialContent.Api.Controllers.ChatController(IChatService service)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_content_1_1_api_1_1_controllers_1_1_chat_controller.html','','class_social_content_1_1_api_1_1_controllers_1_1_chat_controller-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy SocialContent.Api.Controllers.ChatController(IChatService service)</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Czat (REST): lista rozmów i kontaktów, historia, wysyłanie, grupy firmy oraz wskazanie managera ds. czatu. Wiadomości na żywo dostarcza hub SignalR <code>/hubs/chat</code> (zdarzenia <code>ReceiveMessage</code>, <code>ReceiveNotification</code>; metoda <code>SendMessage</code>). Reguły uprawnień wymusza serwer przy każdym wywołaniu: zabronione operacje kończą się kodem 403.  
+ <a href="#details">Więcej...</a></p>
+<div class="dynheader">
+Diagram dziedziczenia dla SocialContent.Api.Controllers.ChatController</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_controllers_1_1_chat_controller__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_controllers_8_chat_controller_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="a_social_content_8_api_8_controllers_8_chat_controller_inherit__map" id="a_social_content_8_api_8_controllers_8_chat_controller_inherit__map">
+<area shape="rect" title="Czat (REST): lista rozmów i kontaktów, historia, wysyłanie, grupy firmy oraz wskazanie managera ds...." alt="" coords="5,123,192,379"/>
+<area shape="rect" title=" " alt="" coords="50,5,147,75"/>
+<area shape="poly" title=" " alt="" coords="99,87,101,123,96,122,98,92"/>
+</map>
+</div>
+<div class="dynheader">
+Diagram współpracy dla SocialContent.Api.Controllers.ChatController:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_controllers_1_1_chat_controller__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_controllers_8_chat_controller_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="a_social_content_8_api_8_controllers_8_chat_controller_coll__map" id="a_social_content_8_api_8_controllers_8_chat_controller_coll__map">
+<area shape="rect" title="Czat (REST): lista rozmów i kontaktów, historia, wysyłanie, grupy firmy oraz wskazanie managera ds...." alt="" coords="5,123,192,379"/>
+<area shape="rect" title=" " alt="" coords="50,5,147,75"/>
+<area shape="poly" title=" " alt="" coords="99,87,101,123,96,122,98,92"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:a25edd46a5ed70c538d5d09cede015156" id="r_a25edd46a5ed70c538d5d09cede015156"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a25edd46a5ed70c538d5d09cede015156">Contacts</a> ([FromQuery] string? search, [FromQuery] <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#aa1231e1a3c1f37b8cd4b8971049b87fb">ChatContactSearchMode</a> mode, CancellationToken ct)</td></tr>
+<tr class="memdesc:a25edd46a5ed70c538d5d09cede015156"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kontakty: z kim mogę rozpocząć rozmowę 1 na 1.  <br /></td></tr>
+<tr class="memitem:a4688520fc30c59efba5f85669f7f5ccf" id="r_a4688520fc30c59efba5f85669f7f5ccf"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4688520fc30c59efba5f85669f7f5ccf">Conversations</a> (CancellationToken ct)</td></tr>
+<tr class="memdesc:a4688520fc30c59efba5f85669f7f5ccf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moje rozmowy (1 na 1 i grupy).  <br /></td></tr>
+<tr class="memitem:a1e5d2a1cb2d98fa6012afe24945d52e0" id="r_a1e5d2a1cb2d98fa6012afe24945d52e0"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1e5d2a1cb2d98fa6012afe24945d52e0">OpenDirect</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_open_direct_conversation_dto.html">OpenDirectConversationDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memdesc:a1e5d2a1cb2d98fa6012afe24945d52e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Otwórz rozmowę 1 na 1 (utworzy ją, jeśli jeszcze nie istnieje).  <br /></td></tr>
+<tr class="memitem:a78a43a228491ee42a430fa0be9991ae6" id="r_a78a43a228491ee42a430fa0be9991ae6"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a78a43a228491ee42a430fa0be9991ae6">CreateGroup</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto.html">CreateGroupDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memdesc:a78a43a228491ee42a430fa0be9991ae6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Utwórz grupę w obrębie firmy.  <br /></td></tr>
+<tr class="memitem:ac202d68b33dbe6285a3605a13b944b4f" id="r_ac202d68b33dbe6285a3605a13b944b4f"><td class="memItemLeft">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac202d68b33dbe6285a3605a13b944b4f">Messages</a> (Guid id, [FromQuery] DateTime? before, [FromQuery] int limit=50, CancellationToken ct=default)</td></tr>
+<tr class="memdesc:ac202d68b33dbe6285a3605a13b944b4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Historia rozmowy.  <br /></td></tr>
+<tr class="memitem:a9c36ce46bdaa57e842efea6204e11d06" id="r_a9c36ce46bdaa57e842efea6204e11d06"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9c36ce46bdaa57e842efea6204e11d06">Send</a> (Guid id, <a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_send_chat_message_dto.html">SendChatMessageDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memdesc:a9c36ce46bdaa57e842efea6204e11d06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wyślij wiadomość (REST; klient aplikacji używa metody huba SendMessage).  <br /></td></tr>
+<tr class="memitem:a4a6cd3843a41625c8735256f0e7adffa" id="r_a4a6cd3843a41625c8735256f0e7adffa"><td class="memItemLeft">async Task&lt; IActionResult &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4a6cd3843a41625c8735256f0e7adffa">MarkRead</a> (Guid id, CancellationToken ct)</td></tr>
+<tr class="memdesc:a4a6cd3843a41625c8735256f0e7adffa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Oznacz rozmowę jako przeczytaną  <br /></td></tr>
+<tr class="memitem:aaa2fdedaf97fb384a990d935f894ba6e" id="r_aaa2fdedaf97fb384a990d935f894ba6e"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aaa2fdedaf97fb384a990d935f894ba6e">GetChatManager</a> (CancellationToken ct)</td></tr>
+<tr class="memdesc:aaa2fdedaf97fb384a990d935f894ba6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manager upoważniony do czatowania ze wszystkimi klientami.  <br /></td></tr>
+<tr class="memitem:a714cd308e4f99187b0f1806f885f1c66" id="r_a714cd308e4f99187b0f1806f885f1c66"><td class="memItemLeft">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a714cd308e4f99187b0f1806f885f1c66">SetChatManager</a> (<a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_set_chat_manager_dto.html">SetChatManagerDto</a> dto, CancellationToken ct)</td></tr>
+<tr class="memdesc:a714cd308e4f99187b0f1806f885f1c66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wyznacz albo zmień managera ds. czatu.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Czat (REST): lista rozmów i kontaktów, historia, wysyłanie, grupy firmy oraz wskazanie managera ds. czatu. Wiadomości na żywo dostarcza hub SignalR <code>/hubs/chat</code> (zdarzenia <code>ReceiveMessage</code>, <code>ReceiveNotification</code>; metoda <code>SendMessage</code>). Reguły uprawnień wymusza serwer przy każdym wywołaniu: zabronione operacje kończą się kodem 403. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a25edd46a5ed70c538d5d09cede015156" name="a25edd46a5ed70c538d5d09cede015156"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25edd46a5ed70c538d5d09cede015156">&#9670;&#160;</a></span>Contacts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#aea18ee4c59ae4c97532bad1c94128aca">ChatContactDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.ChatController.Contacts </td>
+          <td>(</td>
+          <td class="paramtype">[FromQuery] string?</td>          <td class="paramname"><span class="paramname"><em>search</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">[FromQuery] <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#aa1231e1a3c1f37b8cd4b8971049b87fb">ChatContactSearchMode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Kontakty: z kim mogę rozpocząć rozmowę 1 na 1. </p>
+<p>Firma: managerowie własnej firmy, inne firmy i wszyscy klienci. Manager: właściciel i managerowie własnej firmy oraz klienci współpracujący z firmą (manager ds. czatu - wszyscy klienci). Klient: firmy oraz managerowie, którzy mogą z nim czatować. Parametr <code>search</code> filtruje listę po stronie serwera, już po zastosowaniu reguł czatu, więc nie da się znaleźć osoby, z którą nie wolno pisać. Tryby <code>mode</code>: <code>Contains</code> (fragment nazwy, domyślny) oraz <code>Email</code> (fraza w adresie e-mail). Wielkość liter nie ma znaczenia. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">search</td><td>Fraza wyszukiwania (do 100 znaków); pusta = wszystkie dozwolone kontakty.</td></tr>
+    <tr><td class="paramname">mode</td><td>Sposób dopasowania frazy.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;response code="200"&gt;Lista kontaktów (dopasowanych do frazy).&lt;/response&gt; </p>
+
+</div>
+</div>
+<a id="a4688520fc30c59efba5f85669f7f5ccf" name="a4688520fc30c59efba5f85669f7f5ccf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4688520fc30c59efba5f85669f7f5ccf">&#9670;&#160;</a></span>Conversations()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.ChatController.Conversations </td>
+          <td>(</td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Moje rozmowy (1 na 1 i grupy). </p>
+<p>Od ostatnio aktywnej; zawiera ostatnią wiadomość i liczbę nieprzeczytanych.</p>
+<p>&lt;response code="200"&gt;Lista rozmów.&lt;/response&gt; </p>
+
+</div>
+</div>
+<a id="a78a43a228491ee42a430fa0be9991ae6" name="a78a43a228491ee42a430fa0be9991ae6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78a43a228491ee42a430fa0be9991ae6">&#9670;&#160;</a></span>CreateGroup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; &gt; SocialContent.Api.Controllers.ChatController.CreateGroup </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_create_group_dto.html">CreateGroupDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Utwórz grupę w obrębie firmy. </p>
+<p>Tylko firma i jej managerowie. W grupie są: właściciel firmy, autor i wskazani managerowie tej firmy.</p>
+<p>&lt;response code="200"&gt;Utworzona grupa.&lt;/response&gt; &lt;response code="400"&gt;Niepoprawna nazwa albo manager spoza firmy.&lt;/response&gt; &lt;response code="403"&gt;Klient nie tworzy grup.&lt;/response&gt; </p>
+
+</div>
+</div>
+<a id="aaa2fdedaf97fb384a990d935f894ba6e" name="aaa2fdedaf97fb384a990d935f894ba6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa2fdedaf97fb384a990d935f894ba6e">&#9670;&#160;</a></span>GetChatManager()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt; &gt; SocialContent.Api.Controllers.ChatController.GetChatManager </td>
+          <td>(</td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Manager upoważniony do czatowania ze wszystkimi klientami. </p>
+<p>&lt;response code="200"&gt;Wybrany manager (albo brak).&lt;/response&gt; &lt;response code="403"&gt;Tylko właściciel firmy.&lt;/response&gt; </p>
+
+</div>
+</div>
+<a id="a4a6cd3843a41625c8735256f0e7adffa" name="a4a6cd3843a41625c8735256f0e7adffa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a6cd3843a41625c8735256f0e7adffa">&#9670;&#160;</a></span>MarkRead()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; IActionResult &gt; SocialContent.Api.Controllers.ChatController.MarkRead </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Oznacz rozmowę jako przeczytaną </p>
+<p>&lt;response code="204"&gt;Oznaczono.&lt;/response&gt; </p>
+
+</div>
+</div>
+<a id="ac202d68b33dbe6285a3605a13b944b4f" name="ac202d68b33dbe6285a3605a13b944b4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac202d68b33dbe6285a3605a13b944b4f">&#9670;&#160;</a></span>Messages()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; List&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt; &gt; &gt; SocialContent.Api.Controllers.ChatController.Messages </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">[FromQuery] DateTime?</td>          <td class="paramname"><span class="paramname"><em>before</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">[FromQuery] int</td>          <td class="paramname"><span class="paramname"><em>limit</em></span><span class="paramdefsep"> = </span><span class="paramdefval">50</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span><span class="paramdefsep"> = </span><span class="paramdefval">default</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Historia rozmowy. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Identyfikator rozmowy.</td></tr>
+    <tr><td class="paramname">before</td><td>Tylko wiadomości starsze niż ta data (UTC) - ładowanie wcześniejszych stron.</td></tr>
+    <tr><td class="paramname">limit</td><td>Liczba wiadomości (domyślnie 50, maksymalnie 200).</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;response code="200"&gt;Wiadomości od najstarszej do najnowszej.&lt;/response&gt; &lt;response code="403"&gt;Rozmowa jest spoza dozwolonej pary lub grupy.&lt;/response&gt; &lt;response code="404"&gt;Rozmowa nie istnieje.&lt;/response&gt; </p>
+
+</div>
+</div>
+<a id="a1e5d2a1cb2d98fa6012afe24945d52e0" name="a1e5d2a1cb2d98fa6012afe24945d52e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e5d2a1cb2d98fa6012afe24945d52e0">&#9670;&#160;</a></span>OpenDirect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#adbf6475dc854a4e97d5b96cc6ce4a18a">ConversationDto</a> &gt; &gt; SocialContent.Api.Controllers.ChatController.OpenDirect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_open_direct_conversation_dto.html">OpenDirectConversationDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Otwórz rozmowę 1 na 1 (utworzy ją, jeśli jeszcze nie istnieje). </p>
+<p>&lt;response code="200"&gt;Rozmowa.&lt;/response&gt; &lt;response code="403"&gt;Reguły czatu nie pozwalają na rozmowę z tym użytkownikiem.&lt;/response&gt; </p>
+
+</div>
+</div>
+<a id="a9c36ce46bdaa57e842efea6204e11d06" name="a9c36ce46bdaa57e842efea6204e11d06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c36ce46bdaa57e842efea6204e11d06">&#9670;&#160;</a></span>Send()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> &gt; &gt; SocialContent.Api.Controllers.ChatController.Send </td>
+          <td>(</td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_send_chat_message_dto.html">SendChatMessageDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Wyślij wiadomość (REST; klient aplikacji używa metody huba SendMessage). </p>
+<p>Wiadomość jest zapisywana i dostarczana na żywo wszystkim uczestnikom.</p>
+<p>&lt;response code="200"&gt;Zapisana wiadomość.&lt;/response&gt; &lt;response code="400"&gt;Pusta lub za długa wiadomość.&lt;/response&gt; &lt;response code="403"&gt;Rozmowa jest spoza dozwolonej pary lub grupy.&lt;/response&gt; </p>
+
+</div>
+</div>
+<a id="a714cd308e4f99187b0f1806f885f1c66" name="a714cd308e4f99187b0f1806f885f1c66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a714cd308e4f99187b0f1806f885f1c66">&#9670;&#160;</a></span>SetChatManager()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task&lt; ActionResult&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a000efb95f584b7699fc9a43d37b6ce61">ChatManagerDto</a> &gt; &gt; SocialContent.Api.Controllers.ChatController.SetChatManager </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_social_content_1_1_api_1_1_dtos_1_1_set_chat_manager_dto.html">SetChatManagerDto</a></td>          <td class="paramname"><span class="paramname"><em>dto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Wyznacz albo zmień managera ds. czatu. </p>
+<p>Dokładnie jeden manager firmy może czatować ze wszystkimi klientami, także tymi, którzy nie współpracują z firmą. Przekaż <code>managerId: null</code>, aby odebrać uprawnienie. </p>
+<p>&lt;response code="200"&gt;Aktualny manager ds. czatu.&lt;/response&gt; &lt;response code="400"&gt;Manager nie istnieje, jest zablokowany albo należy do innej firmy.&lt;/response&gt; </p>
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>backend/SocialContent.Api/Controllers/<a class="el" href="_chat_controller_8cs.html">ChatController.cs</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_social_content.html">SocialContent</a></li><li class="navelem"><a href="namespace_social_content_1_1_api.html">Api</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_controllers.html">Controllers</a></li><li class="navelem"><a href="class_social_content_1_1_api_1_1_controllers_1_1_chat_controller.html">ChatController</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

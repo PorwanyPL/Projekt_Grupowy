@@ -1,0 +1,75 @@
+\doxysection{Dokumentacja klasy Social\+Content.\+Api.\+Services.\+Signal\+RRealtime\+Notifier(IHub\+Context\texorpdfstring{$<$}{<} Chat\+Hub \texorpdfstring{$>$}{>} hub, ILogger\texorpdfstring{$<$}{<} Signal\+RRealtime\+Notifier \texorpdfstring{$>$}{>} logger)}
+\hypertarget{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier}{}\label{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier}\index{SocialContent.Api.Services.SignalRRealtimeNotifier@{SocialContent.Api.Services.SignalRRealtimeNotifier}}
+
+
+Diagram dziedziczenia dla Social\+Content.\+Api.\+Services.\+Signal\+RRealtime\+Notifier
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla Social\+Content.\+Api.\+Services.\+Signal\+RRealtime\+Notifier:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+async Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a97f1940409d0851ac8334ce211d79f8f}{Message\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}} message, IEnumerable$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_ab0ee16acd9ddd3ac25ea77a5a9876c97}{Chat\+Recipient}} $>$ recipients, Cancellation\+Token ct=default)
+\item 
+async Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a7a98064c710db6664e0cfbf31602196a}{Notification\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c}{Notification\+Dto}} notification, Guid recipient\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} role, Cancellation\+Token ct=default)
+\end{DoxyCompactItemize}
+
+
+\label{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_doc-func-members}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a97f1940409d0851ac8334ce211d79f8f}\index{SocialContent.Api.Services.SignalRRealtimeNotifier@{SocialContent.Api.Services.SignalRRealtimeNotifier}!MessageAsync@{MessageAsync}}
+\index{MessageAsync@{MessageAsync}!SocialContent.Api.Services.SignalRRealtimeNotifier@{SocialContent.Api.Services.SignalRRealtimeNotifier}}
+\doxysubsubsection{\texorpdfstring{MessageAsync()}{MessageAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a97f1940409d0851ac8334ce211d79f8f} 
+async Task Social\+Content.\+Api.\+Services.\+Signal\+RRealtime\+Notifier.\+Message\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a4a0a89397071ee8ea8acaae78914a905}{Chat\+Message\+Dto}}}]{message}{, }\item[{IEnumerable$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_ab0ee16acd9ddd3ac25ea77a5a9876c97}{Chat\+Recipient}} $>$}]{recipients}{, }\item[{Cancellation\+Token}]{ct}{ = {\ttfamily default}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier_ae0235ae3a18d063914a08f03058b0612}{Social\+Content.\+Api.\+Services.\+IRealtime\+Notifier}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a97f1940409d0851ac8334ce211d79f8f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a7a98064c710db6664e0cfbf31602196a}\index{SocialContent.Api.Services.SignalRRealtimeNotifier@{SocialContent.Api.Services.SignalRRealtimeNotifier}!NotificationAsync@{NotificationAsync}}
+\index{NotificationAsync@{NotificationAsync}!SocialContent.Api.Services.SignalRRealtimeNotifier@{SocialContent.Api.Services.SignalRRealtimeNotifier}}
+\doxysubsubsection{\texorpdfstring{NotificationAsync()}{NotificationAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a7a98064c710db6664e0cfbf31602196a} 
+async Task Social\+Content.\+Api.\+Services.\+Signal\+RRealtime\+Notifier.\+Notification\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_add51996b5fde77bed3a4a9df3a10c01c}{Notification\+Dto}}}]{notification}{, }\item[{Guid}]{recipient\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{role}{, }\item[{Cancellation\+Token}]{ct}{ = {\ttfamily default}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier_a86cb0481e7b7a42a07a82c47e5553d47}{Social\+Content.\+Api.\+Services.\+IRealtime\+Notifier}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a7a98064c710db6664e0cfbf31602196a_cgraph}
+\end{center}
+\end{figure}
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+backend/\+\+Social\+Content.\+Api/\+\+Services/\doxymbox{\hyperlink{_realtime_notifier_8cs}{Realtime\+Notifier.\+cs}}\end{DoxyCompactItemize}

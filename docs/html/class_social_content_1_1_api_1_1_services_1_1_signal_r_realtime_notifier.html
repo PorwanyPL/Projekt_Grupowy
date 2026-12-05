@@ -1,0 +1,261 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SocialContent: Dokumentacja klasy SocialContent.Api.Services.SignalRRealtimeNotifier(IHubContext&lt; ChatHub &gt; hub, ILogger&lt; SignalRRealtimeNotifier &gt; logger)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">SocialContent
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier.html','','class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy SocialContent.Api.Services.SignalRRealtimeNotifier(IHubContext&lt; ChatHub &gt; hub, ILogger&lt; SignalRRealtimeNotifier &gt; logger)</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Diagram dziedziczenia dla SocialContent.Api.Services.SignalRRealtimeNotifier</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier__inherit__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_signal_r_realtime_notifier_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="a_social_content_8_api_8_services_8_signal_r_realtime_notifier_inherit__map" id="a_social_content_8_api_8_services_8_signal_r_realtime_notifier_inherit__map">
+<area shape="rect" title=" " alt="" coords="5,160,180,267"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier.html" title="Jedyny kanał dostarczania zdarzeń do podłączonych klientów (SignalR): nowe wiadomości czatu (ReceiveM..." alt="" coords="5,5,180,112"/>
+<area shape="poly" title=" " alt="" coords="94,124,95,161,90,160,92,129"/>
+</map>
+</div>
+<div class="dynheader">
+Diagram współpracy dla SocialContent.Api.Services.SignalRRealtimeNotifier:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_services_8_signal_r_realtime_notifier_coll__map" loading="lazy" alt="Collaboration graph"/></div>
+<map name="a_social_content_8_api_8_services_8_signal_r_realtime_notifier_coll__map" id="a_social_content_8_api_8_services_8_signal_r_realtime_notifier_coll__map">
+<area shape="rect" title=" " alt="" coords="5,160,180,267"/>
+<area shape="rect" href="interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier.html" title="Jedyny kanał dostarczania zdarzeń do podłączonych klientów (SignalR): nowe wiadomości czatu (ReceiveM..." alt="" coords="5,5,180,112"/>
+<area shape="poly" title=" " alt="" coords="94,124,95,161,90,160,92,129"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:a97f1940409d0851ac8334ce211d79f8f" id="r_a97f1940409d0851ac8334ce211d79f8f"><td class="memItemLeft">async Task&#160;</td><td class="memItemRight"><a class="el" href="#a97f1940409d0851ac8334ce211d79f8f">MessageAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a> message, IEnumerable&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_services.html#ab0ee16acd9ddd3ac25ea77a5a9876c97">ChatRecipient</a> &gt; recipients, CancellationToken ct=default)</td></tr>
+<tr class="memitem:a7a98064c710db6664e0cfbf31602196a" id="r_a7a98064c710db6664e0cfbf31602196a"><td class="memItemLeft">async Task&#160;</td><td class="memItemRight"><a class="el" href="#a7a98064c710db6664e0cfbf31602196a">NotificationAsync</a> (<a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#add51996b5fde77bed3a4a9df3a10c01c">NotificationDto</a> notification, Guid recipientId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> role, CancellationToken ct=default)</td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a97f1940409d0851ac8334ce211d79f8f" name="a97f1940409d0851ac8334ce211d79f8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97f1940409d0851ac8334ce211d79f8f">&#9670;&#160;</a></span>MessageAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task SocialContent.Api.Services.SignalRRealtimeNotifier.MessageAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905">ChatMessageDto</a></td>          <td class="paramname"><span class="paramname"><em>message</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IEnumerable&lt; <a class="el" href="namespace_social_content_1_1_api_1_1_services.html#ab0ee16acd9ddd3ac25ea77a5a9876c97">ChatRecipient</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>recipients</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span><span class="paramdefsep"> = </span><span class="paramdefval">default</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier.html#ae0235ae3a18d063914a08f03058b0612">SocialContent.Api.Services.IRealtimeNotifier</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a97f1940409d0851ac8334ce211d79f8f_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a97f1940409d0851ac8334ce211d79f8f_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a97f1940409d0851ac8334ce211d79f8f_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a97f1940409d0851ac8334ce211d79f8f_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,261,72"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#a4a0a89397071ee8ea8acaae78914a905" title="Wiadomość czatu. Ten sam kształt przychodzi z REST (historia) i z huba SignalR (zdarzenie ReceiveMess..." alt="" coords="309,29,499,72"/>
+<area shape="poly" title=" " alt="" coords="261,48,296,51,290,51,261,53"/>
+<area shape="poly" title=" " alt="" coords="353,27,351,19,359,10,377,5,404,3,433,5,452,14,447,14,432,10,404,8,378,10,362,15,356,21,358,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a7a98064c710db6664e0cfbf31602196a" name="a7a98064c710db6664e0cfbf31602196a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a98064c710db6664e0cfbf31602196a">&#9670;&#160;</a></span>NotificationAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async Task SocialContent.Api.Services.SignalRRealtimeNotifier.NotificationAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_dtos.html#add51996b5fde77bed3a4a9df3a10c01c">NotificationDto</a></td>          <td class="paramname"><span class="paramname"><em>notification</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>recipientId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a></td>          <td class="paramname"><span class="paramname"><em>role</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span><span class="paramdefsep"> = </span><span class="paramdefval">default</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implementuje <a class="el" href="interface_social_content_1_1_api_1_1_services_1_1_i_realtime_notifier.html#a86cb0481e7b7a42a07a82c47e5553d47">SocialContent.Api.Services.IRealtimeNotifier</a>.</p>
+<div class="dynheader">
+Oto graf wywołań dla tej funkcji:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a7a98064c710db6664e0cfbf31602196a_cgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a7a98064c710db6664e0cfbf31602196a_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a7a98064c710db6664e0cfbf31602196a_cgraph" id="aclass_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier_a7a98064c710db6664e0cfbf31602196a_cgraph">
+<area shape="rect" title=" " alt="" coords="5,21,274,64"/>
+<area shape="rect" href="namespace_social_content_1_1_api_1_1_dtos.html#add51996b5fde77bed3a4a9df3a10c01c" title="Powiadomienie. TargetType + TargetId wskazują, dokąd prowadzi kliknięcie (Post: GroupId posta,..." alt="" coords="322,29,571,56"/>
+<area shape="poly" title=" " alt="" coords="274,40,309,43,304,43,274,45"/>
+<area shape="poly" title=" " alt="" coords="395,28,386,20,393,11,413,5,446,3,483,5,504,15,498,14,482,10,446,8,414,10,396,15,392,20,400,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>backend/SocialContent.Api/Services/<a class="el" href="_realtime_notifier_8cs.html">RealtimeNotifier.cs</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespace_social_content.html">SocialContent</a></li><li class="navelem"><a href="namespace_social_content_1_1_api.html">Api</a></li><li class="navelem"><a href="namespace_social_content_1_1_api_1_1_services.html">Services</a></li><li class="navelem"><a href="class_social_content_1_1_api_1_1_services_1_1_signal_r_realtime_notifier.html">SignalRRealtimeNotifier</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

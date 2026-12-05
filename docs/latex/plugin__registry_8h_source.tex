@@ -1,0 +1,43 @@
+\doxysection{plugin\+\_\+registry.\+h}
+\hypertarget{plugin__registry_8h_source}{}\label{plugin__registry_8h_source}\index{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/plugin\_registry.h@{frontend/social\_content\_app/windows/flutter/ephemeral/cpp\_client\_wrapper/include/flutter/plugin\_registry.h}}
+\doxymbox{\hyperlink{plugin__registry_8h}{Idź do dokumentacji tego pliku.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2013\ The\ Flutter\ Authors.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Use\ of\ this\ source\ code\ is\ governed\ by\ a\ BSD-\/style\ license\ that\ can\ be}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ found\ in\ the\ LICENSE\ file.}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_PLUGIN\_REGISTRY\_H\_}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_PLUGIN\_REGISTRY\_H\_}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{flutter__plugin__registrar_8h}{flutter\_plugin\_registrar.h}}>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceflutter}{flutter}}\ \{}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Vends\ PluginRegistrars\ for\ named\ plugins.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ Plugins\ are\ identified\ by\ unique\ string\ keys,\ typically\ the\ name\ of\ the}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ plugin's\ main\ class.}}
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classflutter_1_1_plugin_registry_aca6e5e593b41bfac11ca268f5d15415d}{PluginRegistry}}\ \{}
+\DoxyCodeLine{00019\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00020\ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registry_aca6e5e593b41bfac11ca268f5d15415d}{PluginRegistry}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registry_af8ce0824408f750e336e80fae40d7a96}{\string~PluginRegistry}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \textcolor{comment}{//\ Prevent\ copying.}}
+\DoxyCodeLine{00024\ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registry_a27c92133a1c96d72e685bf86ca69bee5}{PluginRegistry}}(\doxymbox{\hyperlink{classflutter_1_1_plugin_registry_aca6e5e593b41bfac11ca268f5d15415d}{PluginRegistry}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00025\ \ \ \doxymbox{\hyperlink{classflutter_1_1_plugin_registry_aca6e5e593b41bfac11ca268f5d15415d}{PluginRegistry}}\&\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registry_a1b9a9fcb5e862e2e30e28169dc486c9f}{operator=}}(\doxymbox{\hyperlink{classflutter_1_1_plugin_registry_aca6e5e593b41bfac11ca268f5d15415d}{PluginRegistry}}\ \textcolor{keyword}{const}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \textcolor{comment}{//\ Returns\ the\ FlutterDesktopPluginRegistrarRef\ to\ register\ a\ plugin\ with\ the}}
+\DoxyCodeLine{00028\ \ \ \textcolor{comment}{//\ given\ name.}}
+\DoxyCodeLine{00029\ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00030\ \ \ \textcolor{comment}{//\ The\ name\ must\ be\ unique\ across\ the\ application.}}
+\DoxyCodeLine{00031\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{FlutterDesktopPluginRegistrarRef}}\ \doxymbox{\hyperlink{classflutter_1_1_plugin_registry_a8e1e7f9bfb87db06b94fe1c43d894c7f}{GetRegistrarForPlugin}}(}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ plugin\_name)\ =\ 0;}
+\DoxyCodeLine{00033\ \};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \}\ \ \textcolor{comment}{//\ namespace\ flutter}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FLUTTER\_SHELL\_PLATFORM\_COMMON\_CLIENT\_WRAPPER\_INCLUDE\_FLUTTER\_PLUGIN\_REGISTRY\_H\_}}
+
+\end{DoxyCode}

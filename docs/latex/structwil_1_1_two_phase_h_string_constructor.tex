@@ -1,0 +1,255 @@
+\doxysection{Dokumentacja struktury wil::Two\+Phase\+HString\+Constructor}
+\hypertarget{structwil_1_1_two_phase_h_string_constructor}{}\label{structwil_1_1_two_phase_h_string_constructor}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+
+
+{\ttfamily \+\#include $<$winrt.\+h$>$}
+
+
+
+Diagram współpracy dla wil::Two\+Phase\+HString\+Constructor:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=240pt]{structwil_1_1_two_phase_h_string_constructor__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a93014dcaef12a038246d58cc394da3f3}{Two\+Phase\+HString\+Constructor}} ()=delete
+\item 
+\doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a9ab074546fa51e9291de73797663cf70}{Two\+Phase\+HString\+Constructor}} (const Two\+Phase\+HString\+Constructor \&)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a07980fed05979715993098c36f4a0c31}{operator=}} (const \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a93014dcaef12a038246d58cc394da3f3}{Two\+Phase\+HString\+Constructor}} \&)=delete
+\item 
+\doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a14f8233179fd1eb7d985ae180c9e77dd}{Two\+Phase\+HString\+Constructor}} (Two\+Phase\+HString\+Constructor \&\&other) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+HSTRING \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a1a2b1eb45f1eb161f979882ac1f8fcdf}{Promote}} ()
+\begin{DoxyCompactList}\small\item\em Returns the HSTRING after it has been populated like Detatch() or release(); be sure to put this in a RAII type to manage its lifetime. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_aa0c88efc67bdda9b64ff95a41fe3a615}{\texorpdfstring{$\sim$}{\string~}\+Two\+Phase\+HString\+Constructor}} ()=default
+\item 
+\doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a41eaa8c17d99d5dd33b99f2938fed28f}{operator PCWSTR}} () const
+\item 
+wchar\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_aa93dcdadcb327bd78f552823c4450e5b}{Get}} () const
+\begin{DoxyCompactList}\small\item\em Returns a pointer for the buffer so it can be populated. \end{DoxyCompactList}\item 
+ULONG \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a8307afef8d46c368e5775c63902fa025}{Byte\+Size}} () const
+\begin{DoxyCompactList}\small\item\em Used to validate range of buffer when populating. \end{DoxyCompactList}\item 
+HRESULT \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a1669f99bc9f33bc60409e04f45121e71}{Validate}} (ULONG bytes\+Read) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a93014dcaef12a038246d58cc394da3f3}{Two\+Phase\+HString\+Constructor}} \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a609b69bdc22a41f377ddc24bb5af370c}{Preallocate}} (UINT32 character\+Length)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_ab3d72f0ce541bac88b2e9aabaf0d3303}{Two\+Phase\+HString\+Constructor}} (UINT32 character\+Length)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+UINT32 \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a64ee62a7473e994d2b4d7275a97ed426}{m\+\_\+character\+Length}}
+\item 
+\doxymbox{\hyperlink{structwil_1_1details_1_1string__maker}{details::\+string\+\_\+maker}}$<$ unique\+\_\+hstring $>$ \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a8ff3533264aafcb0f151b133ccb87e00}{m\+\_\+maker}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Opis szczegółowy}
+\doxylink{structwil_1_1_two_phase_h_string_constructor}{Two\+Phase\+HString\+Constructor} help using the 2 phase constructor pattern for HSTRINGs. \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~} auto string\+Constructor = wil::\+\+Two\+Phase\+HString\+Constructor::\+\+Preallocate(size); RETURN\+\_\+\+IF\+\_\+\+NULL\+\_\+\+ALLOC(string\+Constructor.\+Get());
+
+RETURN\+\_\+\+IF\+\_\+\+FAILED(stream-\/\texorpdfstring{$>$}{>}Read(string\+Constructor.\+Get(), string\+Constructor.\+Byte\+Size(), \&bytes\+Read));
+
+Validate stream contents, sizes must match, string must be null terminated. RETURN\+\_\+\+IF\+\_\+\+FAILED(string\+Constructor.\+Validate(bytes\+Read));
+
+wil::\+unique\+\_\+hstring string \{ string\+Constructor.\+Promote() \}; \texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}\texorpdfstring{$\sim$}{\string~}
+
+See also wil::\+unique\+\_\+hstring\+\_\+buffer. 
+
+\label{structwil_1_1_two_phase_h_string_constructor_doc-constructors}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a93014dcaef12a038246d58cc394da3f3}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!TwoPhaseHStringConstructor@{TwoPhaseHStringConstructor}}
+\index{TwoPhaseHStringConstructor@{TwoPhaseHStringConstructor}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{TwoPhaseHStringConstructor()}{TwoPhaseHStringConstructor()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a93014dcaef12a038246d58cc394da3f3} 
+wil::\+\+Two\+Phase\+HString\+Constructor::\+\+Two\+Phase\+HString\+Constructor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1_two_phase_h_string_constructor_a93014dcaef12a038246d58cc394da3f3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a9ab074546fa51e9291de73797663cf70}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!TwoPhaseHStringConstructor@{TwoPhaseHStringConstructor}}
+\index{TwoPhaseHStringConstructor@{TwoPhaseHStringConstructor}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{TwoPhaseHStringConstructor()}{TwoPhaseHStringConstructor()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a9ab074546fa51e9291de73797663cf70} 
+wil::\+\+Two\+Phase\+HString\+Constructor::\+\+Two\+Phase\+HString\+Constructor (\begin{DoxyParamCaption}\item[{const Two\+Phase\+HString\+Constructor \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1_two_phase_h_string_constructor_a9ab074546fa51e9291de73797663cf70_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a14f8233179fd1eb7d985ae180c9e77dd}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!TwoPhaseHStringConstructor@{TwoPhaseHStringConstructor}}
+\index{TwoPhaseHStringConstructor@{TwoPhaseHStringConstructor}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{TwoPhaseHStringConstructor()}{TwoPhaseHStringConstructor()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a14f8233179fd1eb7d985ae180c9e77dd} 
+wil::\+\+Two\+Phase\+HString\+Constructor::\+\+Two\+Phase\+HString\+Constructor (\begin{DoxyParamCaption}\item[{Two\+Phase\+HString\+Constructor \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1_two_phase_h_string_constructor_a14f8233179fd1eb7d985ae180c9e77dd_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_aa0c88efc67bdda9b64ff95a41fe3a615}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!````~TwoPhaseHStringConstructor@{\texorpdfstring{$\sim$}{\string~}TwoPhaseHStringConstructor}}
+\index{````~TwoPhaseHStringConstructor@{\texorpdfstring{$\sim$}{\string~}TwoPhaseHStringConstructor}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}TwoPhaseHStringConstructor()}{\string~TwoPhaseHStringConstructor()}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_aa0c88efc67bdda9b64ff95a41fe3a615} 
+wil::\+\+Two\+Phase\+HString\+Constructor::\+\texorpdfstring{$\sim$}{\string~}\+Two\+Phase\+HString\+Constructor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_ab3d72f0ce541bac88b2e9aabaf0d3303}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!TwoPhaseHStringConstructor@{TwoPhaseHStringConstructor}}
+\index{TwoPhaseHStringConstructor@{TwoPhaseHStringConstructor}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{TwoPhaseHStringConstructor()}{TwoPhaseHStringConstructor()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_ab3d72f0ce541bac88b2e9aabaf0d3303} 
+wil::\+\+Two\+Phase\+HString\+Constructor::\+\+Two\+Phase\+HString\+Constructor (\begin{DoxyParamCaption}\item[{UINT32}]{character\+Length}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=314pt]{structwil_1_1_two_phase_h_string_constructor_ab3d72f0ce541bac88b2e9aabaf0d3303_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{structwil_1_1_two_phase_h_string_constructor_doc-func-members}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a8307afef8d46c368e5775c63902fa025}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!ByteSize@{ByteSize}}
+\index{ByteSize@{ByteSize}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{ByteSize()}{ByteSize()}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a8307afef8d46c368e5775c63902fa025} 
+ULONG wil::\+\+Two\+Phase\+HString\+Constructor::\+\+Byte\+Size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Used to validate range of buffer when populating. 
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1_two_phase_h_string_constructor_a8307afef8d46c368e5775c63902fa025_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_aa93dcdadcb327bd78f552823c4450e5b}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!Get@{Get}}
+\index{Get@{Get}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{Get()}{Get()}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_aa93dcdadcb327bd78f552823c4450e5b} 
+wchar\+\_\+t \texorpdfstring{$\ast$}{*} wil::\+\+Two\+Phase\+HString\+Constructor::\+\+Get (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns a pointer for the buffer so it can be populated. 
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1_two_phase_h_string_constructor_aa93dcdadcb327bd78f552823c4450e5b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a41eaa8c17d99d5dd33b99f2938fed28f}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!operator PCWSTR@{operator PCWSTR}}
+\index{operator PCWSTR@{operator PCWSTR}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{operator PCWSTR()}{operator PCWSTR()}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a41eaa8c17d99d5dd33b99f2938fed28f} 
+wil::\+\+Two\+Phase\+HString\+Constructor::\+operator PCWSTR (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a07980fed05979715993098c36f4a0c31}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!operator=@{operator=}}
+\index{operator=@{operator=}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a07980fed05979715993098c36f4a0c31} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} wil::\+\+Two\+Phase\+HString\+Constructor::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a93014dcaef12a038246d58cc394da3f3}{Two\+Phase\+HString\+Constructor}} \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1_two_phase_h_string_constructor_a07980fed05979715993098c36f4a0c31_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a609b69bdc22a41f377ddc24bb5af370c}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!Preallocate@{Preallocate}}
+\index{Preallocate@{Preallocate}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{Preallocate()}{Preallocate()}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a609b69bdc22a41f377ddc24bb5af370c} 
+\doxymbox{\hyperlink{structwil_1_1_two_phase_h_string_constructor_a93014dcaef12a038246d58cc394da3f3}{Two\+Phase\+HString\+Constructor}} wil::\+\+Two\+Phase\+HString\+Constructor::\+\+Preallocate (\begin{DoxyParamCaption}\item[{UINT32}]{character\+Length}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1_two_phase_h_string_constructor_a609b69bdc22a41f377ddc24bb5af370c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a1a2b1eb45f1eb161f979882ac1f8fcdf}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!Promote@{Promote}}
+\index{Promote@{Promote}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{Promote()}{Promote()}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a1a2b1eb45f1eb161f979882ac1f8fcdf} 
+HSTRING wil::\+\+Two\+Phase\+HString\+Constructor::\+\+Promote (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the HSTRING after it has been populated like Detatch() or release(); be sure to put this in a RAII type to manage its lifetime. 
+
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a1669f99bc9f33bc60409e04f45121e71}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!Validate@{Validate}}
+\index{Validate@{Validate}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{Validate()}{Validate()}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a1669f99bc9f33bc60409e04f45121e71} 
+HRESULT wil::\+\+Two\+Phase\+HString\+Constructor::\+\+Validate (\begin{DoxyParamCaption}\item[{ULONG}]{bytes\+Read}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Ensure that the size of the data provided is consistent with the pre-\/allocated buffer. It seems that Windows\+Preallocate\+String\+Buffer() provides the null terminator in the buffer (based on testing) so this can be called before populating the buffer. Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structwil_1_1_two_phase_h_string_constructor_a1669f99bc9f33bc60409e04f45121e71_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{structwil_1_1_two_phase_h_string_constructor_doc-variable-members}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a64ee62a7473e994d2b4d7275a97ed426}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!m\_characterLength@{m\_characterLength}}
+\index{m\_characterLength@{m\_characterLength}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{m\_characterLength}{m\_characterLength}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a64ee62a7473e994d2b4d7275a97ed426} 
+UINT32 wil::\+\+Two\+Phase\+HString\+Constructor::\+m\+\_\+character\+Length\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{structwil_1_1_two_phase_h_string_constructor_a8ff3533264aafcb0f151b133ccb87e00}\index{wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}!m\_maker@{m\_maker}}
+\index{m\_maker@{m\_maker}!wil::TwoPhaseHStringConstructor@{wil::TwoPhaseHStringConstructor}}
+\doxysubsubsection{\texorpdfstring{m\_maker}{m\_maker}}
+{\footnotesize\ttfamily \label{structwil_1_1_two_phase_h_string_constructor_a8ff3533264aafcb0f151b133ccb87e00} 
+\doxymbox{\hyperlink{structwil_1_1details_1_1string__maker}{details::\+string\+\_\+maker}}$<$unique\+\_\+hstring$>$ wil::\+\+Two\+Phase\+HString\+Constructor::\+m\+\_\+maker\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej struktury została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{winrt_8h}{winrt.\+h}}\end{DoxyCompactItemize}

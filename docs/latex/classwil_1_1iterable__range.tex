@@ -1,0 +1,133 @@
+\doxysection{Dokumentacja szablonu klasy wil::iterable\+\_\+range\texorpdfstring{$<$}{<} T, err\+\_\+policy \texorpdfstring{$>$}{>}}
+\hypertarget{classwil_1_1iterable__range}{}\label{classwil_1_1iterable__range}\index{wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}}
+
+
+{\ttfamily \+\#include $<$winrt.\+h$>$}
+
+
+
+Diagram współpracy dla wil::iterable\+\_\+range\texorpdfstring{$<$}{<} T, err\+\_\+policy \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=167pt]{classwil_1_1iterable__range__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Komponenty}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classwil_1_1iterable__range_1_1iterable__iterator}{iterable\+\_\+iterator}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typy publiczne}
+\begin{DoxyCompactItemize}
+\item 
+typedef details::\+\+Map\+Iterator\+Result\+Type$<$ T $>$::\+type \doxymbox{\hyperlink{classwil_1_1iterable__range_a233411d926c1256e06fa36338d0700fc}{TResult}}
+\item 
+typedef details::\+\+Map\+To\+Smart\+Type$<$ \doxymbox{\hyperlink{classwil_1_1iterable__range_a233411d926c1256e06fa36338d0700fc}{TResult}} $>$::\+type \doxymbox{\hyperlink{classwil_1_1iterable__range_a7caa2a7b2586f07033a5ef3421b8511a}{TSmart}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range_a9c5c961ee8c5a6ecb940eae3dffc6c43}{iterable\+\_\+range}} (\+\_\+\+In\_ ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IIterable$<$ T $>$ \texorpdfstring{$\ast$}{*}iterable)
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range_1_1iterable__iterator}{iterable\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1iterable__range_a82afa9975251d9123d57ad49f735da86}{begin}} ()
+\item 
+\doxymbox{\hyperlink{classwil_1_1iterable__range_1_1iterable__iterator}{iterable\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1iterable__range_a056158d3881d4846298f9bd2be00be90}{end}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IIterable$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1iterable__range_ab0e0bb14fd46537974d42c5df9e5018b}{m\+\_\+iterable}}
+\end{DoxyCompactItemize}
+
+
+\label{classwil_1_1iterable__range_doc-typedef-members}
+\Hypertarget{classwil_1_1iterable__range_doc-typedef-members}
+\doxysubsection{Dokumentacja składowych definicji typu}
+\Hypertarget{classwil_1_1iterable__range_a233411d926c1256e06fa36338d0700fc}\index{wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}!TResult@{TResult}}
+\index{TResult@{TResult}!wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{TResult}{TResult}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range_a233411d926c1256e06fa36338d0700fc} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+typedef details::\+\+Map\+Iterator\+Result\+Type$<$T$>$::\+type \doxymbox{\hyperlink{classwil_1_1iterable__range}{wil::\+iterable\+\_\+range}}$<$ T, err\+\_\+policy $>$::\+\+TResult}
+
+\Hypertarget{classwil_1_1iterable__range_a7caa2a7b2586f07033a5ef3421b8511a}\index{wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}!TSmart@{TSmart}}
+\index{TSmart@{TSmart}!wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{TSmart}{TSmart}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range_a7caa2a7b2586f07033a5ef3421b8511a} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+typedef details::\+\+Map\+To\+Smart\+Type$<$\doxymbox{\hyperlink{classwil_1_1iterable__range_a233411d926c1256e06fa36338d0700fc}{TResult}}$>$::\+type \doxymbox{\hyperlink{classwil_1_1iterable__range}{wil::\+iterable\+\_\+range}}$<$ T, err\+\_\+policy $>$::\+\+TSmart}
+
+
+
+\label{classwil_1_1iterable__range_doc-constructors}
+\Hypertarget{classwil_1_1iterable__range_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classwil_1_1iterable__range_a9c5c961ee8c5a6ecb940eae3dffc6c43}\index{wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}!iterable\_range@{iterable\_range}}
+\index{iterable\_range@{iterable\_range}!wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{iterable\_range()}{iterable\_range()}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range_a9c5c961ee8c5a6ecb940eae3dffc6c43} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range}{wil::\+iterable\+\_\+range}}$<$ T, err\+\_\+policy $>$::\+iterable\+\_\+range (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IIterable$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{iterable}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=322pt]{classwil_1_1iterable__range_a9c5c961ee8c5a6ecb940eae3dffc6c43_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1iterable__range_doc-func-members}
+\Hypertarget{classwil_1_1iterable__range_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classwil_1_1iterable__range_a82afa9975251d9123d57ad49f735da86}\index{wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}!begin@{begin}}
+\index{begin@{begin}!wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range_a82afa9975251d9123d57ad49f735da86} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range_1_1iterable__iterator}{iterable\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1iterable__range}{wil::\+iterable\+\_\+range}}$<$ T, err\+\_\+policy $>$::\+begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=306pt]{classwil_1_1iterable__range_a82afa9975251d9123d57ad49f735da86_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classwil_1_1iterable__range_a056158d3881d4846298f9bd2be00be90}\index{wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}!end@{end}}
+\index{end@{end}!wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range_a056158d3881d4846298f9bd2be00be90} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+\doxymbox{\hyperlink{classwil_1_1iterable__range_1_1iterable__iterator}{iterable\+\_\+iterator}} \doxymbox{\hyperlink{classwil_1_1iterable__range}{wil::\+iterable\+\_\+range}}$<$ T, err\+\_\+policy $>$::\+end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=327pt]{classwil_1_1iterable__range_a056158d3881d4846298f9bd2be00be90_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classwil_1_1iterable__range_doc-variable-members}
+\Hypertarget{classwil_1_1iterable__range_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classwil_1_1iterable__range_ab0e0bb14fd46537974d42c5df9e5018b}\index{wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}!m\_iterable@{m\_iterable}}
+\index{m\_iterable@{m\_iterable}!wil::iterable\_range$<$ T, err\_policy $>$@{wil::iterable\_range$<$ T, err\_policy $>$}}
+\doxysubsubsection{\texorpdfstring{m\_iterable}{m\_iterable}}
+{\footnotesize\ttfamily \label{classwil_1_1iterable__range_ab0e0bb14fd46537974d42c5df9e5018b} 
+template$<$typename T, typename err\+\_\+policy = err\+\_\+exception\+\_\+policy$>$ \\
+ABI::\+\+Windows::\+\+Foundation::\+\+Collections::\+\+IIterable$<$T$>$\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classwil_1_1iterable__range}{wil::\+iterable\+\_\+range}}$<$ T, err\+\_\+policy $>$::\+m\+\_\+iterable\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.\+Windows.\+Implementation\+Library/\+include/\+wil/\doxymbox{\hyperlink{winrt_8h}{winrt.\+h}}\end{DoxyCompactItemize}

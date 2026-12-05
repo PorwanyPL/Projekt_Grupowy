@@ -112,20 +112,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_social_c
 </div><!--header-->
 <div class="contents">
 
-<p>Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firmami (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firmami (ClientUser n - m Com...">ClientUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a>). Diagram nie podaje danych logowania klienta - przyjęto te same pola co w <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> (Email, PasswordHash).  
+<p>Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zarządzania nimi (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a>). Diagram nie podaje danych logowania klienta - przyjęto te same pola co w <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> (Email, PasswordHash).  
  <a href="#details">Więcej...</a></p>
 <div class="dynheader">
 Diagram współpracy dla SocialContent.Api.Domain.Entities.ClientUser:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user__coll__graph.png" border="0" usemap="#a_social_content_8_api_8_domain_8_entities_8_client_user_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_social_content_8_api_8_domain_8_entities_8_client_user_coll__map" id="a_social_content_8_api_8_domain_8_entities_8_client_user_coll__map">
-<area shape="rect" title="Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firmami (ClientUser n &#45; m Com..." alt="" coords="5,5,174,283"/>
+<area shape="rect" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar..." alt="" coords="5,5,174,347"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Metody publiczne</h2></td></tr>
-<tr class="memitem:af09e715f2654984f3542c7a69c79d3c2" id="r_af09e715f2654984f3542c7a69c79d3c2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af09e715f2654984f3542c7a69c79d3c2">Update&lt; T &gt;</a> (T value)</td></tr>
+<tr class="memitem:aee98719bd2699f3875d40ece49372a80" id="r_aee98719bd2699f3875d40ece49372a80"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#aee98719bd2699f3875d40ece49372a80">SetTwoFactorEnabled</a> (bool enabled)</td></tr>
+<tr class="memitem:af09e715f2654984f3542c7a69c79d3c2" id="r_af09e715f2654984f3542c7a69c79d3c2"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#af09e715f2654984f3542c7a69c79d3c2">Update&lt; T &gt;</a> (T value)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Statyczne metody publiczne</h2></td></tr>
@@ -142,14 +143,19 @@ Właściwości</h2></td></tr>
 <tr class="memdesc:aa04b57fb38fe0fa2b4278fee93b2757d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identyfikator logowania: adres e-mail w postaci znormalizowanej.  <br /></td></tr>
 <tr class="memitem:a6729a0a110ba785b7832b5445b4df660" id="r_a6729a0a110ba785b7832b5445b4df660"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#a6729a0a110ba785b7832b5445b4df660">PasswordHash</a> = null!<code> [get, private set]</code></td></tr>
 <tr class="memdesc:a6729a0a110ba785b7832b5445b4df660"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hasz PBKDF2 w formacie "v1.iteracje.sól.hasz". Nigdy nie opuszcza warstwy serwisów.  <br /></td></tr>
-<tr class="memitem:aac7368e48ed7d283fe383238b6757d70" id="r_aac7368e48ed7d283fe383238b6757d70"><td class="memItemLeft">List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html">CompanyUser</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aac7368e48ed7d283fe383238b6757d70">CompanyUsers</a> = new()<code> [get, private set]</code></td></tr>
+<tr class="memitem:a30f33d63584c41bcba5c665d10fc5496" id="r_a30f33d63584c41bcba5c665d10fc5496"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a30f33d63584c41bcba5c665d10fc5496">TwoFactorEnabled</a><code> [get, private set]</code></td></tr>
+<tr class="memdesc:a30f33d63584c41bcba5c665d10fc5496"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weryfikacja dwuetapowa: gdy true, logowanie wymaga dodatkowo kodu wysłanego na adres e-mail.  <br /></td></tr>
+<tr class="memitem:a4d28990e0919eee9ab9b235770e22af9" id="r_a4d28990e0919eee9ab9b235770e22af9"><td class="memItemLeft">List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html">CompanyClient</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4d28990e0919eee9ab9b235770e22af9">Companies</a> = new()<code> [get, private set]</code></td></tr>
+<tr class="memdesc:a4d28990e0919eee9ab9b235770e22af9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Relacje z firmami (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a>).  <br /></td></tr>
+<tr class="memitem:acad1ca9482727a1e291b7f6e4d43f78c" id="r_acad1ca9482727a1e291b7f6e4d43f78c"><td class="memItemLeft">List&lt; <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acad1ca9482727a1e291b7f6e4d43f78c">SocialAccounts</a> = new()<code> [get, private set]</code></td></tr>
+<tr class="memdesc:acad1ca9482727a1e291b7f6e4d43f78c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konta społecznościowe klienta (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a>).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Metody prywatne</h2></td></tr>
 <tr class="memitem:a2fd9f12afad84917fb423a8213d35f4b" id="r_a2fd9f12afad84917fb423a8213d35f4b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2fd9f12afad84917fb423a8213d35f4b">ClientUser</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
-<div class="textblock"><p>Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firmami (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie i może być powiązany z wieloma firmami (ClientUser n - m Com...">ClientUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a>). Diagram nie podaje danych logowania klienta - przyjęto te same pola co w <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser i SocialAccount oraz ustala rel...">CompanyUser</a> (Email, PasswordHash). </p>
+<div class="textblock"><p>Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zarządzania nimi (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a>). Diagram nie podaje danych logowania klienta - przyjęto te same pola co w <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a> (Email, PasswordHash). </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Dokumentacja konstruktora i destruktora</h2>
 <a id="a2fd9f12afad84917fb423a8213d35f4b" name="a2fd9f12afad84917fb423a8213d35f4b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2fd9f12afad84917fb423a8213d35f4b">&#9670;&#160;</a></span>ClientUser()</h2>
@@ -258,6 +264,31 @@ Oto graf wywoływań tej funkcji:</div>
 
 </div>
 </div>
+<a id="aee98719bd2699f3875d40ece49372a80" name="aee98719bd2699f3875d40ece49372a80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee98719bd2699f3875d40ece49372a80">&#9670;&#160;</a></span>SetTwoFactorEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.ClientUser.SetTwoFactorEnabled </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="af09e715f2654984f3542c7a69c79d3c2" name="af09e715f2654984f3542c7a69c79d3c2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af09e715f2654984f3542c7a69c79d3c2">&#9670;&#160;</a></span>Update&lt; T &gt;()</h2>
 
@@ -268,7 +299,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Domain.Entities.ClientUser.Update&lt; T &gt; </td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.ClientUser.Update&lt; T &gt; </td>
           <td>(</td>
           <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
           <td></td>
@@ -314,8 +345,8 @@ Oto graf wywoływań tej funkcji:</div>
 
 </div>
 </div>
-<a id="aac7368e48ed7d283fe383238b6757d70" name="aac7368e48ed7d283fe383238b6757d70"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac7368e48ed7d283fe383238b6757d70">&#9670;&#160;</a></span>CompanyUsers</h2>
+<a id="a4d28990e0919eee9ab9b235770e22af9" name="a4d28990e0919eee9ab9b235770e22af9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d28990e0919eee9ab9b235770e22af9">&#9670;&#160;</a></span>Companies</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -324,7 +355,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">List&lt;<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html">CompanyUser</a>&gt; SocialContent.Api.Domain.Entities.ClientUser.CompanyUsers = new()</td>
+          <td class="memname">List&lt;<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_client.html">CompanyClient</a>&gt; SocialContent.Api.Domain.Entities.ClientUser.Companies = new()</td>
         </tr>
       </table>
   </td>
@@ -333,6 +364,8 @@ Oto graf wywoływań tej funkcji:</div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Relacje z firmami (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> n - m <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user.html" title="Administrator firmy. Rejestruje się jako pierwszy, tworzy ManagerUser, przyjmuje zaproszenia klientów...">CompanyUser</a>). </p>
 
 </div>
 </div>
@@ -469,6 +502,54 @@ Oto graf wywoływań tej funkcji:</div>
 </div><div class="memdoc">
 
 <p>Hasz PBKDF2 w formacie "v1.iteracje.sól.hasz". Nigdy nie opuszcza warstwy serwisów. </p>
+
+</div>
+</div>
+<a id="acad1ca9482727a1e291b7f6e4d43f78c" name="acad1ca9482727a1e291b7f6e4d43f78c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acad1ca9482727a1e291b7f6e4d43f78c">&#9670;&#160;</a></span>SocialAccounts</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt;<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html">SocialAccount</a>&gt; SocialContent.Api.Domain.Entities.ClientUser.SocialAccounts = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Konta społecznościowe klienta (<a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_client_user.html" title="Klient firm. Rejestruje się samodzielnie, tworzy własne konta społecznościowe i zaprasza firmy do zar...">ClientUser</a> 1 - n <a class="el" href="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account.html" title="Konto w mediach społecznościowych (Facebook, Instagram, TikTok). Relacje z diagramu: n - m ManagerUse...">SocialAccount</a>). </p>
+
+</div>
+</div>
+<a id="a30f33d63584c41bcba5c665d10fc5496" name="a30f33d63584c41bcba5c665d10fc5496"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30f33d63584c41bcba5c665d10fc5496">&#9670;&#160;</a></span>TwoFactorEnabled</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SocialContent.Api.Domain.Entities.ClientUser.TwoFactorEnabled</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Weryfikacja dwuetapowa: gdy true, logowanie wymaga dodatkowo kodu wysłanego na adres e-mail. </p>
 
 </div>
 </div>

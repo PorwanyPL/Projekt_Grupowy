@@ -1,0 +1,92 @@
+\doxysection{Dokumentacja klasy flutter::Binary\+Messenger}
+\hypertarget{classflutter_1_1_binary_messenger}{}\label{classflutter_1_1_binary_messenger}\index{flutter::BinaryMessenger@{flutter::BinaryMessenger}}
+
+
+{\ttfamily \+\#include $<$binary\+\_\+messenger.\+h$>$}
+
+
+
+Diagram dziedziczenia dla flutter::Binary\+Messenger
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=213pt]{classflutter_1_1_binary_messenger__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla flutter::Binary\+Messenger:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=195pt]{classflutter_1_1_binary_messenger__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_binary_messenger_a43590c0181249a13d1c8d4843c79d246}{\texorpdfstring{$\sim$}{\string~}\+Binary\+Messenger}} ()=default
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_binary_messenger_adc3c50a7c22c43b17e0a9d263ddc854a}{Send}} (const std::\+string \&channel, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}message, size\+\_\+t message\+\_\+size, \doxymbox{\hyperlink{namespaceflutter_a6a5e50ed6280614eb3711a0acf379973}{Binary\+Reply}} reply=nullptr) const =0
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_binary_messenger_ae2183e1f481e789d7fd83b74f563f3c7}{Set\+Message\+Handler}} (const std::\+string \&channel, \doxymbox{\hyperlink{namespaceflutter_a273b50adfdcf6d05ebd06bde2e4facb7}{Binary\+Message\+Handler}} handler)=0
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_binary_messenger_doc-constructors}
+\Hypertarget{classflutter_1_1_binary_messenger_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_binary_messenger_a43590c0181249a13d1c8d4843c79d246}\index{flutter::BinaryMessenger@{flutter::BinaryMessenger}!````~BinaryMessenger@{\texorpdfstring{$\sim$}{\string~}BinaryMessenger}}
+\index{````~BinaryMessenger@{\texorpdfstring{$\sim$}{\string~}BinaryMessenger}!flutter::BinaryMessenger@{flutter::BinaryMessenger}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}BinaryMessenger()}{\string~BinaryMessenger()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_binary_messenger_a43590c0181249a13d1c8d4843c79d246} 
+virtual flutter::\+\+Binary\+Messenger::\+\texorpdfstring{$\sim$}{\string~}\+Binary\+Messenger (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+
+
+\label{classflutter_1_1_binary_messenger_doc-func-members}
+\Hypertarget{classflutter_1_1_binary_messenger_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_binary_messenger_adc3c50a7c22c43b17e0a9d263ddc854a}\index{flutter::BinaryMessenger@{flutter::BinaryMessenger}!Send@{Send}}
+\index{Send@{Send}!flutter::BinaryMessenger@{flutter::BinaryMessenger}}
+\doxysubsubsection{\texorpdfstring{Send()}{Send()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_binary_messenger_adc3c50a7c22c43b17e0a9d263ddc854a} 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Binary\+Messenger::\+\+Send (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{channel}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{message}{, }\item[{size\+\_\+t}]{message\+\_\+size}{, }\item[{\doxymbox{\hyperlink{namespaceflutter_a6a5e50ed6280614eb3711a0acf379973}{Binary\+Reply}}}]{reply}{ = {\ttfamily nullptr}}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_binary_messenger_impl_aebb45a38d8523594c334cd0117a3d3ac}{flutter::\+\+Binary\+Messenger\+Impl}}.
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_binary_messenger_adc3c50a7c22c43b17e0a9d263ddc854a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_binary_messenger_ae2183e1f481e789d7fd83b74f563f3c7}\index{flutter::BinaryMessenger@{flutter::BinaryMessenger}!SetMessageHandler@{SetMessageHandler}}
+\index{SetMessageHandler@{SetMessageHandler}!flutter::BinaryMessenger@{flutter::BinaryMessenger}}
+\doxysubsubsection{\texorpdfstring{SetMessageHandler()}{SetMessageHandler()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_binary_messenger_ae2183e1f481e789d7fd83b74f563f3c7} 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Binary\+Messenger::\+\+Set\+Message\+Handler (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{channel}{, }\item[{\doxymbox{\hyperlink{namespaceflutter_a273b50adfdcf6d05ebd06bde2e4facb7}{Binary\+Message\+Handler}}}]{handler}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_binary_messenger_impl_ad75a8b232ab096cfbe484ede08e6ab88}{flutter::\+\+Binary\+Messenger\+Impl}}.
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_binary_messenger_ae2183e1f481e789d7fd83b74f563f3c7_icgraph}
+\end{center}
+\end{figure}
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{binary__messenger_8h}{binary\+\_\+messenger.\+h}}\end{DoxyCompactItemize}

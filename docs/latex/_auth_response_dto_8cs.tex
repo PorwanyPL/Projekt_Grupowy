@@ -12,5 +12,5 @@ namespace \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos}{Social
 \doxysubsubsection*{Funkcje}
 \begin{DoxyCompactItemize}
 \item 
-record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_adc100c67a5389ea3e3dba008ea2d9310}{Social\+Content.\+Api.\+Dtos.\+Auth\+Response\+Dto}} (string Access\+Token, string Token\+Type, Date\+Time Expires\+At, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a54fa4a1178843b0d4b61dbaa9a6c64f9}{User\+Profile\+Dto}} User)
-\begin{DoxyCompactList}\small\item\em Wynik rejestracji lub logowania. \end{DoxyCompactList}\end{DoxyCompactItemize}
+record \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a00134e83e8e271f61c2cfe9c5e1cf9e6}{Social\+Content.\+Api.\+Dtos.\+Auth\+Response\+Dto}} (string Access\+Token, string Token\+Type, Date\+Time Expires\+At, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_aba9e7903ed027e58c9cff9a218999233}{User\+Profile\+Dto}}? User, bool Two\+Factor\+Required=false, Guid? Challenge\+Id=null, string? Masked\+Email=null)
+\begin{DoxyCompactList}\small\item\em Wynik rejestracji lub logowania (także pierwszego kroku logowania z weryfikacją dwuetapową). \end{DoxyCompactList}\end{DoxyCompactItemize}

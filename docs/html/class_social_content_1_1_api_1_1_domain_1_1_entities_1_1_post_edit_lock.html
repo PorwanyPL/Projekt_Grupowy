@@ -127,9 +127,9 @@ Diagram współpracy dla SocialContent.Api.Domain.Entities.PostEditLock:</div>
 Metody publiczne</h2></td></tr>
 <tr class="memitem:a4e41299cdf6c44fa94836d23b98f17a0" id="r_a4e41299cdf6c44fa94836d23b98f17a0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4e41299cdf6c44fa94836d23b98f17a0">IsExpired</a> (DateTime now)</td></tr>
 <tr class="memitem:adc4fbc0d1f3d93686da0cf34be4de283" id="r_adc4fbc0d1f3d93686da0cf34be4de283"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adc4fbc0d1f3d93686da0cf34be4de283">IsHeldBy</a> (Guid userId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> role)</td></tr>
-<tr class="memitem:ad3fd0a51753233a38f0e7ab921653b84" id="r_ad3fd0a51753233a38f0e7ab921653b84"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad3fd0a51753233a38f0e7ab921653b84">Renew</a> (DateTime now, TimeSpan ttl)</td></tr>
+<tr class="memitem:ad3fd0a51753233a38f0e7ab921653b84" id="r_ad3fd0a51753233a38f0e7ab921653b84"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad3fd0a51753233a38f0e7ab921653b84">Renew</a> (DateTime now, TimeSpan ttl)</td></tr>
 <tr class="memdesc:ad3fd0a51753233a38f0e7ab921653b84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Odnowienie przez obecnego właściciela.  <br /></td></tr>
-<tr class="memitem:ad5ec65b71f9e76d208d5ebf36d31e639" id="r_ad5ec65b71f9e76d208d5ebf36d31e639"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad5ec65b71f9e76d208d5ebf36d31e639">TakeOver</a> (Guid holderId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> role, string holderName, DateTime now, TimeSpan ttl)</td></tr>
+<tr class="memitem:ad5ec65b71f9e76d208d5ebf36d31e639" id="r_ad5ec65b71f9e76d208d5ebf36d31e639"><td class="memItemLeft"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad5ec65b71f9e76d208d5ebf36d31e639">TakeOver</a> (Guid holderId, <a class="el" href="namespace_social_content_1_1_api_1_1_domain_1_1_enums.html#a2adf2fac8bbf2b0d3e29a8d90a5fb38c">UserRole</a> role, string holderName, DateTime now, TimeSpan ttl)</td></tr>
 <tr class="memdesc:ad5ec65b71f9e76d208d5ebf36d31e639"><td class="mdescLeft">&#160;</td><td class="mdescRight">Przejęcie wygasłej blokady przez inną osobę.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
@@ -316,17 +316,23 @@ Oto graf wywoływań tej funkcji:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_adc4fbc0d1f3d93686da0cf34be4de283_icgraph.png" border="0" usemap="#aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_adc4fbc0d1f3d93686da0cf34be4de283_icgraph" loading="lazy" alt=""/></div>
 <map name="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_adc4fbc0d1f3d93686da0cf34be4de283_icgraph" id="aclass_social_content_1_1_api_1_1_domain_1_1_entities_1_1_post_edit_lock_adc4fbc0d1f3d93686da0cf34be4de283_icgraph">
-<area shape="rect" title=" " alt="" coords="472,105,677,148"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#ad68455482f9e3d3bf294508f96e06720" title=" " alt="" coords="239,105,424,148"/>
-<area shape="poly" title=" " alt="" coords="454,127,425,129,424,124,459,126"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a7634ed867ee975a34c794accc9d6ac9e" title=" " alt="" coords="5,5,191,48"/>
-<area shape="poly" title=" " alt="" coords="271,99,190,62,162,51,162,46,192,58,276,97"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a3ec6db839d5f57ac67f149ccc51ce026" title=" " alt="" coords="5,72,191,115"/>
-<area shape="poly" title=" " alt="" coords="221,112,192,109,191,104,226,110"/>
+<area shape="rect" title=" " alt="" coords="723,105,929,148"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a1d7f92bbaba6c10bcdb58ffcb0c6db04" title=" " alt="" coords="490,105,675,148"/>
+<area shape="poly" title=" " alt="" coords="705,127,676,129,675,124,710,126"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#aadba8da985596d791aab4b95a066d625" title="Lista postów z filtrami (status, osoba, tagi, konta, platformy, daty); kategorie łączą się koniunkcją..." alt="" coords="248,72,433,115"/>
+<area shape="poly" title=" " alt="" coords="472,112,434,109,433,103,477,111"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a21b2929133a61fea67c9dea13431f2cf" title=" " alt="" coords="239,139,442,181"/>
+<area shape="poly" title=" " alt="" coords="472,142,443,149,442,143,477,141"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a271d069840069b80370a169bc75a9a5b" title="Klient akceptuje post swojego konta: publikacja od razu albo zaplanowana, zależnie od terminu." alt="" coords="5,5,191,48"/>
+<area shape="poly" title=" " alt="" coords="242,131,237,129,221,112,212,95,204,78,189,62,173,51,172,46,192,58,209,75,217,92,225,109,240,125,248,131"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a7634ed867ee975a34c794accc9d6ac9e" title=" " alt="" coords="5,72,191,115"/>
+<area shape="poly" title=" " alt="" coords="244,135,179,118,178,113,248,133"/>
 <area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a256107616ea4243a6eba8287fee38541" title=" " alt="" coords="5,139,191,181"/>
-<area shape="poly" title=" " alt="" coords="221,143,192,149,190,144,226,141"/>
-<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a5f040531a9eca6741b0d0a794e9c7ef9" title=" " alt="" coords="5,205,191,248"/>
-<area shape="poly" title=" " alt="" coords="276,154,192,196,163,207,161,202,190,191,271,156"/>
+<area shape="poly" title=" " alt="" coords="220,161,192,163,190,157,225,159"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#afe3fe060f32a8cdf556f5e9b135ef8d4" title="Klient odrzuca post swojego konta (opcjonalnie z uwagami do poprawy); autorzy dostają powiadomienie z..." alt="" coords="5,205,191,248"/>
+<area shape="poly" title=" " alt="" coords="244,187,179,207,177,202,248,185"/>
+<area shape="rect" href="class_social_content_1_1_api_1_1_services_1_1_post_service.html#a5f040531a9eca6741b0d0a794e9c7ef9" title=" " alt="" coords="5,272,191,315"/>
+<area shape="poly" title=" " alt="" coords="302,190,250,228,192,262,166,274,165,269,189,258,247,224,297,192"/>
 </map>
 </div>
 
@@ -342,7 +348,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Domain.Entities.PostEditLock.Renew </td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.PostEditLock.Renew </td>
           <td>(</td>
           <td class="paramtype">DateTime</td>          <td class="paramname"><span class="paramname"><em>now</em></span>, </td>
         </tr>
@@ -373,7 +379,7 @@ Oto graf wywoływań tej funkcji:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void SocialContent.Api.Domain.Entities.PostEditLock.TakeOver </td>
+          <td class="memname"><a class="el" href="cppwinrt_8h.html#a1d70f717c61bf0b3eb27a9bf628a9355">void</a> SocialContent.Api.Domain.Entities.PostEditLock.TakeOver </td>
           <td>(</td>
           <td class="paramtype">Guid</td>          <td class="paramname"><span class="paramname"><em>holderId</em></span>, </td>
         </tr>

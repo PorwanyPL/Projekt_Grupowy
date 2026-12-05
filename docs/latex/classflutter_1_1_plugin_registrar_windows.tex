@@ -1,0 +1,283 @@
+\doxysection{Dokumentacja klasy flutter::Plugin\+Registrar\+Windows}
+\hypertarget{classflutter_1_1_plugin_registrar_windows}{}\label{classflutter_1_1_plugin_registrar_windows}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+
+
+{\ttfamily \+\#include $<$plugin\+\_\+registrar\+\_\+windows.\+h$>$}
+
+
+
+Diagram dziedziczenia dla flutter::Plugin\+Registrar\+Windows
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classflutter_1_1_plugin_registrar_windows__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagram współpracy dla flutter::Plugin\+Registrar\+Windows:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classflutter_1_1_plugin_registrar_windows__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{Plugin\+Registrar\+Windows}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} core\+\_\+registrar)
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_ad6017fcc6ceae29e8f8b04f6509a50e5}{\texorpdfstring{$\sim$}{\string~}\+Plugin\+Registrar\+Windows}} ()
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_aba51bc9f567e29345a07b986996efe49}{Plugin\+Registrar\+Windows}} (Plugin\+Registrar\+Windows const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{Plugin\+Registrar\+Windows}} \& \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a69ede89bc7196e09a88b8c97319a99b7}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{Plugin\+Registrar\+Windows}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_view}{Flutter\+View}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a78f4db6b5c7fcc5a898d057c6eb7609e}{Get\+View}} ()
+\item 
+std::\+shared\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_flutter_view}{Flutter\+View}} $>$ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a61a215dd83b8982db93e87a514c0e3c4}{Get\+View\+By\+Id}} (\doxymbox{\hyperlink{namespaceflutter_aa6fc991da83dec3f0308ac1aac075fb1}{Flutter\+View\+Id}} view\+\_\+id) const
+\item 
+int \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a30f63cb8869aef4371c00591b197e09c}{Register\+Top\+Level\+Window\+Proc\+Delegate}} (\doxymbox{\hyperlink{namespaceflutter_a14d30acbf397b00ed1cf4c77ebd5e276}{Window\+Proc\+Delegate}} delegate)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a8295b1ecd210ca6bfaccb158657fc730}{Unregister\+Top\+Level\+Window\+Proc\+Delegate}} (int proc\+\_\+id)
+\item 
+bool \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a28d27ecf6b8504b72bd302a4f1d52968}{Get\+Graphics\+Adapter}} (IDXGIAdapter \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}adapter\+\_\+out)
+\end{DoxyCompactItemize}
+\doxysubsection*{Metody publiczne dziedziczone z \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar}{flutter::\+\+Plugin\+Registrar}}}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}{Plugin\+Registrar}} (\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} core\+\_\+registrar)
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_acbceb4505001813af8d41b26a6fe2e88}{\texorpdfstring{$\sim$}{\string~}\+Plugin\+Registrar}} ()
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_aedfda9dc374d0c8beb79d511895d10a2}{Plugin\+Registrar}} (Plugin\+Registrar const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}{Plugin\+Registrar}} \& \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a5bcf3b1a3e090dbbbe91b1d35d70d3ad}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a620c3610dc6a1a81d5528f8caca2cb78}{Plugin\+Registrar}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_binary_messenger}{Binary\+Messenger}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_ae05dfa45ce3ce6d04f045a5c18374be2}{messenger}} ()
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_texture_registrar}{Texture\+Registrar}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a080d5c5ad74d6af35439eae31db0ea7f}{texture\+\_\+registrar}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a070dc133e75a161f1108e1db8f3af300}{Add\+Plugin}} (std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_plugin}{Plugin}} $>$ plugin)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+std::\+optional$<$ LRESULT $>$ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a69f2c26378e7ccb0e9f398f808d9fd1c}{Call\+Top\+Level\+Window\+Proc\+Delegates}} (HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Statyczne metody prywatne}
+\begin{DoxyCompactItemize}
+\item 
+static bool \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_acc24997118e4d95dc6de9446ccf0bc3b}{On\+Top\+Level\+Window\+Proc}} (HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam, \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}user\+\_\+data, LRESULT \texorpdfstring{$\ast$}{*}result)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atrybuty prywatne}
+\begin{DoxyCompactItemize}
+\item 
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_flutter_view}{Flutter\+View}} $>$ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_ad349d7854936e10ecae20b131ff64e08}{implicit\+\_\+view\_}}
+\item 
+int \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a6b762f1ea1b458b0e2554e4b39da0fa7}{next\+\_\+window\+\_\+proc\+\_\+delegate\+\_\+id\_}} = 1
+\item 
+std::\+map$<$ int, \doxymbox{\hyperlink{namespaceflutter_a14d30acbf397b00ed1cf4c77ebd5e276}{Window\+Proc\+Delegate}} $>$ \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a6ec1786485636637b8e2c458f12604a5}{window\+\_\+proc\+\_\+delegates\_}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Dodatkowe dziedziczone składowe}
+\doxysubsection*{Metody chronione dziedziczone z \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar}{flutter::\+\+Plugin\+Registrar}}}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_a09f4d1ea0fb6e81ab3e15bc62c1e6ac2}{registrar}} () const
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_aec626cd56885b1e91daf447fc58f5b95}{Clear\+Plugins}} ()
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_plugin_registrar_windows_doc-constructors}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!PluginRegistrarWindows@{PluginRegistrarWindows}}
+\index{PluginRegistrarWindows@{PluginRegistrarWindows}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{PluginRegistrarWindows()}{PluginRegistrarWindows()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6} 
+flutter::\+\+Plugin\+Registrar\+Windows::\+\+Plugin\+Registrar\+Windows (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{flutter__plugin__registrar_8h_a14d8082bd462b15eb9b6504529f87d6d}{Flutter\+Desktop\+Plugin\+Registrar\+Ref}}}]{core\+\_\+registrar}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_ad6017fcc6ceae29e8f8b04f6509a50e5}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!````~PluginRegistrarWindows@{\texorpdfstring{$\sim$}{\string~}PluginRegistrarWindows}}
+\index{````~PluginRegistrarWindows@{\texorpdfstring{$\sim$}{\string~}PluginRegistrarWindows}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}PluginRegistrarWindows()}{\string~PluginRegistrarWindows()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_ad6017fcc6ceae29e8f8b04f6509a50e5} 
+virtual flutter::\+\+Plugin\+Registrar\+Windows::\+\texorpdfstring{$\sim$}{\string~}\+Plugin\+Registrar\+Windows (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_ad6017fcc6ceae29e8f8b04f6509a50e5_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_aba51bc9f567e29345a07b986996efe49}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!PluginRegistrarWindows@{PluginRegistrarWindows}}
+\index{PluginRegistrarWindows@{PluginRegistrarWindows}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{PluginRegistrarWindows()}{PluginRegistrarWindows()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_aba51bc9f567e29345a07b986996efe49} 
+flutter::\+\+Plugin\+Registrar\+Windows::\+\+Plugin\+Registrar\+Windows (\begin{DoxyParamCaption}\item[{Plugin\+Registrar\+Windows const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_aba51bc9f567e29345a07b986996efe49_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_plugin_registrar_windows_doc-func-members}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_a69f2c26378e7ccb0e9f398f808d9fd1c}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!CallTopLevelWindowProcDelegates@{CallTopLevelWindowProcDelegates}}
+\index{CallTopLevelWindowProcDelegates@{CallTopLevelWindowProcDelegates}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{CallTopLevelWindowProcDelegates()}{CallTopLevelWindowProcDelegates()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_a69f2c26378e7ccb0e9f398f808d9fd1c} 
+std::\+optional$<$ LRESULT $>$ flutter::\+\+Plugin\+Registrar\+Windows::\+\+Call\+Top\+Level\+Window\+Proc\+Delegates (\begin{DoxyParamCaption}\item[{HWND}]{hwnd}{, }\item[{UINT}]{message}{, }\item[{WPARAM}]{wparam}{, }\item[{LPARAM}]{lparam}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_a28d27ecf6b8504b72bd302a4f1d52968}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!GetGraphicsAdapter@{GetGraphicsAdapter}}
+\index{GetGraphicsAdapter@{GetGraphicsAdapter}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{GetGraphicsAdapter()}{GetGraphicsAdapter()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_a28d27ecf6b8504b72bd302a4f1d52968} 
+bool flutter::\+\+Plugin\+Registrar\+Windows::\+\+Get\+Graphics\+Adapter (\begin{DoxyParamCaption}\item[{IDXGIAdapter \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{adapter\+\_\+out}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_a28d27ecf6b8504b72bd302a4f1d52968_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_a78f4db6b5c7fcc5a898d057c6eb7609e}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!GetView@{GetView}}
+\index{GetView@{GetView}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{GetView()}{GetView()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_a78f4db6b5c7fcc5a898d057c6eb7609e} 
+\doxymbox{\hyperlink{classflutter_1_1_flutter_view}{Flutter\+View}} \texorpdfstring{$\ast$}{*} flutter::\+\+Plugin\+Registrar\+Windows::\+\+Get\+View (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_a61a215dd83b8982db93e87a514c0e3c4}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!GetViewById@{GetViewById}}
+\index{GetViewById@{GetViewById}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{GetViewById()}{GetViewById()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_a61a215dd83b8982db93e87a514c0e3c4} 
+std::\+shared\+\_\+ptr$<$ \doxymbox{\hyperlink{classflutter_1_1_flutter_view}{Flutter\+View}} $>$ flutter::\+\+Plugin\+Registrar\+Windows::\+\+Get\+View\+By\+Id (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespaceflutter_aa6fc991da83dec3f0308ac1aac075fb1}{Flutter\+View\+Id}}}]{view\+\_\+id}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_a61a215dd83b8982db93e87a514c0e3c4_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_acc24997118e4d95dc6de9446ccf0bc3b}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!OnTopLevelWindowProc@{OnTopLevelWindowProc}}
+\index{OnTopLevelWindowProc@{OnTopLevelWindowProc}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{OnTopLevelWindowProc()}{OnTopLevelWindowProc()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_acc24997118e4d95dc6de9446ccf0bc3b} 
+bool flutter::\+\+Plugin\+Registrar\+Windows::\+\+On\+Top\+Level\+Window\+Proc (\begin{DoxyParamCaption}\item[{HWND}]{hwnd}{, }\item[{UINT}]{message}{, }\item[{WPARAM}]{wparam}{, }\item[{LPARAM}]{lparam}{, }\item[{\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \texorpdfstring{$\ast$}{*}}]{user\+\_\+data}{, }\item[{LRESULT \texorpdfstring{$\ast$}{*}}]{result}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [private]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_acc24997118e4d95dc6de9446ccf0bc3b_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_acc24997118e4d95dc6de9446ccf0bc3b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_a69ede89bc7196e09a88b8c97319a99b7}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_a69ede89bc7196e09a88b8c97319a99b7} 
+\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{Plugin\+Registrar\+Windows}} \& flutter::\+\+Plugin\+Registrar\+Windows::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_plugin_registrar_windows_a86243eb9a51c66bf83cffb4a81be8dd6}{Plugin\+Registrar\+Windows}} const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_a69ede89bc7196e09a88b8c97319a99b7_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_a30f63cb8869aef4371c00591b197e09c}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!RegisterTopLevelWindowProcDelegate@{RegisterTopLevelWindowProcDelegate}}
+\index{RegisterTopLevelWindowProcDelegate@{RegisterTopLevelWindowProcDelegate}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{RegisterTopLevelWindowProcDelegate()}{RegisterTopLevelWindowProcDelegate()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_a30f63cb8869aef4371c00591b197e09c} 
+int flutter::\+\+Plugin\+Registrar\+Windows::\+\+Register\+Top\+Level\+Window\+Proc\+Delegate (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespaceflutter_a14d30acbf397b00ed1cf4c77ebd5e276}{Window\+Proc\+Delegate}}}]{delegate}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_a30f63cb8869aef4371c00591b197e09c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_a8295b1ecd210ca6bfaccb158657fc730}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!UnregisterTopLevelWindowProcDelegate@{UnregisterTopLevelWindowProcDelegate}}
+\index{UnregisterTopLevelWindowProcDelegate@{UnregisterTopLevelWindowProcDelegate}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{UnregisterTopLevelWindowProcDelegate()}{UnregisterTopLevelWindowProcDelegate()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_a8295b1ecd210ca6bfaccb158657fc730} 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} flutter::\+\+Plugin\+Registrar\+Windows::\+\+Unregister\+Top\+Level\+Window\+Proc\+Delegate (\begin{DoxyParamCaption}\item[{int}]{proc\+\_\+id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_plugin_registrar_windows_a8295b1ecd210ca6bfaccb158657fc730_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_plugin_registrar_windows_doc-variable-members}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_doc-variable-members}
+\doxysubsection{Dokumentacja atrybutów składowych}
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_ad349d7854936e10ecae20b131ff64e08}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!implicit\_view\_@{implicit\_view\_}}
+\index{implicit\_view\_@{implicit\_view\_}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{implicit\_view\_}{implicit\_view\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_ad349d7854936e10ecae20b131ff64e08} 
+std::\+unique\+\_\+ptr$<$\doxymbox{\hyperlink{classflutter_1_1_flutter_view}{Flutter\+View}}$>$ flutter::\+\+Plugin\+Registrar\+Windows::\+implicit\+\_\+view\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_a6b762f1ea1b458b0e2554e4b39da0fa7}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!next\_window\_proc\_delegate\_id\_@{next\_window\_proc\_delegate\_id\_}}
+\index{next\_window\_proc\_delegate\_id\_@{next\_window\_proc\_delegate\_id\_}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{next\_window\_proc\_delegate\_id\_}{next\_window\_proc\_delegate\_id\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_a6b762f1ea1b458b0e2554e4b39da0fa7} 
+int flutter::\+\+Plugin\+Registrar\+Windows::\+next\+\_\+window\+\_\+proc\+\_\+delegate\+\_\+id\_ = 1\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classflutter_1_1_plugin_registrar_windows_a6ec1786485636637b8e2c458f12604a5}\index{flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}!window\_proc\_delegates\_@{window\_proc\_delegates\_}}
+\index{window\_proc\_delegates\_@{window\_proc\_delegates\_}!flutter::PluginRegistrarWindows@{flutter::PluginRegistrarWindows}}
+\doxysubsubsection{\texorpdfstring{window\_proc\_delegates\_}{window\_proc\_delegates\_}}
+{\footnotesize\ttfamily \label{classflutter_1_1_plugin_registrar_windows_a6ec1786485636637b8e2c458f12604a5} 
+std::\+map$<$int, \doxymbox{\hyperlink{namespaceflutter_a14d30acbf397b00ed1cf4c77ebd5e276}{Window\+Proc\+Delegate}}$>$ flutter::\+\+Plugin\+Registrar\+Windows::\+window\+\_\+proc\+\_\+delegates\_\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{plugin__registrar__windows_8h}{plugin\+\_\+registrar\+\_\+windows.\+h}}\end{DoxyCompactItemize}

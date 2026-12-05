@@ -1,0 +1,132 @@
+\doxysection{Dokumentacja pliku frontend/\+social\+\_\+content\+\_\+app/\+build/\+windows/\+x64/\+packages/\+\+Microsoft.Windows.\+Implementation\+Library/\+include/\+wil/\+win32\+\_\+helpers.h}
+\hypertarget{win32__helpers_8h}{}\label{win32__helpers_8h}\index{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/win32\_helpers.h@{frontend/social\_content\_app/build/windows/x64/packages/Microsoft.Windows.ImplementationLibrary/include/wil/win32\_helpers.h}}
+{\ttfamily \+\#include $<$minwindef.\+h$>$}\newline
+{\ttfamily \+\#include $<$sysinfoapi.\+h$>$}\newline
+{\ttfamily \+\#include $<$libloaderapi.\+h$>$}\newline
+{\ttfamily \+\#include $<$Psapi.\+h$>$}\newline
+{\ttfamily \+\#include $<$winreg.\+h$>$}\newline
+{\ttfamily \+\#include $<$objbase.\+h$>$}\newline
+{\ttfamily \+\#include "{}result.\+h"{}}\newline
+{\ttfamily \+\#include "{}resource.\+h"{}}\newline
+{\ttfamily \+\#include "{}wistd\+\_\+functional.\+h"{}}\newline
+{\ttfamily \+\#include "{}wistd\+\_\+type\+\_\+traits.\+h"{}}\newline
+Wykres zależności załączania dla win32\+\_\+helpers.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{win32__helpers_8h__incl}
+\end{center}
+\end{figure}
+Ten wykres pokazuje, które pliki bezpośrednio lub pośrednio załączają ten plik:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=298pt]{win32__helpers_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Przestrzenie nazw}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacewistd}{wistd}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil}{wil}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1filetime__duration}{wil::\+filetime\+\_\+duration}}
+\item 
+namespace \doxymbox{\hyperlink{namespacewil_1_1filetime}{wil::\+filetime}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Definicje}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13}{\+\_\+\+\_\+\+WI\+\_\+\+CONSTEXPR\+\_\+\+BIT\+\_\+\+CAST}}~inline
+\item 
+\+\#define \doxymbox{\hyperlink{win32__helpers_8h_a555a83140bf9e01c4580e0e0ecc8d660}{Get\+Proc\+Address\+By\+Function\+Declaration}}(hinst,  fn)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+constexpr unsigned long long \doxymbox{\hyperlink{namespacewil_1_1filetime_a8369766921762184a668ee607abb42b2}{wil::\+filetime::\+to\+\_\+int64}} (const FILETIME \&ft) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13}{\+\_\+\+\_\+\+WI\+\_\+\+CONSTEXPR\+\_\+\+BIT\+\_\+\+CAST}} FILETIME \doxymbox{\hyperlink{namespacewil_1_1filetime_a5f6d45661459d46b9ca88c5a7a6f11c8}{wil::\+filetime::\+from\+\_\+int64}} (unsigned long long i64) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13}{\+\_\+\+\_\+\+WI\+\_\+\+CONSTEXPR\+\_\+\+BIT\+\_\+\+CAST}} FILETIME \doxymbox{\hyperlink{namespacewil_1_1filetime_a6dde8e0f54b28ca0c3ef2da0958acd16}{wil::\+filetime::\+add}} (\+\_\+\+In\_ FILETIME const \&ft, long long delta100ns) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+constexpr bool \doxymbox{\hyperlink{namespacewil_1_1filetime_af84e083943434c7e0469ab32509f0e35}{wil::\+filetime::\+is\+\_\+empty}} (const FILETIME \&ft) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+FILETIME \doxymbox{\hyperlink{namespacewil_1_1filetime_a7281209b2bf206845e35c4903480e3fd}{wil::\+filetime::\+get\+\_\+system\+\_\+time}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+constexpr unsigned long long \doxymbox{\hyperlink{namespacewil_1_1filetime_a4757380580f8722c7477ab4bfcaa669c}{wil::\+filetime::\+convert\+\_\+100ns\+\_\+to\+\_\+msec}} (unsigned long long time100ns) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Convert time as units of 100 nanoseconds to milliseconds. Fractional milliseconds are truncated. \end{DoxyCompactList}\item 
+constexpr unsigned long long \doxymbox{\hyperlink{namespacewil_1_1filetime_a5f282d83308a35523650000f208c09ff}{wil::\+filetime::\+convert\+\_\+msec\+\_\+to\+\_\+100ns}} (unsigned long long time\+Msec) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Convert time as milliseconds to units of 100 nanoseconds. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename string\+\_\+type, size\+\_\+t stack\+Buffer\+Length = 256$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a228ba5140c7ed58b5ee6ad0c251d1133}{wil::\+\+Adapt\+Fixed\+Size\+To\+Allocated\+Result}} (string\+\_\+type \&result, wistd::\+function$<$ HRESULT(PWSTR, size\+\_\+t, size\+\_\+t \texorpdfstring{$\ast$}{*})$>$ callback) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename string\+\_\+type, size\+\_\+t stack\+Buffer\+Length = 256$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a4cb46563197e79223f3ad998b2ba3105}{wil::\+\+Expand\+Environment\+StringsW}} (\+\_\+\+In\_ PCWSTR input, string\+\_\+type \&result) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename string\+\_\+type, size\+\_\+t initial\+Buffer\+Length = 128$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a09b81f7bfc77623420c1d1b2f9c59560}{wil::\+\+Get\+Environment\+VariableW}} (\+\_\+\+In\_ PCWSTR key, string\+\_\+type \&result) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename string\+\_\+type, size\+\_\+t initial\+Buffer\+Length = 128$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a1574b65679dddc7d5a501da3e7292cf4}{wil::\+\+Try\+Get\+Environment\+VariableW}} (\+\_\+\+In\_ PCWSTR key, string\+\_\+type \&result) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename string\+\_\+type, size\+\_\+t initial\+Buffer\+Length = 128$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a2f58731013f77a38fa5af5c90d2b378c}{wil::\+\+Get\+Module\+File\+Name\+ExW}} (\+\_\+\+In\+\_\+opt\_ HANDLE process, \+\_\+\+In\+\_\+opt\_ HMODULE module, string\+\_\+type \&path) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename string\+\_\+type, size\+\_\+t initial\+Buffer\+Length = 128$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a95d7fae22a4ebce63059bff0e3dc846c}{wil::\+\+Get\+Module\+File\+NameW}} (HMODULE module, string\+\_\+type \&path) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename string\+\_\+type, size\+\_\+t stack\+Buffer\+Length = 256$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a1e2c150f9c4de638df3f76f8df67cc9c}{wil::\+\+Get\+System\+DirectoryW}} (string\+\_\+type \&result) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+HINSTANCE \doxymbox{\hyperlink{namespacewil_ae892ee585dd9fb96a6c5dbdb9ce2e92b}{wil::\+\+Get\+Module\+Instance\+Handle}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename T$>$ }\\HRESULT \doxymbox{\hyperlink{namespacewil_a52c3237c24893e353c8a222243f8f5f1}{wil::\+init\+\_\+once\+\_\+nothrow}} (\+\_\+\+Inout\_ INIT\+\_\+\+ONCE \&init\+Once, T func, \+\_\+\+Out\+\_\+opt\_ bool \texorpdfstring{$\ast$}{*}caller\+Completed=nullptr) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+{\footnotesize template$<$typename T$>$ }\\bool \doxymbox{\hyperlink{namespacewil_ac48991ced601989266b8e96cb58ae50d}{wil::\+init\+\_\+once\+\_\+failfast}} (\+\_\+\+Inout\_ INIT\+\_\+\+ONCE \&init\+Once, T \&\&func) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+bool \doxymbox{\hyperlink{namespacewil_a3277dc99dd630bcce330e28d220f291a}{wil::\+init\+\_\+once\+\_\+initialized}} (\+\_\+\+Inout\_ INIT\+\_\+\+ONCE \&init\+Once) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Returns \textquotesingle{}true\textquotesingle{} if this {\ttfamily init\+\_\+once} structure has finished initialization, false otherwise. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Zmienne}
+\begin{DoxyCompactItemize}
+\item 
+size\+\_\+t const \doxymbox{\hyperlink{namespacewil_a4ca9fa93e4ca2651c786cfd0a3731cc5}{wil::\+max\+\_\+path\+\_\+segment\+\_\+length}} = 255
+\item 
+size\+\_\+t const \doxymbox{\hyperlink{namespacewil_a5be854b5b6ab48308deefa15314005a9}{wil::\+max\+\_\+path\+\_\+length}} = 259
+\begin{DoxyCompactList}\small\item\em Character length not including the null, MAX\+\_\+\+PATH (260) includes the null. \end{DoxyCompactList}\item 
+size\+\_\+t const \doxymbox{\hyperlink{namespacewil_aabb5ae69db157e4ea452834951746ee9}{wil::\+max\+\_\+extended\+\_\+path\+\_\+length}} = 0x7\+FFF -\/ 24
+\item 
+size\+\_\+t const \doxymbox{\hyperlink{namespacewil_a983e1d7291436a7db05056f5aa6a7e87}{wil::\+guid\+\_\+string\+\_\+buffer\+\_\+length}} = 39
+\begin{DoxyCompactList}\small\item\em For \{guid\} string form. Includes space for the null terminator. \end{DoxyCompactList}\item 
+size\+\_\+t const \doxymbox{\hyperlink{namespacewil_a5ccac101888810d2c9a1911d814f18dc}{wil::\+guid\+\_\+string\+\_\+length}} = 38
+\begin{DoxyCompactList}\small\item\em For \{guid\} string form. Not including the null terminator. \end{DoxyCompactList}\item 
+long long const \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_ae9719a58b5d82670ceab0bea7e786ccf}{wil::\+filetime\+\_\+duration::\+one\+\_\+millisecond}} = 10000\+LL
+\item 
+long long const \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_a82eb5fcce057361cbc7244a9b60f9966}{wil::\+filetime\+\_\+duration::\+one\+\_\+second}} = 10000000\+LL
+\item 
+long long const \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_a9b1c0f7442635cda2959409cc53cea06}{wil::\+filetime\+\_\+duration::\+one\+\_\+minute}} = 10000000\+LL \texorpdfstring{$\ast$}{*} 60
+\item 
+long long const \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_a725ca593012682364ec624abebf80606}{wil::\+filetime\+\_\+duration::\+one\+\_\+hour}} = 10000000\+LL \texorpdfstring{$\ast$}{*} 60 \texorpdfstring{$\ast$}{*} 60
+\item 
+long long const \doxymbox{\hyperlink{namespacewil_1_1filetime__duration_ac79b57d562c1000e0a9070db30caa73d}{wil::\+filetime\+\_\+duration::\+one\+\_\+day}} = 10000000\+LL \texorpdfstring{$\ast$}{*} 60 \texorpdfstring{$\ast$}{*} 60 \texorpdfstring{$\ast$}{*} 24
+\item 
+EXTERN\+\_\+C IMAGE\+\_\+\+DOS\+\_\+\+HEADER \doxymbox{\hyperlink{namespacewil_ab9d6e05ca2717d882de5a9b9daa9da2a}{wil::\+\+\_\+\+\_\+\+Image\+Base}}
+\end{DoxyCompactItemize}
+
+
+\label{win32__helpers_8h_doc-define-members}
+\Hypertarget{win32__helpers_8h_doc-define-members}
+\doxysubsection{Dokumentacja definicji}
+\Hypertarget{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13}\index{win32\_helpers.h@{win32\_helpers.h}!\_\_WI\_CONSTEXPR\_BIT\_CAST@{\_\_WI\_CONSTEXPR\_BIT\_CAST}}
+\index{\_\_WI\_CONSTEXPR\_BIT\_CAST@{\_\_WI\_CONSTEXPR\_BIT\_CAST}!win32\_helpers.h@{win32\_helpers.h}}
+\doxysubsubsection{\texorpdfstring{\_\_WI\_CONSTEXPR\_BIT\_CAST}{\_\_WI\_CONSTEXPR\_BIT\_CAST}}
+{\footnotesize\ttfamily \label{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13} 
+\+\#define \+\_\+\+\_\+\+WI\+\_\+\+CONSTEXPR\+\_\+\+BIT\+\_\+\+CAST~inline}
+
+\Hypertarget{win32__helpers_8h_a555a83140bf9e01c4580e0e0ecc8d660}\index{win32\_helpers.h@{win32\_helpers.h}!GetProcAddressByFunctionDeclaration@{GetProcAddressByFunctionDeclaration}}
+\index{GetProcAddressByFunctionDeclaration@{GetProcAddressByFunctionDeclaration}!win32\_helpers.h@{win32\_helpers.h}}
+\doxysubsubsection{\texorpdfstring{GetProcAddressByFunctionDeclaration}{GetProcAddressByFunctionDeclaration}}
+{\footnotesize\ttfamily \label{win32__helpers_8h_a555a83140bf9e01c4580e0e0ecc8d660} 
+\+\#define Get\+Proc\+Address\+By\+Function\+Declaration(\begin{DoxyParamCaption}\item[{}]{hinst}{, }\item[{}]{fn}{}\end{DoxyParamCaption})}
+
+{\bfseries Wartość:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{reinterpret\_cast<}decltype(::fn)*\textcolor{keyword}{>}(GetProcAddress(hinst,\ \#fn))}
+
+\end{DoxyCode}

@@ -1,0 +1,261 @@
+\doxysection{Dokumentacja szablonu klasy flutter::Method\+Result\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{classflutter_1_1_method_result}{}\label{classflutter_1_1_method_result}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+
+
+{\ttfamily \+\#include $<$method\+\_\+result.\+h$>$}
+
+
+
+Diagram współpracy dla flutter::Method\+Result\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=208pt]{classflutter_1_1_method_result__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Metody publiczne}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{Method\+Result}} ()=default
+\item 
+virtual \doxymbox{\hyperlink{classflutter_1_1_method_result_acd9ab8da5e7177c7061f7b1d15f73402}{\texorpdfstring{$\sim$}{\string~}\+Method\+Result}} ()=default
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_method_result_a1e1524eb9bcd778d39327bece478dfc2}{Method\+Result}} (Method\+Result const \&)=delete
+\item 
+\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{Method\+Result}} \& \doxymbox{\hyperlink{classflutter_1_1_method_result_a13a6f9fe50a47839ef73c2597b5457f4}{operator=}} (\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{Method\+Result}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_a990b98e11c55aef031cb433bc1b6f433}{Success}} (const T \&result)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_ab5cc64c5a1d72de78d5a9212a2fea28a}{Success}} ()
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_a38a441cbe542b14eee155ff992b86a29}{Error}} (const std::\+string \&error\+\_\+code, const std::\+string \&error\+\_\+message, const T \&error\+\_\+details)
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_ab77c1d1d46a8674e75dfbef0b87593d0}{Error}} (const std::\+string \&error\+\_\+code, const std::\+string \&error\+\_\+message="{}"{})
+\item 
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_a321ba4e0a38d4c683ffd275afedb52a2}{Not\+Implemented}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Metody chronione}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_a41539dc1554138e4f52da7051f365571}{Success\+Internal}} (const T \texorpdfstring{$\ast$}{*}result)=0
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_a10cfc17a9e6da00650bf4727af21e048}{Error\+Internal}} (const std::\+string \&error\+\_\+code, const std::\+string \&error\+\_\+message, const T \texorpdfstring{$\ast$}{*}error\+\_\+details)=0
+\item 
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result_a6e5940fb7d7f513ff3da28333424a0f6}{Not\+Implemented\+Internal}} ()=0
+\end{DoxyCompactItemize}
+
+
+\label{classflutter_1_1_method_result_doc-constructors}
+\Hypertarget{classflutter_1_1_method_result_doc-constructors}
+\doxysubsection{Dokumentacja konstruktora i destruktora}
+\Hypertarget{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!MethodResult@{MethodResult}}
+\index{MethodResult@{MethodResult}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{MethodResult()}{MethodResult()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\+Method\+Result (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_result_acd9ab8da5e7177c7061f7b1d15f73402}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!````~MethodResult@{\texorpdfstring{$\sim$}{\string~}MethodResult}}
+\index{````~MethodResult@{\texorpdfstring{$\sim$}{\string~}MethodResult}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}MethodResult()}{\string~MethodResult()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_acd9ab8da5e7177c7061f7b1d15f73402} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{Method\+Result}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+\Hypertarget{classflutter_1_1_method_result_a1e1524eb9bcd778d39327bece478dfc2}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!MethodResult@{MethodResult}}
+\index{MethodResult@{MethodResult}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{MethodResult()}{MethodResult()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_a1e1524eb9bcd778d39327bece478dfc2} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\+Method\+Result (\begin{DoxyParamCaption}\item[{Method\+Result$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{classflutter_1_1_method_result_a1e1524eb9bcd778d39327bece478dfc2_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classflutter_1_1_method_result_doc-func-members}
+\Hypertarget{classflutter_1_1_method_result_doc-func-members}
+\doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{classflutter_1_1_method_result_a38a441cbe542b14eee155ff992b86a29}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!Error@{Error}}
+\index{Error@{Error}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Error()}{Error()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_a38a441cbe542b14eee155ff992b86a29} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\+Error (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{error\+\_\+code}{, }\item[{const std::\+string \&}]{error\+\_\+message}{, }\item[{const T \&}]{error\+\_\+details}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{classflutter_1_1_method_result_a38a441cbe542b14eee155ff992b86a29_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_result_a38a441cbe542b14eee155ff992b86a29_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_result_ab77c1d1d46a8674e75dfbef0b87593d0}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!Error@{Error}}
+\index{Error@{Error}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Error()}{Error()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_ab77c1d1d46a8674e75dfbef0b87593d0} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\+Error (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{error\+\_\+code}{, }\item[{const std::\+string \&}]{error\+\_\+message}{ = {\ttfamily "{}"{}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{classflutter_1_1_method_result_ab77c1d1d46a8674e75dfbef0b87593d0_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_result_a10cfc17a9e6da00650bf4727af21e048}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!ErrorInternal@{ErrorInternal}}
+\index{ErrorInternal@{ErrorInternal}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{ErrorInternal()}{ErrorInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_a10cfc17a9e6da00650bf4727af21e048} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\+Error\+Internal (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{error\+\_\+code}{, }\item[{const std::\+string \&}]{error\+\_\+message}{, }\item[{const T \texorpdfstring{$\ast$}{*}}]{error\+\_\+details}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_engine_method_result_ac4f0eadf9d6951ba6a9ffc51d5a82439}{flutter::\+\+Engine\+Method\+Result$<$ T $>$}}.
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_result_a10cfc17a9e6da00650bf4727af21e048_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_result_a321ba4e0a38d4c683ffd275afedb52a2}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!NotImplemented@{NotImplemented}}
+\index{NotImplemented@{NotImplemented}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{NotImplemented()}{NotImplemented()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_a321ba4e0a38d4c683ffd275afedb52a2} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\+Not\+Implemented (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_result_a321ba4e0a38d4c683ffd275afedb52a2_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_result_a6e5940fb7d7f513ff3da28333424a0f6}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!NotImplementedInternal@{NotImplementedInternal}}
+\index{NotImplementedInternal@{NotImplementedInternal}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{NotImplementedInternal()}{NotImplementedInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_a6e5940fb7d7f513ff3da28333424a0f6} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\+Not\+Implemented\+Internal (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_engine_method_result_ae313be87945d43e03c34d0abbd94270f}{flutter::\+\+Engine\+Method\+Result$<$ T $>$}} i \doxymbox{\hyperlink{classflutter_1_1_method_result_functions_a6f655eee3bc37aad6e4e16961fe11ab3}{flutter::\+\+Method\+Result\+Functions$<$ T $>$}}.
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_result_a6e5940fb7d7f513ff3da28333424a0f6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_result_a13a6f9fe50a47839ef73c2597b5457f4}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_a13a6f9fe50a47839ef73c2597b5457f4} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{Method\+Result}} \& \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classflutter_1_1_method_result_a2d1b1213c2b40e91a8d60a1203efb9c6}{Method\+Result}}$<$ T $>$ const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{classflutter_1_1_method_result_a13a6f9fe50a47839ef73c2597b5457f4_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_result_ab5cc64c5a1d72de78d5a9212a2fea28a}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!Success@{Success}}
+\index{Success@{Success}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Success()}{Success()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_ab5cc64c5a1d72de78d5a9212a2fea28a} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\+Success (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{classflutter_1_1_method_result_ab5cc64c5a1d72de78d5a9212a2fea28a_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_result_a990b98e11c55aef031cb433bc1b6f433}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!Success@{Success}}
+\index{Success@{Success}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Success()}{Success()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_a990b98e11c55aef031cb433bc1b6f433} 
+template$<$typename T = Encodable\+Value$>$ \\
+\doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\+Success (\begin{DoxyParamCaption}\item[{const T \&}]{result}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{classflutter_1_1_method_result_a990b98e11c55aef031cb433bc1b6f433_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_result_a990b98e11c55aef031cb433bc1b6f433_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classflutter_1_1_method_result_a41539dc1554138e4f52da7051f365571}\index{flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}!SuccessInternal@{SuccessInternal}}
+\index{SuccessInternal@{SuccessInternal}!flutter::MethodResult$<$ T $>$@{flutter::MethodResult$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{SuccessInternal()}{SuccessInternal()}}
+{\footnotesize\ttfamily \label{classflutter_1_1_method_result_a41539dc1554138e4f52da7051f365571} 
+template$<$typename T = Encodable\+Value$>$ \\
+virtual \doxymbox{\hyperlink{cppwinrt_8h_a1d70f717c61bf0b3eb27a9bf628a9355}{void}} \doxymbox{\hyperlink{classflutter_1_1_method_result}{flutter::\+\+Method\+Result}}$<$ T $>$::\+\+Success\+Internal (\begin{DoxyParamCaption}\item[{const T \texorpdfstring{$\ast$}{*}}]{result}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [pure virtual]}}
+
+
+
+Implementowany w \doxymbox{\hyperlink{classflutter_1_1_engine_method_result_a31c7321d477d5342f64d7a45a29586e4}{flutter::\+\+Engine\+Method\+Result$<$ T $>$}}.
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classflutter_1_1_method_result_a41539dc1554138e4f52da7051f365571_icgraph}
+\end{center}
+\end{figure}
+
+
+Dokumentacja dla tej klasy została wygenerowana z pliku:\begin{DoxyCompactItemize}
+\item 
+frontend/\+social\+\_\+content\+\_\+app/\+windows/\+flutter/\+ephemeral/\+cpp\+\_\+client\+\_\+wrapper/\+include/\+flutter/\doxymbox{\hyperlink{method__result_8h}{method\+\_\+result.\+h}}\end{DoxyCompactItemize}

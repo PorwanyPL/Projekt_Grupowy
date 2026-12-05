@@ -7,7 +7,7 @@ Diagram dziedziczenia dla Social\+Content.\+Api.\+Services.\+Social\+Account\+Se
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=211pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service__inherit__graph}
+\includegraphics[height=550pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service__inherit__graph}
 \end{center}
 \end{figure}
 
@@ -17,46 +17,80 @@ Diagram współpracy dla Social\+Content.\+Api.\+Services.\+Social\+Account\+Ser
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=211pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service__coll__graph}
+\includegraphics[height=550pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service__coll__graph}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Metody publiczne}
 \begin{DoxyCompactItemize}
 \item 
-async Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a490c652f2c38eb907c790dd3762939de}{Get\+All\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Cancellation\+Token ct)
+async Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a3c17b03c6d2e760f4cd4b6a5bcf0d0ec}{Get\+All\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid? client\+Id, Guid? company\+Id, Cancellation\+Token ct)
 \item 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_ae72978372693b3a3b6f3ef2b23108735}{Get\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, Cancellation\+Token ct)
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_ae72978372693b3a3b6f3ef2b23108735}{Get\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, Guid id, Cancellation\+Token ct)
 \item 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a0d6ca12811fce2cbbbc11147ab293d2a}{Create\+Async}} (Guid company\+Id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}{Social\+Account\+Write\+Dto}} dto, Cancellation\+Token ct)
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_aaf5e44b767c44e95ffadee946d674d28}{Create\+Async}} (Guid client\+Id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}{Social\+Account\+Write\+Dto}} dto, Cancellation\+Token ct)
 \item 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a5d0c5673692e564fd0608971a56e72f1}{Update\+Async}} (Guid company\+Id, Guid id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}{Social\+Account\+Write\+Dto}} dto, Cancellation\+Token ct)
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a47b41830c3dde61d7a4cfa9455e8ecdf}{Update\+Async}} (Guid client\+Id, Guid id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}{Social\+Account\+Write\+Dto}} dto, Cancellation\+Token ct)
 \item 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a75835e6cf8d07e1b73d96a83d933254f}{Assign\+Managers\+Async}} (Guid company\+Id, Guid id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto}{Assign\+Managers\+Dto}} dto, Cancellation\+Token ct)
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_ab985b6328ae51d0868a700c6273a97f6}{Invite\+Async}} (Guid client\+Id, Guid id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto}{Invite\+Company\+Dto}} dto, Cancellation\+Token ct)
 \item 
-async Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a7e8d269ee2081973eaf8f1732c68183d}{Delete\+Async}} (Guid company\+Id, Guid id, Cancellation\+Token ct)
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a76f6afc3a07f41a41d2ce90689626694}{Accept\+Invitation\+Async}} (Guid company\+Id, Guid id, Cancellation\+Token ct)
+\item 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a905bd34dadbbd709680a5ef81f1ae8fe}{Decline\+Invitation\+Async}} (Guid company\+Id, Guid id, Cancellation\+Token ct)
+\item 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a75835e6cf8d07e1b73d96a83d933254f}{Assign\+Managers\+Async}} (Guid company\+Id, Guid id, \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto}{Assign\+Managers\+Dto}} dto, Cancellation\+Token ct)
+\item 
+async Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a58157db95c00573053cfa13b1a558006}{Delete\+Async}} (Guid client\+Id, Guid id, Cancellation\+Token ct)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Metody prywatne}
 \begin{DoxyCompactItemize}
 \item 
 IQueryable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a1a25186dda726abc908e2874fcb2b33b}{Query}} ()
 \item 
-async Task$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831}{Find}} (Guid company\+Id, Guid id, Cancellation\+Token ct)
-\end{DoxyCompactItemize}
+async Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634}{To\+Dtos\+Async}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ accounts, Cancellation\+Token ct)
+\begin{DoxyCompactList}\small\item\em Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera) oraz tryb akceptacji postów wybrany przez klienta. \end{DoxyCompactList}\item 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8}{Reload\+Dto\+Async}} (Guid user\+Id, \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}} role, Guid id, Cancellation\+Token ct)
+\item 
+async Task$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a11d5ae27ed59404efb06509d754f3bfd}{Find\+Company\+By\+Email}} (string? email, Cancellation\+Token ct)
+\item 
+async Task \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a493c9b610156a2d1f8e46f1132e1caee}{Save\+Async}} (\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} account, Cancellation\+Token ct)
+\item 
+async Task$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a}{Find\+Owned}} (Guid client\+Id, Guid id, Cancellation\+Token ct)
+\item 
+async Task$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7}{Find\+Invited\+By}} (Guid company\+Id, Guid id, Cancellation\+Token ct, bool include\+Accepted=false)
+\begin{DoxyCompactList}\small\item\em Konto, do którego firma została zaproszona (Invited) albo którym zarządza (Accepted, gdy include\+Accepted). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Statyczne metody prywatne}
 \begin{DoxyCompactItemize}
 \item 
 static IQueryable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a329382f9c7ef0794b6953deac10a0431}{Visible\+To}} (\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}} user, IQueryable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ query)
-\begin{DoxyCompactList}\small\item\em \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}: konta swojej firmy. \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}: tylko konta, do których został przypisany. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Klient: własne konta (każdy status). \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}: konta, do których został zaproszony lub którymi zarządza (odrzucone znikają). \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}: tylko konta, do których został przypisany. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_doc-func-members}
 \Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_doc-func-members}
 \doxysubsection{Dokumentacja funkcji składowych}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a76f6afc3a07f41a41d2ce90689626694}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!AcceptInvitationAsync@{AcceptInvitationAsync}}
+\index{AcceptInvitationAsync@{AcceptInvitationAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{AcceptInvitationAsync()}{AcceptInvitationAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a76f6afc3a07f41a41d2ce90689626694} 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Accept\+Invitation\+Async (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_acdca633401837416914b59f303872095}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a76f6afc3a07f41a41d2ce90689626694_cgraph}
+\end{center}
+\end{figure}
 \Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a75835e6cf8d07e1b73d96a83d933254f}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!AssignManagersAsync@{AssignManagersAsync}}
 \index{AssignManagersAsync@{AssignManagersAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
 \doxysubsubsection{\texorpdfstring{AssignManagersAsync()}{AssignManagersAsync()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a75835e6cf8d07e1b73d96a83d933254f} 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Assign\+Managers\+Async (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{Guid}]{id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto}{Assign\+Managers\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Assign\+Managers\+Async (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{Guid}]{id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_assign_managers_dto}{Assign\+Managers\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
@@ -70,46 +104,82 @@ Oto graf wywołań dla tej funkcji:
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a75835e6cf8d07e1b73d96a83d933254f_cgraph}
 \end{center}
 \end{figure}
-\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a0d6ca12811fce2cbbbc11147ab293d2a}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!CreateAsync@{CreateAsync}}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_aaf5e44b767c44e95ffadee946d674d28}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!CreateAsync@{CreateAsync}}
 \index{CreateAsync@{CreateAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
 \doxysubsubsection{\texorpdfstring{CreateAsync()}{CreateAsync()}}
-{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a0d6ca12811fce2cbbbc11147ab293d2a} 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Create\+Async (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}{Social\+Account\+Write\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_aaf5e44b767c44e95ffadee946d674d28} 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Create\+Async (\begin{DoxyParamCaption}\item[{Guid}]{client\+Id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}{Social\+Account\+Write\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
-Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a8fe62f2e932b83538bb4d14d7b3ca3ef}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_ac426d5fda96bc4bb6606e4870c544abf}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
 
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a0d6ca12811fce2cbbbc11147ab293d2a_cgraph}
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_aaf5e44b767c44e95ffadee946d674d28_cgraph}
 \end{center}
 \end{figure}
-\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a7e8d269ee2081973eaf8f1732c68183d}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!DeleteAsync@{DeleteAsync}}
-\index{DeleteAsync@{DeleteAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
-\doxysubsubsection{\texorpdfstring{DeleteAsync()}{DeleteAsync()}}
-{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a7e8d269ee2081973eaf8f1732c68183d} 
-async Task Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Delete\+Async (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a905bd34dadbbd709680a5ef81f1ae8fe}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!DeclineInvitationAsync@{DeclineInvitationAsync}}
+\index{DeclineInvitationAsync@{DeclineInvitationAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{DeclineInvitationAsync()}{DeclineInvitationAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a905bd34dadbbd709680a5ef81f1ae8fe} 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Decline\+Invitation\+Async (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
-Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a4a76054cce6360a0764083293e212d47}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
-
-\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!Find@{Find}}
-\index{Find@{Find}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
-\doxysubsubsection{\texorpdfstring{Find()}{Find()}}
-{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831} 
-async Task$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Find (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a83196cd1e6450acd6d550d1482cda2ae}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
 
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831_cgraph}
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a905bd34dadbbd709680a5ef81f1ae8fe_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a58157db95c00573053cfa13b1a558006}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!DeleteAsync@{DeleteAsync}}
+\index{DeleteAsync@{DeleteAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{DeleteAsync()}{DeleteAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a58157db95c00573053cfa13b1a558006} 
+async Task Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Delete\+Async (\begin{DoxyParamCaption}\item[{Guid}]{client\+Id}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_ad443482ae368817312b0a9d5c1a8e439}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
+
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a11d5ae27ed59404efb06509d754f3bfd}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!FindCompanyByEmail@{FindCompanyByEmail}}
+\index{FindCompanyByEmail@{FindCompanyByEmail}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{FindCompanyByEmail()}{FindCompanyByEmail()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a11d5ae27ed59404efb06509d754f3bfd} 
+async Task$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Find\+Company\+By\+Email (\begin{DoxyParamCaption}\item[{string?}]{email}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a11d5ae27ed59404efb06509d754f3bfd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!FindInvitedBy@{FindInvitedBy}}
+\index{FindInvitedBy@{FindInvitedBy}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{FindInvitedBy()}{FindInvitedBy()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7} 
+async Task$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Find\+Invited\+By (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{, }\item[{bool}]{include\+Accepted}{ = {\ttfamily false}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Konto, do którego firma została zaproszona (Invited) albo którym zarządza (Accepted, gdy include\+Accepted). 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7_cgraph}
 \end{center}
 \end{figure}
 Oto graf wywoływań tej funkcji:
@@ -117,32 +187,54 @@ Oto graf wywoływań tej funkcji:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a90e8133026f1ff5ddf1e72f768aec831_icgraph}
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_af78e7242f0571ae316666b7b15b67cb7_icgraph}
 \end{center}
 \end{figure}
-\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a490c652f2c38eb907c790dd3762939de}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!GetAllAsync@{GetAllAsync}}
-\index{GetAllAsync@{GetAllAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
-\doxysubsubsection{\texorpdfstring{GetAllAsync()}{GetAllAsync()}}
-{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a490c652f2c38eb907c790dd3762939de} 
-async Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Get\+All\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
-
-
-
-Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a295157100f3bf8dae8779124d8f1bcd2}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!FindOwned@{FindOwned}}
+\index{FindOwned@{FindOwned}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{FindOwned()}{FindOwned()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a} 
+async Task$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Find\+Owned (\begin{DoxyParamCaption}\item[{Guid}]{client\+Id}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
 
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a490c652f2c38eb907c790dd3762939de_cgraph}
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_af85f330801e8ced756257e6e88a0801a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a3c17b03c6d2e760f4cd4b6a5bcf0d0ec}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!GetAllAsync@{GetAllAsync}}
+\index{GetAllAsync@{GetAllAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{GetAllAsync()}{GetAllAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a3c17b03c6d2e760f4cd4b6a5bcf0d0ec} 
+async Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Get\+All\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid?}]{client\+Id}{, }\item[{Guid?}]{company\+Id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a2fc69508e50293eb8ba94f51e7f06ea0}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a3c17b03c6d2e760f4cd4b6a5bcf0d0ec_cgraph}
 \end{center}
 \end{figure}
 \Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_ae72978372693b3a3b6f3ef2b23108735}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!GetAsync@{GetAsync}}
 \index{GetAsync@{GetAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
 \doxysubsubsection{\texorpdfstring{GetAsync()}{GetAsync()}}
 {\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_ae72978372693b3a3b6f3ef2b23108735} 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Get\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Get\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
 
 
@@ -154,6 +246,24 @@ Oto graf wywołań dla tej funkcji:
 \begin{center}
 \leavevmode
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_ae72978372693b3a3b6f3ef2b23108735_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_ab985b6328ae51d0868a700c6273a97f6}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!InviteAsync@{InviteAsync}}
+\index{InviteAsync@{InviteAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{InviteAsync()}{InviteAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_ab985b6328ae51d0868a700c6273a97f6} 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Invite\+Async (\begin{DoxyParamCaption}\item[{Guid}]{client\+Id}{, }\item[{Guid}]{id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_invite_company_dto}{Invite\+Company\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_ad4fe3a5cb7c7d2b0a7f9218f608d78f9}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_ab985b6328ae51d0868a700c6273a97f6_cgraph}
 \end{center}
 \end{figure}
 \Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a1a25186dda726abc908e2874fcb2b33b}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!Query@{Query}}
@@ -170,22 +280,84 @@ Oto graf wywoływań tej funkcji:
 \includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a1a25186dda726abc908e2874fcb2b33b_icgraph}
 \end{center}
 \end{figure}
-\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a5d0c5673692e564fd0608971a56e72f1}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!UpdateAsync@{UpdateAsync}}
-\index{UpdateAsync@{UpdateAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
-\doxysubsubsection{\texorpdfstring{UpdateAsync()}{UpdateAsync()}}
-{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a5d0c5673692e564fd0608971a56e72f1} 
-async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a99a34c0a954bf2bdc20fd18a4db6cfd6}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Update\+Async (\begin{DoxyParamCaption}\item[{Guid}]{company\+Id}{, }\item[{Guid}]{id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}{Social\+Account\+Write\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
-
-
-
-Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_a624130b0db3bdf55accd288a17be9ad2}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!ReloadDtoAsync@{ReloadDtoAsync}}
+\index{ReloadDtoAsync@{ReloadDtoAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{ReloadDtoAsync()}{ReloadDtoAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8} 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Reload\+Dto\+Async (\begin{DoxyParamCaption}\item[{Guid}]{user\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_domain_1_1_enums_a2adf2fac8bbf2b0d3e29a8d90a5fb38c}{User\+Role}}}]{role}{, }\item[{Guid}]{id}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
 
 Oto graf wywołań dla tej funkcji:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a5d0c5673692e564fd0608971a56e72f1_cgraph}
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a256302103b7082696a059a01b514d9f8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a493c9b610156a2d1f8e46f1132e1caee}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!SaveAsync@{SaveAsync}}
+\index{SaveAsync@{SaveAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{SaveAsync()}{SaveAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a493c9b610156a2d1f8e46f1132e1caee} 
+async Task Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Save\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}}}]{account}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a493c9b610156a2d1f8e46f1132e1caee_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!ToDtosAsync@{ToDtosAsync}}
+\index{ToDtosAsync@{ToDtosAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{ToDtosAsync()}{ToDtosAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634} 
+async Task$<$ List$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+To\+Dtos\+Async (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_services_a9fb9644da12e0264d7e5db7814cabee5}{Current\+User}}}]{user}{, }\item[{List$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_social_account}{Social\+Account}} $>$}]{accounts}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Uzupełnia DTO o dane zależne od widza: pseudonim klienta nadany przez firmę (widoki firmy i managera) oraz tryb akceptacji postów wybrany przez klienta. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a4a2751f40973bfc5d9ecb34ecd537634_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a47b41830c3dde61d7a4cfa9455e8ecdf}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!UpdateAsync@{UpdateAsync}}
+\index{UpdateAsync@{UpdateAsync}!SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}}
+\doxysubsubsection{\texorpdfstring{UpdateAsync()}{UpdateAsync()}}
+{\footnotesize\ttfamily \label{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a47b41830c3dde61d7a4cfa9455e8ecdf} 
+async Task$<$ \doxymbox{\hyperlink{namespace_social_content_1_1_api_1_1_dtos_a149119ebdd56472fb473257c1f371748}{Social\+Account\+Dto}} $>$ Social\+Content.\+Api.\+Services.\+Social\+Account\+Service.\+Update\+Async (\begin{DoxyParamCaption}\item[{Guid}]{client\+Id}{, }\item[{Guid}]{id}{, }\item[{\doxymbox{\hyperlink{class_social_content_1_1_api_1_1_dtos_1_1_social_account_write_dto}{Social\+Account\+Write\+Dto}}}]{dto}{, }\item[{Cancellation\+Token}]{ct}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Implementuje \doxymbox{\hyperlink{interface_social_content_1_1_api_1_1_services_1_1_i_social_account_service_af74841c706e4f56e5df64a2fcaaf51f2}{Social\+Content.\+Api.\+Services.\+ISocial\+Account\+Service}}.
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a47b41830c3dde61d7a4cfa9455e8ecdf_cgraph}
 \end{center}
 \end{figure}
 \Hypertarget{class_social_content_1_1_api_1_1_services_1_1_social_account_service_a329382f9c7ef0794b6953deac10a0431}\index{SocialContent.Api.Services.SocialAccountService@{SocialContent.Api.Services.SocialAccountService}!VisibleTo@{VisibleTo}}
@@ -196,7 +368,7 @@ IQueryable$<$ \doxymbox{\hyperlink{class_social_content_1_1_api_1_1_domain_1_1_e
 
 
 
-\doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}: konta swojej firmy. \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}: tylko konta, do których został przypisany. 
+Klient: własne konta (każdy status). \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_company_user}{Company\+User}: konta, do których został zaproszony lub którymi zarządza (odrzucone znikają). \doxylink{class_social_content_1_1_api_1_1_domain_1_1_entities_1_1_manager_user}{Manager\+User}: tylko konta, do których został przypisany. 
 
 Oto graf wywołań dla tej funkcji:
 \nopagebreak

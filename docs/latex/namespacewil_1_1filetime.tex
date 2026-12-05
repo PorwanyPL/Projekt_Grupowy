@@ -1,0 +1,186 @@
+\doxysection{Dokumentacja przestrzeni nazw wil::filetime}
+\hypertarget{namespacewil_1_1filetime}{}\label{namespacewil_1_1filetime}\index{wil::filetime@{wil::filetime}}
+\doxysubsubsection*{Funkcje}
+\begin{DoxyCompactItemize}
+\item 
+constexpr unsigned long long \doxymbox{\hyperlink{namespacewil_1_1filetime_a8369766921762184a668ee607abb42b2}{to\+\_\+int64}} (const FILETIME \&ft) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13}{\+\_\+\+\_\+\+WI\+\_\+\+CONSTEXPR\+\_\+\+BIT\+\_\+\+CAST}} FILETIME \doxymbox{\hyperlink{namespacewil_1_1filetime_a5f6d45661459d46b9ca88c5a7a6f11c8}{from\+\_\+int64}} (unsigned long long i64) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+\doxymbox{\hyperlink{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13}{\+\_\+\+\_\+\+WI\+\_\+\+CONSTEXPR\+\_\+\+BIT\+\_\+\+CAST}} FILETIME \doxymbox{\hyperlink{namespacewil_1_1filetime_a6dde8e0f54b28ca0c3ef2da0958acd16}{add}} (\+\_\+\+In\_ FILETIME const \&ft, long long delta100ns) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+constexpr bool \doxymbox{\hyperlink{namespacewil_1_1filetime_af84e083943434c7e0469ab32509f0e35}{is\+\_\+empty}} (const FILETIME \&ft) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+FILETIME \doxymbox{\hyperlink{namespacewil_1_1filetime_a7281209b2bf206845e35c4903480e3fd}{get\+\_\+system\+\_\+time}} () \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\item 
+constexpr unsigned long long \doxymbox{\hyperlink{namespacewil_1_1filetime_a4757380580f8722c7477ab4bfcaa669c}{convert\+\_\+100ns\+\_\+to\+\_\+msec}} (unsigned long long time100ns) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Convert time as units of 100 nanoseconds to milliseconds. Fractional milliseconds are truncated. \end{DoxyCompactList}\item 
+constexpr unsigned long long \doxymbox{\hyperlink{namespacewil_1_1filetime_a5f282d83308a35523650000f208c09ff}{convert\+\_\+msec\+\_\+to\+\_\+100ns}} (unsigned long long time\+Msec) \doxymbox{\hyperlink{common_8h_ae3101ed4913f71a2b7c4cea446d778bc}{WI\+\_\+\+NOEXCEPT}}
+\begin{DoxyCompactList}\small\item\em Convert time as milliseconds to units of 100 nanoseconds. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{namespacewil_1_1filetime_doc-func-members}
+\Hypertarget{namespacewil_1_1filetime_doc-func-members}
+\doxysubsection{Dokumentacja funkcji}
+\Hypertarget{namespacewil_1_1filetime_a6dde8e0f54b28ca0c3ef2da0958acd16}\index{wil::filetime@{wil::filetime}!add@{add}}
+\index{add@{add}!wil::filetime@{wil::filetime}}
+\doxysubsubsection{\texorpdfstring{add()}{add()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1filetime_a6dde8e0f54b28ca0c3ef2da0958acd16} 
+\doxymbox{\hyperlink{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13}{\+\_\+\+\_\+\+WI\+\_\+\+CONSTEXPR\+\_\+\+BIT\+\_\+\+CAST}} FILETIME wil::\+filetime::\+add (\begin{DoxyParamCaption}\item[{\+\_\+\+In\_ FILETIME const \&}]{ft}{, }\item[{long long}]{delta100ns}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=309pt]{namespacewil_1_1filetime_a6dde8e0f54b28ca0c3ef2da0958acd16_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=167pt]{namespacewil_1_1filetime_a6dde8e0f54b28ca0c3ef2da0958acd16_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1filetime_a4757380580f8722c7477ab4bfcaa669c}\index{wil::filetime@{wil::filetime}!convert\_100ns\_to\_msec@{convert\_100ns\_to\_msec}}
+\index{convert\_100ns\_to\_msec@{convert\_100ns\_to\_msec}!wil::filetime@{wil::filetime}}
+\doxysubsubsection{\texorpdfstring{convert\_100ns\_to\_msec()}{convert\_100ns\_to\_msec()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1filetime_a4757380580f8722c7477ab4bfcaa669c} 
+unsigned long long wil::\+filetime::\+convert\+\_\+100ns\+\_\+to\+\_\+msec (\begin{DoxyParamCaption}\item[{unsigned long long}]{time100ns}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+
+
+Convert time as units of 100 nanoseconds to milliseconds. Fractional milliseconds are truncated. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{namespacewil_1_1filetime_a4757380580f8722c7477ab4bfcaa669c_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{namespacewil_1_1filetime_a4757380580f8722c7477ab4bfcaa669c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1filetime_a5f282d83308a35523650000f208c09ff}\index{wil::filetime@{wil::filetime}!convert\_msec\_to\_100ns@{convert\_msec\_to\_100ns}}
+\index{convert\_msec\_to\_100ns@{convert\_msec\_to\_100ns}!wil::filetime@{wil::filetime}}
+\doxysubsubsection{\texorpdfstring{convert\_msec\_to\_100ns()}{convert\_msec\_to\_100ns()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1filetime_a5f282d83308a35523650000f208c09ff} 
+unsigned long long wil::\+filetime::\+convert\+\_\+msec\+\_\+to\+\_\+100ns (\begin{DoxyParamCaption}\item[{unsigned long long}]{time\+Msec}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+
+
+Convert time as milliseconds to units of 100 nanoseconds. 
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{namespacewil_1_1filetime_a5f282d83308a35523650000f208c09ff_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{namespacewil_1_1filetime_a5f282d83308a35523650000f208c09ff_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1filetime_a5f6d45661459d46b9ca88c5a7a6f11c8}\index{wil::filetime@{wil::filetime}!from\_int64@{from\_int64}}
+\index{from\_int64@{from\_int64}!wil::filetime@{wil::filetime}}
+\doxysubsubsection{\texorpdfstring{from\_int64()}{from\_int64()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1filetime_a5f6d45661459d46b9ca88c5a7a6f11c8} 
+\doxymbox{\hyperlink{win32__helpers_8h_a23d6eb9c1d828fca27fdaf3e07fa0a13}{\+\_\+\+\_\+\+WI\+\_\+\+CONSTEXPR\+\_\+\+BIT\+\_\+\+CAST}} FILETIME wil::\+filetime::\+from\+\_\+int64 (\begin{DoxyParamCaption}\item[{unsigned long long}]{i64}{}\end{DoxyParamCaption})}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=171pt]{namespacewil_1_1filetime_a5f6d45661459d46b9ca88c5a7a6f11c8_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=294pt]{namespacewil_1_1filetime_a5f6d45661459d46b9ca88c5a7a6f11c8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1filetime_a7281209b2bf206845e35c4903480e3fd}\index{wil::filetime@{wil::filetime}!get\_system\_time@{get\_system\_time}}
+\index{get\_system\_time@{get\_system\_time}!wil::filetime@{wil::filetime}}
+\doxysubsubsection{\texorpdfstring{get\_system\_time()}{get\_system\_time()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1filetime_a7281209b2bf206845e35c4903480e3fd} 
+FILETIME wil::\+filetime::\+get\+\_\+system\+\_\+time (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=165pt]{namespacewil_1_1filetime_a7281209b2bf206845e35c4903480e3fd_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=165pt]{namespacewil_1_1filetime_a7281209b2bf206845e35c4903480e3fd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1filetime_af84e083943434c7e0469ab32509f0e35}\index{wil::filetime@{wil::filetime}!is\_empty@{is\_empty}}
+\index{is\_empty@{is\_empty}!wil::filetime@{wil::filetime}}
+\doxysubsubsection{\texorpdfstring{is\_empty()}{is\_empty()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1filetime_af84e083943434c7e0469ab32509f0e35} 
+bool wil::\+filetime::\+is\+\_\+empty (\begin{DoxyParamCaption}\item[{const FILETIME \&}]{ft}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=191pt]{namespacewil_1_1filetime_af84e083943434c7e0469ab32509f0e35_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=191pt]{namespacewil_1_1filetime_af84e083943434c7e0469ab32509f0e35_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{namespacewil_1_1filetime_a8369766921762184a668ee607abb42b2}\index{wil::filetime@{wil::filetime}!to\_int64@{to\_int64}}
+\index{to\_int64@{to\_int64}!wil::filetime@{wil::filetime}}
+\doxysubsubsection{\texorpdfstring{to\_int64()}{to\_int64()}}
+{\footnotesize\ttfamily \label{namespacewil_1_1filetime_a8369766921762184a668ee607abb42b2} 
+unsigned long long wil::\+filetime::\+to\+\_\+int64 (\begin{DoxyParamCaption}\item[{const FILETIME \&}]{ft}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+Oto graf wywołań dla tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=186pt]{namespacewil_1_1filetime_a8369766921762184a668ee607abb42b2_cgraph}
+\end{center}
+\end{figure}
+Oto graf wywoływań tej funkcji:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=309pt]{namespacewil_1_1filetime_a8369766921762184a668ee607abb42b2_icgraph}
+\end{center}
+\end{figure}
